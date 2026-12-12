@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnet calculator: IPv4 CIDR, netmask and host range</title>
+<meta name="description" content="Enter an IPv4 address with a CIDR prefix like 192.168.1.10/24 to get the network, broadcast, usable host range, netmask, wildcard and host count.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/subnet-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="subnet-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Subnet calculator</h1>
+    <p>Type an address with a prefix (192.168.1.10/24) or with a netmask (10.0.0.5 255.255.0.0).</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="ip">IP address and prefix</label><input type="text" id="ip" class="code" value="192.168.1.10/24" spellcheck="false" style="font-size:1.2rem"></div>
+      <div class="field"><label for="prefix">Prefix</label><select id="prefix"></select></div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div id="out"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, outRows } from '../../assets/js/site.js';
+
+const toIp = (n) => [24, 16, 8, 0].map((s) => (n >>> s) & 255).join('.');
+const parseIp = (s) => {
+  const p = s.split('.');
+  if (p.length !== 4 || p.some((x) => !/^\d{1,3}$/.test(x) || +x > 255)) return null;
+  return p.reduce((n, x) => n * 256 + +x, 0) >>> 0;
+};
+const maskOf = (bits) => (bits ? (0xffffffff << (32 - bits)) >>> 0 : 0);
+const bin = (n) => n.toString(2).padStart(32, '0').match(/.{8}/g).join('.');
+
+$('#prefix').append(...Array.from({ length: 33 }, (_, i) => h('option', { value: i }, `/${i}  ${toIp(maskOf(i))}`)));
+
+function run(fromSelect) {
+  const err = $('#err'), raw = $('#ip').value.trim();
+  const [addr, rest = ''] = raw.split(/[\s/]+/);
+  const ip = parseIp(addr);
+  let bits = fromSelect ? +$('#prefix').value : 24;
+  if (!fromSelect && rest) {
+    if (/^\d{1,2}$/.test(rest)) bits = +rest;
+    else {
+      const m = parseIp(rest), b = m === null ? -1 : 32 - Math.log2(((~m) >>> 0) + 1);
+      bits = Number.isInteger(b) ? b : -1;
+    }
+  }
+  if (ip === null || !(bits >= 0 && bits <= 32)) { err.textContent = 'Enter an IPv4 address like 192.168.1.10/24.'; err.hidden = false; $('#out').replaceChildren(); return; }
+  err.hidden = true;
+  if (fromSelect) $('#ip').value = `${addr}/${bits}`; else $('#prefix').value = bits;
+  const mask = maskOf(bits), net = (ip & mask) >>> 0, bc = (net | (~mask >>> 0)) >>> 0, size = 2 ** (32 - bits);
+  const [first, last, hosts] = bits >= 31 ? [net, bc, size] : [net + 1, bc - 1, size - 2];
+  const a = ip >>> 24, b = (ip >>> 16) & 255;
+  const priv = a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ? 'Private' : a === 127 ? 'Loopback' : a === 169 && b === 254 ? 'Link-local' : a === 100 && b >= 64 && b <= 127 ? 'Carrier-grade NAT' : a >= 224 && a <= 239 ? 'Multicast' : 'Public';
+  $('#out').replaceChildren(...outRows([
+    ['Network', `${toIp(net)}/${bits}`], ['Usable hosts', `${toIp(first)} – ${toIp(last)}`], ['Host count', hosts.toLocaleString()],
+    ['Broadcast', toIp(bc)], ['Netmask', toIp(mask)], ['Wildcard', toIp(~mask >>> 0)], ['Type', priv],
+    ['Binary IP', bin(ip)], ['Binary mask', bin(mask)],
+  ]));
+}
+$('#ip').addEventListener('input', () => run(false));
+$('#prefix').addEventListener('change', () => run(true));
+run(false);
+</script>
+</body>
+</html>

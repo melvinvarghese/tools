@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split image into grid: tiles for Instagram and printing</title>
+<meta name="description" content="Cut an image into a 3 × 3, 3 × 2 or any grid of tiles for Instagram grid posts, puzzles or large prints. Free, nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/split-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="split-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Split image into grid</h1>
+    <p>Choose the rows and columns. All tiles download together as a ZIP.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field"><label for="cols">Columns</label><input type="number" id="cols" value="3" min="1" max="20" style="width:90px"></div>
+      <div class="field"><label for="rows">Rows</label><input type="number" id="rows" value="3" min="1" max="20" style="width:90px"></div>
+      <div class="btn-group" id="presets"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="insta"> Number the tiles in Instagram posting order (post tile 1 first)</label>
+    <div class="preview"><canvas id="out"></canvas></div>
+    <p class="muted small" id="info"></p>
+    <div><button class="btn btn-primary" id="dl">Download tiles as ZIP</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, dropZone, downloadZip, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let img, file;
+const grid = () => [Math.max(1, Math.min(20, +$('#cols').value || 1)), Math.max(1, Math.min(20, +$('#rows').value || 1))];
+const edges = (total, n) => Array.from({ length: n + 1 }, (_, i) => Math.round((total * i) / n));
+
+function preview() {
+  const [cols, rows] = grid(), c = $('#out'), ctx = c.getContext('2d');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  ctx.drawImage(img, 0, 0);
+  ctx.strokeStyle = '#ffd400'; ctx.lineWidth = Math.max(2, c.width / 300);
+  for (const x of edges(c.width, cols).slice(1, -1)) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke(); }
+  for (const y of edges(c.height, rows).slice(1, -1)) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+  const tw = Math.round(c.width / cols), th = Math.round(c.height / rows);
+  $('#info').textContent = `${cols * rows} tiles of about ${tw} × ${th} pixels.${$('#insta').checked ? ' Tile 1 is the bottom-right one: Instagram shows the newest post first.' : ''}`;
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    file = f; $('#work').hidden = false; preview();
+  },
+});
+$('#presets').append(...[[3, 1], [3, 2], [3, 3], [2, 2]].map(([c, r]) => h('button', { class: 'btn btn-sm', onclick: () => { $('#cols').value = c; $('#rows').value = r; preview(); } }, `${c} × ${r}`)));
+$$('#cols, #rows, #insta').forEach((el) => el.addEventListener('input', preview));
+
+$('#dl').addEventListener('click', async () => {
+  const [cols, rows] = grid(), xs = edges(img.naturalWidth, cols), ys = edges(img.naturalHeight, rows);
+  const type = EXT[file.type] ? file.type : 'image/png', total = cols * rows, pad = String(total).length, tiles = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const t = document.createElement('canvas');
+    t.width = xs[c + 1] - xs[c]; t.height = ys[r + 1] - ys[r];
+    t.getContext('2d').drawImage(img, xs[c], ys[r], t.width, t.height, 0, 0, t.width, t.height);
+    const reading = r * cols + c + 1, n = $('#insta').checked ? total - reading + 1 : reading;
+    tiles.push({ name: `${baseName(file.name)}-${String(n).padStart(pad, '0')}.${EXT[type]}`, blob: await canvasToBlob(t, type, 0.95) });
+  }
+  downloadZip(tiles, `${baseName(file.name)}-tiles.zip`);
+});
+</script>
+</body>
+</html>

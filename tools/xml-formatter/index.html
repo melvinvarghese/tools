@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XML formatter and validator: pretty print and minify XML online</title>
+<meta name="description" content="Format, minify and check XML, with the line of any error shown. Runs in your browser, so your data stays private.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/xml-formatter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="xml-formatter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>XML formatter</h1>
+    <p>Paste XML to format it, minify it or find what is wrong with it.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="text" class="code" aria-label="XML" spellcheck="false" style="min-height:340px" placeholder="<note><to>Anu</to><body>Hello</body></note>"></textarea>
+    <p class="msg" id="status" hidden></p>
+    <div class="row">
+      <button class="btn btn-primary" id="format">Format</button>
+      <button class="btn" id="minify">Minify</button>
+      <select id="indent" aria-label="Indent" style="width:auto"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tabs</option></select>
+      <span class="grow"></span>
+      <button class="btn" id="copy">Copy</button>
+      <button class="btn" id="save">Download .xml</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, copy, download } from '../../assets/js/site.js';
+
+const text = $('#text'), status = $('#status');
+const show = (ok, msg) => { status.hidden = false; status.className = `msg ${ok ? 'ok' : 'bad'}`; status.textContent = msg; };
+
+function parse() {
+  const doc = new DOMParser().parseFromString(text.value.trim(), 'application/xml');
+  const err = doc.querySelector('parsererror');
+  if (err) { show(false, `Invalid XML: ${(err.querySelector('div') || err).textContent.replace(/\s+/g, ' ').trim().slice(0, 200)}`); return null; }
+  return doc;
+}
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attrs = (el) => [...el.attributes].map((a) => ` ${a.name}="${esc(a.value).replace(/"/g, '&quot;')}"`).join('');
+
+function serialize(node, ind, depth, min) {
+  const nl = min ? '' : '\n', p = min ? '' : ind.repeat(depth);
+  switch (node.nodeType) {
+    case 1: {
+      const kids = [...node.childNodes].filter((k) => !(k.nodeType === 3 && !k.nodeValue.trim()));
+      if (!kids.length) return `${p}<${node.nodeName}${attrs(node)}/>`;
+      if (kids.length === 1 && kids[0].nodeType === 3) return `${p}<${node.nodeName}${attrs(node)}>${esc(kids[0].nodeValue.trim())}</${node.nodeName}>`;
+      return `${p}<${node.nodeName}${attrs(node)}>${nl}${kids.map((k) => serialize(k, ind, depth + 1, min)).join(nl)}${nl}${p}</${node.nodeName}>`;
+    }
+    case 3: return p + esc(node.nodeValue.trim());
+    case 4: return `${p}<![CDATA[${node.nodeValue}]]>`;
+    case 7: return `${p}<?${node.target} ${node.data}?>`;
+    case 8: return `${p}<!--${node.nodeValue}-->`;
+    default: return '';
+  }
+}
+
+function run(min) {
+  const doc = parse();
+  if (!doc) return;
+  const v = $('#indent').value, ind = v === 'tab' ? '\t' : ' '.repeat(+v), nl = min ? '' : '\n';
+  const decl = text.value.trim().match(/^<\?xml[^>]*\?>/)?.[0];
+  const body = [...doc.childNodes].map((n) => serialize(n, ind, 0, min)).join(nl);
+  text.value = (decl ? decl + nl : '') + body;
+  show(true, min ? 'Valid XML, minified' : 'Valid XML');
+}
+
+$('#format').addEventListener('click', () => run(false));
+$('#minify').addEventListener('click', () => run(true));
+$('#copy').addEventListener('click', (e) => copy(text.value, e.currentTarget));
+$('#save').addEventListener('click', () => download(new Blob([text.value], { type: 'application/xml' }), 'data.xml'));
+</script>
+</body>
+</html>

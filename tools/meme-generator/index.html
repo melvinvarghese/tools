@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme generator: add top and bottom text to any image</title>
+<meta name="description" content="Make a meme from your own image with classic top and bottom text. No watermark, no sign-up, and your image is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/meme-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="meme-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Meme generator</h1>
+    <p>Choose an image and type your captions. No watermark is added.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="cols">
+      <div class="field"><label for="top">Top text</label><input type="text" id="top" value="WHEN THE TOOL"></div>
+      <div class="field"><label for="bottom">Bottom text</label><input type="text" id="bottom" value="RUNS IN THE BROWSER"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="size">Text size</label><select id="size"><option value="0.07">Small</option><option value="0.1" selected>Medium</option><option value="0.14">Large</option></select></div>
+      <label class="check"><input type="checkbox" id="caps" checked> All capitals</label>
+    </div>
+    <div class="preview"><canvas id="out"></canvas></div>
+    <div class="row"><button class="btn btn-primary" id="dl">Download meme</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadImage, canvasToBlob, toast } from '../../assets/js/site.js';
+
+let img;
+const out = $('#out');
+
+function wrap(ctx, text, maxW) {
+  const lines = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = word; } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function draw() {
+  if (!img) return;
+  out.width = img.naturalWidth; out.height = img.naturalHeight;
+  const ctx = out.getContext('2d'), W = out.width, H = out.height;
+  ctx.drawImage(img, 0, 0);
+  const size = Math.round(Math.min(W, H) * +$('#size').value);
+  ctx.font = `900 ${size}px Impact, "Arial Black", Archivo, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = size / 8; ctx.lineJoin = 'round';
+  const caps = (s) => ($('#caps').checked ? s.toUpperCase() : s);
+  const put = (text, fromTop) => {
+    const lines = wrap(ctx, caps(text), W * 0.92), lh = size * 1.1;
+    lines.forEach((l, i) => {
+      const y = fromTop ? size * 1.05 + i * lh : H - size * 0.35 - (lines.length - 1 - i) * lh;
+      ctx.strokeText(l, W / 2, y); ctx.fillText(l, W / 2, y);
+    });
+  };
+  put($('#top').value, true);
+  put($('#bottom').value, false);
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: async ([f]) => { try { img = await loadImage(f); draw(); $('#work').hidden = false; } catch (e) { toast(e.message, 'error'); } },
+});
+$$('#work input, #work select').forEach((el) => el.addEventListener('input', draw));
+$('#dl').addEventListener('click', async () => download(await canvasToBlob(out, 'image/jpeg', 0.92), 'meme.jpg'));
+</script>
+</body>
+</html>

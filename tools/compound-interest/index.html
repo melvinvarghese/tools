@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound interest calculator with monthly deposits</title>
+<meta name="description" content="See how savings grow with compound interest, with yearly, quarterly or monthly compounding and optional monthly deposits.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/compound-interest/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="compound-interest">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Compound interest calculator</h1>
+    <p>Starting amount plus optional monthly deposits, at a fixed rate.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="p">Starting amount</label><input type="number" id="p" value="100000" min="0"></div>
+      <div class="field grow"><label for="dep">Monthly deposit</label><input type="number" id="dep" value="0" min="0"></div>
+      <div class="field"><label for="r">Interest (% a year)</label><input type="number" id="r" value="7" step="0.1" style="width:120px"></div>
+      <div class="field"><label for="yrs">Years</label><input type="number" id="yrs" value="10" min="1" max="100" style="width:90px"></div>
+      <div class="field"><label for="freq">Compounded</label><select id="freq"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4" selected>Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option></select></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="panel">
+    <h2>Year by year</h2>
+    <table class="data"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody id="sched"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const money = (n) => Math.round(n).toLocaleString();
+function run() {
+  const P = +$('#p').value || 0, dep = +$('#dep').value || 0, rate = +$('#r').value / 100, yrs = Math.min(100, Math.round(+$('#yrs').value)), n = +$('#freq').value;
+  if (!(yrs > 0)) return;
+  // Monthly steps with the effective monthly rate for the chosen compounding
+  const monthly = (1 + rate / n) ** (n / 12) - 1;
+  let bal = P, deposited = P;
+  const rows = [];
+  for (let y = 1; y <= yrs; y++) {
+    for (let m = 0; m < 12; m++) { bal = bal * (1 + monthly) + dep; deposited += dep; }
+    rows.push(h('tr', {}, h('td', {}, y), h('td', {}, money(deposited)), h('td', {}, money(bal - deposited)), h('td', {}, money(bal))));
+  }
+  $('#stats').replaceChildren(...[[money(bal), 'final balance'], [money(deposited), 'total deposited'], [money(bal - deposited), 'interest earned']]
+    .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+  $('#sched').replaceChildren(...rows);
+}
+$$('input, select').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

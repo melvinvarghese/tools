@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Days between dates calculator, with working days and date adding</title>
+<meta name="description" content="Count the days, weeks and working days between two dates, or add and subtract days from a date to find a deadline.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/days-between-dates/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="days-between-dates">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Days between dates</h1>
+    <p>Count the days between two dates, or add days to a date.</p>
+  </header>
+  <div class="panel stack">
+    <h2>Between two dates</h2>
+    <div class="row">
+      <div class="field"><label for="a">From</label><input type="date" id="a"></div>
+      <div class="field"><label for="b">To</label><input type="date" id="b"></div>
+      <label class="check"><input type="checkbox" id="incl"> Count the end date too</label>
+    </div>
+    <div class="stats" id="diff"></div>
+  </div>
+  <div class="panel stack">
+    <h2>Add or subtract days</h2>
+    <div class="row">
+      <div class="field"><label for="start">Start date</label><input type="date" id="start"></div>
+      <div class="field"><label for="op">&nbsp;</label><select id="op"><option value="1">Add</option><option value="-1">Subtract</option></select></div>
+      <div class="field"><label for="n">Number</label><input type="number" id="n" value="30" min="0" style="width:100px"></div>
+      <div class="field"><label for="unit">&nbsp;</label><select id="unit"><option value="d">Days</option><option value="w">Working days</option><option value="wk">Weeks</option><option value="m">Months</option><option value="y">Years</option></select></div>
+    </div>
+    <p id="result" style="font-size:1.35rem;font-weight:650"></p>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const DAY = 864e5;
+const parse = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const iso = (d) => d.toISOString().slice(0, 10);
+const long = (d) => d.toLocaleDateString(undefined, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const weekday = (d) => d.getUTCDay() % 6 !== 0;
+
+function diff() {
+  if (!$('#a').value || !$('#b').value) return;
+  let a = parse($('#a').value), b = parse($('#b').value);
+  const sign = b < a ? -1 : 1;
+  if (sign < 0) [a, b] = [b, a];
+  const end = new Date(b.getTime() + ($('#incl').checked ? DAY : 0));
+  const days = Math.round((end - a) / DAY);
+  let work = 0;
+  for (let t = a.getTime(); t < end.getTime(); t += DAY) if (weekday(new Date(t))) work++;
+  let months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth();
+  if (b.getUTCDate() < a.getUTCDate()) months--;
+  const am = a.getUTCMonth() + months, lastDay = new Date(Date.UTC(a.getUTCFullYear(), am + 1, 0)).getUTCDate();
+  const anchor = new Date(Date.UTC(a.getUTCFullYear(), am, Math.min(a.getUTCDate(), lastDay)));
+  const rest = Math.round((end - anchor) / DAY);
+  const ym = [Math.floor(months / 12) && `${Math.floor(months / 12)} y`, months % 12 && `${months % 12} m`, `${rest} d`].filter(Boolean).join(' ');
+  $('#diff').replaceChildren(...[[(sign * days).toLocaleString(), 'days'], [`${Math.floor(days / 7)} w ${days % 7} d`, 'weeks and days'], [ym, 'years, months, days'], [work.toLocaleString(), 'working days (Mon–Fri)']]
+    .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+}
+
+function add() {
+  if (!$('#start').value) return;
+  const d = parse($('#start').value), s = +$('#op').value, n = Math.max(0, Math.round(+$('#n').value || 0)), u = $('#unit').value;
+  if (u === 'd') d.setUTCDate(d.getUTCDate() + s * n);
+  if (u === 'wk') d.setUTCDate(d.getUTCDate() + s * n * 7);
+  if (u === 'w') for (let left = n; left > 0;) { d.setUTCDate(d.getUTCDate() + s); if (weekday(d)) left--; }
+  if (u === 'm' || u === 'y') {
+    const day = d.getUTCDate(), months = s * n * (u === 'y' ? 12 : 1);
+    d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + months);
+    d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+  }
+  $('#result').textContent = long(d);
+}
+
+const today = new Date(), todayIso = iso(new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())));
+$('#a').value = $('#start').value = todayIso;
+$('#b').value = `${today.getFullYear()}-12-31`;
+$$('#a, #b, #incl').forEach((el) => el.addEventListener('input', diff));
+$$('#start, #op, #n, #unit').forEach((el) => el.addEventListener('input', add));
+diff(); add();
+</script>
+</body>
+</html>

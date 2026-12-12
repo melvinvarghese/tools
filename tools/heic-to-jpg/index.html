@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIC to JPG: convert iPhone photos online, free and private</title>
+<meta name="description" content="Convert HEIC and HEIF photos from an iPhone to JPG or PNG, in bulk. Runs in your browser, so your photos are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/heic-to-jpg/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="heic-to-jpg">
+<main class="tool">
+  <header class="tool-head">
+    <h1>HEIC to JPG</h1>
+    <p>iPhones save photos as HEIC, which many apps and websites cannot open. Convert them to JPG or PNG here.</p>
+  </header>
+  <div class="panel row">
+    <div class="field">
+      <label for="format">Convert to</label>
+      <select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+    </div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow muted" id="info"></span><button class="btn btn-primary" id="zip">Download all (ZIP)</button></div>
+    <div id="results"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadLib, fmtBytes, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let results = [];
+dropZone($('#drop'), {
+  accept: '.heic,.heif,image/heic,image/heif', multiple: true, label: 'Choose HEIC photos',
+  onFiles: async (files) => {
+    const type = $('#format').value;
+    results = [];
+    $('#results').replaceChildren();
+    $('#work').hidden = false;
+    $('#zip').disabled = true;
+    const mod = await loadLib('heic2any');
+    const heic2any = mod.default.default || mod.default;
+    for (const [i, f] of files.entries()) {
+      $('#info').textContent = `Converting ${i + 1} of ${files.length}…`;
+      try {
+        const out = await heic2any({ blob: f, toType: type, quality: 0.92 });
+        const blob = Array.isArray(out) ? out[0] : out;
+        const r = { name: `${baseName(f.name)}.${EXT[type]}`, blob };
+        results.push(r);
+        $('#results').append(h('div', { class: 'result-row' },
+          h('img', { src: URL.createObjectURL(blob), alt: '' }),
+          h('span', { class: 'file-name' }, h('span', {}, r.name), h('span', { class: 'small muted' }, `${fmtBytes(f.size)} → ${fmtBytes(blob.size)}`)),
+          h('button', { class: 'btn btn-sm', onclick: () => download(r.blob, r.name) }, 'Download')));
+      } catch (e) {
+        toast(`${f.name}: could not convert. It may not be a HEIC photo.`, 'error');
+      }
+    }
+    $('#info').textContent = `${results.length} of ${files.length} converted.`;
+    $('#zip').disabled = results.length < 2;
+  },
+});
+$('#zip').addEventListener('click', () => downloadZip(results, 'converted-photos.zip'));
+</script>
+</body>
+</html>

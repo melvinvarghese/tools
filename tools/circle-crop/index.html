@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle crop: crop an image into a circle for profile pictures</title>
+<meta name="description" content="Crop any photo into a circle with a transparent background, ready for a profile picture or DP. Optional coloured ring. Free, nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/circle-crop/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .crop-wrap { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 24px; align-items: start; }
+  #frame { width: 100%; height: auto; border-radius: 4px; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+  @media (max-width: 640px) { .crop-wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-tool="circle-crop">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Circle crop</h1>
+    <p>Drag the photo to position it and zoom in if you need to. The corners come out transparent.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel" id="work" hidden>
+    <div class="crop-wrap">
+      <canvas id="frame" width="600" height="600" aria-label="Circle crop. Drag to move."></canvas>
+      <div class="stack">
+        <div class="field"><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="5" step="0.01" value="1"></div>
+        <div class="row">
+          <div class="field"><label for="ring">Ring width</label><select id="ring"><option value="0">None</option><option value="0.02">Thin</option><option value="0.04">Medium</option><option value="0.07">Thick</option></select></div>
+          <div class="field"><label for="ringc">Ring colour</label><input type="color" id="ringc" value="#ffd400"></div>
+        </div>
+        <div class="field"><label for="out">Size</label><select id="out"><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option><option value="0">Largest the photo allows</option></select></div>
+        <div><button class="btn btn-primary" id="dl">Download PNG</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadImage, canvasToBlob, framer, baseName, toast } from '../../assets/js/site.js';
+
+let img, frame, name;
+
+function clip(ctx, size) {
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  const ring = +$('#ring').value * size;
+  if (ring) {
+    ctx.strokeStyle = $('#ringc').value; ctx.lineWidth = ring;
+    ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2 - ring / 2, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose a photo',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    name = baseName(f.name);
+    $('#work').hidden = false; $('#zoom').value = 1;
+    frame = framer($('#frame'), img, 1, (ctx, w) => clip(ctx, w));
+  },
+});
+$('#zoom').addEventListener('input', () => frame.setZoom(+$('#zoom').value));
+$$('#ring, #ringc').forEach((el) => el.addEventListener('input', () => frame.draw()));
+
+$('#dl').addEventListener('click', async () => {
+  const { sx, sy, sw, sh } = frame.rect(), size = +$('#out').value || Math.round(sw);
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size);
+  clip(ctx, size);
+  download(await canvasToBlob(c), `${name}-circle.png`);
+});
+</script>
+</body>
+</html>

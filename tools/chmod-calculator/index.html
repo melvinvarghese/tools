@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chmod calculator: Linux file permissions like 755 and 644</title>
+<meta name="description" content="Tick read, write and execute for owner, group and others to get the chmod number (755, 644) and the rwx letters, or type a number to see what it means.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/chmod-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>table.data td { vertical-align: middle; }</style>
+</head>
+<body data-tool="chmod-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Chmod calculator</h1>
+    <p>Tick the permissions, or type a number like 755. Both stay in step.</p>
+  </header>
+  <div class="panel stack">
+    <table class="data">
+      <thead><tr><th></th><th>Read</th><th>Write</th><th>Execute</th></tr></thead>
+      <tbody id="grid"></tbody>
+    </table>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="s4"> Set user ID</label>
+      <label class="check"><input type="checkbox" id="s2"> Set group ID</label>
+      <label class="check"><input type="checkbox" id="s1"> Sticky bit</label>
+    </div>
+    <div class="row">
+      <div class="field"><label for="num">Number</label><input type="text" id="num" class="code" value="755" style="width:110px;font-size:1.3rem" inputmode="numeric"></div>
+      <div class="field grow"><label>Letters</label><p class="code" id="sym" style="font-size:1.3rem;margin:8px 0 0"></p></div>
+    </div>
+    <div class="btn-group" id="presets"></div>
+    <div id="out"></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, outRows } from '../../assets/js/site.js';
+
+const WHO = [['Owner', 'u'], ['Group', 'g'], ['Others', 'o']], BITS = [4, 2, 1];
+$('#grid').append(...WHO.map(([label, w]) => h('tr', {}, h('th', {}, label),
+  BITS.map((b) => h('td', {}, h('input', { type: 'checkbox', id: `${w}${b}`, 'aria-label': `${label} ${{ 4: 'read', 2: 'write', 1: 'execute' }[b]}`, class: 'perm' }))))));
+
+const PRESETS = [['644', 'Files'], ['755', 'Folders and scripts'], ['600', 'Private file'], ['700', 'Private folder'], ['777', 'Everyone, everything']];
+$('#presets').append(...PRESETS.map(([n, label]) => h('button', { class: 'btn btn-sm', onclick: () => { $('#num').value = n; fromNumber(); } }, `${n} ${label}`)));
+
+function value() {
+  const special = BITS.reduce((s, b) => s + ($(`#s${b}`).checked ? b : 0), 0);
+  return [special, ...WHO.map(([, w]) => BITS.reduce((s, b) => s + ($(`#${w}${b}`).checked ? b : 0), 0))];
+}
+function show() {
+  const [sp, u, g, o] = value();
+  const rwx = (n, sbit, ch) => `${n & 4 ? 'r' : '-'}${n & 2 ? 'w' : '-'}${sbit ? (n & 1 ? ch : ch.toUpperCase()) : n & 1 ? 'x' : '-'}`;
+  const sym = rwx(u, sp & 4, 's') + rwx(g, sp & 2, 's') + rwx(o, sp & 1, 't');
+  const num = `${sp || ''}${u}${g}${o}`;
+  $('#sym').textContent = `-${sym}`;
+  $('#out').replaceChildren(...outRows([['Command', `chmod ${num} filename`], ['Symbolic', `chmod u=${sym.slice(0, 3).replace(/-/g, '')},g=${sym.slice(3, 6).replace(/-/g, '')},o=${sym.slice(6).replace(/-/g, '')} filename`]]));
+  return num;
+}
+function fromBoxes() { $('#num').value = show(); }
+function fromNumber() {
+  const v = $('#num').value.trim();
+  if (!/^[0-7]{3,4}$/.test(v)) return;
+  const digits = v.padStart(4, '0').split('').map(Number);
+  BITS.forEach((b) => { $(`#s${b}`).checked = !!(digits[0] & b); });
+  WHO.forEach(([, w], i) => BITS.forEach((b) => { $(`#${w}${b}`).checked = !!(digits[i + 1] & b); }));
+  show();
+}
+$$('.perm, #s4, #s2, #s1').forEach((el) => el.addEventListener('change', fromBoxes));
+$('#num').addEventListener('input', fromNumber);
+fromNumber();
+</script>
+</body>
+</html>

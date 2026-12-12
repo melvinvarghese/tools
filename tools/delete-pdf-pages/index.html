@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete PDF pages: remove pages from a PDF online, free</title>
+<meta name="description" content="Remove unwanted pages from a PDF by clicking them. Runs in your browser, so your PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/delete-pdf-pages/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="delete-pdf-pages">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Delete PDF pages</h1>
+    <p>Click the pages you want to remove, then save the PDF.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow" id="info"></span><button class="btn btn-primary" id="go" disabled>Save PDF</button></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, loadLib, openPdf, renderPdfPage, baseName, toast } from '../../assets/js/site.js';
+
+let file, total = 0;
+const removed = new Set(), go = $('#go');
+
+function update() {
+  $('#info').textContent = removed.size ? `Removing ${removed.size} of ${total} pages` : `${total} pages. Click a page to remove it.`;
+  go.disabled = !removed.size || removed.size === total;
+}
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    file = f; removed.clear();
+    $('#thumbs').replaceChildren();
+    $('#work').hidden = false;
+    try {
+      const doc = await openPdf(f);
+      total = doc.numPages; update();
+      for (let i = 0; i < total; i++) {
+        const canvas = await renderPdfPage(await doc.getPage(i + 1), 0.4);
+        const btn = h('button', { class: 'btn btn-sm', 'aria-pressed': 'false' }, `Remove page ${i + 1}`);
+        const card = h('div', { class: 'thumb' }, canvas, btn);
+        const toggle = () => {
+          removed.has(i) ? removed.delete(i) : removed.add(i);
+          card.classList.toggle('off', removed.has(i));
+          btn.textContent = removed.has(i) ? `Keep page ${i + 1}` : `Remove page ${i + 1}`;
+          btn.setAttribute('aria-pressed', String(removed.has(i)));
+          update();
+        };
+        canvas.addEventListener('click', toggle);
+        btn.addEventListener('click', toggle);
+        $('#thumbs').append(card);
+      }
+    } catch (e) { toast(`Could not open that PDF: ${e.message}`, 'error'); }
+  },
+});
+
+go.addEventListener('click', async () => {
+  try {
+    const { PDFDocument } = await loadLib('pdf-lib');
+    const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    [...removed].sort((a, b) => b - a).forEach((i) => doc.removePage(i));
+    download(new Blob([await doc.save()], { type: 'application/pdf' }), `${baseName(file.name)}-edited.pdf`);
+  } catch (e) { toast(e.message, 'error'); }
+});
+</script>
+</body>
+</html>

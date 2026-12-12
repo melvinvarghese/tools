@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript formatter and minifier: beautify or minify JS online</title>
+<meta name="description" content="Beautify minified JavaScript so it is readable, or minify JS with Terser to make it smaller. Runs in your browser, so your code stays private.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/js-formatter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="js-formatter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>JavaScript formatter</h1>
+    <p>Format makes minified code readable. Minify shortens names and removes whitespace with Terser.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="code" class="code" aria-label="JavaScript" spellcheck="false" style="min-height:340px">function total(items){let sum=0;for(const item of items){if(item.price>0){sum+=item.price*item.qty}}return sum}console.log(total([{price:2,qty:3}]));</textarea>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="row">
+      <button class="btn btn-primary" id="format">Format</button>
+      <button class="btn" id="minify">Minify</button>
+      <select id="indent" aria-label="Indent" style="width:auto"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tabs</option></select>
+      <span class="grow muted small" id="info"></span>
+      <button class="btn" id="copy">Copy</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, copy, loadLib, fmtBytes, busy } from '../../assets/js/site.js';
+
+const code = $('#code'), err = $('#err');
+const size = (s) => new Blob([s]).size;
+const report = (before, after) => { $('#info').textContent = `${fmtBytes(before)} → ${fmtBytes(after)}`; };
+
+$('#format').addEventListener('click', async () => {
+  const beautify = (await loadLib('js-beautify')).default, v = $('#indent').value, before = size(code.value);
+  code.value = beautify.js(code.value, { indent_size: v === 'tab' ? 1 : +v, indent_with_tabs: v === 'tab', preserve_newlines: true, max_preserve_newlines: 2 });
+  err.hidden = true; report(before, size(code.value));
+});
+
+$('#minify').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, before = size(code.value);
+  busy(btn, true, 'Minifying…');
+  try {
+    const Terser = await loadLib('terser');
+    const r = await Terser.minify(code.value, { compress: true, mangle: true, format: { comments: /^!|@license|@preserve/ } });
+    code.value = r.code; err.hidden = true; report(before, size(code.value));
+  } catch (ex) {
+    err.textContent = `Could not minify: ${ex.message}${ex.line ? ` (line ${ex.line}, column ${ex.col + 1})` : ''}`;
+    err.hidden = false;
+  }
+  busy(btn, false);
+});
+$('#copy').addEventListener('click', (e) => copy(code.value, e.currentTarget));
+</script>
+</body>
+</html>

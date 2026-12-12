@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotate and flip image online, free</title>
+<meta name="description" content="Rotate a photo 90 or 180 degrees, or flip it horizontally or vertically, and save it. Runs in your browser, so your image is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/rotate-flip-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="rotate-flip-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Rotate and flip image</h1>
+    <p>Turn or mirror a photo, then save it.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="btn-group">
+      <button class="btn" data-op="left">Rotate left</button>
+      <button class="btn" data-op="right">Rotate right</button>
+      <button class="btn" data-op="h">Flip horizontal</button>
+      <button class="btn" data-op="v">Flip vertical</button>
+    </div>
+    <div class="preview"><canvas id="out"></canvas></div>
+    <div class="row"><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let file, img, turns = 0, fh = false, fv = false;
+const out = $('#out');
+
+function draw() {
+  const side = turns % 2 === 1, w = img.naturalWidth, h = img.naturalHeight;
+  out.width = side ? h : w; out.height = side ? w : h;
+  const ctx = out.getContext('2d');
+  ctx.translate(out.width / 2, out.height / 2);
+  ctx.rotate((turns * Math.PI) / 2);
+  ctx.scale(fh ? -1 : 1, fv ? -1 : 1);
+  ctx.drawImage(img, -w / 2, -h / 2);
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); file = f; turns = 0; fh = fv = false; draw(); $('#work').hidden = false; }
+    catch (e) { toast(e.message, 'error'); }
+  },
+});
+
+$$('[data-op]').forEach((b) => b.addEventListener('click', () => {
+  const op = b.dataset.op;
+  if (op === 'left') turns = (turns + 3) % 4;
+  if (op === 'right') turns = (turns + 1) % 4;
+  // flips apply in screen space, so swap axes when the image is on its side
+  if (op === 'h') turns % 2 ? (fv = !fv) : (fh = !fh);
+  if (op === 'v') turns % 2 ? (fh = !fh) : (fv = !fv);
+  draw();
+}));
+
+$('#dl').addEventListener('click', async () => {
+  const type = EXT[file.type] ? file.type : 'image/png';
+  download(await canvasToBlob(out, type, 0.92), `${baseName(file.name)}-rotated.${EXT[type]}`);
+});
+</script>
+</body>
+</html>

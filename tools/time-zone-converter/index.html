@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time zone converter: convert a time between cities and time zones</title>
+<meta name="description" content="Pick a time in one city and see it in others, such as IST, UTC, London, New York, Dubai and Singapore. Handles daylight saving time.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/time-zone-converter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="time-zone-converter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Time zone converter</h1>
+    <p>Set a date and time in one place to see it everywhere else. Daylight saving is taken into account.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="dt">Date and time</label><input type="datetime-local" id="dt"></div>
+      <div class="field grow"><label for="from">In</label><select id="from"></select></div>
+      <button class="btn" id="now">Now</button>
+    </div>
+  </div>
+  <div class="panel stack">
+    <table class="data"><thead><tr><th>Place</th><th>Time</th><th>Offset</th><th></th></tr></thead><tbody id="out"></tbody></table>
+    <div class="row">
+      <div class="field grow"><label for="add">Add a place</label><select id="add"></select></div>
+      <button class="btn" id="add-btn">Add</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const KEY = 'tools.tz-list';
+const ZONES = Intl.supportedValuesOf('timeZone');
+const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+for (const z of ['UTC', here]) if (!ZONES.includes(z)) ZONES.unshift(z);
+// Browsers may list old IANA names (Asia/Calcutta); map the defaults to whatever this browser uses
+const canon = (z) => new Intl.DateTimeFormat('en', { timeZone: z }).resolvedOptions().timeZone;
+let list = JSON.parse(localStorage.getItem(KEY) || 'null') || [...new Set([here, 'UTC', 'Asia/Kolkata', 'Europe/London', 'America/New_York', 'Asia/Dubai', 'Asia/Singapore'].map(canon))];
+const RENAME = { Calcutta: 'Kolkata', Kiev: 'Kyiv', Saigon: 'Ho Chi Minh City', Katmandu: 'Kathmandu', Rangoon: 'Yangon' };
+const label = (z) => {
+  const [region, ...rest] = z.split('/'), city = rest.at(-1)?.replace(/_/g, ' ');
+  return city ? `${RENAME[city] || city} (${region.replace(/_/g, ' ')})` : z;
+};
+
+const opt = (z) => h('option', { value: z }, label(z));
+$('#from').append(...ZONES.map(opt)); $('#from').value = here;
+$('#add').append(...ZONES.map(opt));
+
+// Offset of a zone at an instant, in minutes
+function offset(zone, date) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
+    .formatToParts(date).map((x) => [x.type, +x.value]));
+  return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - date.getTime()) / 60000;
+}
+// The instant when the wall-clock time `local` happens in `zone`
+function instant(local, zone) {
+  const guess = new Date(`${local}:00Z`);
+  let t = guess.getTime() - offset(zone, guess) * 60000;
+  t = guess.getTime() - offset(zone, new Date(t)) * 60000;
+  return new Date(t);
+}
+const fmtOffset = (m) => `UTC${m >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(m) / 60)).padStart(2, '0')}:${String(Math.abs(m) % 60).padStart(2, '0')}`;
+
+function render() {
+  if (!$('#dt').value) return;
+  const at = instant($('#dt').value, $('#from').value);
+  $('#out').replaceChildren(...list.map((z, i) => h('tr', {},
+    h('th', {}, label(z)),
+    h('td', {}, at.toLocaleString(undefined, { timeZone: z, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })),
+    h('td', { class: 'muted' }, fmtOffset(offset(z, at))),
+    h('td', {}, h('button', { class: 'icon-btn', 'aria-label': `Remove ${label(z)}`, onclick: () => { list.splice(i, 1); save(); } }, '✕')))));
+}
+const save = () => { localStorage.setItem(KEY, JSON.stringify(list)); render(); };
+
+function setNow() {
+  const n = new Date(), z = $('#from').value, o = offset(z, n);
+  $('#dt').value = new Date(n.getTime() + o * 60000).toISOString().slice(0, 16);
+  render();
+}
+$('#dt').addEventListener('input', render);
+$('#from').addEventListener('change', render);
+$('#now').addEventListener('click', setNow);
+$('#add-btn').addEventListener('click', () => { const z = $('#add').value; if (!list.includes(z)) { list.push(z); save(); } });
+setNow();
+</script>
+</body>
+</html>

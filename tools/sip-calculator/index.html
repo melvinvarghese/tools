@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP calculator: mutual fund SIP returns and maturity value</title>
+<meta name="description" content="Estimate what a monthly SIP could grow to, with total invested, estimated gains and an optional yearly step-up.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/sip-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="sip-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>SIP calculator</h1>
+    <p>An estimate assuming a steady yearly return. Real market returns go up and down.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="amt">Monthly investment</label><input type="number" id="amt" value="10000" min="0"></div>
+      <div class="field"><label for="ret">Expected return (% a year)</label><input type="number" id="ret" value="12" step="0.5" style="width:150px"></div>
+      <div class="field"><label for="yrs">Years</label><input type="number" id="yrs" value="15" min="1" max="60" style="width:90px"></div>
+      <div class="field"><label for="step">Increase each year (%)</label><input type="number" id="step" value="0" min="0" step="1" style="width:130px"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="panel">
+    <h2>Year by year</h2>
+    <table class="data"><thead><tr><th>Year</th><th>Invested so far</th><th>Value</th></tr></thead><tbody id="sched"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const money = (n) => Math.round(n).toLocaleString();
+function run() {
+  const r = +$('#ret').value / 1200, yrs = Math.min(60, Math.round(+$('#yrs').value)), step = +$('#step').value / 100;
+  let amt = +$('#amt').value, value = 0, invested = 0;
+  if (!(amt > 0 && yrs > 0)) return;
+  const rows = [];
+  for (let y = 1; y <= yrs; y++) {
+    for (let m = 0; m < 12; m++) { value = (value + amt) * (1 + r); invested += amt; }
+    rows.push(h('tr', {}, h('td', {}, y), h('td', {}, money(invested)), h('td', {}, money(value))));
+    amt *= 1 + step;
+  }
+  $('#stats').replaceChildren(...[[money(value), 'estimated value'], [money(invested), 'total invested'], [money(value - invested), 'estimated gains']]
+    .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+  $('#sched').replaceChildren(...rows);
+}
+$$('input').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

@@ -18,4 +18,18 @@ export const LIBS = {
   'qrcode': 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm',
   'pdfjs': 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs',
   'pdfjs-worker': 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs',
+  'tesseract': 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js',
+  'heic2any': 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/+esm',
+  'marked': 'https://cdn.jsdelivr.net/npm/marked@15.0.12/+esm',
+  'dompurify': 'https://cdn.jsdelivr.net/npm/dompurify@3.2.6/+esm',
+  'js-yaml': 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/+esm',
+  'jsbarcode': 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/+esm',
+  'cronstrue': 'https://cdn.jsdelivr.net/npm/cronstrue@2.59.0/+esm',
+  'js-beautify': 'https://cdn.jsdelivr.net/npm/js-beautify@1.15.4/+esm',
+  'terser': 'https://cdn.jsdelivr.net/npm/terser@5.39.0/dist/bundle.min.js', // jsDelivr's +esm build of terser is broken; this sets window.Terser
+  'sql-formatter': 'https://cdn.jsdelivr.net/npm/sql-formatter@15.6.1/+esm',
+  'turndown': 'https://cdn.jsdelivr.net/npm/turndown@7.2.0/+esm',
+  'bcryptjs': 'https://cdn.jsdelivr.net/npm/bcryptjs@3.0.2/+esm',
+  'jsqr': 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/+esm',
+  'gifenc': 'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm',
 };

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML entities encoder and decoder: escape and unescape HTML</title>
+<meta name="description" content="Escape text so it shows safely inside HTML, or turn entities like &amp;amp; and &amp;#169; back into characters. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/html-entities/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="html-entities">
+<main class="tool">
+  <header class="tool-head">
+    <h1>HTML entities</h1>
+    <p>Type in either box. Escaping turns characters like &lt; and &amp; into codes that display safely in HTML.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row"><label class="check"><input type="checkbox" id="all"> Also escape every non-ASCII character (é, ₹, emoji)</label></div>
+    <div class="cols">
+      <div class="field"><label for="plain">Text</label><textarea id="plain" class="code" spellcheck="false">&lt;p class="note"&gt;Tom &amp; Jerry © 2026&lt;/p&gt;</textarea></div>
+      <div class="field"><label for="enc">Escaped</label><textarea id="enc" class="code" spellcheck="false"></textarea></div>
+    </div>
+    <div class="row"><button class="btn" id="copy-plain">Copy text</button><span class="grow"></span><button class="btn btn-primary" id="copy-enc">Copy escaped</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, copy } from '../../assets/js/site.js';
+
+const BASIC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+function encode() {
+  let s = $('#plain').value.replace(/[&<>"']/g, (c) => BASIC[c]);
+  if ($('#all').checked) s = [...s].map((c) => (c.codePointAt(0) > 126 ? `&#${c.codePointAt(0)};` : c)).join('');
+  $('#enc').value = s;
+}
+function decode() {
+  const ta = document.createElement('textarea');
+  ta.innerHTML = $('#enc').value;
+  $('#plain').value = ta.value;
+}
+$('#plain').addEventListener('input', encode);
+$('#all').addEventListener('change', encode);
+$('#enc').addEventListener('input', decode);
+$('#copy-plain').addEventListener('click', (e) => copy($('#plain').value, e.currentTarget));
+$('#copy-enc').addEventListener('click', (e) => copy($('#enc').value, e.currentTarget));
+encode();
+</script>
+</body>
+</html>

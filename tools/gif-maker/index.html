@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF maker: make an animated GIF from images</title>
+<meta name="description" content="Turn photos or screenshots into an animated GIF. Set the order, speed and size. Free, no watermark, and nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/gif-maker/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="gif-maker">
+<main class="tool">
+  <header class="tool-head">
+    <h1>GIF maker</h1>
+    <p>Add two or more images and put them in order. Each one becomes a frame.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <ul class="file-list" id="list"></ul>
+    <div class="row">
+      <div class="field"><label for="delay">Each frame shows for</label><select id="delay"><option value="100">0.1 s</option><option value="250">0.25 s</option><option value="500" selected>0.5 s</option><option value="1000">1 s</option><option value="2000">2 s</option></select></div>
+      <div class="field"><label for="width">Width (pixels)</label><input type="number" id="width" value="480" min="16" max="1600" style="width:110px"></div>
+      <div class="field"><label for="bg">Background</label><input type="color" id="bg" value="#ffffff"></div>
+      <label class="check"><input type="checkbox" id="loop" checked> Loop forever</label>
+      <button class="btn btn-primary" id="make">Make GIF</button>
+    </div>
+    <div class="preview" id="result" hidden><img id="gif" alt="Your animated GIF"></div>
+    <div class="row" id="save-row" hidden><span class="muted" id="info"></span><button class="btn btn-primary" id="dl">Download GIF</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, fileList, download, loadImage, loadLib, fmtBytes, busy, toast } from '../../assets/js/site.js';
+
+let files = [], render, gif;
+dropZone($('#drop'), {
+  accept: 'image/*', multiple: true, label: 'Choose images', hint: 'or drop them here. Add more any time.',
+  onFiles: (more) => {
+    files.push(...more);
+    $('#work').hidden = false;
+    render ||= fileList($('#list'), files, () => { $('#make').disabled = files.length < 2; });
+    render();
+  },
+});
+
+$('#make').addEventListener('click', async () => {
+  const btn = $('#make');
+  busy(btn, true, 'Making…');
+  try {
+    const { GIFEncoder, quantize, applyPalette } = await loadLib('gifenc');
+    const imgs = await Promise.all(files.map(loadImage));
+    const W = Math.max(16, Math.min(1600, +$('#width').value || 480));
+    // frame height from the first image; others are fitted inside it
+    const H = Math.round((W * imgs[0].naturalHeight) / imgs[0].naturalWidth);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d', { willReadFrequently: true }), enc = GIFEncoder();
+    for (const img of imgs) {
+      ctx.fillStyle = $('#bg').value; ctx.fillRect(0, 0, W, H);
+      const s = Math.min(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * s, hh = img.naturalHeight * s;
+      ctx.drawImage(img, (W - w) / 2, (H - hh) / 2, w, hh);
+      const { data } = ctx.getImageData(0, 0, W, H);
+      const palette = quantize(data, 256);
+      enc.writeFrame(applyPalette(data, palette), W, H, { palette, delay: +$('#delay').value, repeat: $('#loop').checked ? 0 : -1 });
+      await new Promise((r) => setTimeout(r));
+    }
+    enc.finish();
+    gif = new Blob([enc.bytes()], { type: 'image/gif' });
+    $('#gif').src = URL.createObjectURL(gif);
+    $('#result').hidden = $('#save-row').hidden = false;
+    $('#info').textContent = `${imgs.length} frames, ${W} × ${H}, ${fmtBytes(gif.size)}`;
+  } catch (e) { toast(`Could not make the GIF: ${e.message}`, 'error'); }
+  busy(btn, false);
+});
+$('#dl').addEventListener('click', () => download(gif, 'animation.gif'));
+</script>
+</body>
+</html>

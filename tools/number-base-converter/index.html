@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number base converter: binary, octal, decimal and hex</title>
+<meta name="description" content="Convert numbers between binary, octal, decimal, hexadecimal and any base from 2 to 36, including very large numbers.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/number-base-converter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="number-base-converter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Number base converter</h1>
+    <p>Type a whole number in any box. Very large numbers work too.</p>
+  </header>
+  <div class="panel stack" id="fields"></div>
+  <p class="msg bad" id="err" hidden></p>
+</main>
+<script type="module">
+import { $, h, copy } from '../../assets/js/site.js';
+
+const BASES = [[2, 'Binary'], [8, 'Octal'], [10, 'Decimal'], [16, 'Hexadecimal'], [36, 'Base 36']];
+const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
+const inputs = {};
+
+function parse(str, base) {
+  let s = str.trim().toLowerCase().replace(/[\s_]/g, ''), neg = false;
+  if (s.startsWith('-')) { neg = true; s = s.slice(1); }
+  const prefix = { 2: '0b', 8: '0o', 16: '0x' }[base];
+  if (prefix && s.startsWith(prefix)) s = s.slice(2);
+  if (!s) return null;
+  let n = 0n;
+  for (const c of s) {
+    const d = DIGITS.indexOf(c);
+    if (d < 0 || d >= base) throw new Error(`“${c}” is not a digit in base ${base}`);
+    n = n * BigInt(base) + BigInt(d);
+  }
+  return neg ? -n : n;
+}
+
+function update(from) {
+  const err = $('#err');
+  try {
+    const n = parse(inputs[from].value, from);
+    for (const [b] of BASES) if (b !== from) inputs[b].value = n === null ? '' : n.toString(b);
+    err.hidden = true;
+  } catch (e) { err.textContent = e.message; err.hidden = false; }
+}
+
+$('#fields').append(...BASES.map(([b, name]) => {
+  inputs[b] = h('input', { type: 'text', id: `b${b}`, class: 'code', spellcheck: 'false', oninput: () => update(b) });
+  return h('div', { class: 'row' },
+    h('div', { class: 'field grow' }, h('label', { for: `b${b}` }, `${name} (base ${b})`), inputs[b]),
+    h('button', { class: 'btn', onclick: (e) => copy(inputs[b].value, e.currentTarget) }, 'Copy'));
+}));
+inputs[10].value = '255';
+update(10);
+</script>
+</body>
+</html>

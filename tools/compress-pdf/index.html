@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress PDF: reduce PDF file size online, free and private</title>
+<meta name="description" content="Make scanned and image-heavy PDFs smaller. Runs in your browser, so your PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/compress-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="compress-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Compress PDF</h1>
+    <p>Works best on scanned documents and PDFs full of photos. Pages are saved as images, so text in the result cannot be selected.</p>
+  </header>
+  <div class="panel row">
+    <div class="field">
+      <label for="level">Compression</label>
+      <select id="level">
+        <option value="1.5,0.7">Balanced</option>
+        <option value="1,0.5">Smallest file</option>
+        <option value="2,0.8">Best quality</option>
+      </select>
+    </div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <p id="info"></p>
+    <div class="row"><button class="btn btn-primary" id="dl" disabled>Download compressed PDF</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, loadLib, openPdf, renderPdfPage, canvasToBlob, fmtBytes, baseName, toast } from '../../assets/js/site.js';
+
+let result, name;
+const info = $('#info'), dl = $('#dl');
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([file]) => {
+    const [scale, quality] = $('#level').value.split(',').map(Number);
+    $('#work').hidden = false;
+    dl.disabled = true;
+    name = baseName(file.name);
+    try {
+      const [{ PDFDocument }, src] = await Promise.all([loadLib('pdf-lib'), openPdf(file)]);
+      const out = await PDFDocument.create();
+      for (let i = 1; i <= src.numPages; i++) {
+        info.textContent = `Compressing page ${i} of ${src.numPages}…`;
+        const page = await src.getPage(i);
+        const { width, height } = page.getViewport({ scale: 1 });
+        const canvas = await renderPdfPage(page, scale);
+        const jpg = await out.embedJpg(await (await canvasToBlob(canvas, 'image/jpeg', quality)).arrayBuffer());
+        out.addPage([width, height]).drawImage(jpg, { x: 0, y: 0, width, height });
+      }
+      result = new Blob([await out.save()], { type: 'application/pdf' });
+      const saved = Math.round((1 - result.size / file.size) * 100);
+      info.textContent = saved > 0
+        ? `${fmtBytes(file.size)} → ${fmtBytes(result.size)}, ${saved}% smaller.`
+        : `The result (${fmtBytes(result.size)}) is not smaller than the original (${fmtBytes(file.size)}). This PDF is probably mostly text, which is already compact.`;
+      dl.disabled = saved <= 0;
+    } catch (e) {
+      info.textContent = '';
+      toast(`Could not compress that PDF: ${e.message}`, 'error');
+    }
+  },
+});
+dl.addEventListener('click', () => download(result, `${name}-compressed.pdf`));
+</script>
+</body>
+</html>

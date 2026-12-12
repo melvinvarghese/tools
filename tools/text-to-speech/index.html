@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to speech: read text aloud online, free</title>
+<meta name="description" content="Paste text and have it read aloud in the voices your device offers, with speed and pitch controls. Free, no sign-up.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/text-to-speech/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="text-to-speech">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Text to speech</h1>
+    <p>Uses the voices built into your device and browser, so the choice differs between computers and phones. Voices marked “online” send the text to your browser maker to be spoken.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="text" aria-label="Text to read">Paste any text here and press Read aloud.</textarea>
+    <div class="row">
+      <div class="field grow"><label for="voice">Voice</label><select id="voice"></select></div>
+      <div class="field"><label for="rate">Speed: <span id="rv">1</span>×</label><input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" style="width:160px"></div>
+      <div class="field"><label for="pitch">Pitch: <span id="pv">1</span></label><input type="range" id="pitch" min="0" max="2" step="0.1" value="1" style="width:160px"></div>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary" id="play">Read aloud</button>
+      <button class="btn" id="pause" disabled>Pause</button>
+      <button class="btn" id="stop" disabled>Stop</button>
+    </div>
+    <p class="msg bad" id="none" hidden>Your browser does not offer text to speech. Try a recent Chrome, Edge, Safari or Firefox.</p>
+  </div>
+</main>
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const synth = window.speechSynthesis, voiceSel = $('#voice');
+let voices = [];
+if (!synth) { $('#none').hidden = false; $('#play').disabled = true; }
+
+function loadVoices() {
+  voices = synth.getVoices().sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
+  voiceSel.replaceChildren(...voices.map((v, i) => h('option', { value: i }, `${v.name} (${v.lang}${v.localService ? '' : ', online'})`)));
+  const lang = navigator.language.slice(0, 2);
+  const pref = voices.findIndex((v) => v.localService && v.lang.startsWith(lang));
+  if (pref >= 0) voiceSel.value = pref;
+}
+if (synth) { loadVoices(); synth.addEventListener('voiceschanged', loadVoices); }
+
+const state = (speaking) => { $('#pause').disabled = $('#stop').disabled = !speaking; $('#pause').textContent = 'Pause'; };
+$('#rate').addEventListener('input', (e) => { $('#rv').textContent = e.target.value; });
+$('#pitch').addEventListener('input', (e) => { $('#pv').textContent = e.target.value; });
+
+$('#play').addEventListener('click', () => {
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance($('#text').value);
+  if (voices[voiceSel.value]) { u.voice = voices[voiceSel.value]; u.lang = u.voice.lang; }
+  u.rate = +$('#rate').value; u.pitch = +$('#pitch').value;
+  u.onend = () => state(false);
+  synth.speak(u);
+  state(true);
+});
+$('#pause').addEventListener('click', (e) => {
+  if (synth.paused) { synth.resume(); e.target.textContent = 'Pause'; } else { synth.pause(); e.target.textContent = 'Resume'; }
+});
+$('#stop').addEventListener('click', () => { synth.cancel(); state(false); });
+</script>
+</body>
+</html>

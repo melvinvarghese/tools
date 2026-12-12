@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invisible character: copy a blank space for names and messages</title>
+<meta name="description" content="Copy an invisible character to send an empty WhatsApp message, leave a game or profile name blank, or add spacing. One click to copy.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/invisible-character/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="invisible-character">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Invisible character</h1>
+    <p>Apps that block empty names or messages usually accept these. If one is rejected, try the next.</p>
+  </header>
+  <div class="panel stack">
+    <table class="data"><thead><tr><th>Character</th><th>Works well for</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  </div>
+  <div class="panel stack">
+    <h2>Several at once</h2>
+    <div class="row">
+      <div class="field"><label for="n">How many</label><input type="number" id="n" value="5" min="1" max="1000" style="width:100px"></div>
+      <div class="field"><label for="which">Character</label><select id="which"></select></div>
+      <button class="btn btn-primary" id="copy-many">Copy</button>
+    </div>
+    <div class="field"><label for="test">Test it here: paste and check that nothing shows</label><input type="text" id="test"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, copy } from '../../assets/js/site.js';
+
+const CHARS = [
+  [String.fromCodePoint(0x3164), 'Hangul filler, U+3164', 'WhatsApp messages, game and profile names'],
+  [String.fromCodePoint(0x2800), 'Braille blank, U+2800', 'Instagram bios, Discord, Twitter/X'],
+  [String.fromCodePoint(0x200b), 'Zero-width space, U+200B', 'Joining words with no visible gap'],
+  [String.fromCodePoint(0x00a0), 'No-break space, U+00A0', 'Keeping two words on the same line'],
+  [String.fromCodePoint(0x180e), 'Mongolian vowel separator, U+180E', 'Some games that reject the others'],
+];
+$('#list').append(...CHARS.map(([c, name, use]) => h('tr', {},
+  h('td', {}, name), h('td', {}, use),
+  h('td', {}, h('button', { class: 'btn btn-sm', onclick: (e) => copy(c, e.currentTarget) }, 'Copy')))));
+$('#which').append(...CHARS.map(([c, name], i) => h('option', { value: i }, name.split(',')[0])));
+$('#copy-many').addEventListener('click', (e) => {
+  const n = Math.max(1, Math.min(1000, Math.round(+$('#n').value || 1)));
+  copy(CHARS[+$('#which').value][0].repeat(n), e.currentTarget);
+});
+</script>
+</body>
+</html>

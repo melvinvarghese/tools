@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number to words converter: amounts in words for cheques, in lakh or million</title>
+<meta name="description" content="Write any number or amount in words, in the Indian system (lakh, crore) or the international system (million, billion), with rupees and paise or dollars and cents.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/number-to-words/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="number-to-words">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Number to words</h1>
+    <p>Handy for writing cheques and invoices.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="num">Number</label><input type="text" id="num" value="1250075.50" inputmode="decimal" class="code" style="font-size:1.2rem"></div>
+      <div class="field"><label for="sys">Style</label><select id="sys"><option value="in">Indian (lakh, crore)</option><option value="intl">International (million)</option></select></div>
+      <div class="field"><label for="cur">Currency</label><select id="cur"><option value="inr">Rupees and paise</option><option value="usd">Dollars and cents</option><option value="none">None</option></select></div>
+    </div>
+    <p id="out" style="font-size:1.35rem;font-weight:600;line-height:1.4"></p>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy</button><label class="check"><input type="checkbox" id="caps"> All capitals</label><label class="check"><input type="checkbox" id="only" checked> End with “only”</label></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const two = (n) => (n < 20 ? ONES[n] : `${TENS[Math.floor(n / 10)]}${n % 10 ? `-${ONES[n % 10]}` : ''}`);
+const three = (n) => [n >= 100 && `${ONES[Math.floor(n / 100)]} hundred`, n % 100 && two(n % 100)].filter(Boolean).join(' ');
+
+function words(n, sys) {
+  if (n === 0n) return 'zero';
+  const parts = [];
+  if (sys === 'in') {
+    const crore = n / 10000000n, rest = n % 10000000n;
+    if (crore) parts.push(`${words(crore, 'in')} crore`);
+    const lakh = Number(rest / 100000n), th = Number((rest % 100000n) / 1000n), h = Number(rest % 1000n);
+    if (lakh) parts.push(`${two(lakh)} lakh`);
+    if (th) parts.push(`${two(th)} thousand`);
+    if (h) parts.push(three(h));
+  } else {
+    const SCALE = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion'];
+    let i = 0;
+    while (n > 0n) {
+      const chunk = Number(n % 1000n);
+      if (chunk) parts.unshift(`${three(chunk)}${SCALE[i] ? ` ${SCALE[i]}` : ''}`);
+      n /= 1000n; i++;
+    }
+  }
+  return parts.join(' ');
+}
+
+function run() {
+  const raw = $('#num').value.replace(/[,\s_]/g, ''), out = $('#out');
+  const m = raw.match(/^(-?)(\d+)(?:\.(\d+))?$/);
+  if (!m) { out.textContent = raw ? 'Enter a number like 1250075.50' : ''; return; }
+  if (m[2].length > 21) { out.textContent = 'That number is too large.'; return; }
+  const sys = $('#sys').value, cur = $('#cur').value;
+  const frac = m[3] || '';
+  let whole = BigInt(m[2]), s;
+  if (cur === 'none') {
+    s = words(whole, sys) + (frac ? ` point ${[...frac].map((d) => ONES[+d] || 'zero').join(' ')}` : '');
+  } else {
+    const [major, minor] = cur === 'inr' ? ['rupees', 'paise'] : ['dollars', 'cents'];
+    let cents = Math.round(+`0.${frac || 0}` * 100);
+    if (cents === 100) { whole += 1n; cents = 0; }
+    s = `${words(whole, sys)} ${whole === 1n ? major.slice(0, -1) : major}`;
+    if (cents) s += ` and ${two(cents)} ${cents === 1 && cur === 'usd' ? 'cent' : minor}`;
+    if ($('#only').checked) s += ' only';
+  }
+  s = (m[1] ? 'minus ' : '') + s;
+  s = $('#caps').checked ? s.toUpperCase() : s.charAt(0).toUpperCase() + s.slice(1);
+  out.textContent = s;
+}
+$$('input, select').forEach((el) => el.addEventListener('input', run));
+$('#copy').addEventListener('click', (e) => copy($('#out').textContent, e.currentTarget));
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combine images: join photos side by side or vertically online</title>
+<meta name="description" content="Join two or more images into one, side by side or top to bottom, with an optional gap. Runs in your browser, so your images are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/combine-images/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="combine-images">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Combine images</h1>
+    <p>Join images into one picture. Images are scaled to the same height, or the same width when stacked.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <ul class="file-list" id="list"></ul>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Direction"><button data-dir="h" aria-pressed="true">Side by side</button><button data-dir="v" aria-pressed="false">Top to bottom</button></div>
+      <div class="field"><label for="gap">Gap (px)</label><input type="number" id="gap" value="0" min="0" max="200" style="width:90px"></div>
+      <div class="field"><label for="bg">Gap colour</label><input type="color" id="bg" value="#ffffff"></div>
+    </div>
+    <div class="preview"><canvas id="out"></canvas></div>
+    <div class="row"><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, fileList, download, loadImage, canvasToBlob } from '../../assets/js/site.js';
+
+const files = [];
+let dir = 'h';
+const out = $('#out'), cache = new WeakMap();
+const getImg = (f) => { if (!cache.has(f)) cache.set(f, loadImage(f)); return cache.get(f); };
+
+async function draw() {
+  if (!files.length) return;
+  const imgs = await Promise.all(files.map(getImg));
+  const gap = +$('#gap').value || 0;
+  const side = dir === 'h' ? Math.min(...imgs.map((i) => i.naturalHeight)) : Math.min(...imgs.map((i) => i.naturalWidth));
+  const sizes = imgs.map((i) => (dir === 'h'
+    ? [Math.round((i.naturalWidth * side) / i.naturalHeight), side]
+    : [side, Math.round((i.naturalHeight * side) / i.naturalWidth)]));
+  const total = sizes.reduce((s, [w, hh]) => s + (dir === 'h' ? w : hh), 0) + gap * (imgs.length - 1);
+  out.width = dir === 'h' ? total : side; out.height = dir === 'h' ? side : total;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = $('#bg').value; ctx.fillRect(0, 0, out.width, out.height);
+  let at = 0;
+  imgs.forEach((img, i) => {
+    const [w, hh] = sizes[i];
+    dir === 'h' ? ctx.drawImage(img, at, 0, w, hh) : ctx.drawImage(img, 0, at, w, hh);
+    at += (dir === 'h' ? w : hh) + gap;
+  });
+}
+
+const render = fileList($('#list'), files, () => { $('#work').hidden = !files.length; draw(); });
+dropZone($('#drop'), { accept: 'image/*', multiple: true, label: 'Choose images', onFiles: (f) => { files.push(...f); render(); } });
+$$('[data-dir]').forEach((b) => b.addEventListener('click', () => {
+  dir = b.dataset.dir;
+  $$('[data-dir]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  draw();
+}));
+$('#gap').addEventListener('input', draw);
+$('#bg').addEventListener('input', draw);
+$('#dl').addEventListener('click', async () => download(await canvasToBlob(out, 'image/jpeg', 0.92), 'combined.jpg'));
+</script>
+</body>
+</html>

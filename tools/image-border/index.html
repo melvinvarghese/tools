@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add border to image online: frames and rounded corners</title>
+<meta name="description" content="Add a coloured border, padding or rounded corners to a photo or screenshot. Free, and the image never leaves your device.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/image-border/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>#out { background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 20px 20px; }</style>
+</head>
+<body data-tool="image-border">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Add border to image</h1>
+    <p>Sizes are a percentage of the image's shorter side, so they look the same on any photo.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field grow"><label for="width">Border: <span id="wv"></span></label><input type="range" id="width" min="0" max="20" step="0.5" value="4"></div>
+      <div class="field"><label for="color">Border colour</label><input type="color" id="color" value="#ffffff"></div>
+      <div class="field grow"><label for="radius">Corner rounding: <span id="rv"></span></label><input type="range" id="radius" min="0" max="50" value="0"></div>
+    </div>
+    <div class="preview"><canvas id="out"></canvas></div>
+    <p class="muted small" id="info"></p>
+    <div class="row"><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let img, file;
+
+function render(c) {
+  const W = img.naturalWidth, H = img.naturalHeight, s = Math.min(W, H);
+  const b = Math.round((+$('#width').value / 100) * s), r = (+$('#radius').value / 100) * (Math.min(W, H) + 2 * b) / 2;
+  c.width = W + 2 * b; c.height = H + 2 * b;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(0, 0, c.width, c.height, r); ctx.clip();
+  ctx.fillStyle = $('#color').value; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.beginPath(); ctx.roundRect(b, b, W, H, Math.max(0, r - b)); ctx.clip();
+  ctx.drawImage(img, b, b);
+  ctx.restore();
+  $('#wv').textContent = `${$('#width').value}%`; $('#rv').textContent = `${$('#radius').value}%`;
+  return r > 0;
+}
+
+const update = () => {
+  const round = render($('#out'));
+  $('#info').textContent = `${$('#out').width} × ${$('#out').height} pixels.${round ? ' Saved as PNG to keep the corners transparent.' : ''}`;
+};
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    file = f; $('#work').hidden = false; update();
+  },
+});
+$$('#width, #color, #radius').forEach((el) => el.addEventListener('input', update));
+$('#dl').addEventListener('click', async () => {
+  const c = document.createElement('canvas'), round = render(c);
+  const type = !round && EXT[file.type] ? file.type : 'image/png';
+  download(await canvasToBlob(c, type, 0.92), `${baseName(file.name)}-border.${EXT[type]}`);
+});
+</script>
+</body>
+</html>

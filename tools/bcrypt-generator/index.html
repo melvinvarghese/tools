@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bcrypt generator and checker: hash and verify passwords</title>
+<meta name="description" content="Create a bcrypt hash of a password with your chosen cost, or check whether a password matches a bcrypt hash. Runs in your browser: nothing is sent anywhere.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/bcrypt-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="bcrypt-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Bcrypt generator</h1>
+    <p>Hashing happens on your device. Each hash has its own random salt, so the same password gives a different hash every time.</p>
+  </header>
+  <div class="panel stack">
+    <h2>Make a hash</h2>
+    <div class="row">
+      <div class="field grow"><label for="pw">Password</label><input type="text" id="pw" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="cost">Cost</label><select id="cost"><option>8</option><option selected>10</option><option>12</option><option>14</option></select></div>
+      <button class="btn btn-primary" id="hash">Hash</button>
+    </div>
+    <div id="hash-out"></div>
+  </div>
+  <div class="panel stack">
+    <h2>Check a password</h2>
+    <div class="field"><label for="pw2">Password</label><input type="text" id="pw2" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="h2">Bcrypt hash</label><input type="text" id="h2" class="code" spellcheck="false" placeholder="$2b$10$…"></div>
+    <div><button class="btn btn-primary" id="check">Check</button></div>
+    <p class="msg" id="result" hidden></p>
+  </div>
+</main>
+<script type="module">
+import { $, loadLib, outRows, busy, toast } from '../../assets/js/site.js';
+
+$('#hash').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, pw = $('#pw').value;
+  if (!pw) return toast('Enter a password first', 'error');
+  if (new TextEncoder().encode(pw).length > 72) toast('Bcrypt only uses the first 72 bytes of a password', 'error');
+  busy(btn, true, 'Hashing…');
+  const bcrypt = (await loadLib('bcryptjs')).default, cost = +$('#cost').value, t0 = performance.now();
+  const hash = await bcrypt.hash(pw, cost);
+  $('#hash-out').replaceChildren(...outRows([['Hash', hash], ['Took', `${Math.round(performance.now() - t0)} ms at cost ${cost}`]]));
+  $('#h2').value = hash;
+  busy(btn, false);
+});
+
+$('#check').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, hash = $('#h2').value.trim(), out = $('#result');
+  if (!/^\$2[abxy]?\$\d{2}\$[./A-Za-z0-9]{53}$/.test(hash)) { out.className = 'msg bad'; out.textContent = 'That does not look like a bcrypt hash. It should start with $2a$, $2b$ or $2y$ and be 60 characters long.'; out.hidden = false; return; }
+  busy(btn, true, 'Checking…');
+  const bcrypt = (await loadLib('bcryptjs')).default, ok = await bcrypt.compare($('#pw2').value, hash);
+  out.className = `msg ${ok ? 'ok' : 'bad'}`;
+  out.textContent = ok ? 'Match: this password produces that hash.' : 'No match.';
+  out.hidden = false;
+  busy(btn, false);
+});
+</script>
+</body>
+</html>

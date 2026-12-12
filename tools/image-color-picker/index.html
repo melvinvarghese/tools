@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image colour picker: get HEX and RGB colours from an image</title>
+<meta name="description" content="Click anywhere on an image to get the exact colour as HEX, RGB and HSL, and see its main colours. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/image-color-picker/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #img { cursor: crosshair; max-height: 480px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-row button { width: 84px; height: 56px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font: .72rem var(--mono); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+  .picked { display: flex; gap: 16px; align-items: center; }
+  .picked span { width: 56px; height: 56px; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+</style>
+</head>
+<body data-tool="image-color-picker">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Image colour picker</h1>
+    <p>Click the image to pick a colour. Its main colours are listed below.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="preview"><canvas id="img"></canvas></div>
+    <div class="picked"><span id="swatch"></span><div class="grow" style="flex:1" id="values"></div></div>
+    <h2>Main colours</h2>
+    <p class="muted small">Click one to copy its HEX code.</p>
+    <div class="chip-row" id="palette"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, loadImage, copy, outRows, toast } from '../../assets/js/site.js';
+
+const canvas = $('#img'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+const hex = (r, g, b) => `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+function hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  let hh = 0;
+  const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+  if (d) hh = (max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  return `hsl(${Math.round((hh + 360) % 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+}
+const textOn = (r, g, b) => (0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#000' : '#fff');
+
+function pick(r, g, b) {
+  $('#swatch').style.background = hex(r, g, b);
+  $('#values').replaceChildren(...outRows([['HEX', hex(r, g, b)], ['RGB', `rgb(${r}, ${g}, ${b})`], ['HSL', hsl(r, g, b)]]));
+}
+
+function palette() {
+  const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const buckets = new Map(), step = Math.max(1, Math.floor(data.length / 4 / 40000)) * 4;
+  for (let i = 0; i < data.length; i += step) {
+    if (data[i + 3] < 128) continue;
+    const key = ((data[i] >> 4) << 8) | ((data[i + 1] >> 4) << 4) | (data[i + 2] >> 4);
+    const b = buckets.get(key) || [0, 0, 0, 0];
+    b[0] += data[i]; b[1] += data[i + 1]; b[2] += data[i + 2]; b[3]++;
+    buckets.set(key, b);
+  }
+  const top = [...buckets.values()].sort((a, b) => b[3] - a[3]).slice(0, 10).map(([r, g, b, n]) => [r / n, g / n, b / n].map(Math.round));
+  $('#palette').replaceChildren(...top.map(([r, g, b]) => h('button', {
+    style: `background:${hex(r, g, b)};color:${textOn(r, g, b)}`, title: hex(r, g, b),
+    onclick: () => { pick(r, g, b); copy(hex(r, g, b)); },
+  }, hex(r, g, b))));
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: async ([f]) => {
+    try {
+      const img = await loadImage(f);
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      ctx.drawImage(img, 0, 0);
+      $('#work').hidden = false;
+      palette();
+      const [r, g, b] = ctx.getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), 1, 1).data;
+      pick(r, g, b);
+    } catch (e) { toast(e.message, 'error'); }
+  },
+});
+
+canvas.addEventListener('click', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const x = Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width);
+  const y = Math.floor(((e.clientY - rect.top) / rect.height) * canvas.height);
+  const [r, g, b] = ctx.getImageData(x, y, 1, 1).data;
+  pick(r, g, b);
+});
+</script>
+</body>
+</html>

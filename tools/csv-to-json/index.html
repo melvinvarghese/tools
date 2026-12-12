@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV to JSON and JSON to CSV converter online</title>
+<meta name="description" content="Convert CSV to JSON or JSON to CSV, with quoted fields, custom delimiters and header rows handled. Runs in your browser, so your data stays private.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/csv-to-json/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="csv-to-json">
+<main class="tool">
+  <header class="tool-head">
+    <h1>CSV to JSON</h1>
+    <p>Paste CSV or JSON, or open a file. Edit either box and the other updates.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="delim">Delimiter</label><select id="delim"><option value="auto">Detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="\t">Tab</option><option value="|">Pipe</option></select></div>
+      <label class="check"><input type="checkbox" id="header" checked> First row is headers</label>
+      <label class="check"><input type="checkbox" id="numbers" checked> Turn numbers and true/false into values</label>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="csv">CSV</label><textarea id="csv" class="code" spellcheck="false">name,city,age
+"Rao, Anil",Kochi,34
+Meera,Pune,29</textarea></div>
+      <div class="field"><label for="json">JSON</label><textarea id="json" class="code" spellcheck="false"></textarea></div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div id="drop" class="compact"></div>
+    <div class="row">
+      <button class="btn" id="copy-csv">Copy CSV</button><button class="btn" id="save-csv">Download .csv</button>
+      <span class="grow"></span>
+      <button class="btn" id="copy-json">Copy JSON</button><button class="btn btn-primary" id="save-json">Download .json</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy, download, dropZone } from '../../assets/js/site.js';
+
+function detect(text) {
+  const line = text.split('\n')[0];
+  return [',', ';', '\t', '|'].reduce((best, d) => (line.split(d).length > line.split(best).length ? d : best), ',');
+}
+
+function parseCsv(text, d) {
+  const rows = [];
+  let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; } else if (c === '"') q = false; else field += c;
+    } else if (c === '"') q = true;
+    else if (c === d) { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows.filter((r) => r.length > 1 || r[0] !== '');
+}
+
+const value = (s) => {
+  if (!$('#numbers').checked) return s;
+  if (/^-?\d+(\.\d+)?$/.test(s) && !/^-?0\d/.test(s)) return Number(s);
+  if (s === 'true' || s === 'false') return s === 'true';
+  if (s === '') return null;
+  return s;
+};
+
+function csvToJson() {
+  const text = $('#csv').value, sel = $('#delim').value;
+  const d = sel === 'auto' ? detect(text) : sel.replace('\\t', '\t');
+  const rows = parseCsv(text, d);
+  let data;
+  if ($('#header').checked && rows.length) {
+    const head = rows[0].map((hh, i) => hh.trim() || `column${i + 1}`);
+    data = rows.slice(1).map((r) => Object.fromEntries(head.map((hh, i) => [hh, value(r[i] ?? '')])));
+  } else data = rows.map((r) => r.map(value));
+  $('#json').value = JSON.stringify(data, null, 2);
+  $('#err').hidden = true;
+}
+
+function jsonToCsv() {
+  try {
+    let data = JSON.parse($('#json').value);
+    if (!Array.isArray(data)) data = [data];
+    const sel = $('#delim').value, d = sel === 'auto' ? ',' : sel.replace('\\t', '\t');
+    const cell = (v) => {
+      const s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+      return /["\n\r]/.test(s) || s.includes(d) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    let lines;
+    if (data.every((r) => Array.isArray(r))) lines = data.map((r) => r.map(cell).join(d));
+    else {
+      const keys = [...new Set(data.flatMap((r) => Object.keys(r ?? {})))];
+      lines = [keys.map(cell).join(d), ...data.map((r) => keys.map((k) => cell(r?.[k])).join(d))];
+    }
+    $('#csv').value = lines.join('\n');
+    $('#err').hidden = true;
+  } catch (e) {
+    $('#err').textContent = `The JSON is not valid: ${e.message}`;
+    $('#err').hidden = false;
+  }
+}
+
+$('#csv').addEventListener('input', csvToJson);
+$('#json').addEventListener('input', jsonToCsv);
+$$('#delim, #header, #numbers').forEach((el) => el.addEventListener('change', csvToJson));
+dropZone($('#drop'), {
+  accept: '.csv,.tsv,.txt,.json,text/csv,application/json', label: 'Or open a .csv or .json file', hint: 'It is read on your device.',
+  onFiles: async ([f]) => {
+    const text = await f.text();
+    if (/\.json$/i.test(f.name)) { $('#json').value = text; jsonToCsv(); } else { $('#csv').value = text; csvToJson(); }
+  },
+});
+$('#copy-csv').addEventListener('click', (e) => copy($('#csv').value, e.currentTarget));
+$('#copy-json').addEventListener('click', (e) => copy($('#json').value, e.currentTarget));
+$('#save-csv').addEventListener('click', () => download(new Blob([$('#csv').value], { type: 'text/csv' }), 'data.csv'));
+$('#save-json').addEventListener('click', () => download(new Blob([$('#json').value], { type: 'application/json' }), 'data.json'));
+csvToJson();
+</script>
+</body>
+</html>

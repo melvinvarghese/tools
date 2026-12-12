@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG to PNG converter: export SVG at any size</title>
+<meta name="description" content="Convert SVG files or SVG code to sharp PNG or JPG images at any width. Batch convert several files. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/svg-to-png/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="svg-to-png">
+<main class="tool">
+  <header class="tool-head">
+    <h1>SVG to PNG</h1>
+    <p>SVGs are drawn fresh at the size you choose, so they stay sharp at any width.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="width">Width (pixels)</label><input type="number" id="width" value="1024" min="1" max="8000" style="width:120px"></div>
+    <div class="field"><label for="format">Format</label><select id="format"><option value="image/png">PNG, transparent</option><option value="image/jpeg">JPG, white background</option></select></div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack">
+    <label for="code">Or paste SVG code</label>
+    <textarea id="code" class="code" spellcheck="false" style="min-height:120px" placeholder="<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; …"></textarea>
+    <div><button class="btn" id="convert-code">Convert code</button></div>
+  </div>
+  <div class="panel" id="work" hidden>
+    <div class="row" style="margin-bottom:8px"><span class="grow"></span><button class="btn" id="zip" disabled>Download all as ZIP</button></div>
+    <ul class="file-list" id="results"></ul>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadImage, canvasToBlob, fmtBytes, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let done = [];
+
+async function convert(text, name) {
+  const doc = new DOMParser().parseFromString(text, 'image/svg+xml'), svg = doc.documentElement;
+  if (svg.nodeName !== 'svg' || doc.querySelector('parsererror')) throw new Error('This is not valid SVG');
+  const vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+  const len = (a) => { const v = svg.getAttribute(a) || ''; return /^[\d.]+(px)?$/.test(v.trim()) ? parseFloat(v) : 0; };
+  let w = len('width'), hh = len('height');
+  if (!(w && hh)) [w, hh] = vb.length === 4 && vb[2] && vb[3] ? [vb[2], vb[3]] : [300, 150];
+  if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', `0 0 ${w} ${hh}`);
+  const W = Math.min(8000, Math.max(1, +$('#width').value || 1024)), H = Math.round((W * hh) / w);
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  if (!svg.getAttribute('xmlns')) svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  const img = await loadImage(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d'), type = $('#format').value;
+  if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  ctx.drawImage(img, 0, 0, W, H);
+  const blob = await canvasToBlob(c, type, 0.92), file = `${name}.${EXT[type]}`;
+  done.push({ name: file, blob });
+  $('#work').hidden = false;
+  $('#results').append(h('li', { class: 'result-row' },
+    h('img', { src: URL.createObjectURL(blob), alt: '' }),
+    h('span', { class: 'file-name' }, file),
+    h('span', { class: 'small muted' }, `${W} × ${H}, ${fmtBytes(blob.size)}`),
+    h('button', { class: 'btn btn-sm', onclick: () => download(blob, file) }, 'Download')));
+  $('#zip').disabled = done.length < 2;
+}
+
+dropZone($('#drop'), {
+  accept: '.svg,image/svg+xml', multiple: true, label: 'Choose SVG files',
+  onFiles: async (files) => {
+    done = []; $('#results').replaceChildren();
+    for (const f of files) { try { await convert(await f.text(), baseName(f.name)); } catch (e) { toast(`${f.name}: ${e.message}`, 'error'); } }
+  },
+});
+$('#convert-code').addEventListener('click', async () => {
+  try { await convert($('#code').value.trim(), 'image'); } catch (e) { toast(e.message, 'error'); }
+});
+$('#zip').addEventListener('click', () => downloadZip(done, 'svg-images.zip'));
+</script>
+</body>
+</html>

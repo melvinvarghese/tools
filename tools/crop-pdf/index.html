@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop PDF online: trim the margins of PDF pages</title>
+<meta name="description" content="Trim the white margins off PDF pages, with a live preview. Free and private: the PDF is cropped in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/crop-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .sheet { position: relative; overflow: hidden; width: min(100%, 420px); margin: 0 auto; box-shadow: 0 0 0 1px var(--line); }
+  .sheet canvas { display: block; width: 100%; height: auto; }
+  #box { position: absolute; outline: 2px solid var(--mark); box-shadow: 0 0 0 9999px rgba(0, 0, 0, .45); }
+</style>
+</head>
+<body data-tool="crop-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Crop PDF</h1>
+    <p>Set how much to trim from each side. The same crop is applied to every page.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field"><label for="top">Top (mm)</label><input type="number" id="top" value="10" min="0" step="1" style="width:100px"></div>
+      <div class="field"><label for="right">Right (mm)</label><input type="number" id="right" value="10" min="0" step="1" style="width:100px"></div>
+      <div class="field"><label for="bottom">Bottom (mm)</label><input type="number" id="bottom" value="10" min="0" step="1" style="width:100px"></div>
+      <div class="field"><label for="left">Left (mm)</label><input type="number" id="left" value="10" min="0" step="1" style="width:100px"></div>
+    </div>
+    <p class="muted small" id="info"></p>
+    <div class="sheet" id="sheet"><div id="box"></div></div>
+    <div class="row"><button class="btn btn-primary" id="save">Download cropped PDF</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadLib, openPdf, renderPdfPage, baseName, toast } from '../../assets/js/site.js';
+
+const MM = 72 / 25.4, SIDES = ['top', 'right', 'bottom', 'left'];
+let file, size;
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    try {
+      const doc = await openPdf(f), page = await doc.getPage(1);
+      size = page.getViewport({ scale: 1 });
+      const canvas = await renderPdfPage(page, 900 / size.width);
+      $('#sheet').replaceChildren(canvas, $('#box'));
+      file = f; $('#work').hidden = false; preview();
+    } catch (e) { toast(`Could not open that PDF: ${e.message}`, 'error'); }
+  },
+});
+
+const margins = () => SIDES.map((s) => Math.max(0, +$(`#${s}`).value || 0) * MM);
+
+function preview() {
+  const [t, r, b, l] = margins(), box = $('#box');
+  box.style.left = `${(l / size.width) * 100}%`; box.style.top = `${(t / size.height) * 100}%`;
+  box.style.right = `${(r / size.width) * 100}%`; box.style.bottom = `${(b / size.height) * 100}%`;
+  const w = (size.width - l - r) / MM, hh = (size.height - t - b) / MM;
+  $('#info').textContent = w > 10 && hh > 10 ? `First page: ${Math.round(size.width / MM)} × ${Math.round(size.height / MM)} mm, cropped to ${Math.round(w)} × ${Math.round(hh)} mm.` : 'The margins are larger than the page.';
+  $('#save').disabled = !(w > 10 && hh > 10);
+}
+$$('input[type=number]').forEach((el) => el.addEventListener('input', preview));
+
+$('#save').addEventListener('click', async () => {
+  try {
+    const { PDFDocument } = await loadLib('pdf-lib');
+    const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    const seen = margins();
+    for (const page of doc.getPages()) {
+      // the margins are what the reader sees; turn them into the page's own unrotated sides
+      const k = ((page.getRotation().angle % 360) + 360) % 360 / 90;
+      const [t, r, b, l] = [0, 1, 2, 3].map((i) => seen[(i + k) % 4]);
+      const box = page.getCropBox();
+      if (box.width - l - r < 10 || box.height - t - b < 10) throw new Error('The margins are larger than one of the pages.');
+      page.setCropBox(box.x + l, box.y + b, box.width - l - r, box.height - t - b);
+    }
+    download(new Blob([await doc.save()], { type: 'application/pdf' }), `${baseName(file.name)}-cropped.pdf`);
+  } catch (e) { toast(e.message, 'error'); }
+});
+</script>
+</body>
+</html>

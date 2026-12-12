@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign PDF online free: draw your signature and add it to a PDF</title>
+<meta name="description" content="Draw or upload your signature and place it anywhere on a PDF. Free, no sign-up, and the PDF never leaves your device.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/sign-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #pad { width: 100%; height: 170px; background: #fff; border: 1px solid var(--line-strong); border-radius: 6px; touch-action: none; cursor: crosshair; display: block; }
+  .sheet { position: relative; width: 100%; max-width: 760px; margin: 0 auto; box-shadow: 0 0 0 1px var(--line); }
+  .sheet canvas { display: block; width: 100%; height: auto; }
+  .sig { position: absolute; cursor: move; touch-action: none; outline: 1.5px dashed var(--line-strong); }
+  .sig.sel { outline: 2px solid var(--mark); }
+  .sig img { display: block; width: 100%; pointer-events: none; }
+  .sig button { position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; font-size: .75rem; }
+</style>
+</head>
+<body data-tool="sign-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Sign PDF</h1>
+    <p>Draw your signature, open the PDF, then click a page to place it. Drag to move it.</p>
+  </header>
+  <div class="panel stack">
+    <h2>Your signature</h2>
+    <canvas id="pad" aria-label="Signature pad"></canvas>
+    <div class="row">
+      <div class="field"><label for="ink">Ink</label><input type="color" id="ink" value="#10204a"></div>
+      <button class="btn" id="clear">Clear</button>
+      <span class="grow"></span>
+    </div>
+    <div id="sig-drop" class="compact"></div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="Previous page">←</button>
+      <span id="pageinfo"></span>
+      <button class="btn" id="next" aria-label="Next page">→</button>
+      <div class="field grow"><label for="size">Signature size</label><input type="range" id="size" min="8" max="60" value="25"></div>
+      <button class="btn btn-primary" id="save" disabled>Download signed PDF</button>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, loadLib, openPdf, renderPdfPage, baseName, toast, loadImage, canvasToBlob } from '../../assets/js/site.js';
+
+/* signature */
+const pad = $('#pad'), pctx = pad.getContext('2d');
+let strokes = [], cur = null, sig = null; // sig: { bytes, url, ratio }
+
+function sizePad() {
+  const r = pad.getBoundingClientRect(), d = devicePixelRatio || 1;
+  pad.width = r.width * d; pad.height = r.height * d;
+  pctx.setTransform(d, 0, 0, d, 0, 0);
+  strokes.forEach((s) => stroke(pctx, s));
+}
+function stroke(c, s) {
+  c.strokeStyle = s.color; c.lineWidth = 3; c.lineCap = c.lineJoin = 'round';
+  c.beginPath();
+  s.points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  if (s.points.length === 1) c.lineTo(s.points[0][0] + 0.1, s.points[0][1]);
+  c.stroke();
+}
+const pt = (e) => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+pad.addEventListener('pointerdown', (e) => { pad.setPointerCapture(e.pointerId); cur = { color: $('#ink').value, points: [pt(e)] }; strokes.push(cur); });
+pad.addEventListener('pointermove', (e) => { if (!cur) return; cur.points.push(pt(e)); stroke(pctx, { ...cur, points: cur.points.slice(-2) }); });
+pad.addEventListener('pointerup', () => { if (cur) { cur = null; fromStrokes(); } });
+$('#clear').addEventListener('click', () => { strokes = []; pctx.clearRect(0, 0, pad.width, pad.height); setSig(null); });
+addEventListener('resize', sizePad);
+sizePad();
+
+async function fromStrokes() {
+  const pts = strokes.flatMap((s) => s.points), m = 6, k = 3;
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs) - m, y0 = Math.min(...ys) - m;
+  const c = document.createElement('canvas');
+  c.width = (Math.max(...xs) - x0 + m) * k; c.height = (Math.max(...ys) - y0 + m) * k;
+  const cx = c.getContext('2d');
+  cx.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
+  strokes.forEach((s) => stroke(cx, s));
+  setSig(c);
+}
+async function setSig(canvas) {
+  if (sig) URL.revokeObjectURL(sig.url);
+  if (!canvas) { sig = null; renderOverlays(); return; }
+  const blob = await canvasToBlob(canvas);
+  sig = { bytes: new Uint8Array(await blob.arrayBuffer()), url: URL.createObjectURL(blob), ratio: canvas.height / canvas.width };
+  renderOverlays();
+}
+dropZone($('#sig-drop'), {
+  accept: 'image/png,image/jpeg,image/webp', label: 'Or use an image of your signature', hint: 'A PNG with a transparent background works best.',
+  onFiles: async ([f]) => {
+    const img = await loadImage(f), c = document.createElement('canvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0);
+    strokes = []; pctx.clearRect(0, 0, pad.width, pad.height);
+    setSig(c);
+  },
+});
+
+/* PDF */
+let file, doc, pageNo = 1, placements = [], selected = null;
+const sheet = $('#sheet');
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    try { doc = await openPdf(f); } catch (e) { return toast(`Could not open that PDF: ${e.message}`, 'error'); }
+    file = f; pageNo = 1; placements = []; selected = null;
+    $('#work').hidden = false;
+    showPage();
+  },
+});
+
+async function showPage() {
+  const page = await doc.getPage(pageNo);
+  const width = sheet.clientWidth || 760, base = page.getViewport({ scale: 1 });
+  const canvas = await renderPdfPage(page, (width / base.width) * (devicePixelRatio || 1));
+  canvas.addEventListener('click', (e) => {
+    if (!sig) return toast('Draw or add your signature first', 'error');
+    const r = canvas.getBoundingClientRect(), fw = +$('#size').value / 100;
+    const p = { page: pageNo, fw, fx: (e.clientX - r.left) / r.width - fw / 2, fy: (e.clientY - r.top) / r.height - (fw * sig.ratio * r.width) / r.height / 2 };
+    placements.push(p); selected = p; renderOverlays();
+  });
+  sheet.replaceChildren(canvas);
+  $('#pageinfo').textContent = `Page ${pageNo} of ${doc.numPages}`;
+  $('#prev').disabled = pageNo === 1; $('#next').disabled = pageNo === doc.numPages;
+  renderOverlays();
+}
+
+function renderOverlays() {
+  $('#save').disabled = !placements.length || !sig;
+  if (!doc) return;
+  sheet.querySelectorAll('.sig').forEach((el) => el.remove());
+  for (const p of placements.filter((q) => q.page === pageNo)) {
+    const el = h('div', { class: `sig${p === selected ? ' sel' : ''}`, style: `left:${p.fx * 100}%;top:${p.fy * 100}%;width:${p.fw * 100}%` },
+      sig && h('img', { src: sig.url, alt: 'Signature' }),
+      h('button', { 'aria-label': 'Remove signature', onclick: (e) => { e.stopPropagation(); placements.splice(placements.indexOf(p), 1); renderOverlays(); } }, '✕'));
+    let start = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      el.setPointerCapture(e.pointerId); start = [e.clientX, e.clientY, p.fx, p.fy];
+      selected = p; $('#size').value = Math.round(p.fw * 100);
+      sheet.querySelectorAll('.sig').forEach((s) => s.classList.toggle('sel', s === el));
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!start) return;
+      const r = sheet.getBoundingClientRect();
+      p.fx = start[2] + (e.clientX - start[0]) / r.width; p.fy = start[3] + (e.clientY - start[1]) / r.height;
+      el.style.left = `${p.fx * 100}%`; el.style.top = `${p.fy * 100}%`;
+    });
+    el.addEventListener('pointerup', () => { start = null; });
+    sheet.append(el);
+  }
+}
+
+$('#size').addEventListener('input', () => { if (selected) { selected.fw = +$('#size').value / 100; renderOverlays(); } });
+$('#prev').addEventListener('click', () => { pageNo--; showPage(); });
+$('#next').addEventListener('click', () => { pageNo++; showPage(); });
+
+$('#save').addEventListener('click', async () => {
+  try {
+    const { PDFDocument, degrees } = await loadLib('pdf-lib');
+    const out = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    const img = await out.embedPng(sig.bytes);
+    for (const p of placements) {
+      const page = out.getPage(p.page - 1), vp = (await doc.getPage(p.page)).getViewport({ scale: 1 });
+      const w = p.fw * vp.width, hgt = w * sig.ratio;
+      const [cx, cy] = vp.convertToPdfPoint(p.fx * vp.width + w / 2, p.fy * vp.height + hgt / 2);
+      const a = ((page.getRotation().angle % 360) * Math.PI) / 180;
+      // rotate with the page so the signature reads upright, keeping its centre where it was placed
+      const x = cx - ((w / 2) * Math.cos(a) - (hgt / 2) * Math.sin(a));
+      const y = cy - ((w / 2) * Math.sin(a) + (hgt / 2) * Math.cos(a));
+      page.drawImage(img, { x, y, width: w, height: hgt, rotate: degrees((a * 180) / Math.PI) });
+    }
+    download(new Blob([await out.save()], { type: 'application/pdf' }), `${baseName(file.name)}-signed.pdf`);
+  } catch (e) { toast(`Could not sign that PDF: ${e.message}`, 'error'); }
+});
+</script>
+</body>
+</html>

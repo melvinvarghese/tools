@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX to REM converter, with a conversion table</title>
+<meta name="description" content="Convert pixels to rem and rem to pixels for any root font size, convert every px value in a CSS snippet, and see a table of common sizes.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/px-to-rem/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="px-to-rem">
+<main class="tool">
+  <header class="tool-head">
+    <h1>PX to REM converter</h1>
+    <p>Browsers use 16px as the root font size unless your CSS changes it.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="base">Root font size (px)</label><input type="number" id="base" value="16" min="1" style="width:110px"></div>
+    <div class="field"><label for="px">Pixels</label><input type="number" id="px" value="24" step="any" style="width:140px"></div>
+    <div class="field"><label for="rem">REM</label><input type="number" id="rem" step="any" style="width:140px"></div>
+  </div>
+  <div class="panel stack">
+    <h2>Convert a whole CSS snippet</h2>
+    <textarea id="css" class="code" spellcheck="false" style="min-height:140px">.card { padding: 24px 32px; font-size: 18px; border: 1px solid #ddd; margin-bottom: 40px; }</textarea>
+    <label class="check"><input type="checkbox" id="keep1" checked> Leave 1px values (borders) as pixels</label>
+    <textarea id="css-out" class="code" readonly style="min-height:140px" aria-label="Converted CSS"></textarea>
+    <div><button class="btn btn-primary" id="copy">Copy CSS</button></div>
+  </div>
+  <div class="panel"><table class="data"><thead><tr><th>Pixels</th><th>REM</th></tr></thead><tbody id="table"></tbody></table></div>
+</main>
+<script type="module">
+import { $, $$, h, copy } from '../../assets/js/site.js';
+
+const base = () => +$('#base').value || 16;
+const num = (n) => String(+n.toFixed(4));
+function css() {
+  $('#css-out').value = $('#css').value.replace(/(-?\d*\.?\d+)px\b/g, (m, v) => (Math.abs(+v) === 1 && $('#keep1').checked ? m : `${num(+v / base())}rem`));
+}
+function table() {
+  $('#table').replaceChildren(...[10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 96].map((p) => h('tr', {}, h('td', {}, `${p}px`), h('td', {}, `${num(p / base())}rem`))));
+}
+$('#px').addEventListener('input', () => { $('#rem').value = $('#px').value === '' ? '' : num(+$('#px').value / base()); });
+$('#rem').addEventListener('input', () => { $('#px').value = $('#rem').value === '' ? '' : num(+$('#rem').value * base()); });
+$('#base').addEventListener('input', () => { $('#px').dispatchEvent(new Event('input')); css(); table(); });
+$$('#css, #keep1').forEach((el) => el.addEventListener('input', css));
+$('#copy').addEventListener('click', (e) => copy($('#css-out').value, e.currentTarget));
+$('#px').dispatchEvent(new Event('input')); css(); table();
+</script>
+</body>
+</html>

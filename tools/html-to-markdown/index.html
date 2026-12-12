@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML to Markdown converter online</title>
+<meta name="description" content="Convert HTML into clean Markdown, with headings, links, lists, images and code blocks. Paste HTML or open a file. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/html-to-markdown/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="html-to-markdown">
+<main class="tool">
+  <header class="tool-head">
+    <h1>HTML to Markdown</h1>
+    <p>Paste HTML in the first box. The Markdown updates as you type.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="heading">Headings</label><select id="heading"><option value="atx"># Heading</option><option value="setext">Underlined</option></select></div>
+      <div class="field"><label for="bullet">Bullets</label><select id="bullet"><option value="-">-</option><option value="*">*</option><option value="+">+</option></select></div>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="html">HTML</label><textarea id="html" class="code" spellcheck="false" style="min-height:320px"><h1>Release notes</h1>
+<p>Version <strong>2.0</strong> adds <a href="https://example.com/docs">new docs</a>.</p>
+<ul><li>Faster PDF tools</li><li>Dark mode</li></ul>
+<pre><code>npm install tools</code></pre></textarea></div>
+      <div class="field"><label for="md">Markdown</label><textarea id="md" class="code" readonly spellcheck="false" style="min-height:320px"></textarea></div>
+    </div>
+    <div id="drop" class="compact"></div>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy Markdown</button><button class="btn" id="save">Download .md</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy, download, dropZone, loadLib, debounce } from '../../assets/js/site.js';
+
+const TurndownService = (await loadLib('turndown')).default;
+const run = debounce(() => {
+  const td = new TurndownService({ headingStyle: $('#heading').value, bulletListMarker: $('#bullet').value, codeBlockStyle: 'fenced', emDelimiter: '*' });
+  td.remove(['script', 'style', 'noscript']);
+  // Turndown pads list markers to four characters ("-   item"); use one space, outside code blocks
+  $('#md').value = td.turndown($('#html').value).split(/(```[\s\S]*?```)/)
+    .map((part, i) => (i % 2 ? part : part.replace(/^(\s*)([-*+]|\d+\.) {2,}/gm, '$1$2 '))).join('');
+}, 120);
+$$('#html, select').forEach((el) => el.addEventListener('input', run));
+dropZone($('#drop'), { accept: '.html,.htm,text/html', label: 'Or open an .html file', hint: 'It is read on your device.', onFiles: async ([f]) => { $('#html').value = await f.text(); run(); } });
+$('#copy').addEventListener('click', (e) => copy($('#md').value, e.currentTarget));
+$('#save').addEventListener('click', () => download(new Blob([$('#md').value], { type: 'text/markdown' }), 'converted.md'));
+run();
+</script>
+</body>
+</html>

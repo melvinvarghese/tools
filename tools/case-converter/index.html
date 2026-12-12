@@ -29,13 +29,13 @@
 import { $, h, copy } from '../../assets/js/site.js';
 
 const SMALL = new Set('a an and as at but by for in nor of on or so the to up yet via'.split(' '));
-const words = (s) => s.replace(/([a-z\d])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const words = (s) => s.replace(/([a-z\d])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 
 const CASES = {
   'UPPER CASE': (s) => s.toUpperCase(),
   'lower case': (s) => s.toLowerCase(),
-  'Title Case': (s) => s.toLowerCase().replace(/[\p{L}\p{N}][\p{L}\p{N}'’]*/gu, (w, i) => (i > 0 && SMALL.has(w) ? w : cap(w))),
+  'Title Case': (s) => s.toLowerCase().replace(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’]*/gu, (w, i) => (i > 0 && SMALL.has(w) ? w : cap(w))),
   'Sentence case': (s) => s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu, (m, p, c) => p + c.toUpperCase()),
   camelCase: (s) => words(s).map((w, i) => (i ? cap(w) : w.toLowerCase())).join(''),
   PascalCase: (s) => words(s).map(cap).join(''),

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hours calculator: time worked between two times, with breaks</title>
+<meta name="description" content="Add up hours worked from start and end times, minus breaks, for one day or a whole week. Handles night shifts. Optional hourly pay.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/hours-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>#rows input { width: auto; } #rows td { vertical-align: middle; }</style>
+</head>
+<body data-tool="hours-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Hours calculator</h1>
+    <p>An end time earlier than the start counts as the next day, for night shifts.</p>
+  </header>
+  <div class="panel stack">
+    <div style="overflow-x:auto">
+      <table class="data">
+        <thead><tr><th>Start</th><th>End</th><th>Break (min)</th><th>Hours</th><th><span class="visually-hidden">Remove</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <button class="btn" id="add">Add a day</button>
+      <span class="grow"></span>
+      <div class="field"><label for="rate">Hourly pay (optional)</label><input type="number" id="rate" min="0" step="any" style="width:140px"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const mins = (v) => { const [hh, mm] = v.split(':').map(Number); return hh * 60 + mm; };
+const hm = (m) => `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, '0')}m`;
+
+function addRow(start = '09:00', end = '17:30', brk = 30) {
+  const tr = h('tr', {},
+    h('td', {}, h('input', { type: 'time', value: start, 'aria-label': 'Start time', oninput: run })),
+    h('td', {}, h('input', { type: 'time', value: end, 'aria-label': 'End time', oninput: run })),
+    h('td', {}, h('input', { type: 'number', value: brk, min: 0, step: 5, style: 'width:90px', 'aria-label': 'Break in minutes', oninput: run })),
+    h('td', { class: 'hours' }),
+    h('td', {}, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Remove this day', onclick: () => { tr.remove(); run(); } }, '×')));
+  $('#rows').append(tr);
+  run();
+}
+
+function run() {
+  let total = 0;
+  $$('#rows tr').forEach((tr) => {
+    const [s, e, b] = $$('input', tr).map((i) => i.value);
+    const cell = $('.hours', tr);
+    if (!s || !e) { cell.textContent = '–'; return; }
+    let m = mins(e) - mins(s);
+    if (m <= 0) m += 24 * 60;
+    m = Math.max(0, m - (+b || 0));
+    total += m;
+    cell.textContent = hm(m);
+  });
+  const rate = +$('#rate').value, stats = [[hm(total), 'total'], [(total / 60).toFixed(2), 'decimal hours']];
+  if (rate > 0) stats.push([((total / 60) * rate).toLocaleString(undefined, { maximumFractionDigits: 2 }), 'pay']);
+  $('#stats').replaceChildren(...stats.map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+}
+$('#add').addEventListener('click', () => {
+  const last = $('#rows tr:last-child');
+  last ? addRow(...$$('input', last).map((i) => i.value)) : addRow();
+});
+$('#rate').addEventListener('input', run);
+addRow();
+</script>
+</body>
+</html>

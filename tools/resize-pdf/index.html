@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize PDF pages to A4, Letter or any size</title>
+<meta name="description" content="Change the page size of a PDF to A4, Letter, Legal, A3 or A5. Pages are scaled to fit, with an optional margin. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/resize-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="resize-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Resize PDF pages</h1>
+    <p>Every page is scaled to fit the new size and centred. Text stays sharp and selectable.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="size">Page size</label>
+      <select id="size">
+        <option value="210x297" selected>A4 (210 × 297 mm)</option><option value="215.9x279.4">Letter (8.5 × 11 in)</option>
+        <option value="215.9x355.6">Legal (8.5 × 14 in)</option><option value="297x420">A3 (297 × 420 mm)</option>
+        <option value="148x210">A5 (148 × 210 mm)</option><option value="custom">Custom</option>
+      </select>
+    </div>
+    <div class="field" data-custom hidden><label for="cw">Width (mm)</label><input type="number" id="cw" value="200" min="20" style="width:100px"></div>
+    <div class="field" data-custom hidden><label for="ch">Height (mm)</label><input type="number" id="ch" value="200" min="20" style="width:100px"></div>
+    <div class="field"><label for="orient">Orientation</label><select id="orient"><option value="auto">Match each page</option><option value="p">Portrait</option><option value="l">Landscape</option></select></div>
+    <div class="field"><label for="margin">Margin (mm)</label><input type="number" id="margin" value="0" min="0" style="width:90px"></div>
+  </div>
+  <div id="drop"></div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadLib, baseName, toast } from '../../assets/js/site.js';
+
+const MM = 72 / 25.4;
+$('#size').addEventListener('change', () => $$('[data-custom]').forEach((el) => { el.hidden = $('#size').value !== 'custom'; }));
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF', hint: 'The resized PDF downloads straight away.',
+  onFiles: async ([file]) => {
+    try {
+      const { PDFDocument, degrees } = await loadLib('pdf-lib');
+      const src = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+      const out = await PDFDocument.create();
+      const [sw, sh] = $('#size').value === 'custom' ? [+$('#cw').value, +$('#ch').value] : $('#size').value.split('x').map(Number);
+      const m = (+$('#margin').value || 0) * MM;
+      for (const page of src.getPages()) {
+        const box = page.getCropBox(), R = ((page.getRotation().angle % 360) + 360) % 360;
+        const [vw, vh] = R % 180 ? [box.height, box.width] : [box.width, box.height];
+        const o = $('#orient').value, landscape = o === 'auto' ? vw > vh : o === 'l';
+        const [W, H] = [Math.min(sw, sh) * MM, Math.max(sw, sh) * MM];
+        const [pw, ph] = landscape ? [H, W] : [W, H];
+        const s = Math.min((pw - 2 * m) / vw, (ph - 2 * m) / vh);
+        if (s <= 0) throw new Error('The margin is larger than the page.');
+        const bx = (pw - vw * s) / 2, by = (ph - vh * s) / 2;
+        const emb = await out.embedPage(page, { left: box.x, bottom: box.y, right: box.x + box.width, top: box.y + box.height });
+        // pdf-lib turns anticlockwise around the bottom-left corner; undo the page's clockwise /Rotate
+        const at = { 0: [bx, by], 90: [bx, by + box.width * s], 180: [bx + box.width * s, by + box.height * s], 270: [bx + box.height * s, by] }[R];
+        out.addPage([pw, ph]).drawPage(emb, { x: at[0], y: at[1], xScale: s, yScale: s, rotate: degrees(-R) });
+      }
+      download(new Blob([await out.save()], { type: 'application/pdf' }), `${baseName(file.name)}-resized.pdf`);
+    } catch (e) { toast(`Could not resize that PDF: ${e.message}`, 'error'); }
+  },
+});
+</script>
+</body>
+</html>

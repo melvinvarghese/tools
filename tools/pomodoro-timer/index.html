@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro timer online: 25 minute focus timer</title>
+<meta name="description" content="A simple Pomodoro timer: 25 minutes of focus, then a short break, with a longer break after every four. Sound when each part ends, and time shown in the tab.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/pomodoro-timer/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .clock { font-size: clamp(3.6rem, 16vw, 8rem); font-weight: 800; font-variation-settings: "wdth" 112; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.02em; }
+  #phase { font-size: 1.3rem; font-weight: 700; }
+  #phase.work { background: var(--mark); color: var(--on-mark); display: inline-block; padding: 0 .3em; border-radius: 4px; }
+  .dots { display: flex; gap: 8px; } .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); } .dots i.done { background: var(--ink); }
+</style>
+</head>
+<body data-tool="pomodoro-timer">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Pomodoro timer</h1>
+    <p>Work in focused blocks with short breaks between them. A sound plays at the end of each block. Keep this tab open.</p>
+  </header>
+  <div class="panel stack">
+    <div><span id="phase" class="work">Focus</span></div>
+    <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
+    <div class="dots" id="dots" aria-label="Focus blocks done"></div>
+    <div class="row">
+      <button class="btn btn-primary" id="start">Start</button>
+      <button class="btn" id="skip">Skip</button>
+      <button class="btn" id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="panel row">
+    <div class="field"><label for="work">Focus (min)</label><input type="number" id="work" value="25" min="1" max="180" style="width:90px"></div>
+    <div class="field"><label for="short">Short break</label><input type="number" id="short" value="5" min="1" max="60" style="width:90px"></div>
+    <div class="field"><label for="long">Long break</label><input type="number" id="long" value="15" min="1" max="120" style="width:90px"></div>
+    <div class="field"><label for="every">Long break after</label><input type="number" id="every" value="4" min="1" max="12" style="width:90px"></div>
+    <label class="check"><input type="checkbox" id="auto" checked> Start the next block on its own</label>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, beeps, unlockAudio } from '../../assets/js/site.js';
+
+const title = document.title, LABEL = { work: 'Focus', short: 'Short break', long: 'Long break' };
+let phase = 'work', done = 0, left = null, endAt = 0, tick = null;
+const length = (p) => Math.max(1, +$(`#${p}`).value || 1) * 60000;
+const fmt = (ms) => { const s = Math.ceil(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+
+function show(ms) {
+  $('#clock').textContent = fmt(ms);
+  $('#phase').textContent = LABEL[phase]; $('#phase').className = phase === 'work' ? 'work' : '';
+  const every = Math.max(1, +$('#every').value || 4);
+  $('#dots').replaceChildren(...Array.from({ length: every }, (_, i) => h('i', { class: i < done % every || (done && done % every === 0 && phase === 'long') ? 'done' : '' })));
+  document.title = tick ? `${fmt(ms)} ${LABEL[phase]}` : title;
+}
+function pause() { left = endAt - Date.now(); clearInterval(tick); tick = null; $('#start').textContent = 'Resume'; show(left); }
+function start() {
+  if (left === null) left = length(phase);
+  endAt = Date.now() + left; $('#start').textContent = 'Pause';
+  tick = setInterval(() => { const ms = endAt - Date.now(); ms <= 0 ? next(true) : show(ms); }, 250);
+  show(left);
+}
+function next(finished) {
+  clearInterval(tick); tick = null;
+  if (phase === 'work') {
+    if (finished) done++;
+    phase = finished && done % Math.max(1, +$('#every').value || 4) === 0 ? 'long' : 'short';
+  }
+  else phase = 'work';
+  left = null;
+  if (finished) beeps(3);
+  if (finished && $('#auto').checked) start();
+  else { $('#start').textContent = 'Start'; show(length(phase)); }
+}
+
+$('#start').addEventListener('click', () => { unlockAudio(); tick ? pause() : start(); });
+$('#skip').addEventListener('click', () => next(false));
+$('#reset').addEventListener('click', () => { clearInterval(tick); tick = null; phase = 'work'; done = 0; left = null; $('#start').textContent = 'Start'; show(length('work')); });
+$$('input[type=number]').forEach((el) => el.addEventListener('input', () => { if (!tick && left === null) show(length(phase)); }));
+show(length('work'));
+</script>
+</body>
+</html>

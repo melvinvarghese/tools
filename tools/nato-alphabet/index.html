@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NATO phonetic alphabet translator: Alfa, Bravo, Charlie</title>
+<meta name="description" content="Spell names, booking codes and email addresses in the NATO phonetic alphabet (Alfa, Bravo, Charlie) for phone calls, or turn it back into text.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/nato-alphabet/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>.spell { font-size: 1.2rem; line-height: 1.8; } .spell b { background: var(--mark); color: var(--on-mark); padding: 0 .25em; border-radius: 3px; margin-right: .2em; }</style>
+</head>
+<body data-tool="nato-alphabet">
+<main class="tool">
+  <header class="tool-head">
+    <h1>NATO phonetic alphabet</h1>
+    <p>Type a name, booking code or email address to spell it clearly over the phone.</p>
+  </header>
+  <div class="panel stack">
+    <input type="text" id="text" value="PNR K7Q2X" aria-label="Text to spell" style="font-size:1.2rem">
+    <div class="spell" id="spell" aria-live="polite"></div>
+    <div><button class="btn btn-primary" id="copy">Copy spelling</button></div>
+  </div>
+  <div class="panel stack">
+    <label for="back">NATO words back to text</label>
+    <input type="text" id="back" value="Hotel Echo Lima Lima Oscar">
+    <p class="code" id="back-out"></p>
+  </div>
+  <div class="panel"><table class="data"><tbody id="table"></tbody></table></div>
+</main>
+<script type="module">
+import { $, h, copy } from '../../assets/js/site.js';
+
+const NATO = { A: 'Alfa', B: 'Bravo', C: 'Charlie', D: 'Delta', E: 'Echo', F: 'Foxtrot', G: 'Golf', H: 'Hotel', I: 'India', J: 'Juliett', K: 'Kilo', L: 'Lima', M: 'Mike', N: 'November', O: 'Oscar', P: 'Papa', Q: 'Quebec', R: 'Romeo', S: 'Sierra', T: 'Tango', U: 'Uniform', V: 'Victor', W: 'Whiskey', X: 'X-ray', Y: 'Yankee', Z: 'Zulu',
+  0: 'Zero', 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine',
+  '.': 'Dot', '@': 'At', '-': 'Dash', _: 'Underscore', '/': 'Slash' };
+const BACK = Object.fromEntries(Object.entries(NATO).map(([k, v]) => [v.toLowerCase().replace('-', ''), k]));
+Object.assign(BACK, { alpha: 'A', juliet: 'J', xray: 'X', space: ' ' });
+
+function spell() {
+  const parts = [...$('#text').value.toUpperCase()].map((c) => (c === ' ' ? null : [c, NATO[c] || c]));
+  $('#spell').replaceChildren(...parts.map((p) => (p ? h('span', {}, h('b', {}, p[0]), `${p[1]} `) : h('span', { class: 'muted' }, ' · space · '))));
+}
+function back() {
+  $('#back-out').textContent = $('#back').value.trim().split(/[\s,]+/).filter(Boolean).map((w) => BACK[w.toLowerCase().replace('-', '')] ?? `[${w}]`).join('');
+}
+$('#text').addEventListener('input', spell);
+$('#back').addEventListener('input', back);
+$('#copy').addEventListener('click', (e) => copy([...$('#text').value.toUpperCase()].map((c) => (c === ' ' ? '(space)' : NATO[c] || c)).join(' '), e.currentTarget));
+$('#table').append(...Object.entries(NATO).filter(([k]) => /[A-Z]/.test(k)).map(([k, v]) => h('tr', {}, h('th', {}, k), h('td', {}, v))));
+spell(); back();
+</script>
+</body>
+</html>

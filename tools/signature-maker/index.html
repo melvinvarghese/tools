@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature maker: draw your signature and download a transparent PNG</title>
+<meta name="description" content="Draw your signature with a mouse, finger or stylus and save it as a transparent PNG for documents. Nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/signature-maker/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #pad { width: 100%; height: 260px; background: #fff; border: 1px solid var(--line-strong); border-radius: 6px; touch-action: none; cursor: crosshair; display: block; }
+</style>
+</head>
+<body data-tool="signature-maker">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Signature maker</h1>
+    <p>Sign in the box with your mouse, finger or stylus. The PNG has a transparent background, ready to place on documents.</p>
+  </header>
+  <div class="panel stack">
+    <canvas id="pad" aria-label="Signature pad"></canvas>
+    <div class="row">
+      <div class="field"><label for="color">Ink</label><input type="color" id="color" value="#10204a"></div>
+      <div class="field"><label for="size">Pen</label><select id="size"><option value="2">Fine</option><option value="3.5" selected>Medium</option><option value="6">Bold</option></select></div>
+      <button class="btn" id="undo">Undo</button>
+      <button class="btn" id="clear">Clear</button>
+      <span class="grow"></span>
+      <button class="btn btn-primary" id="dl">Download PNG</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, download, canvasToBlob, toast } from '../../assets/js/site.js';
+
+const pad = $('#pad'), ctx = pad.getContext('2d');
+let strokes = [], current = null;
+
+function resize() {
+  const r = pad.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  pad.width = r.width * dpr; pad.height = r.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  redraw();
+}
+
+function drawStroke(c, s) {
+  c.strokeStyle = s.color; c.lineCap = c.lineJoin = 'round';
+  const pts = s.points;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0, p0] = pts[i - 1], [x1, y1, p1] = pts[i];
+    c.lineWidth = s.size * (0.6 + 0.8 * ((p0 + p1) / 2));
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+  }
+}
+function redraw() { ctx.clearRect(0, 0, pad.width, pad.height); strokes.forEach((s) => drawStroke(ctx, s)); }
+
+const point = (e) => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, e.pressure || 0.5]; };
+pad.addEventListener('pointerdown', (e) => {
+  pad.setPointerCapture(e.pointerId);
+  current = { color: $('#color').value, size: +$('#size').value, points: [point(e)] };
+  strokes.push(current);
+});
+pad.addEventListener('pointermove', (e) => {
+  if (!current) return;
+  current.points.push(point(e));
+  drawStroke(ctx, { ...current, points: current.points.slice(-2) });
+});
+pad.addEventListener('pointerup', () => { current = null; });
+$('#undo').addEventListener('click', () => { strokes.pop(); redraw(); });
+$('#clear').addEventListener('click', () => { strokes = []; redraw(); });
+addEventListener('resize', resize);
+resize();
+
+$('#dl').addEventListener('click', async () => {
+  const pts = strokes.flatMap((s) => s.points);
+  if (!pts.length) return toast('Sign in the box first', 'error');
+  const pad2 = 12, scale = 3;
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs) - pad2, y0 = Math.min(...ys) - pad2;
+  const c = document.createElement('canvas');
+  c.width = (Math.max(...xs) - x0 + pad2) * scale; c.height = (Math.max(...ys) - y0 + pad2) * scale;
+  const cx = c.getContext('2d');
+  cx.setTransform(scale, 0, 0, scale, -x0 * scale, -y0 * scale);
+  strokes.forEach((s) => drawStroke(cx, s));
+  download(await canvasToBlob(c), 'signature.png');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What week is it? Week number of any date</title>
+<meta name="description" content="Find the ISO week number of today or any date, the dates of that week, and a full list of week numbers for the year.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/week-number/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>#weeks tr.here td, #weeks tr.here th { background: var(--mark); color: var(--on-mark); }</style>
+</head>
+<body data-tool="week-number">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Week number</h1>
+    <p>ISO weeks start on Monday. Week 1 is the week with the year’s first Thursday, which is the rule used in Europe and most of Asia.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="date">Date</label><input type="date" id="date" style="width:auto"></div>
+      <button class="btn" id="today">Today</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="out"></div>
+  </div>
+  <div class="panel">
+    <h2 id="year-head">Weeks</h2>
+    <table class="data"><thead><tr><th>Week</th><th>Monday</th><th>Sunday</th></tr></thead><tbody id="weeks"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, h, outRows } from '../../assets/js/site.js';
+
+const DAY = 864e5;
+const day = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const short = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+// All dates are UTC midnights, so time zones and daylight saving can't shift a day.
+function isoWeek(t) {
+  const d = new Date(t), dow = d.getUTCDay() || 7, thu = t + (4 - dow) * DAY, y = new Date(thu).getUTCFullYear();
+  return [y, Math.ceil(((thu - Date.UTC(y, 0, 1)) / DAY + 1) / 7)];
+}
+const mondayOf = (y, w) => { const j4 = Date.UTC(y, 0, 4); return j4 - ((new Date(j4).getUTCDay() || 7) - 1) * DAY + (w - 1) * 7 * DAY; };
+const weeksIn = (y) => isoWeek(Date.UTC(y, 11, 28))[1];
+const todayStr = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
+
+let tableYear = null;
+function run() {
+  const v = $('#date').value;
+  if (!v) return;
+  const [Y, M, D] = v.split('-').map(Number), t = Date.UTC(Y, M - 1, D);
+  const [wy, w] = isoWeek(t), mon = mondayOf(wy, w);
+  const jan1 = Date.UTC(Y, 0, 1), doy = Math.round((t - jan1) / DAY) + 1;
+  const usWeek = Math.floor((doy - 1 + new Date(jan1).getUTCDay()) / 7) + 1;
+  $('#stats').replaceChildren(...[[w, `ISO week${wy !== Y ? ` of ${wy}` : ''}`], [`${short.format(mon)} – ${short.format(mon + 6 * DAY)}`, 'that week'], [doy, `day of ${Y}`]]
+    .map(([val, l]) => h('div', { class: 'stat' }, h('b', {}, val), h('span', {}, l))));
+  $('#out').replaceChildren(...outRows([['Date', day.format(t)], ['ISO week code', `${wy}-W${String(w).padStart(2, '0')}-${new Date(t).getUTCDay() || 7}`], ['US week number (weeks start Sunday)', usWeek], [`ISO weeks in ${wy}`, weeksIn(wy)]]));
+  if (tableYear !== wy) {
+    tableYear = wy;
+    $('#year-head').textContent = `Weeks in ${wy}`;
+    $('#weeks').replaceChildren(...Array.from({ length: weeksIn(wy) }, (_, i) => {
+      const m = mondayOf(wy, i + 1);
+      return h('tr', { 'data-w': i + 1 }, h('th', {}, i + 1), h('td', {}, day.format(m)), h('td', {}, day.format(m + 6 * DAY)));
+    }));
+  }
+  [...$('#weeks').children].forEach((tr) => tr.classList.toggle('here', +tr.dataset.w === w));
+}
+$('#date').addEventListener('input', run);
+$('#today').addEventListener('click', () => { $('#date').value = todayStr(); run(); });
+$('#date').value = todayStr();
+run();
+</script>
+</body>
+</html>

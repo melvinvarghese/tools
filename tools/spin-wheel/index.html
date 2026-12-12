@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin the wheel: random name picker wheel</title>
+<meta name="description" content="Type names or choices, then spin the wheel to pick one at random. Remove winners as you go. Fair and free, with no sign-up.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/spin-wheel/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .wheel-wrap { position: relative; width: min(480px, 100%); margin: 0 auto; }
+  .wheel-wrap canvas { width: 100%; height: auto; display: block; cursor: pointer; }
+  .pointer { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); width: 0; height: 0; border: 16px solid transparent; border-top: 28px solid var(--ink); border-bottom: 0; }
+  #winner { font-size: clamp(1.6rem, 6vw, 2.6rem); font-weight: 800; font-variation-settings: "wdth" 112; text-align: center; min-height: 1.3em; }
+  .layout { display: grid; grid-template-columns: 1fr minmax(220px, 300px); gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-tool="spin-wheel">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Spin the wheel</h1>
+    <p>One choice per line. Every slice has the same chance, picked with your browser's secure random numbers.</p>
+  </header>
+  <div class="panel layout">
+    <div class="stack">
+      <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><canvas id="wheel" width="960" height="960" aria-label="Wheel"></canvas></div>
+      <div id="winner" aria-live="polite"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn btn-primary" id="spin">Spin</button>
+        <button class="btn" id="remove" hidden>Remove winner</button>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="field"><label for="items">Choices (<span id="count">0</span>)</label><textarea id="items" style="min-height:300px">Pizza
+Sushi
+Tacos
+Burger
+Pasta
+Curry
+Salad
+Noodles</textarea></div>
+      <button class="btn btn-sm" id="shuffle">Shuffle order</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, debounce } from '../../assets/js/site.js';
+
+const canvas = $('#wheel'), ctx = canvas.getContext('2d'), R = canvas.width / 2;
+const COLORS = ['#ffd400', '#1d1d24', '#e8e8e8', '#3c3c46', '#fff3a8', '#8a8a96'];
+const TEXT = ['#1d1d24', '#ffffff', '#1d1d24', '#ffffff', '#1d1d24', '#ffffff'];
+let rot = 0, spinning = false, last = -1;
+
+const items = () => $('#items').value.split('\n').map((s) => s.trim()).filter(Boolean);
+const below = (n) => { const lim = Math.floor(2 ** 32 / n) * n, b = new Uint32Array(1); do crypto.getRandomValues(b); while (b[0] >= lim); return b[0] % n; };
+
+function draw() {
+  const list = items(), n = list.length, a = (2 * Math.PI) / Math.max(n, 1);
+  $('#count').textContent = n;
+  $('#spin').disabled = n < 2;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!n) return;
+  const font = Math.max(16, Math.min(44, 520 / n + 10));
+  list.forEach((label, i) => {
+    const start = -Math.PI / 2 + rot + i * a;
+    // with an odd count the last slice would touch the first in the same colour
+    const c = n % COLORS.length === 1 && i === n - 1 ? 2 : i % COLORS.length;
+    ctx.beginPath(); ctx.moveTo(R, R); ctx.arc(R, R, R - 4, start, start + a); ctx.closePath();
+    ctx.fillStyle = COLORS[c]; ctx.fill();
+    ctx.save(); ctx.translate(R, R); ctx.rotate(start + a / 2);
+    ctx.fillStyle = TEXT[c]; ctx.font = `600 ${font}px Archivo, sans-serif`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    let t = label;
+    while (ctx.measureText(t).width > R - 110 && t.length > 1) t = t.slice(0, -1);
+    ctx.fillText(t === label ? t : `${t.trimEnd()}…`, R - 36, 0);
+    ctx.restore();
+  });
+  ctx.beginPath(); ctx.arc(R, R, 46, 0, 2 * Math.PI); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = '#1d1d24'; ctx.stroke();
+}
+
+function spin() {
+  const list = items();
+  if (spinning || list.length < 2) return; // also reached by clicking the wheel itself
+  spinning = true; $('#winner').textContent = ''; $('#remove').hidden = true;
+  const n = list.length, a = (2 * Math.PI) / n, win = below(n);
+  // land somewhere inside the winning slice, not always its centre
+  const jitter = ((below(1000) / 1000) - 0.5) * a * 0.8;
+  const target = -(win + 0.5) * a + jitter;
+  const from = rot, turns = 6 * 2 * Math.PI;
+  const to = from + turns + ((((target - from) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, dur = reduce ? 0 : 4200, t0 = performance.now();
+  const step = (now) => {
+    const p = dur ? Math.min(1, (now - t0) / dur) : 1;
+    rot = from + (to - from) * (1 - (1 - p) ** 4);
+    draw();
+    if (p < 1) return requestAnimationFrame(step);
+    rot %= 2 * Math.PI; spinning = false; last = win;
+    $('#winner').textContent = list[win]; $('#remove').hidden = false;
+  };
+  requestAnimationFrame(step);
+}
+
+$('#spin').addEventListener('click', spin);
+canvas.addEventListener('click', spin);
+$('#remove').addEventListener('click', () => {
+  const lines = $('#items').value.split('\n'), list = items(), name = list[last];
+  const idx = lines.findIndex((l) => l.trim() === name);
+  if (idx >= 0) lines.splice(idx, 1);
+  $('#items').value = lines.join('\n'); $('#remove').hidden = true; draw();
+});
+$('#shuffle').addEventListener('click', () => {
+  const list = items();
+  for (let i = list.length - 1; i > 0; i--) { const j = below(i + 1); [list[i], list[j]] = [list[j], list[i]]; }
+  $('#items').value = list.join('\n'); draw();
+});
+$('#items').addEventListener('input', debounce(() => { $('#remove').hidden = true; $('#winner').textContent = ''; draw(); }, 150));
+document.fonts.ready.then(draw);
+draw();
+</script>
+</body>
+</html>

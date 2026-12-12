@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change image DPI to 300 online: JPG and PNG</title>
+<meta name="description" content="Set the DPI of a JPG or PNG to 300, 200, 150 or any value without changing its pixels or quality. See the print size. Free and private.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/change-dpi/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="change-dpi">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Change image DPI</h1>
+    <p>DPI only tells printers how big to print. The pixels and quality stay exactly the same.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="dpi">New DPI</label><input type="number" id="dpi" value="300" min="1" max="65535" style="width:120px"></div>
+    <div class="btn-group" id="presets"></div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel" id="work" hidden>
+    <div class="row" style="margin-bottom:8px"><span class="grow"></span><button class="btn" id="zip" disabled>Download all as ZIP</button></div>
+    <table class="data"><thead><tr><th>File</th><th>Pixels</th><th>Before</th><th>After</th><th></th></tr></thead><tbody id="results"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, setDpi, toast } from '../../assets/js/site.js';
+
+let done = [];
+$('#presets').append(...[72, 96, 150, 200, 300, 600].map((d) => h('button', { class: 'btn btn-sm', onclick: () => { $('#dpi').value = d; } }, d)));
+
+// Pixel size and DPI from the file header
+function inspect(b) {
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let dpi = null, w = 0, hh = 0;
+    for (let i = 2; i < b.length - 9;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1], len = v.getUint16(i + 2);
+      if (m === 0xe0 && String.fromCharCode(...b.subarray(i + 4, i + 8)) === 'JFIF') {
+        const units = b[i + 11], x = v.getUint16(i + 12);
+        dpi = units === 1 ? x : units === 2 ? Math.round(x * 2.54) : null;
+      }
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { hh = v.getUint16(i + 5); w = v.getUint16(i + 7); break; }
+      i += 2 + len;
+    }
+    return { w, h: hh, dpi };
+  }
+  if (b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    let dpi = null;
+    for (let i = 8; i < b.length;) {
+      const len = v.getUint32(i), type = String.fromCharCode(...b.subarray(i + 4, i + 8));
+      if (type === 'pHYs' && b[i + 16] === 1) dpi = Math.round(v.getUint32(i + 8) * 0.0254);
+      if (type === 'IDAT') break;
+      i += 12 + len;
+    }
+    return { w: v.getUint32(16), h: v.getUint32(20), dpi };
+  }
+  return null;
+}
+const inches = (px, dpi) => `${(px / dpi).toFixed(2)}″`;
+const printSize = (i, dpi) => `${dpi} DPI, ${inches(i.w, dpi)} × ${inches(i.h, dpi)}`;
+
+dropZone($('#drop'), {
+  accept: 'image/jpeg,image/png', multiple: true, label: 'Choose JPG or PNG images',
+  onFiles: async (files) => {
+    const dpi = Math.max(1, Math.min(65535, Math.round(+$('#dpi').value || 300)));
+    done = []; $('#results').replaceChildren(); $('#work').hidden = false;
+    for (const f of files) {
+      const info = inspect(new Uint8Array(await f.arrayBuffer()));
+      if (!info) { toast(`${f.name}: not a JPG or PNG`, 'error'); continue; }
+      const blob = await setDpi(f, dpi), item = { name: f.name, blob };
+      done.push(item);
+      $('#results').append(h('tr', {},
+        h('td', {}, f.name), h('td', {}, `${info.w} × ${info.h}`),
+        h('td', {}, info.dpi ? printSize(info, info.dpi) : 'Not set (usually treated as 72 or 96)'),
+        h('td', {}, printSize(info, dpi)),
+        h('td', {}, h('button', { class: 'btn btn-sm', onclick: () => download(blob, item.name) }, 'Download'))));
+    }
+    $('#zip').disabled = done.length < 2;
+  },
+});
+$('#zip').addEventListener('click', () => downloadZip(done, 'images-dpi.zip'));
+</script>
+</body>
+</html>

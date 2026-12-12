@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watermark PDF: add text like “Confidential” to a PDF online</title>
+<meta name="description" content="Stamp a text watermark such as Draft or Confidential across every page of a PDF. Runs in your browser, so your PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/watermark-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="watermark-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Watermark PDF</h1>
+    <p>Set the text and style, then add your PDF. The watermark goes on every page.</p>
+  </header>
+  <div class="panel row">
+    <div class="field grow"><label for="text">Text</label><input type="text" id="text" value="CONFIDENTIAL"></div>
+    <div class="field"><label for="color">Colour</label><input type="color" id="color" value="#d02020"></div>
+    <div class="field"><label for="opacity">Opacity</label><select id="opacity"><option value="0.15">Light</option><option value="0.3" selected>Medium</option><option value="0.6">Strong</option></select></div>
+    <div class="field"><label for="layout">Layout</label><select id="layout"><option value="diag">Diagonal, centre</option><option value="flat">Flat, centre</option><option value="tile">Repeated</option></select></div>
+  </div>
+  <div id="drop"></div>
+</main>
+<script type="module">
+import { $, dropZone, download, loadLib, baseName, toast } from '../../assets/js/site.js';
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF', hint: 'The watermarked PDF downloads straight away.',
+  onFiles: async ([file]) => {
+    const text = $('#text').value.trim();
+    if (!text) return toast('Enter the watermark text first', 'error');
+    try {
+      const { PDFDocument, StandardFonts, rgb, degrees } = await loadLib('pdf-lib');
+      const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+      const font = await doc.embedFont(StandardFonts.HelveticaBold);
+      const hex = $('#color').value, color = rgb(...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255));
+      const opacity = +$('#opacity').value, layout = $('#layout').value;
+      for (const page of doc.getPages()) {
+        const { width, height } = page.getSize();
+        if (layout === 'tile') {
+          const size = Math.min(width, height) / 14, tw = font.widthOfTextAtSize(text, size);
+          for (let y = -height; y < height * 1.5; y += size * 5)
+            for (let x = -width; x < width * 1.5; x += tw + size * 3)
+              page.drawText(text, { x, y, size, font, color, opacity, rotate: degrees(30) });
+        } else {
+          const angle = layout === 'diag' ? Math.atan2(height, width) : 0;
+          const span = layout === 'diag' ? Math.hypot(width, height) * 0.75 : width * 0.8;
+          const size = Math.min(span / font.widthOfTextAtSize(text, 1), height / 4);
+          const tw = font.widthOfTextAtSize(text, size), th = size * 0.7;
+          const x = width / 2 - (tw / 2) * Math.cos(angle) + (th / 2) * Math.sin(angle);
+          const y = height / 2 - (tw / 2) * Math.sin(angle) - (th / 2) * Math.cos(angle);
+          page.drawText(text, { x, y, size, font, color, opacity, rotate: degrees((angle * 180) / Math.PI) });
+        }
+      }
+      download(new Blob([await doc.save()], { type: 'application/pdf' }), `${baseName(file.name)}-watermarked.pdf`);
+    } catch (e) {
+      toast(/WinAnsi/.test(e.message) ? 'The watermark can only use Latin letters, numbers and common symbols' : `Could not watermark that PDF: ${e.message}`, 'error');
+    }
+  },
+});
+</script>
+</body>
+</html>

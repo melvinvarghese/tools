@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST calculator: add or remove GST, with CGST and SGST split</title>
+<meta name="description" content="Add GST to a price or work out the GST included in a price, at 5%, 12%, 18%, 28% or any rate, with the CGST and SGST split.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/gst-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="gst-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>GST calculator</h1>
+    <p>Works for GST and VAT anywhere. CGST and SGST are each half of the GST, for sales within one Indian state.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="amt">Amount</label><input type="number" id="amt" value="1000" min="0" step="any"></div>
+      <div class="field"><label for="rate">GST rate (%)</label><input type="number" id="rate" value="18" min="0" step="0.1" list="rates" style="width:120px"></div>
+      <datalist id="rates"><option>3</option><option>5</option><option>12</option><option>18</option><option>28</option></datalist>
+    </div>
+    <div class="seg" role="group" aria-label="Mode"><button data-mode="add" aria-pressed="true">Add GST to amount</button><button data-mode="remove" aria-pressed="false">Amount already includes GST</button></div>
+    <div id="out"></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, outRows } from '../../assets/js/site.js';
+
+let mode = 'add';
+const money = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function run() {
+  const a = +$('#amt').value || 0, r = +$('#rate').value / 100;
+  const net = mode === 'add' ? a : a / (1 + r), gst = net * r;
+  $('#out').replaceChildren(...outRows([['Before GST', money(net)], ['GST', money(gst)], ['CGST', money(gst / 2)], ['SGST', money(gst / 2)], ['Total', money(net + gst)]]));
+}
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  $$('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  run();
+}));
+$$('input').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

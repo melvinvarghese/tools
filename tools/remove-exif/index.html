@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove EXIF data: strip GPS location and metadata from photos</title>
+<meta name="description" content="See what hidden data a photo carries, like GPS location and camera model, and remove it before you share. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/remove-exif/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="remove-exif">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Remove photo location data</h1>
+    <p>Photos from phones often carry the exact place they were taken. See what a photo holds, and save a clean copy. JPG and PNG are cleaned without losing quality.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow"></span><button class="btn btn-primary" id="zip">Download all clean copies (ZIP)</button></div>
+    <div id="results"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadImage, canvasToBlob, fmtBytes, baseName, EXT } from '../../assets/js/site.js';
+
+// Reads the few EXIF fields people care about from a TIFF block
+function readExif(view, start) {
+  const little = view.getUint16(start) === 0x4949;
+  const u16 = (o) => view.getUint16(start + o, little), u32 = (o) => view.getUint32(start + o, little);
+  const ifd = (off) => {
+    const tags = {}, n = u16(off);
+    for (let i = 0; i < n; i++) {
+      const e = off + 2 + i * 12, tag = u16(e), type = u16(e + 2), count = u32(e + 4);
+      const size = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8 }[type] || 1;
+      const at = count * size > 4 ? u32(e + 8) : e + 8;
+      if (type === 2) tags[tag] = Array.from({ length: count - 1 }, (_, j) => String.fromCharCode(view.getUint8(start + at + j))).join('').trim();
+      else if (type === 3) tags[tag] = u16(at);
+      else if (type === 4) tags[tag] = u32(at);
+      else if (type === 5) tags[tag] = Array.from({ length: count }, (_, j) => u32(at + j * 8) / u32(at + j * 8 + 4));
+    }
+    return tags;
+  };
+  const ifd0 = ifd(u32(4)), info = {};
+  if (ifd0[0x010f] || ifd0[0x0110]) info.Camera = [ifd0[0x010f], ifd0[0x0110]].filter(Boolean).join(' ');
+  if (ifd0[0x0132]) info.Date = ifd0[0x0132];
+  if (ifd0[0x0131]) info.Software = ifd0[0x0131];
+  info.orientation = ifd0[0x0112] || 1;
+  if (ifd0[0x8825]) {
+    const g = ifd(ifd0[0x8825]);
+    if (g[2] && g[4]) {
+      const deg = ([d, m, s]) => d + m / 60 + s / 3600;
+      const lat = deg(g[2]) * (String(g[1]).startsWith('S') ? -1 : 1), lon = deg(g[4]) * (String(g[3]).startsWith('W') ? -1 : 1);
+      info.Location = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    }
+  }
+  return info;
+}
+
+// JPEG: drop APP1 (EXIF, XMP), APP13 (IPTC) and comments, keep the image bytes as they are
+function cleanJpeg(bytes) {
+  const view = new DataView(bytes.buffer), parts = [bytes.subarray(0, 2)];
+  let info = {}, found = false, i = 2;
+  while (i < bytes.length - 4 && bytes[i] === 0xff) {
+    const marker = bytes[i + 1], len = view.getUint16(i + 2);
+    if (marker === 0xda) { parts.push(bytes.subarray(i)); break; }
+    const isExif = marker === 0xe1 && String.fromCharCode(...bytes.subarray(i + 4, i + 8)) === 'Exif';
+    if (isExif) info = { ...info, ...readExif(view, i + 10) };
+    if (marker === 0xe1 || marker === 0xed || marker === 0xfe) found = true;
+    else parts.push(bytes.subarray(i, i + 2 + len));
+    i += 2 + len;
+  }
+  return { parts, info, found };
+}
+
+// PNG: drop text and EXIF chunks
+function cleanPng(bytes) {
+  const view = new DataView(bytes.buffer), parts = [bytes.subarray(0, 8)];
+  let found = false, i = 8;
+  while (i < bytes.length) {
+    const len = view.getUint32(i), type = String.fromCharCode(...bytes.subarray(i + 4, i + 8));
+    if (['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME'].includes(type)) found = true;
+    else parts.push(bytes.subarray(i, i + 12 + len));
+    i += 12 + len;
+  }
+  return { parts, info: {}, found };
+}
+
+let clean = [];
+dropZone($('#drop'), {
+  accept: 'image/*', multiple: true, label: 'Choose photos',
+  onFiles: async (files) => {
+    clean = [];
+    $('#results').replaceChildren();
+    $('#work').hidden = false;
+    for (const f of files) {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      let r = { parts: null, info: {}, found: true };
+      try {
+        if (f.type === 'image/jpeg') r = cleanJpeg(bytes);
+        else if (f.type === 'image/png') r = cleanPng(bytes);
+      } catch { r = { parts: null, info: {}, found: true }; }
+      let blob, name = f.name;
+      if (r.parts && (r.info.orientation ?? 1) === 1) {
+        blob = new Blob(r.parts, { type: f.type });
+      } else {
+        // other formats, or a rotated JPEG: redraw so the photo keeps its orientation
+        const img = await loadImage(f), c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        const type = EXT[f.type] ? f.type : 'image/jpeg';
+        blob = await canvasToBlob(c, type, 0.95);
+        name = `${baseName(f.name)}.${EXT[type]}`;
+      }
+      const item = { name: `clean-${name}`, blob };
+      clean.push(item);
+      const { orientation, ...shown } = r.info;
+      const facts = Object.entries(shown);
+      $('#results').append(h('div', { class: 'panel stack' },
+        h('div', { class: 'row' },
+          h('strong', { class: 'grow' }, f.name),
+          h('button', { class: 'btn btn-sm', onclick: () => download(item.blob, item.name) }, 'Download clean copy')),
+        facts.length
+          ? h('table', { class: 'data' }, h('tbody', {}, facts.map(([k, v]) => h('tr', {}, h('th', {}, k), h('td', {}, k === 'Location'
+            ? h('a', { href: `https://www.openstreetmap.org/?mlat=${v.split(', ')[0]}&mlon=${v.split(', ')[1]}&zoom=15`, target: '_blank', rel: 'noopener' }, v) : v)))))
+          : h('p', { class: 'muted' }, r.found ? 'Hidden data found and removed.' : 'No hidden data found. The clean copy is the same photo.'),
+        h('p', { class: 'small muted' }, `${fmtBytes(f.size)} → ${fmtBytes(blob.size)}`)));
+    }
+    $('#zip').disabled = clean.length < 2;
+  },
+});
+$('#zip').addEventListener('click', () => downloadZip(clean, 'clean-photos.zip'));
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # tools
 
-Free online tools that run entirely in the browser: PDF, image, text, developer, generator and calculator tools. Files and text are processed on the visitor's device and never uploaded.
+Free online tools that run entirely in the browser: PDF, image, text, developer, generator, calculator and time tools. Files and text are processed on the visitor's device and never uploaded.
 
 Live at https://tools.melvinvarghese.in
 
@@ -20,7 +20,7 @@ privacy/                privacy page (needed for AdSense)
 scripts/sitemap.mjs     regenerates sitemap.xml
 ```
 
-Heavy libraries (pdf-lib, pdf.js, JSZip, qrcode) load from jsDelivr only when a tool needs them. Versions are pinned in `config.js`.
+Heavy libraries (pdf-lib, pdf.js, JSZip, qrcode, Tesseract.js, heic2any, marked, DOMPurify, js-yaml, JsBarcode, cronstrue, js-beautify, Terser, sql-formatter, Turndown, bcryptjs, jsQR, gifenc) load from jsDelivr only when a tool needs them. Versions are pinned in `config.js`.
 
 ## Run locally
 

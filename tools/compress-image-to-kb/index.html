@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress image to 20 KB, 50 KB, 100 KB or any size</title>
+<meta name="description" content="Reduce a photo or signature to an exact file size like 20 KB, 50 KB or 100 KB for online forms and job applications. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/compress-image-to-kb/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="compress-image-to-kb">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Compress image to KB</h1>
+    <p>Pick the largest size the form accepts. The image keeps as much quality as fits, and is made smaller in pixels only if it has to be.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="kb">Maximum size (KB)</label><input type="number" id="kb" value="50" min="2" style="width:120px"></div>
+      <div class="btn-group" id="presets"></div>
+      <div class="field"><label for="format">Save as</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+    </div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel" id="work" hidden>
+    <div class="row" style="margin-bottom:8px"><strong class="grow" id="info"></strong><button class="btn" id="zip" disabled>Download all as ZIP</button></div>
+    <ul class="file-list" id="results"></ul>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadImage, canvasToBlob, fmtBytes, baseName, EXT, toast } from '../../assets/js/site.js';
+
+$('#presets').append(...[20, 50, 100, 200, 500].map((kb) => h('button', { class: 'btn btn-sm', onclick: () => { $('#kb').value = kb; } }, `${kb} KB`)));
+let done = [];
+
+function draw(img, scale, type) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.naturalWidth * scale)); c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+  const ctx = c.getContext('2d');
+  if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+
+// Highest quality that fits; shrink the pixels only when even the lowest quality is too big.
+async function fit(img, target, type) {
+  let scale = 1;
+  for (let round = 0; round < 15; round++) {
+    const c = draw(img, scale, type);
+    const low = await canvasToBlob(c, type, 0.1);
+    if (low.size > target) { scale *= Math.min(0.9, Math.sqrt(target / low.size)); continue; }
+    let lo = 0.1, hi = 0.95, best = low;
+    for (let i = 0; i < 7; i++) {
+      const q = (lo + hi) / 2, b = await canvasToBlob(c, type, q);
+      if (b.size <= target) { best = b; lo = q; } else hi = q;
+    }
+    return { blob: best, w: c.width, h: c.height };
+  }
+  return null;
+}
+
+dropZone($('#drop'), {
+  accept: 'image/jpeg,image/png,image/webp', multiple: true, label: 'Choose images',
+  onFiles: async (files) => {
+    const target = Math.round((+$('#kb').value || 50) * 1024), type = $('#format').value;
+    done = []; $('#results').replaceChildren(); $('#work').hidden = false;
+    for (const [i, f] of files.entries()) {
+      $('#info').textContent = `Working on ${i + 1} of ${files.length}…`;
+      try {
+        const img = await loadImage(f);
+        const r = f.size <= target && f.type === type ? { blob: f, w: img.naturalWidth, h: img.naturalHeight, same: true } : await fit(img, target, type);
+        if (!r) { toast(`${f.name}: could not get it that small`, 'error'); continue; }
+        const name = `${baseName(f.name)}-${Math.round(target / 1024)}kb.${EXT[type]}`;
+        done.push({ name, blob: r.blob });
+        $('#results').append(h('li', { class: 'result-row' },
+          h('img', { src: URL.createObjectURL(r.blob), alt: '' }),
+          h('span', { class: 'file-name' }, name),
+          h('span', { class: 'small muted' }, r.same ? `Already ${fmtBytes(f.size)}` : `${fmtBytes(f.size)} → ${fmtBytes(r.blob.size)}, ${r.w} × ${r.h}`),
+          h('button', { class: 'btn btn-sm', onclick: () => download(r.blob, name) }, 'Download')));
+      } catch (e) { toast(`${f.name}: ${e.message}`, 'error'); }
+    }
+    $('#info').textContent = `${done.length} of ${files.length} under ${fmtBytes(target)}`;
+    $('#zip').disabled = done.length < 2;
+  },
+});
+$('#zip').addEventListener('click', () => downloadZip(done, 'compressed-images.zip'));
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean, median, mode and standard deviation calculator</title>
+<meta name="description" content="Paste a list of numbers to get the mean, median, mode, range, quartiles, variance and standard deviation (sample and population).">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/statistics-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="statistics-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Mean, median and mode</h1>
+    <p>Separate numbers with spaces, commas or new lines. You can paste a column from a spreadsheet.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="nums" aria-label="Numbers" style="min-height:140px">12, 15, 11, 15, 19, 22, 15, 18, 11, 25</textarea>
+    <p class="muted small" id="skipped"></p>
+    <div class="stats" id="stats"></div>
+    <div id="out"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, outRows } from '../../assets/js/site.js';
+
+const f = (n) => String(+n.toPrecision(10));
+// linear interpolation between ranks, the same as Excel's QUARTILE.INC
+const quantile = (s, q) => { const pos = (s.length - 1) * q, lo = Math.floor(pos); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (pos - lo); };
+
+function run() {
+  const parts = $('#nums').value.split(/[\s,;]+/).filter(Boolean), skipped = [];
+  const xs = [];
+  for (const p of parts) Number.isFinite(Number(p)) ? xs.push(Number(p)) : skipped.push(p);
+  $('#skipped').textContent = skipped.length ? `Skipped, not a number: ${skipped.slice(0, 10).join(' ')}${skipped.length > 10 ? ' …' : ''}` : '';
+  if (!xs.length) { $('#stats').replaceChildren(); $('#out').replaceChildren(); return; }
+  const n = xs.length, s = [...xs].sort((a, b) => a - b), sum = xs.reduce((a, b) => a + b, 0), mean = sum / n;
+  const ss = xs.reduce((a, x) => a + (x - mean) ** 2, 0);
+  const counts = new Map(); xs.forEach((x) => counts.set(x, (counts.get(x) || 0) + 1));
+  const top = Math.max(...counts.values());
+  const mode = top === 1 ? 'None, every value appears once' : `${[...counts].filter(([, c]) => c === top).map(([v]) => f(v)).sort((a, b) => a - b).join(', ')} (appears ${top} times)`;
+  $('#stats').replaceChildren(...[[f(mean), 'mean (average)'], [f(quantile(s, 0.5)), 'median'], [n, 'count']].map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+  $('#out').replaceChildren(...outRows([
+    ['Mode', mode], ['Sum', f(sum)], ['Smallest', f(s[0])], ['Largest', f(s[n - 1])], ['Range', f(s[n - 1] - s[0])],
+    ['Standard deviation (sample)', n > 1 ? f(Math.sqrt(ss / (n - 1))) : '–'], ['Standard deviation (population)', f(Math.sqrt(ss / n))],
+    ['Variance (sample)', n > 1 ? f(ss / (n - 1)) : '–'], ['Variance (population)', f(ss / n)],
+    ['First quartile (Q1)', f(quantile(s, 0.25))], ['Third quartile (Q3)', f(quantile(s, 0.75))], ['Interquartile range', f(quantile(s, 0.75) - quantile(s, 0.25))],
+    ['Sorted', s.map(f).join(', ')],
+  ]));
+}
+$('#nums').addEventListener('input', run);
+run();
+</script>
+</body>
+</html>

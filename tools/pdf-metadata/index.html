@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit PDF metadata: change title, author and keywords</title>
+<meta name="description" content="See and change a PDF's title, author, subject and keywords, or remove them all before sharing. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/pdf-metadata/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="pdf-metadata">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Edit PDF metadata</h1>
+    <p>These details show in a PDF's document properties and in search results. Leave a box empty to remove it.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="cols">
+      <div class="field"><label for="title">Title</label><input type="text" id="title"></div>
+      <div class="field"><label for="author">Author</label><input type="text" id="author"></div>
+      <div class="field"><label for="subject">Subject</label><input type="text" id="subject"></div>
+      <div class="field"><label for="keywords">Keywords (comma separated)</label><input type="text" id="keywords"></div>
+      <div class="field"><label for="creator">Created with</label><input type="text" id="creator"></div>
+      <div class="field"><label for="producer">Producer</label><input type="text" id="producer"></div>
+    </div>
+    <p class="muted small" id="dates"></p>
+    <div class="row">
+      <button class="btn btn-primary" id="save">Download PDF</button>
+      <button class="btn" id="wipe">Clear every field</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadLib, baseName, toast } from '../../assets/js/site.js';
+
+const FIELDS = ['title', 'author', 'subject', 'keywords', 'creator', 'producer'];
+let file;
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    try {
+      const { PDFDocument } = await loadLib('pdf-lib');
+      const doc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
+      $('#title').value = doc.getTitle() || '';
+      $('#author').value = doc.getAuthor() || '';
+      $('#subject').value = doc.getSubject() || '';
+      $('#keywords').value = doc.getKeywords() || '';
+      $('#creator').value = doc.getCreator() || '';
+      $('#producer').value = doc.getProducer() || '';
+      const fmt = (d) => (d ? d.toLocaleString() : 'not set');
+      $('#dates').textContent = `Created ${fmt(doc.getCreationDate())}. Last changed ${fmt(doc.getModificationDate())}.`;
+      file = f; $('#work').hidden = false;
+    } catch (e) { toast(`Could not open that PDF: ${e.message}`, 'error'); }
+  },
+});
+
+$('#wipe').addEventListener('click', () => FIELDS.forEach((id) => { $(`#${id}`).value = ''; }));
+
+$('#save').addEventListener('click', async () => {
+  try {
+    const { PDFDocument, PDFName } = await loadLib('pdf-lib');
+    const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
+    const v = (id) => $(`#${id}`).value.trim();
+    const info = doc.getInfoDict();
+    const set = { Title: v('title'), Author: v('author'), Subject: v('subject'), Creator: v('creator'), Producer: v('producer') };
+    for (const [key, value] of Object.entries(set)) {
+      if (value) doc[`set${key}`](value); else info.delete(PDFName.of(key));
+    }
+    if (v('keywords')) doc.setKeywords([v('keywords')]); // pdf-lib joins a list with spaces; keep the commas as typed
+    else info.delete(PDFName.of('Keywords'));
+    doc.setModificationDate(new Date());
+    // The XMP copy of these details would contradict the new ones, so drop it
+    doc.catalog.delete(PDFName.of('Metadata'));
+    download(new Blob([await doc.save()], { type: 'application/pdf' }), `${baseName(file.name)}.pdf`);
+  } catch (e) { toast(`Could not save that PDF: ${e.message}`, 'error'); }
+});
+</script>
+</body>
+</html>

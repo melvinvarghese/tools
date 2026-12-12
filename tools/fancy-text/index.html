@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fancy text generator: bold, italic and cursive fonts to copy and paste</title>
+<meta name="description" content="Turn text into bold, italic, script, outline and other Unicode styles you can paste into Instagram, X, WhatsApp and more.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/fancy-text/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .styles .out-row .val { font-family: inherit; font-size: 1.15rem; }
+  .styles .out-row .label { width: 150px; }
+</style>
+</head>
+<body data-tool="fancy-text">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Fancy text</h1>
+    <p>Type below, then copy a style. Screen readers may read these letters oddly, so avoid them for important text.</p>
+  </header>
+  <div class="panel stack">
+    <input type="text" id="text" aria-label="Your text" value="Hello world" autofocus>
+    <div class="styles" id="out"></div>
+  </div>
+</main>
+<script type="module">
+import { $, outRows } from '../../assets/js/site.js';
+
+// Maps A–Z, a–z, 0–9 onto a Unicode block; `fix` covers letters that live elsewhere in Unicode
+const block = (upper, lower, digit, fix = {}) => (s) => [...s].map((c) => {
+  if (fix[c]) return fix[c];
+  const code = c.codePointAt(0);
+  if (code >= 65 && code <= 90 && upper) return String.fromCodePoint(upper + code - 65);
+  if (code >= 97 && code <= 122 && lower) return String.fromCodePoint(lower + code - 97);
+  if (code >= 48 && code <= 57 && digit) return String.fromCodePoint(digit + code - 48);
+  return c;
+}).join('');
+const combine = (mark) => (s) => [...s].map((c) => (c.trim() ? c + mark : c)).join('');
+const map = (from, to) => (s) => [...s].map((c) => { const i = from.indexOf(c.toLowerCase()); return i < 0 ? c : [...to][i]; }).join('');
+
+const STYLES = [
+  ['Bold', block(0x1d400, 0x1d41a, 0x1d7ce)],
+  ['Italic', block(0x1d434, 0x1d44e, 0, { h: 'ℎ' })],
+  ['Bold italic', block(0x1d468, 0x1d482)],
+  ['Script', block(0x1d49c, 0x1d4b6, 0, { B: 'ℬ', E: 'ℰ', F: 'ℱ', H: 'ℋ', I: 'ℐ', L: 'ℒ', M: 'ℳ', R: 'ℛ', e: 'ℯ', g: 'ℊ', o: 'ℴ' })],
+  ['Bold script', block(0x1d4d0, 0x1d4ea)],
+  ['Gothic', block(0x1d504, 0x1d51e, 0, { C: 'ℭ', H: 'ℌ', I: 'ℑ', R: 'ℜ', Z: 'ℨ' })],
+  ['Outline', block(0x1d538, 0x1d552, 0x1d7d8, { C: 'ℂ', H: 'ℍ', N: 'ℕ', P: 'ℙ', Q: 'ℚ', R: 'ℝ', Z: 'ℤ' })],
+  ['Sans bold', block(0x1d5d4, 0x1d5ee, 0x1d7ec)],
+  ['Sans italic', block(0x1d608, 0x1d622)],
+  ['Monospace', block(0x1d670, 0x1d68a, 0x1d7f6)],
+  ['Wide', (s) => [...s].map((c) => { const n = c.codePointAt(0); return n > 32 && n < 127 ? String.fromCodePoint(n + 0xfee0) : c === ' ' ? '　' : c; }).join('')],
+  ['Circled', block(0x24b6, 0x24d0, 0, { 0: '⓪', 1: '①', 2: '②', 3: '③', 4: '④', 5: '⑤', 6: '⑥', 7: '⑦', 8: '⑧', 9: '⑨' })],
+  ['Small caps', map('abcdefghijklmnopqrstuvwxyz', 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ')],
+  ['Strikethrough', combine('̶')],
+  ['Underline', combine('̲')],
+  ['Upside down', (s) => [...map('abcdefghijklmnopqrstuvwxyz.,!?', 'ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz˙\'¡¿')(s)].reverse().join('')],
+];
+
+function run() {
+  const t = $('#text').value || 'Hello world';
+  $('#out').replaceChildren(...outRows(STYLES.map(([name, fn]) => [name, fn(t)])));
+}
+$('#text').addEventListener('input', run);
+run();
+</script>
+</body>
+</html>

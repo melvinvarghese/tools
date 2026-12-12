@@ -172,10 +172,101 @@ export function parseRanges(str, max) {
   return [...out].sort((a, b) => a - b);
 }
 
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+const crc32 = (bytes) => {
+  let c = 0xffffffff;
+  for (const b of bytes) c = CRC_TABLE[(c ^ b) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+};
+
+// Writes the print resolution into a JPEG (JFIF) or PNG (pHYs) without touching the pixels.
+export async function setDpi(blob, dpi) {
+  const b = new Uint8Array(await blob.arrayBuffer());
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    const hasJfif = b[2] === 0xff && b[3] === 0xe0 && String.fromCharCode(...b.subarray(6, 10)) === 'JFIF';
+    if (hasJfif) {
+      const out = b.slice();
+      out[13] = 1; out[14] = dpi >> 8; out[15] = dpi & 255; out[16] = dpi >> 8; out[17] = dpi & 255;
+      return new Blob([out], { type: 'image/jpeg' });
+    }
+    const app0 = [0xff, 0xe0, 0, 16, 0x4a, 0x46, 0x49, 0x46, 0, 1, 1, 1, dpi >> 8, dpi & 255, dpi >> 8, dpi & 255, 0, 0];
+    return new Blob([b.subarray(0, 2), new Uint8Array(app0), b.subarray(2)], { type: 'image/jpeg' });
+  }
+  if (b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    const view = new DataView(b.buffer), parts = [b.subarray(0, 8)];
+    const ppm = Math.round(dpi / 0.0254);
+    const chunk = new Uint8Array(21), cv = new DataView(chunk.buffer);
+    cv.setUint32(0, 9); chunk.set([0x70, 0x48, 0x59, 0x73], 4); cv.setUint32(8, ppm); cv.setUint32(12, ppm); chunk[16] = 1;
+    cv.setUint32(17, crc32(chunk.subarray(4, 17)));
+    for (let i = 8; i < b.length;) {
+      const len = view.getUint32(i), type = String.fromCharCode(...b.subarray(i + 4, i + 8));
+      if (type !== 'pHYs') parts.push(b.subarray(i, i + 12 + len));
+      if (type === 'IHDR') parts.push(chunk);
+      i += 12 + len;
+    }
+    return new Blob(parts, { type: 'image/png' });
+  }
+  return blob;
+}
+
+// Pan (drag) and zoom an image inside a fixed-ratio frame drawn on `canvas`.
+export function framer(canvas, img, aspect, overlay) {
+  const W = img.naturalWidth, H = img.naturalHeight, ctx = canvas.getContext('2d');
+  const baseW = Math.min(W, H * aspect), baseH = baseW / aspect;
+  let zoom = 1, cx = W / 2, cy = H / 2, drag = null;
+  const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  const rect = () => {
+    const sw = baseW / zoom, sh = baseH / zoom;
+    cx = clamp(cx, sw / 2, W - sw / 2); cy = clamp(cy, sh / 2, H - sh / 2);
+    return { sx: cx - sw / 2, sy: cy - sh / 2, sw, sh };
+  };
+  const draw = () => {
+    const { sx, sy, sw, sh } = rect();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    overlay?.(ctx, canvas.width, canvas.height);
+  };
+  canvas.style.touchAction = 'none';
+  canvas.style.cursor = 'grab';
+  canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; };
+  canvas.onpointermove = (e) => {
+    if (!drag) return;
+    const k = rect().sw / canvas.getBoundingClientRect().width;
+    cx -= (e.clientX - drag[0]) * k; cy -= (e.clientY - drag[1]) * k;
+    drag = [e.clientX, e.clientY]; draw();
+  };
+  canvas.onpointerup = () => { drag = null; };
+  draw();
+  return { rect, draw, setZoom: (z) => { zoom = z; draw(); } };
+}
+
+let audio;
+// A short run of beeps, used by the timers and alarms.
+export function beeps(count = 4) {
+  audio ||= new AudioContext();
+  const t = audio.currentTime;
+  for (let i = 0; i < count; i++) {
+    const o = audio.createOscillator(), g = audio.createGain(), s = t + i * 0.5;
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.4, s + 0.02); g.gain.linearRampToValueAtTime(0, s + 0.3);
+    o.connect(g).connect(audio.destination); o.start(s); o.stop(s + 0.32);
+  }
+}
+// Browsers only allow sound after a click: call this from a click handler.
+export const unlockAudio = () => { audio ||= new AudioContext(); audio.resume(); };
+
 /* ---------- libraries ---------- */
 const libCache = {};
+const GLOBALS = { terser: 'Terser' }; // libraries that only ship as classic scripts
+const loadScript = (src, global) => new Promise((res, rej) => {
+  document.head.append(h('script', { src, onload: () => res(window[global]), onerror: () => rej(new Error(`Could not load ${src}`)) }));
+});
 export function loadLib(name) {
-  return (libCache[name] ||= import(LIBS[name])
+  return (libCache[name] ||= (GLOBALS[name] ? loadScript(LIBS[name], GLOBALS[name]) : import(LIBS[name]))
     .then((m) => {
       if (name === 'pdfjs') m.GlobalWorkerOptions.workerSrc = LIBS['pdfjs-worker'];
       return m;
@@ -186,6 +277,25 @@ export function loadLib(name) {
       throw e;
     }));
 }
+
+export async function openPdf(file) {
+  const pdfjs = await loadLib('pdfjs');
+  return pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+}
+
+export async function renderPdfPage(page, scale) {
+  const vp = page.getViewport({ scale });
+  const c = document.createElement('canvas');
+  c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  return c;
+}
+
+export const outRows = (pairs) => pairs.map(([k, v]) => h('div', { class: 'out-row' },
+  h('span', { class: 'label' }, k), h('span', { class: 'val' }, v),
+  h('button', { class: 'btn btn-sm', onclick: (e) => copy(String(v), e.currentTarget) }, 'Copy')));
 
 /* ---------- layout ---------- */
 export const kofiLink = (label, cls = 'kofi') =>

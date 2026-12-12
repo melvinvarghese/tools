@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGPA to percentage converter (CBSE, VTU and universities)</title>
+<meta name="description" content="Convert CGPA to percentage and percentage to CGPA using the CBSE formula (× 9.5), the × 10 rule many universities use, or the VTU formula.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/cgpa-to-percentage/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="cgpa-to-percentage">
+<main class="tool">
+  <header class="tool-head">
+    <h1>CGPA to percentage</h1>
+    <p>Type in either box. If your mark sheet or university prints its own formula, that one is official.</p>
+  </header>
+  <div class="panel stack">
+    <div class="field"><label for="rule">Formula</label>
+      <select id="rule">
+        <option value="cbse">CBSE: CGPA × 9.5</option>
+        <option value="x10">Many universities, such as Anna University: CGPA × 10</option>
+        <option value="vtu">VTU: (CGPA − 0.75) × 10</option>
+        <option value="custom">My own multiplier</option>
+      </select>
+    </div>
+    <div class="row" id="custom-row" hidden><div class="field"><label for="mult">Multiplier</label><input type="number" id="mult" value="9.5" step="any" style="width:120px"></div></div>
+    <div class="row">
+      <div class="field"><label for="cgpa">CGPA (out of 10)</label><input type="number" id="cgpa" value="8.4" min="0" max="10" step="0.01" style="width:160px;font-size:1.3rem"></div>
+      <div class="field"><label for="pct">Percentage</label><input type="number" id="pct" min="0" max="100" step="0.01" style="width:160px;font-size:1.3rem"></div>
+    </div>
+  </div>
+  <div class="panel"><table class="data"><thead><tr><th>CGPA</th><th>Percentage</th></tr></thead><tbody id="table"></tbody></table></div>
+</main>
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const RULES = {
+  cbse: [(c) => c * 9.5, (p) => p / 9.5],
+  x10: [(c) => c * 10, (p) => p / 10],
+  vtu: [(c) => (c - 0.75) * 10, (p) => p / 10 + 0.75],
+  custom: [(c) => c * (+$('#mult').value || 0), (p) => p / (+$('#mult').value || 1)],
+};
+const r2 = (n) => String(+n.toFixed(2));
+const rule = () => RULES[$('#rule').value];
+function toPct() { const c = $('#cgpa').value; $('#pct').value = c === '' ? '' : r2(Math.max(0, rule()[0](+c))); }
+function toCgpa() { const p = $('#pct').value; $('#cgpa').value = p === '' ? '' : r2(Math.max(0, rule()[1](+p))); }
+function table() { $('#table').replaceChildren(...[10, 9.5, 9, 8.5, 8, 7.5, 7, 6.5, 6, 5.5, 5].map((c) => h('tr', {}, h('td', {}, c), h('td', {}, `${r2(Math.max(0, rule()[0](c)))}%`)))); }
+$('#cgpa').addEventListener('input', toPct);
+$('#pct').addEventListener('input', toCgpa);
+$('#rule').addEventListener('input', () => { $('#custom-row').hidden = $('#rule').value !== 'custom'; toPct(); table(); });
+$('#mult').addEventListener('input', () => { toPct(); table(); });
+toPct(); table();
+</script>
+</body>
+</html>

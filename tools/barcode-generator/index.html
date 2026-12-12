@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode generator: Code 128, EAN-13, UPC and more, free online</title>
+<meta name="description" content="Make barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39 and ITF formats, and download them as PNG or SVG. Free, no sign-up.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/barcode-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="barcode-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Barcode generator</h1>
+    <p>Code 128 takes any text. EAN and UPC need digits only; the last check digit is added for you.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="value">Barcode value</label><input type="text" id="value" value="TOOLS-2026"></div>
+      <div class="field">
+        <label for="format">Type</label>
+        <select id="format">
+          <option value="CODE128">Code 128</option><option value="EAN13">EAN-13</option><option value="EAN8">EAN-8</option>
+          <option value="UPC">UPC-A</option><option value="CODE39">Code 39</option><option value="ITF14">ITF-14</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="height">Height</label><input type="number" id="height" value="100" min="20" max="300" style="width:100px"></div>
+      <div class="field"><label for="width">Bar width</label><select id="width"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <label class="check"><input type="checkbox" id="text" checked> Show the value under the bars</label>
+    </div>
+    <div class="preview" style="background:#fff"><svg id="bar"></svg></div>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="row"><button class="btn btn-primary" id="png">Download PNG</button><button class="btn" id="svg">Download SVG</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, loadLib, download, canvasToBlob, debounce } from '../../assets/js/site.js';
+
+const JsBarcode = (await loadLib('jsbarcode')).default;
+const HINT = { EAN13: '12 or 13 digits', EAN8: '7 or 8 digits', UPC: '11 or 12 digits', CODE39: 'capital letters, digits and - . $ / + %', ITF14: '13 or 14 digits' };
+let ok = false;
+
+const draw = debounce(() => {
+  const err = $('#err'), fmt = $('#format').value;
+  ok = true;
+  try {
+    JsBarcode('#bar', $('#value').value, {
+      format: fmt, height: +$('#height').value || 100, width: +$('#width').value, displayValue: $('#text').checked,
+      font: 'Archivo, Arial, sans-serif', margin: 12, background: '#ffffff',
+      valid: (v) => { ok = v; },
+    });
+  } catch { ok = false; }
+  err.hidden = ok;
+  err.textContent = `This value does not fit ${$('#format').selectedOptions[0].textContent}.${HINT[fmt] ? ` It needs ${HINT[fmt]}.` : ''}`;
+  $('#png').disabled = $('#svg').disabled = !ok;
+}, 100);
+
+$$('input, select').forEach((el) => el.addEventListener('input', draw));
+draw();
+
+const svgText = () => new XMLSerializer().serializeToString($('#bar'));
+$('#svg').addEventListener('click', () => download(new Blob([svgText()], { type: 'image/svg+xml' }), 'barcode.svg'));
+$('#png').addEventListener('click', async () => {
+  const svg = $('#bar'), scale = 3, img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText())}`;
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = svg.width.baseVal.value * scale; c.height = svg.height.baseVal.value * scale;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  download(await canvasToBlob(c), 'barcode.png');
+});
+</script>
+</body>
+</html>

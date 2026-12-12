@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport size photo maker: crop and print 4 × 6 sheets free</title>
+<meta name="description" content="Crop a photo to passport size (35 × 45 mm, 2 × 2 inch and more) and get a printable 4 × 6 inch or A4 sheet at 300 DPI. Free, nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/passport-photo/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .crop-wrap { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: start; }
+  #frame { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
+  @media (max-width: 640px) { .crop-wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-tool="passport-photo">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Passport photo maker</h1>
+    <p>Use a photo taken against a plain light wall. Drag to position the face inside the guide, then download a single photo or a sheet to print.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel" id="work" hidden>
+    <div class="crop-wrap">
+      <canvas id="frame" aria-label="Photo crop. Drag to move."></canvas>
+      <div class="stack">
+        <div class="field"><label for="size">Photo size</label>
+          <select id="size">
+            <option value="35x45">35 × 45 mm (India, UK, Europe, Australia)</option>
+            <option value="51x51">2 × 2 inch, 51 × 51 mm (USA, India visa)</option>
+            <option value="50x70">50 × 70 mm (Canada)</option>
+            <option value="33x48">33 × 48 mm (China visa)</option>
+            <option value="25x35">25 × 35 mm (stamp size, PAN card)</option>
+          </select>
+        </div>
+        <div class="field"><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></div>
+        <label class="check"><input type="checkbox" id="guide" checked> Show face guide</label>
+        <div class="field"><label for="sheet">Print sheet</label><select id="sheet"><option value="4x6">4 × 6 inch photo paper</option><option value="a4">A4 paper</option></select></div>
+        <div class="row">
+          <button class="btn btn-primary" id="dl-sheet">Download sheet</button>
+          <button class="btn" id="dl-one">Download one photo</button>
+        </div>
+        <p class="muted small" id="info"></p>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, loadImage, canvasToBlob, framer, setDpi, toast } from '../../assets/js/site.js';
+
+const DPI = 300, px = (mm) => Math.round((mm / 25.4) * DPI);
+let img, frame;
+const dims = () => $('#size').value.split('x').map(Number);
+
+function guide(ctx, w, hh) {
+  if (!$('#guide').checked) return;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255, 212, 0, .95)'; ctx.lineWidth = Math.max(2, w / 150); ctx.setLineDash([w / 40, w / 60]);
+  // head roughly 70–80% of the photo height, eyes a little above the middle
+  ctx.beginPath(); ctx.ellipse(w / 2, hh * 0.45, w * 0.29, hh * 0.33, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w * 0.15, hh * 0.42); ctx.lineTo(w * 0.85, hh * 0.42); ctx.stroke();
+  ctx.restore();
+}
+
+function setup() {
+  const [mw, mh] = dims(), c = $('#frame');
+  c.width = 600; c.height = Math.round(600 * (mh / mw));
+  frame = framer(c, img, mw / mh, guide);
+  $('#zoom').value = 1;
+  $('#info').textContent = `${mw} × ${mh} mm, ${px(mw)} × ${px(mh)} pixels at 300 DPI.`;
+}
+
+function photo() {
+  const [mw, mh] = dims(), c = document.createElement('canvas');
+  c.width = px(mw); c.height = px(mh);
+  const { sx, sy, sw, sh } = frame.rect(), ctx = c.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return c;
+}
+
+dropZone($('#drop'), {
+  accept: 'image/jpeg,image/png,image/webp', label: 'Choose a photo',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    $('#work').hidden = false; setup();
+  },
+});
+$('#size').addEventListener('change', setup);
+$('#zoom').addEventListener('input', () => frame.setZoom(+$('#zoom').value));
+$('#guide').addEventListener('change', () => frame.draw());
+
+$('#dl-one').addEventListener('click', async () => {
+  download(await setDpi(await canvasToBlob(photo(), 'image/jpeg', 0.95), DPI), 'passport-photo.jpg');
+});
+$('#dl-sheet').addEventListener('click', async () => {
+  const one = photo(), [W, H] = $('#sheet').value === '4x6' ? [px(101.6), px(152.4)] : [px(210), px(297)];
+  const gap = px(2), margin = px(2);
+  // try both orientations of the sheet and keep the one that fits more photos
+  const fitCount = (w, hh) => Math.floor((w - 2 * margin + gap) / (one.width + gap)) * Math.floor((hh - 2 * margin + gap) / (one.height + gap));
+  const [sw, sh] = fitCount(H, W) > fitCount(W, H) ? [H, W] : [W, H];
+  const cols = Math.floor((sw - 2 * margin + gap) / (one.width + gap)), rows = Math.floor((sh - 2 * margin + gap) / (one.height + gap));
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, sw, sh);
+  const ox = (sw - (cols * one.width + (cols - 1) * gap)) / 2, oy = (sh - (rows * one.height + (rows - 1) * gap)) / 2;
+  ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1;
+  for (let r = 0; r < rows; r++) for (let col = 0; col < cols; col++) {
+    const x = ox + col * (one.width + gap), y = oy + r * (one.height + gap);
+    ctx.drawImage(one, x, y);
+    ctx.strokeRect(x - 0.5, y - 0.5, one.width + 1, one.height + 1);
+  }
+  download(await setDpi(await canvasToBlob(c, 'image/jpeg', 0.95), DPI), `passport-photos-${cols * rows}.jpg`);
+  toast(`${cols * rows} photos on the sheet. Print at 100% (actual size).`);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON to TypeScript: generate interfaces from JSON online</title>
+<meta name="description" content="Paste JSON to get TypeScript interfaces or types, with nested objects, arrays, optional fields and unions worked out for you. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/json-to-typescript/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="json-to-typescript">
+<main class="tool">
+  <header class="tool-head">
+    <h1>JSON to TypeScript</h1>
+    <p>A field missing from some items in an array becomes optional. A field with mixed values becomes a union.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="root">Root name</label><input type="text" id="root" value="Root" style="width:160px"></div>
+      <div class="field"><label for="kind">Write as</label><select id="kind"><option value="interface">interface</option><option value="type">type</option></select></div>
+      <label class="check"><input type="checkbox" id="exp" checked> Add export</label>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="json">JSON</label><textarea id="json" class="code" spellcheck="false" style="min-height:340px">{
+  "id": 42,
+  "name": "Anu",
+  "active": true,
+  "tags": ["admin", "editor"],
+  "address": { "city": "Kochi", "pin": "682001" },
+  "orders": [
+    { "id": 1, "total": 499.5, "coupon": "DIWALI" },
+    { "id": 2, "total": 120 }
+  ],
+  "manager": null
+}</textarea></div>
+      <div class="field"><label for="ts">TypeScript</label><textarea id="ts" class="code" readonly spellcheck="false" style="min-height:340px"></textarea></div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div><button class="btn btn-primary" id="copy">Copy TypeScript</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+let decls, used;
+const pascal = (s) => (s.replace(/[^\p{L}\p{N}]+(.)?/gu, (_, c) => (c ? c.toUpperCase() : '')).replace(/^\p{N}+/u, '').replace(/^./, (c) => c.toUpperCase()) || 'Item');
+const singular = (s) => s.replace(/ies$/i, 'y').replace(/(ss|us)$/i, '$1').replace(/s$/i, '');
+const key = (k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k));
+const unique = (name) => { let n = name, i = 2; while (used.has(n)) n = `${name}${i++}`; used.add(n); return n; };
+
+// One type for every value seen at the same place in the JSON
+function typeOf(values, name) {
+  const types = new Set(), objects = [], arrays = [];
+  for (const v of values) {
+    if (v === null) types.add('null');
+    else if (Array.isArray(v)) arrays.push(v);
+    else if (typeof v === 'object') objects.push(v);
+    else types.add(typeof v);
+  }
+  if (objects.length) types.add(declare(objects, name));
+  if (arrays.length) {
+    const one = singular(name), inner = typeOf(arrays.flat(), one === name ? `${name}Item` : one);
+    types.add(inner === 'unknown' ? 'unknown[]' : /[|]/.test(inner) ? `(${inner})[]` : `${inner}[]`);
+  }
+  return types.size ? [...types].join(' | ') : 'unknown';
+}
+
+function declare(objects, name) {
+  const id = unique(pascal(name)), keys = [...new Set(objects.flatMap(Object.keys))];
+  const lines = keys.map((k) => {
+    const present = objects.filter((o) => k in o);
+    return `  ${key(k)}${present.length < objects.length ? '?' : ''}: ${typeOf(present.map((o) => o[k]), k)};`;
+  });
+  const exp = $('#exp').checked ? 'export ' : '';
+  decls.push($('#kind').value === 'interface' ? `${exp}interface ${id} {\n${lines.join('\n')}\n}` : `${exp}type ${id} = {\n${lines.join('\n')}\n};`);
+  return id;
+}
+
+function run() {
+  const err = $('#err');
+  try {
+    const data = JSON.parse($('#json').value);
+    decls = []; used = new Set();
+    const root = $('#root').value.trim() || 'Root', t = typeOf([data], root);
+    if (!decls.length || pascal(root) !== t) decls.push(`${$('#exp').checked ? 'export ' : ''}type ${unique(pascal(root))} = ${t};`);
+    $('#ts').value = decls.reverse().join('\n\n');
+    err.hidden = true;
+  } catch (e) { err.textContent = `The JSON is not valid: ${e.message}`; err.hidden = false; }
+}
+$$('input, select, #json').forEach((el) => el.addEventListener('input', run));
+$('#copy').addEventListener('click', (e) => copy($('#ts').value, e.currentTarget));
+run();
+</script>
+</body>
+</html>

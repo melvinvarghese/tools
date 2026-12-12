@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black and white PDF: convert a PDF to grayscale online</title>
+<meta name="description" content="Turn a colour PDF into black and white (grayscale) for printing. Free, and the PDF is converted in your browser, not uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/grayscale-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="grayscale-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Black and white PDF</h1>
+    <p>Each page is redrawn in grayscale. The result is made of images, so its text can no longer be selected.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="quality">Quality</label><select id="quality"><option value="1.5">Normal (150 dpi)</option><option value="2.5">High (250 dpi)</option><option value="1">Small file (100 dpi)</option></select></div>
+    <label class="check"><input type="checkbox" id="bw"> Pure black and white, no greys (best for text)</label>
+  </div>
+  <div id="drop"></div>
+  <p class="muted" id="status" aria-live="polite"></p>
+</main>
+<script type="module">
+import { $, dropZone, download, loadLib, openPdf, renderPdfPage, canvasToBlob, baseName, toast } from '../../assets/js/site.js';
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF', hint: 'The converted PDF downloads when it is ready.',
+  onFiles: async ([file]) => {
+    const status = $('#status');
+    try {
+      const { PDFDocument } = await loadLib('pdf-lib');
+      const src = await openPdf(file), out = await PDFDocument.create();
+      const scale = +$('#quality').value, bw = $('#bw').checked;
+      for (let i = 1; i <= src.numPages; i++) {
+        status.textContent = `Converting page ${i} of ${src.numPages}…`;
+        const page = await src.getPage(i), vp = page.getViewport({ scale: 1 });
+        const c = await renderPdfPage(page, scale), ctx = c.getContext('2d');
+        const img = ctx.getImageData(0, 0, c.width, c.height), d = img.data;
+        for (let p = 0; p < d.length; p += 4) {
+          let y = 0.2126 * d[p] + 0.7152 * d[p + 1] + 0.0722 * d[p + 2];
+          if (bw) y = y > 160 ? 255 : 0;
+          d[p] = d[p + 1] = d[p + 2] = y;
+        }
+        ctx.putImageData(img, 0, 0);
+        const jpg = await out.embedJpg(await (await canvasToBlob(c, 'image/jpeg', 0.8)).arrayBuffer());
+        out.addPage([vp.width, vp.height]).drawImage(jpg, { x: 0, y: 0, width: vp.width, height: vp.height });
+      }
+      download(new Blob([await out.save()], { type: 'application/pdf' }), `${baseName(file.name)}-grayscale.pdf`);
+      status.textContent = `Done: ${src.numPages} pages converted.`;
+    } catch (e) { status.textContent = ''; toast(`Could not convert that PDF: ${e.message}`, 'error'); }
+  },
+});
+</script>
+</body>
+</html>

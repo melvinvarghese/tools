@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown editor with live preview, and Markdown to HTML</title>
+<meta name="description" content="Write Markdown and see it rendered as you type. Copy the HTML or download it. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/markdown-editor/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .tool { width: min(1200px, 100% - 40px); }
+  .md-cols textarea, .md-preview { min-height: 480px; height: 60vh; }
+  .md-preview { overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 4px 18px; }
+  .md-preview pre { background: var(--field); padding: 12px; border-radius: 6px; overflow: auto; }
+  .md-preview code { font-family: var(--mono); font-size: .875em; }
+  .md-preview table { border-collapse: collapse; }
+  .md-preview th, .md-preview td { border: 1px solid var(--line); padding: 4px 10px; }
+  .md-preview blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--line-strong); color: var(--muted); }
+  .md-preview img { max-width: 100%; }
+</style>
+</head>
+<body data-tool="markdown-editor">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Markdown editor</h1>
+    <p>Type Markdown on the left. Your text is kept in this browser until you clear it.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols md-cols">
+      <div class="field"><label for="md">Markdown</label><textarea id="md" class="code" spellcheck="false"></textarea></div>
+      <div class="field"><span class="label">Preview</span><div class="md-preview" id="preview"></div></div>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary" id="copy">Copy HTML</button>
+      <button class="btn" id="html">Download .html</button>
+      <button class="btn" id="save">Download .md</button>
+      <span class="grow"></span>
+      <button class="btn" id="clear">Clear</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, loadLib, copy, download, debounce } from '../../assets/js/site.js';
+
+const KEY = 'tools.markdown-editor', md = $('#md');
+const SAMPLE = '# Heading\n\nSome **bold** and *italic* text, a [link](https://tools.melvinvarghese.in) and `code`.\n\n- A list\n- With items\n\n> A quote\n\n| Table | Works |\n| --- | --- |\n| yes | too |\n';
+md.value = localStorage.getItem(KEY) ?? SAMPLE;
+
+const [{ marked }, purify] = await Promise.all([loadLib('marked'), loadLib('dompurify')]);
+const DOMPurify = purify.default;
+const toHtml = () => DOMPurify.sanitize(marked.parse(md.value, { gfm: true, breaks: false }));
+
+const render = () => { $('#preview').innerHTML = toHtml(); };
+md.addEventListener('input', debounce(() => { render(); localStorage.setItem(KEY, md.value); }, 120));
+render();
+
+$('#copy').addEventListener('click', (e) => copy(toHtml(), e.currentTarget));
+$('#html').addEventListener('click', () => download(new Blob([`<!doctype html>\n<meta charset="utf-8">\n${toHtml()}`], { type: 'text/html' }), 'document.html'));
+$('#save').addEventListener('click', () => download(new Blob([md.value], { type: 'text/markdown' }), 'document.md'));
+$('#clear').addEventListener('click', () => { md.value = ''; localStorage.removeItem(KEY); render(); md.focus(); });
+</script>
+</body>
+</html>

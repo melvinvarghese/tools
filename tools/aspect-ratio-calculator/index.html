@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspect ratio calculator: 16:9, 4:3 and more</title>
+<meta name="description" content="Find the aspect ratio of any width and height, or work out the missing width or height for a ratio like 16:9, 4:3, 1:1 or 9:16.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/aspect-ratio-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="aspect-ratio-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Aspect ratio calculator</h1>
+    <p>Resize something without stretching it, or find out what ratio a size is.</p>
+  </header>
+  <div class="panel stack">
+    <h2>Resize to a ratio</h2>
+    <div class="btn-group" id="presets"></div>
+    <div class="row" style="align-items:flex-end">
+      <div class="field"><label for="ra">Ratio (width : height)</label>
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="number" id="ra" value="16" min="0" step="any" style="width:80px"><span>:</span><input type="number" id="rb" value="9" min="0" step="any" style="width:80px" aria-label="Ratio height"></div>
+      </div>
+      <div class="field"><label for="w">Width</label><input type="number" id="w" value="1920" min="0" step="any" style="width:130px"></div>
+      <div class="field"><label for="hh">Height</label><input type="number" id="hh" min="0" step="any" style="width:130px"></div>
+    </div>
+  </div>
+  <div class="panel stack">
+    <h2>Find the ratio of a size</h2>
+    <div class="row">
+      <div class="field"><label for="fw">Width</label><input type="number" id="fw" value="1366" min="1" step="any" style="width:130px"></div>
+      <div class="field"><label for="fh">Height</label><input type="number" id="fh" value="768" min="1" step="any" style="width:130px"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const COMMON = [[1, 1], [5, 4], [4, 3], [3, 2], [16, 10], [16, 9], [21, 9], [32, 9], [2, 3], [3, 4], [4, 5], [9, 16]];
+const r = (n) => String(+n.toFixed(2));
+$('#presets').append(...[[16, 9], [4, 3], [1, 1], [21, 9], [3, 2], [9, 16], [4, 5]].map(([a, b]) => h('button', { class: 'btn btn-sm', onclick: () => { $('#ra').value = a; $('#rb').value = b; fromW(); } }, `${a}:${b}`)));
+
+const ratio = () => (+$('#ra').value || 0) / (+$('#rb').value || 1);
+function fromW() { const w = $('#w').value; $('#hh').value = w === '' || !ratio() ? '' : r(+w / ratio()); }
+function fromH() { const hh = $('#hh').value; $('#w').value = hh === '' ? '' : r(+hh * ratio()); }
+
+function find() {
+  const w = Math.round(+$('#fw').value * 1000), hh = Math.round(+$('#fh').value * 1000);
+  if (!(w > 0 && hh > 0)) return $('#stats').replaceChildren();
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a), g = gcd(w, hh), exact = `${w / g}:${hh / g}`, dec = w / hh;
+  const [ca, cb] = COMMON.reduce((best, c) => (Math.abs(c[0] / c[1] - dec) < Math.abs(best[0] / best[1] - dec) ? c : best));
+  const near = Math.abs(ca / cb - dec) / dec < 0.02;
+  const stats = [[exact, 'exact ratio'], [`${r(dec)}:1`, 'as a decimal']];
+  if (near && `${ca}:${cb}` !== exact) stats.push([`${ca}:${cb}`, 'closest standard ratio']);
+  $('#stats').replaceChildren(...stats.map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+}
+$$('#ra, #rb, #w').forEach((el) => el.addEventListener('input', fromW));
+$('#hh').addEventListener('input', fromH);
+$$('#fw, #fh').forEach((el) => el.addEventListener('input', find));
+fromW(); find();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upside down text generator: flip, mirror and reverse text</title>
+<meta name="description" content="Turn text upside down (ʇxǝʇ uʍop ǝpısdn), backwards or mirrored, and copy it for posts, bios and messages.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/upside-down-text/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="upside-down-text">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Upside down text</h1>
+    <p>Type below and copy the version you want. Letters without an upside-down look-alike stay as they are.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="text" aria-label="Your text" style="min-height:110px">Hello world, this is upside down!</textarea>
+    <div id="out"></div>
+  </div>
+</main>
+<script type="module">
+import { $, outRows } from '../../assets/js/site.js';
+
+const FLIP = {
+  a: 'ɐ', b: 'q', c: 'ɔ', d: 'p', e: 'ǝ', f: 'ɟ', g: 'ƃ', h: 'ɥ', i: 'ı', j: 'ɾ', k: 'ʞ', l: 'l', m: 'ɯ', n: 'u', o: 'o', p: 'd', q: 'b', r: 'ɹ', s: 's', t: 'ʇ', u: 'n', v: 'ʌ', w: 'ʍ', x: 'x', y: 'ʎ', z: 'z',
+  A: '∀', B: 'ꓭ', C: 'Ɔ', D: 'ꓷ', E: 'Ǝ', F: 'Ⅎ', G: '⅁', H: 'H', I: 'I', J: 'ſ', K: 'ꓘ', L: '˥', M: 'W', N: 'N', O: 'O', P: 'Ԁ', Q: 'Ό', R: 'ꓤ', S: 'S', T: '⊥', U: '∩', V: 'Λ', W: 'M', X: 'X', Y: '⅄', Z: 'Z',
+  1: 'Ɩ', 2: 'ᄅ', 3: 'Ɛ', 4: 'ㄣ', 5: 'ϛ', 6: '9', 7: 'ㄥ', 8: '8', 9: '6', 0: '0',
+  '.': '˙', ',': "'", "'": ',', '"': '„', '?': '¿', '!': '¡', '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', _: '‾', '&': '⅋', ';': '؛',
+};
+const MIRROR = { b: 'd', d: 'b', p: 'q', q: 'p', '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', '/': '\\', '\\': '/' };
+
+function run() {
+  const t = $('#text').value, chars = [...t];
+  const lines = (fn) => t.split('\n').map(fn).join('\n');
+  $('#out').replaceChildren(...outRows([
+    ['Upside down', chars.map((c) => FLIP[c] ?? c).reverse().join('')],
+    ['Backwards', lines((l) => [...l].reverse().join(''))],
+    ['Mirrored', lines((l) => [...l].reverse().map((c) => MIRROR[c] ?? c).join(''))],
+    ['Words reversed', lines((l) => l.split(' ').reverse().join(' '))],
+    ['Each word flipped', lines((l) => l.split(' ').map((w) => [...w].reverse().join('')).join(' '))],
+  ]));
+}
+$('#text').addEventListener('input', run);
+run();
+</script>
+</body>
+</html>

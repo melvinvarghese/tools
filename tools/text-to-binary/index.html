@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to binary converter: binary translator online</title>
+<meta name="description" content="Convert text to binary code and binary back to text, with UTF-8 support. Also shows hex and decimal.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/text-to-binary/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="text-to-binary">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Text to binary</h1>
+    <p>Type in either box. Each character becomes one or more 8-bit bytes (UTF-8).</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="text">Text</label><textarea id="text">Hi!</textarea></div>
+      <div class="field">
+        <div class="row"><label class="grow" for="code">Code</label>
+          <select id="base" aria-label="Number format"><option value="2">Binary</option><option value="16">Hex</option><option value="10">Decimal</option></select></div>
+        <textarea id="code" class="code" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="row"><button class="btn" id="copy-text">Copy text</button><button class="btn btn-primary" id="copy-code">Copy code</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, copy } from '../../assets/js/site.js';
+
+const W = { 2: 8, 16: 2, 10: 0 };
+const base = () => +$('#base').value;
+
+function encode() {
+  const b = base();
+  $('#code').value = [...new TextEncoder().encode($('#text').value)].map((n) => n.toString(b).padStart(W[b], '0')).join(' ');
+  $('#err').hidden = true;
+}
+function decode() {
+  const b = base(), raw = $('#code').value.trim();
+  try {
+    let parts = raw.split(/[\s,]+/).filter(Boolean);
+    if (b === 2 && parts.length === 1 && parts[0].length > 8) parts = parts[0].match(/.{1,8}/g);
+    const bytes = parts.map((p) => {
+      const n = parseInt(p, b);
+      if (isNaN(n) || n > 255 || !new RegExp(b === 2 ? '^[01]+$' : b === 16 ? '^[0-9a-f]+$' : '^\\d+$', 'i').test(p)) throw new Error(p);
+      return n;
+    });
+    $('#text').value = new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes));
+    $('#err').hidden = true;
+  } catch (e) {
+    $('#err').textContent = `“${e.message.slice(0, 20)}” is not a valid byte, or the bytes do not form readable text.`;
+    $('#err').hidden = !raw;
+  }
+}
+$('#text').addEventListener('input', encode);
+$('#code').addEventListener('input', decode);
+$('#base').addEventListener('change', encode);
+$('#copy-text').addEventListener('click', (e) => copy($('#text').value, e.currentTarget));
+$('#copy-code').addEventListener('click', (e) => copy($('#code').value, e.currentTarget));
+encode();
+</script>
+</body>
+</html>

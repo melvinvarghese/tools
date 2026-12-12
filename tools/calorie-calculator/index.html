@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie calculator: daily calories to lose, keep or gain weight</title>
+<meta name="description" content="Estimate how many calories you burn a day (TDEE) and how many to eat to lose, keep or gain weight, using the Mifflin-St Jeor formula.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/calorie-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="calorie-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Calorie calculator</h1>
+    <p>An estimate for adults, from the Mifflin-St Jeor formula. Bodies differ, so treat it as a starting point and talk to a doctor before a big change in diet.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Sex"><button data-sex="m" aria-pressed="true">Male</button><button data-sex="f" aria-pressed="false">Female</button></div>
+      <div class="seg" role="group" aria-label="Units"><button data-u="metric" aria-pressed="true">cm and kg</button><button data-u="imperial" aria-pressed="false">ft, in and lb</button></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="age">Age</label><input type="number" id="age" value="30" min="15" max="100" style="width:90px"></div>
+      <div class="row" data-units="metric">
+        <div class="field"><label for="cm">Height (cm)</label><input type="number" id="cm" value="172" style="width:120px"></div>
+        <div class="field"><label for="kg">Weight (kg)</label><input type="number" id="kg" value="75" step="0.1" style="width:120px"></div>
+      </div>
+      <div class="row" data-units="imperial" hidden>
+        <div class="field"><label for="ft">Height (ft)</label><input type="number" id="ft" value="5" style="width:80px"></div>
+        <div class="field"><label for="in">(in)</label><input type="number" id="in" value="8" style="width:80px"></div>
+        <div class="field"><label for="lb">Weight (lb)</label><input type="number" id="lb" value="165" style="width:120px"></div>
+      </div>
+    </div>
+    <div class="field"><label for="act">How active are you?</label>
+      <select id="act">
+        <option value="1.2">Little or no exercise, desk job</option>
+        <option value="1.375">Light exercise 1–3 days a week</option>
+        <option value="1.55" selected>Moderate exercise 3–5 days a week</option>
+        <option value="1.725">Hard exercise 6–7 days a week</option>
+        <option value="1.9">Very hard exercise or a physical job</option>
+      </select>
+    </div>
+    <div class="stats" id="stats"></div>
+    <table class="data"><thead><tr><th>Goal</th><th>Calories a day</th></tr></thead><tbody id="goals"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+let sex = 'm', units = 'metric';
+const KCAL_PER_KG = 7700;
+function run() {
+  const age = +$('#age').value;
+  const cm = units === 'metric' ? +$('#cm').value : ((+$('#ft').value || 0) * 12 + (+$('#in').value || 0)) * 2.54;
+  const kg = units === 'metric' ? +$('#kg').value : +$('#lb').value * 0.45359237;
+  if (!(age > 0 && cm > 0 && kg > 0)) { $('#stats').replaceChildren(); $('#goals').replaceChildren(); return; }
+  const bmr = 10 * kg + 6.25 * cm - 5 * age + (sex === 'm' ? 5 : -161), tdee = bmr * +$('#act').value;
+  const floor = sex === 'm' ? 1500 : 1200;
+  $('#stats').replaceChildren(...[[Math.round(tdee).toLocaleString(), 'calories a day to keep your weight'], [Math.round(bmr).toLocaleString(), 'burned at complete rest (BMR)']]
+    .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+  // per week: 0.25, 0.5 and 1 kg, or 0.5, 1 and 2 lb
+  const steps = units === 'metric' ? [[0.25, 'kg'], [0.5, 'kg'], [1, 'kg']] : [[0.5, 'lb'], [1, 'lb'], [2, 'lb']];
+  const perDay = ([q, u]) => (q * (u === 'kg' ? KCAL_PER_KG : KCAL_PER_KG * 0.45359237)) / 7;
+  const rows = [
+    ...steps.slice().reverse().map((s) => [`Lose ${s[0]} ${s[1]} a week`, tdee - perDay(s)]),
+    ['Keep my weight', tdee],
+    ...steps.slice(0, 2).map((s) => [`Gain ${s[0]} ${s[1]} a week`, tdee + perDay(s)]),
+  ];
+  $('#goals').replaceChildren(...rows.map(([goal, kcal]) => h('tr', {}, h('td', {}, goal),
+    h('td', {}, kcal < floor ? h('span', { class: 'muted' }, `Not advised: under ${floor.toLocaleString()} a day needs a doctor’s supervision`) : Math.round(kcal).toLocaleString()))));
+}
+$$('[data-sex]').forEach((b) => b.addEventListener('click', () => {
+  sex = b.dataset.sex;
+  $$('[data-sex]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  run();
+}));
+$$('[data-u]').forEach((b) => b.addEventListener('click', () => {
+  units = b.dataset.u;
+  $$('[data-u]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $$('[data-units]').forEach((r) => { r.hidden = r.dataset.units !== units; });
+  run();
+}));
+$$('input, select').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

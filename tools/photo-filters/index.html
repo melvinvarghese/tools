@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo filters: adjust brightness, contrast, black and white and blur online</title>
+<meta name="description" content="Adjust brightness, contrast and saturation, or make a photo black and white, sepia or blurred. Runs in your browser, so your photo is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/photo-filters/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="photo-filters">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Photo filters</h1>
+    <p>Move the sliders to adjust the photo, then save it.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="preview"><canvas id="out"></canvas></div>
+    <div class="cols" id="sliders"></div>
+    <div class="row"><button class="btn" id="reset">Reset</button><span class="grow"></span><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+const F = [
+  ['brightness', 'Brightness', 0, 200, 100, '%'], ['contrast', 'Contrast', 0, 200, 100, '%'],
+  ['saturate', 'Saturation', 0, 200, 100, '%'], ['grayscale', 'Black and white', 0, 100, 0, '%'],
+  ['sepia', 'Sepia', 0, 100, 0, '%'], ['hue-rotate', 'Hue', 0, 360, 0, 'deg'],
+  ['blur', 'Blur', 0, 20, 0, 'px'], ['invert', 'Invert', 0, 100, 0, '%'],
+];
+let file, img;
+const out = $('#out'), inputs = {};
+
+$('#sliders').append(...F.map(([k, label, min, max, def, unit]) => {
+  inputs[k] = h('input', { type: 'range', id: k, min, max, value: def, oninput: draw });
+  return h('div', { class: 'field' }, h('label', { for: k }, label), inputs[k]);
+}));
+
+const filter = () => F.map(([k, , , , , unit]) => `${k}(${inputs[k].value}${unit})`).join(' ');
+function draw() {
+  if (!img) return;
+  out.width = img.naturalWidth; out.height = img.naturalHeight;
+  const ctx = out.getContext('2d');
+  ctx.filter = filter();
+  ctx.drawImage(img, 0, 0);
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose a photo',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); file = f; draw(); $('#work').hidden = false; } catch (e) { toast(e.message, 'error'); }
+  },
+});
+$('#reset').addEventListener('click', () => { F.forEach(([k, , , , def]) => { inputs[k].value = def; }); draw(); });
+$('#dl').addEventListener('click', async () => {
+  const type = EXT[file.type] ? file.type : 'image/png';
+  download(await canvasToBlob(out, type, 0.92), `${baseName(file.name)}-edited.${EXT[type]}`);
+});
+</script>
+</body>
+</html>

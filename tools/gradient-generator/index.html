@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS gradient generator: linear and radial gradients</title>
+<meta name="description" content="Make a linear or radial CSS gradient with any colours and angle, preview it, and copy the CSS or download it as an image.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/gradient-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>#preview { height: 240px; border-radius: 6px; border: 1px solid var(--line); }</style>
+</head>
+<body data-tool="gradient-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>CSS gradient generator</h1>
+    <p>Set the colours and direction, then copy the CSS.</p>
+  </header>
+  <div class="panel stack">
+    <div id="preview"></div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Type"><button data-type="linear" aria-pressed="true">Linear</button><button data-type="radial" aria-pressed="false">Radial</button></div>
+      <div class="field grow" id="angle-field"><label for="angle">Angle: <span id="av">135</span>°</label><input type="range" id="angle" min="0" max="360" value="135"></div>
+    </div>
+    <div id="stops" class="stack"></div>
+    <div class="row"><button class="btn" id="add">Add colour</button></div>
+  </div>
+  <div class="panel stack">
+    <textarea id="css" class="code" readonly style="min-height:70px" aria-label="CSS"></textarea>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy CSS</button><button class="btn" id="png">Download as image</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, copy, download, canvasToBlob } from '../../assets/js/site.js';
+
+let type = 'linear', stops = [['#ffd400', 0], ['#ff5e5b', 50], ['#6b21a8', 100]];
+
+const css = () => {
+  const list = [...stops].sort((a, b) => a[1] - b[1]).map(([c, p]) => `${c} ${p}%`).join(', ');
+  return type === 'linear' ? `linear-gradient(${$('#angle').value}deg, ${list})` : `radial-gradient(circle, ${list})`;
+};
+
+function renderStops() {
+  $('#stops').replaceChildren(...stops.map((s, i) => h('div', { class: 'row' },
+    h('input', { type: 'color', value: s[0], 'aria-label': `Colour ${i + 1}`, oninput: (e) => { s[0] = e.target.value; update(); } }),
+    h('div', { class: 'field grow' }, h('label', {}, `Position ${s[1]}%`),
+      h('input', { type: 'range', min: 0, max: 100, value: s[1], oninput: (e) => { s[1] = +e.target.value; e.target.previousSibling.textContent = `Position ${s[1]}%`; update(); } })),
+    h('button', { class: 'icon-btn', 'aria-label': `Remove colour ${i + 1}`, disabled: stops.length <= 2, onclick: () => { stops.splice(i, 1); renderStops(); update(); } }, '✕'))));
+}
+function update() {
+  const g = css();
+  $('#preview').style.background = g;
+  $('#css').value = `background: ${stops[0][0]};\nbackground: ${g};`;
+  $('#av').textContent = $('#angle').value;
+  $('#angle-field').hidden = type !== 'linear';
+}
+
+$$('[data-type]').forEach((b) => b.addEventListener('click', () => {
+  type = b.dataset.type;
+  $$('[data-type]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  update();
+}));
+$('#angle').addEventListener('input', update);
+$('#add').addEventListener('click', () => { stops.push(['#ffffff', 100]); renderStops(); update(); });
+$('#copy').addEventListener('click', (e) => copy($('#css').value, e.currentTarget));
+$('#png').addEventListener('click', async () => {
+  const c = document.createElement('canvas'); c.width = 1920; c.height = 1080;
+  const ctx = c.getContext('2d');
+  let g;
+  if (type === 'linear') {
+    const a = ((+$('#angle').value - 90) * Math.PI) / 180, r = Math.abs(c.width * Math.cos(a)) / 2 + Math.abs(c.height * Math.sin(a)) / 2;
+    g = ctx.createLinearGradient(c.width / 2 - Math.cos(a) * r, c.height / 2 - Math.sin(a) * r, c.width / 2 + Math.cos(a) * r, c.height / 2 + Math.sin(a) * r);
+  } else g = ctx.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, Math.hypot(c.width, c.height) / 2);
+  [...stops].sort((x, y) => x[1] - y[1]).forEach(([col, p]) => g.addColorStop(p / 100, col));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+  download(await canvasToBlob(c), 'gradient.png');
+});
+renderStops();
+update();
+</script>
+</body>
+</html>

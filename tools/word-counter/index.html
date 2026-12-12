@@ -41,7 +41,7 @@ function fmtMin(words, wpm) {
 
 function update() {
   const t = text.value;
-  const words = t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
+  const words = t.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’-]*/gu) || [];
   const stats = [
     [words.length, 'words'],
     [[...t].length, 'characters'],

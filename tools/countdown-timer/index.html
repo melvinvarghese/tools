@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online countdown timer with alarm</title>
+<meta name="description" content="Set a countdown timer for any number of hours, minutes and seconds, with an alarm sound when it ends. Keeps time even in a background tab.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/countdown-timer/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .clock { font-size: clamp(3.2rem, 14vw, 7.5rem); font-weight: 800; font-variation-settings: "wdth" 112; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.02em; }
+  .clock.done { background: var(--mark); color: var(--on-mark); display: inline-block; padding: 0 .15em; border-radius: 6px; }
+</style>
+</head>
+<body data-tool="countdown-timer">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Countdown timer</h1>
+    <p>An alarm plays when the time is up. Keep this tab open.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row" id="setup">
+      <div class="field"><label for="hh">Hours</label><input type="number" id="hh" value="0" min="0" max="99" style="width:90px"></div>
+      <div class="field"><label for="mm">Minutes</label><input type="number" id="mm" value="5" min="0" max="59" style="width:90px"></div>
+      <div class="field"><label for="ss">Seconds</label><input type="number" id="ss" value="0" min="0" max="59" style="width:90px"></div>
+    </div>
+    <div class="btn-group" id="presets"></div>
+    <div><div class="clock" id="clock" role="timer" aria-live="off">05:00</div></div>
+    <div class="row">
+      <button class="btn btn-primary" id="start">Start</button>
+      <button class="btn" id="reset">Reset</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+let endAt = 0, left = 0, running = false, tick, audio, alarm;
+const clock = $('#clock'), title = document.title;
+const setMs = () => ((+$('#hh').value || 0) * 3600 + (+$('#mm').value || 0) * 60 + (+$('#ss').value || 0)) * 1000;
+const fmt = (ms) => {
+  const s = Math.ceil(ms / 1000), hh = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  return `${hh ? `${hh}:` : ''}${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+};
+
+function show(ms) { clock.textContent = fmt(ms); if (running) document.title = `${fmt(ms)} · Timer`; }
+
+function beep() {
+  audio ||= new AudioContext();
+  const t = audio.currentTime;
+  for (let i = 0; i < 6; i++) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = 880; g.gain.setValueAtTime(0, t + i * 0.5);
+    g.gain.linearRampToValueAtTime(0.4, t + i * 0.5 + 0.02); g.gain.linearRampToValueAtTime(0, t + i * 0.5 + 0.3);
+    o.connect(g).connect(audio.destination); o.start(t + i * 0.5); o.stop(t + i * 0.5 + 0.32);
+  }
+}
+
+function finish() {
+  running = false; clearInterval(tick);
+  clock.textContent = '00:00'; clock.classList.add('done');
+  document.title = 'Time is up';
+  $('#start').textContent = 'Start';
+  beep(); alarm = setInterval(beep, 3500);
+}
+
+function stopAlarm() { clearInterval(alarm); clock.classList.remove('done'); document.title = title; }
+
+$('#start').addEventListener('click', () => {
+  stopAlarm();
+  audio ||= new AudioContext(); // created on a click so the browser allows sound later
+  if (running) { left = endAt - Date.now(); running = false; clearInterval(tick); $('#start').textContent = 'Resume'; return; }
+  if (!left) left = setMs();
+  if (left <= 0) return;
+  endAt = Date.now() + left; running = true;
+  $('#start').textContent = 'Pause';
+  tick = setInterval(() => { const ms = endAt - Date.now(); ms <= 0 ? finish() : show(ms); }, 200);
+  show(left);
+});
+$('#reset').addEventListener('click', () => {
+  stopAlarm(); running = false; clearInterval(tick); left = 0;
+  $('#start').textContent = 'Start'; document.title = title; show(setMs());
+});
+$$('#setup input').forEach((el) => el.addEventListener('input', () => { if (!running) { left = 0; show(setMs()); } }));
+$('#presets').append(...[1, 3, 5, 10, 15, 25, 30, 60].map((m) => h('button', {
+  class: 'btn btn-sm', onclick: () => { $('#hh').value = Math.floor(m / 60); $('#mm').value = m % 60; $('#ss').value = 0; $('#reset').click(); },
+}, m === 60 ? '1 hour' : `${m} min`)));
+</script>
+</body>
+</html>

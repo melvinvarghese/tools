@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAML to JSON and JSON to YAML converter online</title>
+<meta name="description" content="Convert YAML to JSON or JSON to YAML, with clear error messages for invalid input. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/yaml-to-json/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="yaml-to-json">
+<main class="tool">
+  <header class="tool-head">
+    <h1>YAML to JSON</h1>
+    <p>Edit either side and the other updates.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="yaml">YAML</label><textarea id="yaml" class="code" spellcheck="false" style="min-height:340px">name: tools
+version: 2
+features:
+  - pdf
+  - images
+settings:
+  private: true
+  uploads: null</textarea></div>
+      <div class="field"><label for="json">JSON</label><textarea id="json" class="code" spellcheck="false" style="min-height:340px"></textarea></div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="row"><button class="btn" id="copy-yaml">Copy YAML</button><span class="grow"></span><button class="btn btn-primary" id="copy-json">Copy JSON</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, copy, loadLib } from '../../assets/js/site.js';
+
+const yaml = await loadLib('js-yaml'), err = $('#err');
+const fail = (msg) => { err.textContent = msg; err.hidden = false; };
+
+function toJson() {
+  try {
+    const docs = yaml.loadAll($('#yaml').value);
+    $('#json').value = JSON.stringify(docs.length === 1 ? docs[0] : docs, null, 2);
+    err.hidden = true;
+  } catch (e) { fail(`YAML error: ${e.reason || e.message}${e.mark ? ` at line ${e.mark.line + 1}, column ${e.mark.column + 1}` : ''}`); }
+}
+function toYaml() {
+  try {
+    $('#yaml').value = yaml.dump(JSON.parse($('#json').value), { lineWidth: -1 });
+    err.hidden = true;
+  } catch (e) { fail(`JSON error: ${e.message}`); }
+}
+$('#yaml').addEventListener('input', toJson);
+$('#json').addEventListener('input', toYaml);
+$('#copy-yaml').addEventListener('click', (e) => copy($('#yaml').value, e.currentTarget));
+$('#copy-json').addEventListener('click', (e) => copy($('#json').value, e.currentTarget));
+toJson();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove line breaks and extra spaces from text online</title>
+<meta name="description" content="Join broken lines from PDFs and emails into clean paragraphs, and remove extra spaces. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/remove-line-breaks/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="remove-line-breaks">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Remove line breaks</h1>
+    <p>Fixes text copied from PDFs and emails that breaks in the middle of sentences.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field">
+        <label for="mode">Line breaks</label>
+        <select id="mode">
+          <option value="para">Keep paragraphs, join the rest</option>
+          <option value="all">Remove all</option>
+          <option value="keep">Keep all</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="spaces" checked> Remove extra spaces</label>
+      <label class="check"><input type="checkbox" id="hyphen" checked> Rejoin words split with a hyphen</label>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="in">Text</label><textarea id="in"></textarea></div>
+      <div class="field"><label for="out">Result</label><textarea id="out" readonly></textarea></div>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy result</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+function run() {
+  let t = $('#in').value.replace(/\r\n?/g, '\n');
+  if ($('#hyphen').checked) t = t.replace(/(\p{L})-\n(\p{Ll})/gu, '$1$2');
+  const mode = $('#mode').value;
+  if (mode === 'para') t = t.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ')).join('\n\n');
+  if (mode === 'all') t = t.replace(/\s*\n\s*/g, ' ');
+  if ($('#spaces').checked) t = t.replace(/[ \t ]+/g, ' ').replace(/ *\n */g, '\n').trim();
+  $('#out').value = t;
+}
+$$('#in, #mode, #spaces, #hyphen').forEach((el) => el.addEventListener('input', run));
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+</script>
+</body>
+</html>

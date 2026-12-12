@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL formatter: beautify SQL queries online</title>
+<meta name="description" content="Format SQL queries for MySQL, PostgreSQL, SQL Server, SQLite, Oracle and BigQuery with clean indentation and upper-case keywords. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/sql-formatter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="sql-formatter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>SQL formatter</h1>
+    <p>Paste a query and press Format. Pick your database so its own syntax is understood.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="lang">Database</label>
+        <select id="lang"><option value="sql">Standard SQL</option><option value="mysql">MySQL</option><option value="mariadb">MariaDB</option><option value="postgresql">PostgreSQL</option><option value="tsql">SQL Server</option><option value="sqlite">SQLite</option><option value="plsql">Oracle PL/SQL</option><option value="bigquery">BigQuery</option></select>
+      </div>
+      <div class="field"><label for="case">Keywords</label><select id="case"><option value="upper">UPPER CASE</option><option value="lower">lower case</option><option value="preserve">As typed</option></select></div>
+      <div class="field"><label for="indent">Indent</label><select id="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option></select></div>
+    </div>
+    <textarea id="code" class="code" aria-label="SQL" spellcheck="false" style="min-height:320px">select u.id, u.name, count(o.id) as orders from users u left join orders o on o.user_id = u.id where u.created_at > '2026-01-01' and u.active = 1 group by u.id, u.name having count(o.id) > 2 order by orders desc limit 10;</textarea>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="row"><button class="btn btn-primary" id="format">Format</button><button class="btn" id="copy">Copy</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, copy, loadLib } from '../../assets/js/site.js';
+
+$('#format').addEventListener('click', async () => {
+  const { format } = await loadLib('sql-formatter'), err = $('#err');
+  try {
+    $('#code').value = format($('#code').value, { language: $('#lang').value, keywordCase: $('#case').value, tabWidth: +$('#indent').value });
+    err.hidden = true;
+  } catch (e) { err.textContent = e.message.split('\n')[0]; err.hidden = false; }
+});
+$('#copy').addEventListener('click', (e) => copy($('#code').value, e.currentTarget));
+</script>
+</body>
+</html>

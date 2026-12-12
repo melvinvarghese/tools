@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and replace text online</title>
+<meta name="description" content="Find and replace words or phrases across a whole text, with options for case, whole words and regular expressions. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/find-and-replace/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="find-and-replace">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Find and replace</h1>
+    <p>Paste your text, say what to find and what to put instead.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="find">Find</label><input type="text" id="find"></div>
+      <div class="field"><label for="rep">Replace with</label><input type="text" id="rep"></div>
+    </div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="case"> Match case</label>
+      <label class="check"><input type="checkbox" id="whole"> Whole words only</label>
+      <label class="check"><input type="checkbox" id="regex"> Regular expression</label>
+    </div>
+    <textarea id="text" aria-label="Text" placeholder="Paste your text here"></textarea>
+    <p class="muted" id="info"></p>
+    <div class="row"><button class="btn btn-primary" id="go">Replace all</button><button class="btn" id="undo" disabled>Undo</button><span class="grow"></span><button class="btn" id="copy">Copy text</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const text = $('#text'), info = $('#info');
+let before = null;
+
+function pattern() {
+  const f = $('#find').value;
+  if (!f) return null;
+  let src = $('#regex').checked ? f : f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if ($('#whole').checked) src = `\\b${src}\\b`;
+  return new RegExp(src, $('#case').checked ? 'gu' : 'giu');
+}
+
+function count() {
+  try {
+    const re = pattern();
+    info.textContent = re ? `${(text.value.match(re) || []).length} found` : '';
+  } catch (e) { info.textContent = `Pattern error: ${e.message}`; }
+}
+
+$$('#find, #case, #whole, #regex, #text').forEach((el) => el.addEventListener('input', count));
+$('#go').addEventListener('click', () => {
+  let re;
+  try { re = pattern(); } catch { return; }
+  if (!re) return;
+  const n = (text.value.match(re) || []).length;
+  before = text.value;
+  text.value = text.value.replace(re, $('#regex').checked ? $('#rep').value : () => $('#rep').value);
+  $('#undo').disabled = false;
+  info.textContent = `Replaced ${n}`;
+});
+$('#undo').addEventListener('click', () => { text.value = before; $('#undo').disabled = true; count(); });
+$('#copy').addEventListener('click', (e) => copy(text.value, e.currentTarget));
+</script>
+</body>
+</html>

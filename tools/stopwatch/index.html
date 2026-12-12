@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online stopwatch with laps</title>
+<meta name="description" content="A simple online stopwatch with lap times. Keyboard: Space to start or stop, L for a lap, R to reset.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/stopwatch/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .clock { font-size: clamp(3.2rem, 14vw, 7.5rem); font-weight: 800; font-variation-settings: "wdth" 112; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.02em; }
+  .clock small { font-size: .45em; color: var(--muted); }
+</style>
+</head>
+<body data-tool="stopwatch">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Stopwatch</h1>
+    <p>Keyboard: Space to start or stop, L for a lap, R to reset.</p>
+  </header>
+  <div class="panel stack">
+    <div class="clock" id="clock" role="timer">00:00<small>.00</small></div>
+    <div class="row">
+      <button class="btn btn-primary" id="start">Start</button>
+      <button class="btn" id="lap" disabled>Lap</button>
+      <button class="btn" id="reset" disabled>Reset</button>
+    </div>
+  </div>
+  <div class="panel" id="laps-panel" hidden>
+    <table class="data"><thead><tr><th>Lap</th><th>Lap time</th><th>Total</th></tr></thead><tbody id="laps"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+let startedAt = 0, elapsed = 0, running = false, raf, laps = [];
+const fmt = (ms) => {
+  const hh = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60, cs = Math.floor(ms / 10) % 100;
+  return [`${hh ? `${hh}:` : ''}${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`, `.${String(cs).padStart(2, '0')}`];
+};
+const now = () => elapsed + (running ? performance.now() - startedAt : 0);
+
+function paint() {
+  const [main, frac] = fmt(now());
+  $('#clock').replaceChildren(main, h('small', {}, frac));
+  if (running) raf = requestAnimationFrame(paint);
+}
+function toggle() {
+  if (running) { elapsed = now(); running = false; cancelAnimationFrame(raf); }
+  else { startedAt = performance.now(); running = true; paint(); }
+  $('#start').textContent = running ? 'Stop' : elapsed ? 'Resume' : 'Start';
+  $('#lap').disabled = !running;
+  $('#reset').disabled = running || !elapsed;
+}
+function lap() {
+  if (!running) return;
+  const t = now(), prev = laps.length ? laps.at(-1) : 0;
+  laps.push(t);
+  $('#laps').prepend(h('tr', {}, h('td', {}, laps.length), h('td', {}, fmt(t - prev).join('')), h('td', {}, fmt(t).join(''))));
+  $('#laps-panel').hidden = false;
+}
+function reset() {
+  if (running) return;
+  elapsed = 0; laps = [];
+  $('#laps').replaceChildren(); $('#laps-panel').hidden = true;
+  $('#start').textContent = 'Start'; $('#reset').disabled = true;
+  paint();
+}
+$('#start').addEventListener('click', toggle);
+$('#lap').addEventListener('click', lap);
+$('#reset').addEventListener('click', reset);
+document.addEventListener('keydown', (e) => {
+  if (/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName) && e.key === ' ') return;
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === ' ') { e.preventDefault(); toggle(); }
+  if (e.key.toLowerCase() === 'l') lap();
+  if (e.key.toLowerCase() === 'r') reset();
+});
+</script>
+</body>
+</html>

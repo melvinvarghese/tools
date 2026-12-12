@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM link builder: add campaign tracking to URLs</title>
+<meta name="description" content="Add utm_source, utm_medium and utm_campaign tags to a link so you can see where visitors come from in Google Analytics.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/utm-builder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="utm-builder">
+<main class="tool">
+  <header class="tool-head">
+    <h1>UTM link builder</h1>
+    <p>Source, medium and campaign are the ones analytics tools need. The rest are optional.</p>
+  </header>
+  <div class="panel stack">
+    <div class="field"><label for="url">Website URL</label><input type="url" id="url" placeholder="https://example.com/page"></div>
+    <div class="cols">
+      <div class="field"><label for="utm_source">Source (where: google, newsletter, instagram)</label><input type="text" id="utm_source" list="sources"></div>
+      <div class="field"><label for="utm_medium">Medium (how: cpc, email, social)</label><input type="text" id="utm_medium" list="mediums"></div>
+      <div class="field"><label for="utm_campaign">Campaign (why: diwali_sale)</label><input type="text" id="utm_campaign"></div>
+      <div class="field"><label for="utm_term">Term (paid keywords)</label><input type="text" id="utm_term"></div>
+      <div class="field"><label for="utm_content">Content (which link or ad)</label><input type="text" id="utm_content"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="lower" checked> Make values lowercase, with underscores for spaces</label>
+    <datalist id="sources"><option>google</option><option>facebook</option><option>instagram</option><option>linkedin</option><option>newsletter</option><option>whatsapp</option><option>youtube</option></datalist>
+    <datalist id="mediums"><option>cpc</option><option>email</option><option>social</option><option>referral</option><option>display</option><option>affiliate</option></datalist>
+  </div>
+  <div class="panel stack">
+    <label for="out">Your link</label>
+    <textarea id="out" class="code" readonly style="min-height:90px"></textarea>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy link</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+function run() {
+  const raw = $('#url').value.trim(), err = $('#err');
+  if (!raw) { $('#out').value = ''; err.hidden = true; return; }
+  let u;
+  try { u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`); } catch { err.textContent = 'That does not look like a web address.'; err.hidden = false; return; }
+  err.hidden = true;
+  for (const k of KEYS) {
+    let v = $(`#${k}`).value.trim();
+    if ($('#lower').checked) v = v.toLowerCase().replace(/\s+/g, '_');
+    v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+  }
+  $('#out').value = u.toString();
+}
+$$('input').forEach((el) => el.addEventListener('input', run));
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+</script>
+</body>
+</html>

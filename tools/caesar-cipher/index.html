@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caesar cipher and ROT13: encode and decode online</title>
+<meta name="description" content="Encode or decode text with a Caesar shift or ROT13, or see all 25 shifts at once to crack an unknown message.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/caesar-cipher/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="caesar-cipher">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Caesar cipher and ROT13</h1>
+    <p>Each letter moves along the alphabet by the shift. Decoding moves it back. ROT13 is a shift of 13, which works both ways.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="shift">Shift: <span id="sv">3</span></label><input type="range" id="shift" min="1" max="25" value="3"></div>
+      <div class="seg" role="group" aria-label="Direction"><button data-dir="1" aria-pressed="true">Encode</button><button data-dir="-1" aria-pressed="false">Decode</button></div>
+      <button class="btn" id="rot13">ROT13</button>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="in">Text</label><textarea id="in" style="min-height:140px">Meet me at the old library at noon.</textarea></div>
+      <div class="field"><label for="out">Result</label><textarea id="out" readonly style="min-height:140px"></textarea></div>
+    </div>
+    <div><button class="btn btn-primary" id="copy">Copy result</button></div>
+  </div>
+  <div class="panel">
+    <h2>Every shift (to crack an unknown message)</h2>
+    <table class="data"><tbody id="all"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, copy } from '../../assets/js/site.js';
+
+let dir = 1;
+const shift = (text, k) => text.replace(/[a-z]/gi, (c) => {
+  const base = c <= 'Z' ? 65 : 97;
+  return String.fromCharCode(((c.charCodeAt(0) - base + k + 26 * 2) % 26) + base);
+});
+
+function run() {
+  const k = +$('#shift').value, text = $('#in').value;
+  $('#sv').textContent = k;
+  $('#out').value = shift(text, k * dir);
+  const sample = text.slice(0, 120);
+  $('#all').replaceChildren(...Array.from({ length: 25 }, (_, i) => h('tr', {}, h('th', {}, `Back ${i + 1}`), h('td', {}, shift(sample, -(i + 1))))));
+}
+$$('[data-dir]').forEach((b) => b.addEventListener('click', () => {
+  dir = +b.dataset.dir;
+  $$('[data-dir]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  run();
+}));
+$('#rot13').addEventListener('click', () => { $('#shift').value = 13; run(); });
+$('#shift').addEventListener('input', run);
+$('#in').addEventListener('input', run);
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+run();
+</script>
+</body>
+</html>

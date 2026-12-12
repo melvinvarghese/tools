@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FD calculator: fixed deposit maturity and interest</title>
+<meta name="description" content="Work out the maturity amount and interest earned on a fixed deposit, with quarterly, monthly, half-yearly or yearly compounding, the way Indian banks calculate it.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/fd-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="fd-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>FD calculator</h1>
+    <p>Most Indian banks compound fixed deposits every quarter. Deposits shorter than 6 months earn simple interest.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="p">Deposit amount</label><input type="number" id="p" value="100000" min="0" step="any"></div>
+      <div class="field"><label for="r">Interest rate (% a year)</label><input type="number" id="r" value="7" min="0" step="0.05" style="width:140px"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="n">Period</label><input type="number" id="n" value="5" min="0" step="any" style="width:100px"></div>
+      <div class="field"><label for="unit">&nbsp;</label><select id="unit"><option value="y">Years</option><option value="m">Months</option><option value="d">Days</option></select></div>
+      <div class="field"><label for="comp">Compounding</label><select id="comp"><option value="4">Quarterly</option><option value="12">Monthly</option><option value="2">Half-yearly</option><option value="1">Yearly</option></select></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <p class="muted small" id="note"></p>
+  </div>
+  <div class="panel" id="by-year">
+    <h2>Growth by year</h2>
+    <table class="data"><thead><tr><th>Year</th><th>Interest that year</th><th>Balance</th></tr></thead><tbody id="sched"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const money = (n) => Math.round(n).toLocaleString();
+function run() {
+  const P = +$('#p').value, rate = +$('#r').value / 100, n = +$('#n').value, unit = $('#unit').value, k = +$('#comp').value;
+  if (!(P > 0 && n > 0 && rate >= 0)) return $('#stats').replaceChildren();
+  const years = unit === 'y' ? n : unit === 'm' ? n / 12 : n / 365;
+  const days = unit === 'd' ? n : years * 365;
+  const simple = days < 181;
+  const value = (t) => (simple ? P * (1 + rate * t) : P * (1 + rate / k) ** (k * t));
+  const M = value(years);
+  $('#stats').replaceChildren(...[[money(M), 'maturity amount'], [money(M - P), 'interest earned'], [`${(simple ? rate * 100 : ((1 + rate / k) ** k - 1) * 100).toFixed(2)}%`, 'effective yearly return']]
+    .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+  $('#note').textContent = simple ? 'Under 6 months, so this uses simple interest.' : 'Banks deduct TDS when interest goes over the yearly limit, and round slightly differently, so your bank’s figure may differ by a few rupees.';
+  const rows = [];
+  for (let y = 1; y <= Math.ceil(years) && !simple; y++) {
+    const t = Math.min(y, years), prev = value(y - 1);
+    rows.push(h('tr', {}, h('td', {}, y), h('td', {}, money(value(t) - prev)), h('td', {}, money(value(t)))));
+  }
+  $('#sched').replaceChildren(...rows);
+  $('#by-year').hidden = rows.length < 2;
+}
+$$('input, select').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

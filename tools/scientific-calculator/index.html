@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific calculator online: sin, cos, log, powers and roots</title>
+<meta name="description" content="A free online scientific calculator with trigonometry in degrees or radians, logs, powers, roots, factorials and brackets. Type or tap.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/scientific-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .calc { max-width: 560px; }
+  #expr { font-size: 1.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  #preview { text-align: right; font-size: 1.1rem; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+  .keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .keys .btn { min-height: 48px; padding: 0 4px; justify-content: center; font-size: 1rem; }
+  .keys .num { background: var(--field); }
+  .keys .wide { grid-column: span 4; }
+  .keys .seg { grid-column: span 3; display: grid; grid-template-columns: 1fr 1fr; }
+  #history { list-style: none; padding: 0; display: grid; gap: 6px; justify-items: start; }
+</style>
+</head>
+<body data-tool="scientific-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Scientific calculator</h1>
+    <p>Type with your keyboard or tap the keys. Press Enter for the answer and Esc to clear.</p>
+  </header>
+  <div class="panel stack calc">
+    <input type="text" id="expr" aria-label="Calculation" autocomplete="off" spellcheck="false" placeholder="0">
+    <div id="preview" class="muted" aria-live="polite"></div>
+    <div class="keys" id="keys"></div>
+  </div>
+  <div class="panel calc" id="hist-panel" hidden>
+    <h2>History</h2>
+    <ul id="history" class="small"></ul>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+let deg = true, ans = 0;
+const expr = $('#expr');
+const rad = (x) => (deg ? (x * Math.PI) / 180 : x);
+const fromRad = (x) => (deg ? (x * 180) / Math.PI : x);
+const logOf = (f, x) => { if (x <= 0) throw new Error('Logs need a number above 0'); return f(x); };
+const tiny = (v) => (Math.abs(v) < 1e-12 ? 0 : v); // sin(180°) is 0, not 1.2e-16
+const FUNCS = {
+  sin: (x) => tiny(Math.sin(rad(x))),
+  cos: (x) => tiny(Math.cos(rad(x))),
+  tan: (x) => { const c = Math.cos(rad(x)); if (Math.abs(c) < 1e-12) throw new Error('tan is undefined at this angle'); return tiny(Math.sin(rad(x)) / c); },
+  asin: (x) => fromRad(Math.asin(x)), acos: (x) => fromRad(Math.acos(x)), atan: (x) => fromRad(Math.atan(x)),
+  ln: (x) => logOf(Math.log, x), log: (x) => logOf(Math.log10, x),
+  sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp,
+};
+const NAMES = [...Object.keys(FUNCS), 'pi', 'ans', 'e'].sort((a, b) => b.length - a.length);
+
+function tokenize(src) {
+  const s = src.toLowerCase().replace(/×/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/\s+/g, '');
+  const out = [];
+  for (let i = 0; i < s.length;) {
+    const num = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i)); // 1e3 is 1000, as on most calculators
+    if (num) { out.push({ type: 'num', n: parseFloat(num[0]), v: num[0] }); i += num[0].length; continue; }
+    const name = NAMES.find((n) => s.startsWith(n, i));
+    if (name) { out.push({ type: 'id', v: name }); i += name.length; continue; }
+    if ('+-*/^()!%'.includes(s[i])) { out.push({ type: 'op', v: s[i] }); i++; continue; }
+    throw new Error(`“${s[i]}” is not something this calculator understands`);
+  }
+  return out;
+}
+
+function evaluate(src) {
+  const t = tokenize(src);
+  let i = 0;
+  const peek = () => t[i], is = (v) => t[i]?.v === v;
+  const close = () => { if (is(')')) i++; else if (i < t.length) throw new Error('A bracket is missing'); };
+  const expr = () => {
+    let v = term();
+    while (is('+') || is('-')) v = t[i++].v === '+' ? v + term() : v - term();
+    return v;
+  };
+  const term = () => {
+    let v = unary();
+    for (;;) {
+      if (is('*')) { i++; v *= unary(); }
+      else if (is('/')) { i++; const d = unary(); if (d === 0) throw new Error('You can’t divide by zero'); v /= d; }
+      else if (peek() && (peek().type !== 'op' || is('('))) v *= unary(); // 2π, 3(4+1), 2sin(30)
+      else return v;
+    }
+  };
+  const unary = () => (is('-') ? (i++, -unary()) : is('+') ? (i++, unary()) : power());
+  const power = () => { const b = postfix(); return is('^') ? (i++, b ** unary()) : b; };
+  const postfix = () => {
+    let v = primary();
+    while (is('!') || is('%')) {
+      if (t[i++].v === '%') v /= 100;
+      else {
+        if (!Number.isInteger(v) || v < 0 || v > 170) throw new Error('Factorial needs a whole number from 0 to 170');
+        let f = 1; for (let k = 2; k <= v; k++) f *= k; v = f;
+      }
+    }
+    return v;
+  };
+  const primary = () => {
+    const tok = t[i++];
+    if (!tok) throw new Error('Incomplete');
+    if (tok.type === 'num') return tok.n;
+    if (tok.v === '(') { const v = expr(); close(); return v; }
+    if (tok.v === 'pi') return Math.PI;
+    if (tok.v === 'e') return Math.E;
+    if (tok.v === 'ans') return ans;
+    if (FUNCS[tok.v]) {
+      if (!is('(')) throw new Error(`Use brackets: ${tok.v}(30)`);
+      i++; const v = expr(); close(); return FUNCS[tok.v](v);
+    }
+    throw new Error(`Unexpected “${tok.v}”`);
+  };
+  if (!t.length) return null;
+  const v = expr();
+  if (i < t.length) throw new Error(`Unexpected “${t[i].v}”`);
+  if (Number.isNaN(v)) throw new Error('Not a real number');
+  if (!Number.isFinite(v)) throw new Error('The answer is too large');
+  return v;
+}
+
+// Very large or small answers are written as 1.5×10^21, which can be typed back in.
+function fmt(v) {
+  if (v === 0) return '0';
+  const a = Math.abs(v);
+  if (a >= 1e15 || a < 1e-9) { const [m, e] = v.toExponential(9).split('e'); return `${+m}×10^${+e}`; }
+  return String(+v.toPrecision(12));
+}
+
+function preview() {
+  try { const v = evaluate(expr.value); $('#preview').textContent = v === null ? '' : `= ${fmt(v)}`; }
+  catch { $('#preview').textContent = ''; }
+}
+function equals() {
+  try {
+    const v = evaluate(expr.value);
+    if (v === null) return;
+    const out = fmt(v), src = expr.value;
+    $('#history').prepend(h('li', {}, h('button', { type: 'button', class: 'btn btn-sm', title: 'Use this calculation again', onclick: () => { expr.value = src; preview(); } }, `${src} = ${out}`)));
+    while ($('#history').children.length > 12) $('#history').lastChild.remove();
+    $('#hist-panel').hidden = false;
+    ans = v; expr.value = out; $('#preview').textContent = '';
+  } catch (e) { $('#preview').textContent = e.message; }
+}
+function insert(text) {
+  const a = expr.selectionStart ?? expr.value.length, b = expr.selectionEnd ?? a;
+  expr.value = expr.value.slice(0, a) + text + expr.value.slice(b);
+  expr.setSelectionRange(a + text.length, a + text.length);
+  preview();
+}
+function back() {
+  const a = expr.selectionStart ?? expr.value.length, b = expr.selectionEnd ?? a;
+  if (a !== b) { expr.value = expr.value.slice(0, a) + expr.value.slice(b); expr.setSelectionRange(a, a); }
+  else if (a > 0) { expr.value = expr.value.slice(0, a - 1) + expr.value.slice(a); expr.setSelectionRange(a - 1, a - 1); }
+  preview();
+}
+
+const KEYS = [
+  ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['(', '('], [')', ')'], ['AC', () => { expr.value = ''; preview(); }], ['⌫', back],
+  ['sin⁻¹', 'asin('], ['cos⁻¹', 'acos('], ['tan⁻¹', 'atan('], ['7'], ['8'], ['9'], ['÷'],
+  ['ln', 'ln('], ['log', 'log('], ['√', '√('], ['4'], ['5'], ['6'], ['×'],
+  ['x²', '^2'], ['xʸ', '^'], ['n!', '!'], ['1'], ['2'], ['3'], ['−'],
+  ['π'], ['e'], ['Ans'], ['0'], ['.'], ['%'], ['+'],
+];
+$('#keys').append(...KEYS.map(([label, act]) => h('button', {
+  class: `btn${/^[\d.]$/.test(label) ? ' num' : ''}`, type: 'button', 'aria-label': { '⌫': 'Delete', AC: 'Clear', 'xʸ': 'Power', '√': 'Square root' }[label] || label,
+  onclick: () => (typeof act === 'function' ? act() : insert(act ?? label)),
+}, label)));
+const angle = h('div', { class: 'seg', role: 'group', 'aria-label': 'Angle unit' },
+  h('button', { type: 'button', 'aria-pressed': 'true', 'data-deg': '1' }, 'Deg'), h('button', { type: 'button', 'aria-pressed': 'false', 'data-deg': '0' }, 'Rad'));
+$('#keys').append(angle, h('button', { class: 'btn btn-primary wide', type: 'button', onclick: equals }, '='));
+$$('[data-deg]').forEach((b) => b.addEventListener('click', () => {
+  deg = b.dataset.deg === '1';
+  $$('[data-deg]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  preview();
+}));
+expr.addEventListener('input', preview);
+expr.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); equals(); }
+  if (e.key === 'Escape') { expr.value = ''; preview(); }
+});
+</script>
+</body>
+</html>

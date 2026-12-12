@@ -54,6 +54,7 @@ p { margin: 0 0 1em; }
 .small { font-size: .875rem; }
 .mono, .code { font-family: var(--mono); font-size: .875rem; }
 [hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 
@@ -176,7 +177,8 @@ input[type="color"] { width: 46px; height: 40px; padding: 2px; border: 1px solid
 
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
 .thumb { display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: .875rem; }
-.thumb img { width: 100%; height: 180px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.thumb img, .thumb canvas { width: 100%; height: 180px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.thumb.off img, .thumb.off canvas { opacity: .25; border-color: var(--bad); }
 
 .preview {
   display: grid; place-items: center; min-height: 200px; padding: 12px; border-radius: 6px; border: 1px solid var(--line);

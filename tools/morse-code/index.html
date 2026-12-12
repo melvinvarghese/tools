@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morse code translator: text to Morse and back, with sound</title>
+<meta name="description" content="Translate text to Morse code and Morse code to text, and play it as sound. Free and runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/morse-code/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="morse-code">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Morse code translator</h1>
+    <p>Type in either box. In Morse, put a space between letters and a slash between words.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="text">Text</label><textarea id="text">SOS help</textarea></div>
+      <div class="field"><label for="morse">Morse code</label><textarea id="morse" class="code" spellcheck="false"></textarea></div>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary" id="play">Play sound</button>
+      <button class="btn" id="stop" disabled>Stop</button>
+      <div class="field"><label for="wpm">Speed</label><select id="wpm"><option value="10">Slow</option><option value="18" selected>Medium</option><option value="25">Fast</option></select></div>
+      <span class="grow"></span>
+      <button class="btn" id="copy">Copy Morse</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, copy } from '../../assets/js/site.js';
+
+const M = { a: '.-', b: '-...', c: '-.-.', d: '-..', e: '.', f: '..-.', g: '--.', h: '....', i: '..', j: '.---', k: '-.-', l: '.-..', m: '--', n: '-.', o: '---', p: '.--.', q: '--.-', r: '.-.', s: '...', t: '-', u: '..-', v: '...-', w: '.--', x: '-..-', y: '-.--', z: '--..', 0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.', '.': '.-.-.-', ',': '--..--', '?': '..--..', "'": '.----.', '!': '-.-.--', '/': '-..-.', '(': '-.--.', ')': '-.--.-', '&': '.-...', ':': '---...', ';': '-.-.-.', '=': '-...-', '+': '.-.-.', '-': '-....-', '"': '.-..-.', '@': '.--.-.' };
+const R = Object.fromEntries(Object.entries(M).map(([k, v]) => [v, k]));
+
+const toMorse = (t) => t.toLowerCase().trim().split(/\s+/).map((w) => [...w].map((c) => M[c] || '').filter(Boolean).join(' ')).join(' / ');
+const toText = (m) => m.trim().split(/\s*[/|]\s*|\s{3,}/).map((w) => w.split(/\s+/).map((c) => R[c.replace(/[•·]/g, '.').replace(/[−–—_]/g, '-')] || (c ? '?' : '')).join('')).join(' ').toUpperCase();
+
+$('#text').addEventListener('input', () => { $('#morse').value = toMorse($('#text').value); });
+$('#morse').addEventListener('input', () => { $('#text').value = toText($('#morse').value); });
+$('#morse').value = toMorse($('#text').value);
+$('#copy').addEventListener('click', (e) => copy($('#morse').value, e.currentTarget));
+
+let ctx;
+$('#play').addEventListener('click', () => {
+  ctx?.close();
+  ctx = new AudioContext();
+  const unit = 1.2 / +$('#wpm').value, osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.frequency.value = 650; gain.gain.value = 0;
+  osc.connect(gain).connect(ctx.destination);
+  let t = ctx.currentTime + 0.1;
+  for (const ch of $('#morse').value.trim()) {
+    if (ch === '.' || ch === '-') {
+      const len = ch === '.' ? unit : unit * 3;
+      gain.gain.setTargetAtTime(0.5, t, 0.004); gain.gain.setTargetAtTime(0, t + len, 0.004);
+      t += len + unit;
+    } else if (ch === ' ') t += unit * 2;
+    else if (ch === '/') t += unit * 2;
+  }
+  osc.start(); osc.stop(t + 0.1);
+  $('#stop').disabled = false;
+  osc.onended = () => { $('#stop').disabled = true; };
+});
+$('#stop').addEventListener('click', () => { ctx?.close(); ctx = null; $('#stop').disabled = true; });
+</script>
+</body>
+</html>

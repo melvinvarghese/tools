@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI calculator: body mass index in kg/cm or lb/ft</title>
+<meta name="description" content="Work out your body mass index from height and weight in metric or imperial units, and see the healthy weight range for your height.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/bmi-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="bmi-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>BMI calculator</h1>
+    <p>BMI is a rough guide for adults. It does not account for muscle, age or build, so talk to a doctor about your health.</p>
+  </header>
+  <div class="panel stack">
+    <div class="seg" role="group" aria-label="Units"><button data-u="metric" aria-pressed="true">cm and kg</button><button data-u="imperial" aria-pressed="false">ft, in and lb</button></div>
+    <div class="row" data-units="metric">
+      <div class="field"><label for="cm">Height (cm)</label><input type="number" id="cm" value="170" style="width:130px"></div>
+      <div class="field"><label for="kg">Weight (kg)</label><input type="number" id="kg" value="68" step="0.1" style="width:130px"></div>
+    </div>
+    <div class="row" data-units="imperial" hidden>
+      <div class="field"><label for="ft">Height (ft)</label><input type="number" id="ft" value="5" style="width:90px"></div>
+      <div class="field"><label for="in">(in)</label><input type="number" id="in" value="7" style="width:90px"></div>
+      <div class="field"><label for="lb">Weight (lb)</label><input type="number" id="lb" value="150" style="width:130px"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <table class="data"><tbody>
+      <tr><th>Under 18.5</th><td>Underweight</td></tr><tr><th>18.5 to 24.9</th><td>Healthy weight</td></tr>
+      <tr><th>25 to 29.9</th><td>Overweight</td></tr><tr><th>30 and over</th><td>Obese</td></tr>
+    </tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+let units = 'metric';
+function run() {
+  const m = units === 'metric' ? +$('#cm').value / 100 : ((+$('#ft').value || 0) * 12 + (+$('#in').value || 0)) * 0.0254;
+  const kg = units === 'metric' ? +$('#kg').value : +$('#lb').value * 0.45359237;
+  if (!(m > 0 && kg > 0)) return $('#stats').replaceChildren();
+  const bmi = kg / m ** 2;
+  const cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy weight' : bmi < 30 ? 'Overweight' : 'Obese';
+  const lo = 18.5 * m ** 2, hi = 24.9 * m ** 2;
+  const range = units === 'metric' ? `${lo.toFixed(1)}–${hi.toFixed(1)} kg` : `${(lo / 0.45359237).toFixed(0)}–${(hi / 0.45359237).toFixed(0)} lb`;
+  $('#stats').replaceChildren(...[[bmi.toFixed(1), 'your BMI'], [cat, 'category'], [range, 'healthy weight for your height']]
+    .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+}
+$$('[data-u]').forEach((b) => b.addEventListener('click', () => {
+  units = b.dataset.u;
+  $$('[data-u]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $$('[data-units]').forEach((r) => { r.hidden = r.dataset.units !== units; });
+  run();
+}));
+$$('input').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

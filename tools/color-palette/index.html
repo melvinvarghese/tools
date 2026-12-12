@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour palette generator: matching colour schemes from one colour</title>
+<meta name="description" content="Pick a colour to get complementary, analogous, triadic and monochrome palettes, with HEX codes and CSS variables to copy.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/color-palette/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .pal { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  .pal button { height: 84px; border: 0; cursor: pointer; font: .78rem var(--mono); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+</style>
+</head>
+<body data-tool="color-palette">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Colour palette generator</h1>
+    <p>Pick a starting colour. Click any swatch to copy its HEX code.</p>
+  </header>
+  <div class="panel row">
+    <input type="color" id="pick" value="#2b6cd9" aria-label="Starting colour">
+    <div class="field"><label for="hex">HEX</label><input type="text" id="hex" class="code" value="#2b6cd9" style="width:130px"></div>
+    <button class="btn" id="random">Random colour</button>
+  </div>
+  <div id="palettes"></div>
+</main>
+<script type="module">
+import { $, h, copy } from '../../assets/js/site.js';
+
+function toHsl(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  let hh = 0;
+  const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+  if (d) hh = (max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  return [(hh + 360) % 360, s * 100, l * 100];
+}
+function toHex(hh, s, l) {
+  hh = ((hh % 360) + 360) % 360; s = Math.max(0, Math.min(100, s)) / 100; l = Math.max(0, Math.min(100, l)) / 100;
+  const k = (n) => (n + hh / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));
+  return `#${[f(0), f(8), f(4)].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+const ink = (hex) => (toHsl(hex)[2] > 60 ? '#000' : '#fff');
+
+function render(hex) {
+  const [H, S, L] = toHsl(hex);
+  const sets = [
+    ['Complementary', [hex, toHex(H + 180, S, L), toHex(H, S, Math.min(L + 25, 95)), toHex(H + 180, S, Math.min(L + 25, 95))]],
+    ['Analogous', [-40, -20, 0, 20, 40].map((d) => toHex(H + d, S, L))],
+    ['Triadic', [0, 120, 240].map((d) => toHex(H + d, S, L))],
+    ['Split complementary', [0, 150, 210].map((d) => toHex(H + d, S, L))],
+    ['Monochrome', [92, 78, 62, L, 34, 20, 10].map((l) => toHex(H, S, l))],
+  ];
+  $('#palettes').replaceChildren(...sets.map(([name, colors]) => h('div', { class: 'panel stack' },
+    h('div', { class: 'row' }, h('h2', { class: 'grow', style: 'margin:0' }, name),
+      h('button', { class: 'btn btn-sm', onclick: (e) => copy(colors.map((c, i) => `--color-${i + 1}: ${c};`).join('\n'), e.currentTarget) }, 'Copy as CSS')),
+    h('div', { class: 'pal' }, colors.map((c) => h('button', { style: `background:${c};color:${ink(c)}`, title: c, onclick: () => copy(c) }, c))))));
+}
+
+const set = (hex) => { $('#pick').value = hex; $('#hex').value = hex; render(hex); };
+$('#pick').addEventListener('input', (e) => set(e.target.value));
+$('#hex').addEventListener('input', (e) => {
+  let v = e.target.value.trim();
+  if (!v.startsWith('#')) v = `#${v}`;
+  if (/^#[0-9a-f]{3}$/i.test(v)) v = `#${[...v.slice(1)].map((c) => c + c).join('')}`;
+  if (/^#[0-9a-f]{6}$/i.test(v)) { $('#pick').value = v.toLowerCase(); render(v.toLowerCase()); }
+});
+$('#random').addEventListener('click', () => set(toHex(Math.random() * 360, 55 + Math.random() * 35, 40 + Math.random() * 20)));
+render($('#hex').value);
+</script>
+</body>
+</html>

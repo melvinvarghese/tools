@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript keycode finder: event.key, event.code and keyCode</title>
+<meta name="description" content="Press any key to see its JavaScript event.key, event.code, keyCode and location, ready to copy into your code.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/keycode-finder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>#big { font-size: clamp(3rem, 12vw, 6rem); font-weight: 800; font-variation-settings: "wdth" 112; line-height: 1; min-height: 1em; }</style>
+</head>
+<body data-tool="keycode-finder">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Keycode finder</h1>
+    <p>Press any key. Shortcuts that use Ctrl or ⌘ still work as normal.</p>
+  </header>
+  <div class="panel stack">
+    <div id="big" aria-live="polite">Press a key</div>
+    <div id="out"></div>
+  </div>
+  <div class="panel" id="hist-panel" hidden>
+    <h2>Recent keys</h2>
+    <table class="data"><thead><tr><th>key</th><th>code</th><th>keyCode</th><th>Modifiers</th></tr></thead><tbody id="hist"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, h, outRows } from '../../assets/js/site.js';
+
+const LOC = ['Standard', 'Left', 'Right', 'Number pad'];
+addEventListener('keydown', (e) => {
+  if (e.target.closest?.('.site-header')) return;
+  if (!(e.ctrlKey || e.metaKey) && !/^F\d+$/.test(e.key)) e.preventDefault();
+  const mods = ['ctrlKey', 'shiftKey', 'altKey', 'metaKey'].filter((m) => e[m]).map((m) => m.replace('Key', '')).join(' + ');
+  $('#big').textContent = e.key === ' ' ? 'Space' : e.key;
+  $('#out').replaceChildren(...outRows([
+    ['event.key', JSON.stringify(e.key)], ['event.code', JSON.stringify(e.code)], ['event.keyCode', e.keyCode],
+    ['location', `${e.location} (${LOC[e.location]})`], ['Modifiers', mods || 'None'],
+  ]));
+  $('#hist').prepend(h('tr', {}, h('td', { class: 'code' }, JSON.stringify(e.key)), h('td', { class: 'code' }, e.code), h('td', {}, e.keyCode), h('td', {}, mods)));
+  while ($('#hist').children.length > 10) $('#hist').lastChild.remove();
+  $('#hist-panel').hidden = false;
+});
+</script>
+</body>
+</html>

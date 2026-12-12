@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to text: extract text from a PDF online, free and private</title>
+<meta name="description" content="Copy all the text out of a PDF, page by page, or save it as a .txt file. Runs in your browser, so your PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/pdf-to-text/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="pdf-to-text">
+<main class="tool">
+  <header class="tool-head">
+    <h1>PDF to text</h1>
+    <p>Gets the text out of a PDF. For a scanned PDF with no real text, use <a href="../pdf-to-jpg/">PDF to images</a> and then <a href="../image-to-text/">Image to text</a>.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <p class="muted" id="info"></p>
+    <textarea id="out" aria-label="Extracted text" style="min-height:360px"></textarea>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy text</button><button class="btn" id="save">Download .txt</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, copy, openPdf, baseName, toast } from '../../assets/js/site.js';
+
+let name = 'text';
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([file]) => {
+    name = baseName(file.name);
+    $('#work').hidden = false;
+    $('#out').value = '';
+    try {
+      const doc = await openPdf(file), pages = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        $('#info').textContent = `Reading page ${i} of ${doc.numPages}…`;
+        const { items } = await (await doc.getPage(i)).getTextContent();
+        pages.push(items.map((it) => it.str + (it.hasEOL ? '\n' : '')).join('').replace(/[ \t]+\n/g, '\n').trim());
+      }
+      $('#out').value = pages.join('\n\n');
+      const chars = $('#out').value.replace(/\s/g, '').length;
+      $('#info').textContent = chars
+        ? `${doc.numPages} pages, ${chars.toLocaleString()} characters.`
+        : 'No text found. This PDF is probably scanned images. Try Image to text (OCR) instead.';
+    } catch (e) {
+      $('#info').textContent = '';
+      toast(`Could not read that PDF: ${e.message}`, 'error');
+    }
+  },
+});
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+$('#save').addEventListener('click', () => download(new Blob([$('#out').value], { type: 'text/plain' }), `${name}.txt`));
+</script>
+</body>
+</html>

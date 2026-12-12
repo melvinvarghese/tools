@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML formatter and minifier: beautify or minify HTML online</title>
+<meta name="description" content="Format messy HTML with clean indentation, or minify it to make pages smaller. Runs in your browser, so your code stays private.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/html-formatter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="html-formatter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>HTML formatter</h1>
+    <p>Paste HTML, then format it or minify it. Code inside &lt;pre&gt;, &lt;script&gt; and &lt;style&gt; is left as it is when minifying.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="code" class="code" aria-label="HTML" spellcheck="false" style="min-height:340px"><div class="card"><h2>Title</h2><p>Some <b>bold</b> text.</p><ul><li>One</li><li>Two</li></ul></div></textarea>
+    <div class="row">
+      <button class="btn btn-primary" id="format">Format</button>
+      <button class="btn" id="minify">Minify</button>
+      <select id="indent" aria-label="Indent" style="width:auto"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tabs</option></select>
+      <span class="grow muted small" id="info"></span>
+      <button class="btn" id="copy">Copy</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, copy, loadLib, fmtBytes, toast } from '../../assets/js/site.js';
+
+const code = $('#code'), PH = String.fromCharCode(0xe000);
+const size = (s) => new Blob([s]).size;
+const report = (before, after) => { $('#info').textContent = `${fmtBytes(before)} → ${fmtBytes(after)}`; };
+
+$('#format').addEventListener('click', async () => {
+  const beautify = (await loadLib('js-beautify')).default, v = $('#indent').value, before = size(code.value);
+  code.value = beautify.html(code.value, { indent_size: v === 'tab' ? 1 : +v, indent_with_tabs: v === 'tab', wrap_line_length: 0, preserve_newlines: true, max_preserve_newlines: 1, indent_inner_html: true });
+  report(before, size(code.value));
+});
+
+$('#minify').addEventListener('click', () => {
+  const keep = [], before = size(code.value);
+  let s = code.value.replace(/<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi, (m) => `${PH}${keep.push(m) - 1}${PH}`);
+  s = s.replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
+    .replace(/\s+/g, ' ') // a single space is kept: removing it could join inline words
+    .replace(/\s*(<\/?(?:html|head|body|div|p|ul|ol|li|table|thead|tbody|tr|td|th|section|article|header|footer|nav|main|aside|h[1-6]|meta|link|title|br|hr|form|fieldset|figure|figcaption)\b[^>]*>)\s*/gi, '$1')
+    .trim();
+  code.value = s.replace(new RegExp(`${PH}(\\d+)${PH}`, 'g'), (_, i) => keep[i]);
+  report(before, size(code.value));
+});
+$('#copy').addEventListener('click', (e) => (code.value ? copy(code.value, e.currentTarget) : toast('Nothing to copy', 'error')));
+</script>
+</body>
+</html>

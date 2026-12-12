@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code scanner online: read a QR code from an image or camera</title>
+<meta name="description" content="Read a QR code from a screenshot, a photo or your camera, right in your browser. Nothing is uploaded, and links are shown before you open them.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/qr-code-scanner/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>video { width: 100%; max-width: 520px; border-radius: 8px; background: #000; display: block; }</style>
+</head>
+<body data-tool="qr-code-scanner">
+<main class="tool">
+  <header class="tool-head">
+    <h1>QR code scanner</h1>
+    <p>Open an image, paste a screenshot (Ctrl+V), or use your camera. The image and camera stay on your device.</p>
+  </header>
+  <div class="panel stack">
+    <div id="drop"></div>
+    <div class="row">
+      <button class="btn" id="cam">Use camera</button>
+      <button class="btn" id="stop" hidden>Stop camera</button>
+    </div>
+    <video id="video" playsinline muted hidden></video>
+  </div>
+  <div class="panel stack" id="result" hidden>
+    <h2>QR code contents</h2>
+    <pre class="out" id="text" style="white-space:pre-wrap;word-break:break-all"></pre>
+    <p class="muted small" id="kind"></p>
+    <div class="row">
+      <button class="btn btn-primary" id="copy">Copy</button>
+      <a class="btn" id="open" target="_blank" rel="noopener noreferrer nofollow" hidden>Open link</a>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, loadImage, loadLib, copy, toast } from '../../assets/js/site.js';
+
+const video = $('#video');
+let stream = null, scanning = false;
+
+async function decode(source, w, hh) {
+  const jsQR = (await loadLib('jsqr')).default;
+  // large photos are slow and less reliable at full size; try a smaller copy first
+  for (const max of [1000, 2000, Infinity]) {
+    const k = Math.min(1, max / Math.max(w, hh)), c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(hh * k);
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(source, 0, 0, c.width, c.height);
+    const r = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: 'attemptBoth' });
+    if (r || k === 1) return r;
+  }
+  return null;
+}
+
+function show(text) {
+  $('#result').hidden = false;
+  $('#text').textContent = text;
+  const open = $('#open');
+  open.hidden = true;
+  let kind = 'Text';
+  if (/^https?:\/\//i.test(text)) {
+    try { const u = new URL(text); kind = `Link to ${u.hostname}. Check the address before you open it.`; open.href = u.href; open.hidden = false; } catch { /* not a valid URL */ }
+  } else if (/^WIFI:/i.test(text)) {
+    const f = (k) => (text.match(new RegExp(`[;:]${k}:((?:\\\\.|[^;])*)`)) || [])[1]?.replace(/\\(.)/g, '$1') || '';
+    kind = `Wi-Fi network "${f('S')}"${f('P') ? `, password: ${f('P')}` : ''}`;
+  } else if (/^upi:\/\//i.test(text)) {
+    const p = new URLSearchParams(text.split('?')[1] || '');
+    kind = `UPI payment to ${p.get('pn') || p.get('pa') || 'unknown'}${p.get('pa') ? ` (${p.get('pa')})` : ''}${p.get('am') ? `, amount ${p.get('am')}` : ''}`;
+  } else if (/^(mailto|tel|sms):/i.test(text)) kind = text.split(':')[0].toLowerCase() === 'tel' ? 'Phone number' : 'Message or email';
+  else if (/^BEGIN:VCARD/i.test(text)) kind = 'Contact card';
+  $('#kind').textContent = kind;
+  $('#result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+async function fromFile(file) {
+  try {
+    const img = await loadImage(file);
+    const r = await decode(img, img.naturalWidth, img.naturalHeight);
+    r ? show(r.data) : toast('No QR code found. Try a sharper or closer image.', 'error');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+dropZone($('#drop'), { accept: 'image/*', label: 'Choose an image with a QR code', hint: 'Screenshots and photos both work.', onFiles: ([f]) => fromFile(f) });
+addEventListener('paste', (e) => {
+  const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith('image/'));
+  if (f) { e.preventDefault(); fromFile(f); }
+});
+
+function stopCam() {
+  scanning = false;
+  stream?.getTracks().forEach((t) => t.stop());
+  stream = null; video.hidden = true; $('#stop').hidden = true; $('#cam').hidden = false;
+}
+$('#cam').addEventListener('click', async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+  } catch { return toast('Could not open the camera. Allow camera access, or open an image instead.', 'error'); }
+  video.srcObject = stream; video.hidden = false; await video.play();
+  $('#cam').hidden = true; $('#stop').hidden = false; scanning = true;
+  const loop = async () => {
+    if (!scanning) return;
+    if (video.readyState >= 2) {
+      const r = await decode(video, video.videoWidth, video.videoHeight);
+      if (r) { stopCam(); show(r.data); return; }
+    }
+    setTimeout(loop, 250);
+  };
+  loop();
+});
+$('#stop').addEventListener('click', stopCam);
+addEventListener('pagehide', stopCam);
+$('#copy').addEventListener('click', (e) => copy($('#text').textContent, e.currentTarget));
+</script>
+</body>
+</html>

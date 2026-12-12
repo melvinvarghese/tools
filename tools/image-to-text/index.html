@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to text (OCR): extract text from images online, free</title>
+<meta name="description" content="Copy text out of photos, screenshots and scanned pages with OCR. Supports English, Hindi, Malayalam, Tamil and more. Your image stays on your device.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/image-to-text/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="image-to-text">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Image to text (OCR)</h1>
+    <p>Reads the text in a photo, screenshot or scan. The first run downloads the reading engine and language data, then it works on your device.</p>
+  </header>
+  <div class="panel row">
+    <div class="field">
+      <label for="lang">Language in the image</label>
+      <select id="lang">
+        <option value="eng">English</option><option value="hin">Hindi</option><option value="mal">Malayalam</option>
+        <option value="tam">Tamil</option><option value="tel">Telugu</option><option value="kan">Kannada</option>
+        <option value="ben">Bengali</option><option value="mar">Marathi</option><option value="ara">Arabic</option>
+        <option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option>
+        <option value="por">Portuguese</option><option value="ita">Italian</option><option value="chi_sim">Chinese (simplified)</option>
+        <option value="jpn">Japanese</option><option value="kor">Korean</option><option value="rus">Russian</option>
+      </select>
+    </div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <p class="muted" id="info"></p>
+    <textarea id="out" aria-label="Text found in the image" style="min-height:300px"></textarea>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy text</button><button class="btn" id="save">Download .txt</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, copy, loadLib, toast } from '../../assets/js/site.js';
+
+let worker, workerLang;
+const info = $('#info');
+
+async function getWorker(lang) {
+  if (worker && workerLang === lang) return worker;
+  await worker?.terminate();
+  const Tesseract = (await loadLib('tesseract')).default;
+  worker = await Tesseract.createWorker(lang, 1, {
+    logger: (m) => {
+      if (m.status === 'recognizing text') info.textContent = `Reading text… ${Math.round(m.progress * 100)}%`;
+      else if (m.status) info.textContent = 'Getting the reading engine ready…';
+    },
+  });
+  workerLang = lang;
+  return worker;
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', multiple: true, label: 'Choose an image', hint: 'or drop or paste one here. It stays on your device.',
+  onFiles: async (files) => {
+    $('#work').hidden = false;
+    $('#out').value = '';
+    try {
+      const w = await getWorker($('#lang').value), texts = [];
+      for (const f of files) texts.push((await w.recognize(f)).data.text.trim());
+      $('#out').value = texts.join('\n\n');
+      info.textContent = $('#out').value ? 'Done. Check the result: OCR can misread small or blurry text.' : 'No text found in this image.';
+    } catch (e) {
+      info.textContent = '';
+      toast(`Could not read that image: ${e.message || e}`, 'error');
+    }
+  },
+});
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+$('#save').addEventListener('click', () => download(new Blob([$('#out').value], { type: 'text/plain' }), 'image-text.txt'));
+</script>
+</body>
+</html>

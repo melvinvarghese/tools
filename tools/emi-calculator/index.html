@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI calculator: loan EMI, total interest and repayment schedule</title>
+<meta name="description" content="Work out the monthly EMI for a home, car or personal loan, the total interest, and a year-by-year repayment schedule.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/emi-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="emi-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>EMI and loan calculator</h1>
+    <p>Monthly instalment for a loan with a fixed interest rate.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="p">Loan amount</label><input type="number" id="p" value="2500000" min="0"></div>
+      <div class="field"><label for="r">Interest rate (% a year)</label><input type="number" id="r" value="8.5" step="0.05" min="0" style="width:140px"></div>
+      <div class="field"><label for="n">Tenure</label><input type="number" id="n" value="20" min="1" style="width:90px"></div>
+      <div class="field"><label for="unit">&nbsp;</label><select id="unit"><option value="12">Years</option><option value="1">Months</option></select></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="panel">
+    <h2>Repayment by year</h2>
+    <table class="data"><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead><tbody id="sched"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const money = (n) => Math.round(n).toLocaleString();
+function run() {
+  const P = +$('#p').value, annual = +$('#r').value, months = Math.round(+$('#n').value * +$('#unit').value), r = annual / 1200;
+  if (!(P > 0 && months > 0)) return;
+  const emi = r ? (P * r * (1 + r) ** months) / ((1 + r) ** months - 1) : P / months;
+  const total = emi * months;
+  $('#stats').replaceChildren(...[[money(emi), 'monthly EMI'], [money(total - P), 'total interest'], [money(total), 'total paid'], [`${Math.round(((total - P) / total) * 100)}%`, 'of payments go to interest']]
+    .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+  const rows = [];
+  let bal = P;
+  for (let y = 0; y * 12 < months; y++) {
+    let pp = 0, ip = 0;
+    for (let m = 0; m < 12 && y * 12 + m < months; m++) { const i = bal * r; ip += i; pp += emi - i; bal -= emi - i; }
+    rows.push(h('tr', {}, h('td', {}, y + 1), h('td', {}, money(pp)), h('td', {}, money(ip)), h('td', {}, money(Math.max(0, bal)))));
+  }
+  $('#sched').replaceChildren(...rows);
+}
+$$('input, select').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add page numbers to PDF online, free and private</title>
+<meta name="description" content="Number the pages of a PDF, choosing the position, format and starting number. Runs in your browser, so your PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/add-page-numbers/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="add-page-numbers">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Add page numbers</h1>
+    <p>Choose where the numbers go and how they look, then add your PDF.</p>
+  </header>
+  <div class="panel row">
+    <div class="field">
+      <label for="pos">Position</label>
+      <select id="pos">
+        <option value="bc">Bottom centre</option><option value="br">Bottom right</option><option value="bl">Bottom left</option>
+        <option value="tc">Top centre</option><option value="tr">Top right</option><option value="tl">Top left</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fmt">Format</label>
+      <select id="fmt"><option value="n">1</option><option value="page">Page 1</option><option value="of">Page 1 of 10</option><option value="slash">1 / 10</option></select>
+    </div>
+    <div class="field"><label for="start">Start at</label><input type="number" id="start" value="1" min="0" style="width:90px"></div>
+    <div class="field"><label for="skip">Skip first pages</label><input type="number" id="skip" value="0" min="0" style="width:90px"></div>
+    <div class="field"><label for="size">Text size</label><input type="number" id="size" value="11" min="6" max="40" style="width:90px"></div>
+  </div>
+  <div id="drop"></div>
+</main>
+<script type="module">
+import { $, dropZone, download, loadLib, baseName, toast } from '../../assets/js/site.js';
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF', hint: 'The numbered PDF downloads straight away.',
+  onFiles: async ([file]) => {
+    try {
+      const { PDFDocument, StandardFonts, rgb } = await loadLib('pdf-lib');
+      const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+      const font = await doc.embedFont(StandardFonts.Helvetica);
+      const pos = $('#pos').value, fmt = $('#fmt').value, size = +$('#size').value || 11;
+      const skip = +$('#skip').value || 0, start = +$('#start').value || 0;
+      const pages = doc.getPages(), last = start + pages.length - skip - 1;
+      pages.forEach((page, i) => {
+        if (i < skip) return;
+        const n = start + i - skip;
+        const text = { n: `${n}`, page: `Page ${n}`, of: `Page ${n} of ${last}`, slash: `${n} / ${last}` }[fmt];
+        const { width, height } = page.getSize(), tw = font.widthOfTextAtSize(text, size), m = 28;
+        const x = pos[1] === 'l' ? m : pos[1] === 'r' ? width - m - tw : (width - tw) / 2;
+        const y = pos[0] === 'b' ? m : height - m - size;
+        page.drawText(text, { x, y, size, font, color: rgb(0.2, 0.2, 0.2) });
+      });
+      download(new Blob([await doc.save()], { type: 'application/pdf' }), `${baseName(file.name)}-numbered.pdf`);
+    } catch (e) { toast(`Could not number that PDF: ${e.message}`, 'error'); }
+  },
+});
+</script>
+</body>
+</html>

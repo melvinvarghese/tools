@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder PDF pages: rearrange pages in a PDF online, free</title>
+<meta name="description" content="Change the order of pages in a PDF by moving them left or right. Runs in your browser, so your PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/organize-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="organize-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Reorder PDF pages</h1>
+    <p>Move pages with the arrows, then save the PDF in the new order.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><button class="btn" id="reverse">Reverse order</button><span class="grow"></span><button class="btn btn-primary" id="go">Save PDF</button></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, loadLib, openPdf, renderPdfPage, baseName, toast } from '../../assets/js/site.js';
+
+let file, cards = [];
+
+function render() {
+  $('#thumbs').replaceChildren(...cards.map((c, pos) => {
+    const move = (d) => { [cards[pos], cards[pos + d]] = [cards[pos + d], cards[pos]]; render(); };
+    return h('div', { class: 'thumb' }, c.canvas,
+      h('span', { class: 'row' },
+        h('button', { class: 'icon-btn', 'aria-label': `Move page ${c.index + 1} earlier`, disabled: pos === 0, onclick: () => move(-1) }, '←'),
+        h('span', {}, `Page ${c.index + 1}`),
+        h('button', { class: 'icon-btn', 'aria-label': `Move page ${c.index + 1} later`, disabled: pos === cards.length - 1, onclick: () => move(1) }, '→')));
+  }));
+}
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    file = f; cards = [];
+    $('#work').hidden = false;
+    try {
+      const doc = await openPdf(f);
+      for (let i = 0; i < doc.numPages; i++) {
+        cards.push({ index: i, canvas: await renderPdfPage(await doc.getPage(i + 1), 0.4) });
+        render();
+      }
+    } catch (e) { toast(`Could not open that PDF: ${e.message}`, 'error'); }
+  },
+});
+
+$('#reverse').addEventListener('click', () => { cards.reverse(); render(); });
+$('#go').addEventListener('click', async () => {
+  try {
+    const { PDFDocument } = await loadLib('pdf-lib');
+    const src = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    const out = await PDFDocument.create();
+    for (const p of await out.copyPages(src, cards.map((c) => c.index))) out.addPage(p);
+    download(new Blob([await out.save()], { type: 'application/pdf' }), `${baseName(file.name)}-reordered.pdf`);
+  } catch (e) { toast(e.message, 'error'); }
+});
+</script>
+</body>
+</html>

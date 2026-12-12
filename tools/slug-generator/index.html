@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slug generator: turn titles into SEO-friendly URL slugs</title>
+<meta name="description" content="Convert a title or phrase into a clean, lowercase URL slug, with accents removed. Works on one title or a list.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/slug-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="slug-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Slug generator</h1>
+    <p>One title per line. Each line becomes one slug.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="sep">Separator</label><select id="sep"><option value="-">Hyphen (-)</option><option value="_">Underscore (_)</option></select></div>
+      <div class="field"><label for="max">Max length</label><input type="number" id="max" min="0" placeholder="No limit" style="width:110px"></div>
+      <label class="check"><input type="checkbox" id="stop"> Drop small words (a, the, of…)</label>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="in">Titles</label><textarea id="in">10 Tips for Café Owners: Brewing Better Coffee!</textarea></div>
+      <div class="field"><label for="out">Slugs</label><textarea id="out" class="code" readonly></textarea></div>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy slugs</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const STOP = new Set('a an and are as at be but by for from in into is it of on or the to with'.split(' '));
+function slug(s) {
+  const sep = $('#sep').value, max = +$('#max').value || 0;
+  let words = s.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/&/g, ' and ')
+    .toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  if ($('#stop').checked && words.length > 2) words = words.filter((w) => !STOP.has(w));
+  let out = words.join(sep);
+  if (max && out.length > max) out = out.slice(0, max).replace(new RegExp(`\\${sep}[^\\${sep}]*$`), '') || out.slice(0, max);
+  return out;
+}
+function run() { $('#out').value = $('#in').value.split('\n').map(slug).join('\n'); }
+$$('#in, #sep, #max, #stop').forEach((el) => el.addEventListener('input', run));
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+run();
+</script>
+</body>
+</html>

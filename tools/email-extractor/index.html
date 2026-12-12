@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email extractor: pull email addresses and links out of text</title>
+<meta name="description" content="Find every email address, URL or phone number in a block of text, without duplicates. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/email-extractor/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="email-extractor">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Email and link extractor</h1>
+    <p>Paste any text, such as a web page, a spreadsheet or an email thread.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="seg" role="group" aria-label="What to find">
+        <button data-kind="email" aria-pressed="true">Emails</button>
+        <button data-kind="url" aria-pressed="false">Links</button>
+        <button data-kind="phone" aria-pressed="false">Phone numbers</button>
+      </div>
+      <div class="field"><label for="sep">Put each on</label><select id="sep"><option value="\n">A new line</option><option value=", ">One line, commas</option><option value="; ">One line, semicolons</option></select></div>
+      <label class="check"><input type="checkbox" id="sort"> Sort A to Z</label>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="in">Text</label><textarea id="in"></textarea></div>
+      <div class="field"><label for="out">Found <span class="muted" id="count"></span></label><textarea id="out" class="code" readonly></textarea></div>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const RE = {
+  email: /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu,
+  url: /\b(?:https?:\/\/|www\.)[^\s<>"'()]+[^\s<>"'().,;:!?]/gi,
+  phone: /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,5}\)[\s.-]?)?\d[\d\s.-]{6,14}\d/g,
+};
+let kind = 'email';
+
+function run() {
+  const seen = new Map();
+  for (const m of $('#in').value.match(RE[kind]) || []) {
+    const key = kind === 'phone' ? m.replace(/[^\d+]/g, '') : m.toLowerCase();
+    if (!seen.has(key)) seen.set(key, kind === 'email' ? m.toLowerCase() : m.trim());
+  }
+  let list = [...seen.values()];
+  if ($('#sort').checked) list.sort((a, b) => a.localeCompare(b));
+  $('#out').value = list.join($('#sep').value.replace('\\n', '\n'));
+  $('#count').textContent = `(${list.length})`;
+}
+
+$$('[data-kind]').forEach((b) => b.addEventListener('click', () => {
+  kind = b.dataset.kind;
+  $$('[data-kind]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  run();
+}));
+$$('#in, #sep, #sort').forEach((el) => el.addEventListener('input', run));
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+</script>
+</body>
+</html>

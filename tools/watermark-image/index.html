@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watermark image: add text to photos online, free</title>
+<meta name="description" content="Add your name, website or a copyright notice to photos, one or many at a time. Runs in your browser, so your photos are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/watermark-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="watermark-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Watermark image</h1>
+    <p>Add text to one photo or a whole batch. The preview shows the first photo.</p>
+  </header>
+  <div class="panel row">
+    <div class="field grow"><label for="text">Text</label><input type="text" id="text" value="© Your Name"></div>
+    <div class="field"><label for="color">Colour</label><input type="color" id="color" value="#ffffff"></div>
+    <div class="field"><label for="pos">Position</label>
+      <select id="pos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="c">Centre</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="tile">Repeated</option></select>
+    </div>
+    <div class="field"><label for="size">Size</label><select id="size"><option value="0.03">Small</option><option value="0.05" selected>Medium</option><option value="0.09">Large</option></select></div>
+    <div class="field"><label for="opacity">Opacity</label><select id="opacity"><option value="0.4">Light</option><option value="0.7" selected>Medium</option><option value="1">Solid</option></select></div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="preview"><canvas id="preview"></canvas></div>
+    <div class="row"><span class="grow muted" id="info"></span><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, downloadZip, loadImage, canvasToBlob, baseName, EXT } from '../../assets/js/site.js';
+
+let files = [], first;
+
+function stamp(canvas, img) {
+  canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+  const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+  ctx.drawImage(img, 0, 0);
+  const text = $('#text').value, size = Math.max(12, Math.round(Math.min(W, H) * +$('#size').value * 1.6)), pad = size;
+  ctx.font = `700 ${size}px Archivo, Arial, sans-serif`;
+  ctx.globalAlpha = +$('#opacity').value;
+  ctx.fillStyle = $('#color').value;
+  ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = size / 6;
+  const pos = $('#pos').value, tw = ctx.measureText(text).width;
+  if (pos === 'tile') {
+    ctx.rotate(-Math.PI / 8);
+    for (let y = -H; y < H * 2; y += size * 4) for (let x = -W; x < W * 2; x += tw + size * 3) ctx.fillText(text, x, y);
+    return;
+  }
+  const x = pos === 'c' ? (W - tw) / 2 : pos.endsWith('l') ? pad : W - tw - pad;
+  const y = pos === 'c' ? H / 2 + size / 3 : pos.startsWith('t') ? pad + size : H - pad;
+  ctx.fillText(text, x, y);
+}
+
+const preview = () => first && stamp($('#preview'), first);
+$$('.panel.row input, .panel.row select').forEach((el) => el.addEventListener('input', preview));
+
+dropZone($('#drop'), {
+  accept: 'image/*', multiple: true, label: 'Choose photos',
+  onFiles: async (f) => {
+    files = f; first = await loadImage(f[0]);
+    preview();
+    $('#info').textContent = f.length > 1 ? `${f.length} photos. They download as a ZIP.` : '';
+    $('#work').hidden = false;
+  },
+});
+
+$('#dl').addEventListener('click', async () => {
+  const entries = [];
+  for (const f of files) {
+    const c = document.createElement('canvas');
+    stamp(c, await loadImage(f));
+    const type = EXT[f.type] ? f.type : 'image/png';
+    entries.push({ name: `${baseName(f.name)}-watermarked.${EXT[type]}`, blob: await canvasToBlob(c, type, 0.92) });
+  }
+  entries.length === 1 ? download(entries[0].blob, entries[0].name) : downloadZip(entries, 'watermarked-photos.zip');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word frequency counter: most used words and keyword density</title>
+<meta name="description" content="Paste text to see which words and phrases appear most, how often, and their share of the text. Useful for SEO keyword density and editing.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/word-frequency/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="word-frequency">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Word frequency counter</h1>
+    <p>Counts ignore capital letters, so “The” and “the” are the same word.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="text" aria-label="Your text">The quick brown fox jumps over the lazy dog. The dog sleeps, and the fox runs away. A quick fox is a happy fox.</textarea>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Count"><button data-n="1" aria-pressed="true">Words</button><button data-n="2" aria-pressed="false">Two-word phrases</button><button data-n="3" aria-pressed="false">Three-word phrases</button></div>
+      <label class="check"><input type="checkbox" id="stop" checked> Skip common words (the, and, of…)</label>
+      <span class="grow"></span>
+      <button class="btn" id="copy">Copy as CSV</button>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="muted small" id="info"></p>
+    <table class="data"><thead><tr><th>#</th><th>Word</th><th>Count</th><th>Share</th></tr></thead><tbody id="out"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, copy } from '../../assets/js/site.js';
+
+const STOP = new Set('a an and are as at be but by for from has have he her his i in is it its of on or our she so that the their them they this to was we were will with you your not no do does did been being had if into than then there these those what when which who why how can could would should may might me my us all any also just more most other some such only own same very too s t'.split(' '));
+let n = 1, rows = [];
+
+function run() {
+  const words = $('#text').value.toLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)*/gu) || [];
+  const skip = $('#stop').checked, counts = new Map();
+  for (let i = 0; i + n <= words.length; i++) {
+    const gram = words.slice(i, i + n);
+    if (skip && (STOP.has(gram[0]) || STOP.has(gram[n - 1]))) continue;
+    const key = gram.join(' ');
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const total = Math.max(1, words.length - n + 1);
+  rows = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 200);
+  $('#info').textContent = `${words.length.toLocaleString()} words, ${new Set(words).size.toLocaleString()} different. Showing the top ${rows.length}.`;
+  $('#out').replaceChildren(...rows.map(([w, c], i) => h('tr', {}, h('td', {}, i + 1), h('td', {}, w), h('td', {}, c), h('td', {}, `${((c / total) * 100).toFixed(1)}%`))));
+}
+$$('[data-n]').forEach((b) => b.addEventListener('click', () => {
+  n = +b.dataset.n;
+  $$('[data-n]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  run();
+}));
+$('#text').addEventListener('input', run);
+$('#stop').addEventListener('change', run);
+$('#copy').addEventListener('click', (e) => copy(['word,count', ...rows.map(([w, c]) => `"${w}",${c}`)].join('\n'), e.currentTarget));
+run();
+</script>
+</body>
+</html>

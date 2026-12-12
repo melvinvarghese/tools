@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blur or pixelate part of an image: hide faces and details</title>
+<meta name="description" content="Blur, pixelate or black out faces, names, number plates or account numbers in a photo or screenshot. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/blur-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>#out { cursor: crosshair; touch-action: none; }</style>
+</head>
+<body data-tool="blur-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Blur or pixelate image</h1>
+    <p>Drag over each area you want to hide. For account numbers and passwords, use the black box: a blur can sometimes be reversed.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Effect"><button data-mode="blur" aria-pressed="true">Blur</button><button data-mode="pixel" aria-pressed="false">Pixelate</button><button data-mode="box" aria-pressed="false">Black box</button></div>
+      <div class="field grow"><label for="strength">Strength</label><input type="range" id="strength" min="1" max="10" value="6"></div>
+      <button class="btn" id="undo">Undo</button>
+      <button class="btn btn-primary" id="dl">Download</button>
+    </div>
+    <div class="preview"><canvas id="out" aria-label="Image. Drag to select an area to hide."></canvas></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let img, file, mode = 'blur', areas = [], drag = null;
+const out = $('#out'), ctx = out.getContext('2d');
+
+function hide(c, a) {
+  const x = Math.round(a.x), y = Math.round(a.y), w = Math.max(1, Math.round(a.w)), hh = Math.max(1, Math.round(a.h));
+  if (a.mode === 'box') { c.fillStyle = '#000'; c.fillRect(x, y, w, hh); return; }
+  // shrink then enlarge: hard edges for pixelate, smoothed (a few passes) for blur
+  const k = a.mode === 'pixel' ? Math.max(4, (a.strength * Math.max(w, hh)) / 60) : 1 + a.strength * 1.5;
+  const t = document.createElement('canvas');
+  t.width = Math.max(1, Math.round(w / k)); t.height = Math.max(1, Math.round(hh / k));
+  const tc = t.getContext('2d');
+  tc.imageSmoothingEnabled = a.mode === 'blur';
+  tc.drawImage(c.canvas, x, y, w, hh, 0, 0, t.width, t.height);
+  c.save(); c.imageSmoothingEnabled = a.mode === 'blur';
+  c.drawImage(t, 0, 0, t.width, t.height, x, y, w, hh);
+  if (a.mode === 'blur') for (let i = 0; i < 2; i++) { tc.drawImage(c.canvas, x, y, w, hh, 0, 0, t.width, t.height); c.drawImage(t, 0, 0, t.width, t.height, x, y, w, hh); }
+  c.restore();
+}
+
+function paint(c, list) {
+  c.drawImage(img, 0, 0);
+  list.forEach((a) => hide(c, a));
+}
+function redraw() {
+  paint(ctx, areas);
+  if (drag?.w) { ctx.strokeStyle = '#ffd400'; ctx.lineWidth = Math.max(2, out.width / 400); ctx.strokeRect(drag.x, drag.y, drag.w, drag.h); }
+  $('#undo').disabled = !areas.length;
+}
+
+const pos = (e) => { const r = out.getBoundingClientRect(), k = out.width / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+out.addEventListener('pointerdown', (e) => { out.setPointerCapture(e.pointerId); const [x, y] = pos(e); drag = { x0: x, y0: y, x, y, w: 0, h: 0 }; });
+out.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const [x, y] = pos(e);
+  Object.assign(drag, { x: Math.min(x, drag.x0), y: Math.min(y, drag.y0), w: Math.abs(x - drag.x0), h: Math.abs(y - drag.y0) });
+  redraw();
+});
+out.addEventListener('pointerup', () => {
+  if (drag && drag.w > 3 && drag.h > 3) areas.push({ x: drag.x, y: drag.y, w: drag.w, h: drag.h, mode, strength: +$('#strength').value });
+  drag = null; redraw();
+});
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    file = f; areas = [];
+    out.width = img.naturalWidth; out.height = img.naturalHeight;
+    $('#work').hidden = false; redraw();
+  },
+});
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  $$('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+}));
+$('#undo').addEventListener('click', () => { areas.pop(); redraw(); });
+$('#dl').addEventListener('click', async () => {
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  paint(c.getContext('2d'), areas);
+  const type = EXT[file.type] ? file.type : 'image/png';
+  download(await canvasToBlob(c, type, 0.92), `${baseName(file.name)}-hidden.${EXT[type]}`);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online alarm clock: set an alarm in your browser</title>
+<meta name="description" content="Set one or more alarms that ring in your browser, with a label and a 5-minute snooze. No app to install.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/alarm-clock/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .clock { font-size: clamp(3.2rem, 14vw, 7rem); font-weight: 800; font-variation-settings: "wdth" 112; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.02em; }
+  #ringing { background: var(--mark); color: var(--on-mark); border-radius: 8px; padding: 20px; }
+  #ringing h2 { margin: 0 0 12px; }
+  #list li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  #list { list-style: none; padding: 0; margin: 0; }
+  #list b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body data-tool="alarm-clock">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Alarm clock</h1>
+    <p>Keep this tab open, your sound on and your computer awake. The alarm rings until you stop it.</p>
+  </header>
+  <div class="panel stack">
+    <div class="clock" id="now" aria-live="off"></div>
+    <div id="ringing" class="stack" hidden role="alert">
+      <h2 id="ring-label">Alarm</h2>
+      <div class="row"><button class="btn" id="stop">Stop</button><button class="btn" id="snooze">Snooze 5 minutes</button></div>
+    </div>
+  </div>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="time">Alarm time</label><input type="time" id="time" style="width:auto;font-size:1.2rem"></div>
+      <div class="field grow"><label for="label">Label (optional)</label><input type="text" id="label" placeholder="Wake up"></div>
+      <button class="btn btn-primary" id="set">Set alarm</button>
+    </div>
+    <ul id="list"></ul>
+  </div>
+</main>
+<script type="module">
+import { $, h, beeps, unlockAudio, toast } from '../../assets/js/site.js';
+
+const title = document.title, timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+let alarms = [], ringing = null, sound = null;
+
+const nextAt = (hhmm) => {
+  const [hh, mm] = hhmm.split(':').map(Number), d = new Date();
+  d.setHours(hh, mm, 0, 0);
+  if (d <= Date.now()) d.setDate(d.getDate() + 1);
+  return d.getTime();
+};
+const inWords = (ms) => {
+  const m = Math.ceil(ms / 60000), hh = Math.floor(m / 60);
+  return `in ${[hh && `${hh} h`, (m % 60 || !hh) && `${m % 60} min`].filter(Boolean).join(' ')}`;
+};
+
+function list() {
+  $('#list').replaceChildren(...alarms.sort((a, b) => a.at - b.at).map((a) => h('li', {},
+    h('b', {}, timeFmt.format(a.at)), h('span', { class: 'grow' }, a.label || ''), h('span', { class: 'muted small' }, inWords(a.at - Date.now())),
+    h('button', { class: 'icon-btn', type: 'button', 'aria-label': `Delete the ${timeFmt.format(a.at)} alarm`, onclick: () => { alarms = alarms.filter((x) => x !== a); list(); } }, '×'))));
+}
+function ring(a) {
+  ringing = a; alarms = alarms.filter((x) => x !== a); list();
+  $('#ring-label').textContent = a.label || `Alarm, ${timeFmt.format(a.at)}`;
+  $('#ringing').hidden = false; document.title = `Alarm: ${a.label || timeFmt.format(a.at)}`;
+  beeps(4); sound = setInterval(() => beeps(4), 2500);
+}
+function silence() { clearInterval(sound); $('#ringing').hidden = true; document.title = title; }
+
+$('#set').addEventListener('click', () => {
+  unlockAudio();
+  const t = $('#time').value;
+  if (!t) return toast('Pick a time first', 'error');
+  alarms.push({ at: nextAt(t), label: $('#label').value.trim() }); list();
+  $('#label').value = '';
+});
+$('#stop').addEventListener('click', () => { silence(); ringing = null; });
+$('#snooze').addEventListener('click', () => { silence(); alarms.push({ ...ringing, at: Date.now() + 5 * 60000 }); ringing = null; list(); });
+
+function tick() {
+  const now = Date.now();
+  $('#now').textContent = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(now);
+  const due = alarms.find((a) => a.at <= now);
+  if (due && !ringing) ring(due);
+  if (new Date(now).getSeconds() === 0) list();
+}
+const d = new Date(Date.now() + 60 * 60000);
+$('#time').value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+setInterval(tick, 500);
+tick();
+</script>
+</body>
+</html>
