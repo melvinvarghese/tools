@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text diff: compare two texts and find the differences online</title>
+<meta name="description" content="Compare two versions of a text line by line and see what was added and removed. Runs in your browser, so your text stays private.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/text-diff/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .diff { font: .85rem/1.55 var(--mono); border: 1px solid var(--line); border-radius: 6px; overflow: auto; }
+  .diff div { display: grid; grid-template-columns: 3.2em 3.2em 1.4em 1fr; white-space: pre-wrap; word-break: break-word; }
+  .diff span:nth-child(-n+2) { color: var(--muted); text-align: right; padding-right: .6em; user-select: none; }
+  .diff .add { background: var(--add); }
+  .diff .del { background: var(--del); }
+  .diff .gap { color: var(--muted); background: var(--field); display: block; padding: 2px 12px; }
+</style>
+</head>
+<body data-tool="text-diff">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Text diff</h1>
+    <p>Paste the old version on the left and the new one on the right.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="a">Original</label><textarea id="a" class="code"></textarea></div>
+      <div class="field"><label for="b">Changed</label><textarea id="b" class="code"></textarea></div>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary" id="go">Compare</button>
+      <label class="check"><input type="checkbox" id="ws"> Ignore spaces at line ends</label>
+      <label class="check"><input type="checkbox" id="ci"> Ignore case</label>
+    </div>
+  </div>
+  <div class="panel stack" id="result" hidden>
+    <p id="summary"></p>
+    <div class="diff" id="diff"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, toast } from '../../assets/js/site.js';
+
+// Myers O(ND) diff over arrays of comparable keys
+function diff(a, b) {
+  const n = a.length, m = b.length, max = n + m, off = max + 1;
+  const v = new Int32Array(2 * max + 3), trace = [];
+  for (let d = 0; d <= max; d++) {
+    trace.push(v.slice());
+    for (let k = -d; k <= d; k += 2) {
+      let x = k === -d || (k !== d && v[off + k - 1] < v[off + k + 1]) ? v[off + k + 1] : v[off + k - 1] + 1;
+      let y = x - k;
+      while (x < n && y < m && a[x] === b[y]) { x++; y++; }
+      v[off + k] = x;
+      if (x >= n && y >= m) return backtrack(trace, n, m, off);
+    }
+  }
+}
+function backtrack(trace, x, y, off) {
+  const ops = [];
+  for (let d = trace.length - 1; d >= 0; d--) {
+    const v = trace[d], k = x - y;
+    const pk = k === -d || (k !== d && v[off + k - 1] < v[off + k + 1]) ? k + 1 : k - 1;
+    const px = v[off + pk], py = px - pk;
+    while (x > px && y > py) ops.push(['=', --x, --y]);
+    if (d > 0) ops.push(x === px ? ['+', null, --y] : ['-', --x, null]);
+    x = px; y = py;
+  }
+  return ops.reverse();
+}
+
+$('#go').addEventListener('click', () => {
+  const A = $('#a').value.split(/\r?\n/), B = $('#b').value.split(/\r?\n/);
+  if (A.length + B.length > 40000) return toast('That is too much text to compare here. Try under 20,000 lines each.', 'error');
+  const norm = (l) => { if ($('#ws').checked) l = l.trimEnd(); if ($('#ci').checked) l = l.toLowerCase(); return l; };
+  const ops = diff(A.map(norm), B.map(norm));
+  const added = ops.filter((o) => o[0] === '+').length, removed = ops.filter((o) => o[0] === '-').length;
+  $('#summary').textContent = added || removed ? `${added} line${added === 1 ? '' : 's'} added, ${removed} removed.` : 'The texts are the same.';
+
+  const rows = [];
+  const line = (cls, o) => h('div', { class: cls },
+    h('span', {}, o[1] == null ? '' : o[1] + 1), h('span', {}, o[2] == null ? '' : o[2] + 1),
+    h('span', {}, cls === 'add' ? '+' : cls === 'del' ? '−' : ''), h('span', {}, o[1] == null ? B[o[2]] : A[o[1]]));
+  for (let i = 0; i < ops.length;) {
+    if (ops[i][0] !== '=') { rows.push(line(ops[i][0] === '+' ? 'add' : 'del', ops[i])); i++; continue; }
+    let j = i;
+    while (j < ops.length && ops[j][0] === '=') j++;
+    const run = ops.slice(i, j);
+    if (run.length > 7) {
+      if (i > 0) run.slice(0, 3).forEach((o) => rows.push(line('', o)));
+      rows.push(h('span', { class: 'gap' }, `${run.length - (i > 0 ? 3 : 0) - (j < ops.length ? 3 : 0)} unchanged lines`));
+      if (j < ops.length) run.slice(-3).forEach((o) => rows.push(line('', o)));
+    } else run.forEach((o) => rows.push(line('', o)));
+    i = j;
+  }
+  $('#diff').replaceChildren(...rows);
+  $('#result').hidden = false;
+});
+</script>
+</body>
+</html>

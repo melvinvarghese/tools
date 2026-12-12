@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images to PDF: convert JPG, PNG and WebP to PDF online, free</title>
+<meta name="description" content="Turn JPG, PNG or WebP images into a single PDF, one image per page. Runs in your browser, so your images are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/jpg-to-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="jpg-to-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Images to PDF</h1>
+    <p>Put JPG, PNG or WebP images into one PDF, one image per page, in the order you choose.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <ul class="file-list" id="list"></ul>
+    <div class="row">
+      <div class="field">
+        <label for="size">Page size</label>
+        <select id="size">
+          <option value="fit">Same as image</option>
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="margin">Margin</label>
+        <select id="margin">
+          <option value="0">None</option>
+          <option value="20">Small</option>
+          <option value="40">Large</option>
+        </select>
+      </div>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="go">Create PDF</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, fileList, download, loadLib, loadImage, canvasToBlob, busy, toast } from '../../assets/js/site.js';
+
+const files = [];
+const go = $('#go');
+const SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
+const render = fileList($('#list'), files, () => { $('#work').hidden = !files.length; });
+dropZone($('#drop'), {
+  accept: 'image/jpeg,image/png,image/webp,image/gif,image/bmp', multiple: true, label: 'Choose images',
+  onFiles: (f) => { files.push(...f); render(); },
+});
+
+async function embed(pdf, file) {
+  const bytes = await file.arrayBuffer();
+  if (file.type === 'image/jpeg') return pdf.embedJpg(bytes);
+  if (file.type === 'image/png') return pdf.embedPng(bytes);
+  // pdf-lib only reads JPG and PNG, so other formats go through a canvas first
+  const img = await loadImage(file);
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  c.getContext('2d').drawImage(img, 0, 0);
+  return pdf.embedPng(await (await canvasToBlob(c, 'image/png')).arrayBuffer());
+}
+
+go.addEventListener('click', async () => {
+  busy(go, true, 'Creating…');
+  try {
+    const { PDFDocument } = await loadLib('pdf-lib');
+    const pdf = await PDFDocument.create();
+    const margin = +$('#margin').value, size = $('#size').value;
+    for (const f of files) {
+      const img = await embed(pdf, f);
+      let pw, ph;
+      if (size === 'fit') { pw = img.width + margin * 2; ph = img.height + margin * 2; }
+      else {
+        [pw, ph] = SIZES[size];
+        if (img.width > img.height) [pw, ph] = [ph, pw];
+      }
+      const scale = Math.min((pw - margin * 2) / img.width, (ph - margin * 2) / img.height, size === 'fit' ? 1 : Infinity);
+      const w = img.width * scale, h = img.height * scale;
+      pdf.addPage([pw, ph]).drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+    }
+    download(new Blob([await pdf.save()], { type: 'application/pdf' }), 'images.pdf');
+  } catch (e) {
+    toast(`Could not create the PDF: ${e.message}`, 'error');
+  } finally {
+    busy(go, false);
+  }
+});
+</script>
+</body>
+</html>

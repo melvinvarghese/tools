@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to JPG: save PDF pages as images online, free and private</title>
+<meta name="description" content="Convert each page of a PDF to a JPG or PNG image. Runs in your browser, so your PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/pdf-to-jpg/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="pdf-to-jpg">
+<main class="tool">
+  <header class="tool-head">
+    <h1>PDF to images</h1>
+    <p>Save each page of a PDF as a JPG or PNG image.</p>
+  </header>
+  <div class="panel row">
+    <div class="field">
+      <label for="format">Format</label>
+      <select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+    </div>
+    <div class="field">
+      <label for="scale">Quality</label>
+      <select id="scale"><option value="1">Screen (72 dpi)</option><option value="2" selected>Sharp (144 dpi)</option><option value="4">Print (288 dpi)</option></select>
+    </div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow muted" id="info"></span><button class="btn btn-primary" id="zip">Download all (ZIP)</button></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadLib, canvasToBlob, busy, toast, baseName, EXT } from '../../assets/js/site.js';
+
+let pages = [];
+const zip = $('#zip');
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([file]) => {
+    const type = $('#format').value, scale = +$('#scale').value, name = baseName(file.name);
+    pages.forEach((p) => URL.revokeObjectURL(p.url));
+    pages = [];
+    $('#thumbs').replaceChildren();
+    $('#work').hidden = false;
+    busy(zip, true, 'Rendering…');
+    try {
+      const pdfjs = await loadLib('pdfjs');
+      const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+      for (let i = 1; i <= doc.numPages; i++) {
+        $('#info').textContent = `Rendering page ${i} of ${doc.numPages}…`;
+        const page = await doc.getPage(i);
+        const vp = page.getViewport({ scale });
+        const c = document.createElement('canvas');
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        const blob = await canvasToBlob(c, type, 0.92);
+        const p = { name: `${name}-page-${i}.${EXT[type]}`, blob, url: URL.createObjectURL(blob) };
+        pages.push(p);
+        $('#thumbs').append(h('div', { class: 'thumb' },
+          h('img', { src: p.url, alt: `Page ${i}` }),
+          h('button', { class: 'btn btn-sm', onclick: () => download(p.blob, p.name) }, `Download page ${i}`)));
+      }
+      $('#info').textContent = `${doc.numPages} page${doc.numPages === 1 ? '' : 's'} from ${file.name}`;
+    } catch (e) {
+      $('#info').textContent = '';
+      toast(`Could not read that PDF: ${e.message}`, 'error');
+    } finally {
+      busy(zip, false);
+      zip.disabled = !pages.length;
+    }
+  },
+});
+
+zip.addEventListener('click', () => downloadZip(pages, `${pages[0].name.replace(/-page-1\.\w+$/, '')}-images.zip`));
+</script>
+</body>
+</html>

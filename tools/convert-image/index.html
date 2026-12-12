@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert image: PNG to JPG, JPG to PNG, WebP to JPG and more, free online</title>
+<meta name="description" content="Convert images between PNG, JPG and WebP, one at a time or in bulk. Runs in your browser, so your images are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/convert-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="convert-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Convert image</h1>
+    <p>Switch images between PNG, JPG and WebP. Transparent areas turn white in JPG.</p>
+  </header>
+  <div class="panel row">
+    <div class="field">
+      <label for="format">Convert to</label>
+      <select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+    </div>
+    <div class="field grow" id="qfield">
+      <label for="quality">Quality: <span id="qv">90</span>%</label>
+      <input type="range" id="quality" min="10" max="100" value="90">
+    </div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow"></span><button class="btn btn-primary" id="zip">Download all (ZIP)</button></div>
+    <div id="results"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadImage, canvasToBlob, fmtBytes, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let sources = [], results = [];
+const fmt = $('#format');
+const syncQ = () => { $('#qfield').hidden = fmt.value === 'image/png'; };
+syncQ();
+fmt.addEventListener('change', () => { syncQ(); sources.length && run(); });
+$('#quality').addEventListener('input', (e) => { $('#qv').textContent = e.target.value; });
+$('#quality').addEventListener('change', () => sources.length && run());
+
+dropZone($('#drop'), {
+  accept: 'image/*', multiple: true, label: 'Choose images',
+  onFiles: (f) => { sources = f; run(); },
+});
+
+async function run() {
+  const type = fmt.value, q = +$('#quality').value / 100;
+  results.forEach((r) => URL.revokeObjectURL(r.url));
+  results = [];
+  $('#work').hidden = false;
+  for (const f of sources) {
+    try {
+      const img = await loadImage(f);
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const ctx = c.getContext('2d');
+      if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+      ctx.drawImage(img, 0, 0);
+      const blob = await canvasToBlob(c, type, q);
+      results.push({ src: f, blob, name: `${baseName(f.name)}.${EXT[type]}`, url: URL.createObjectURL(blob) });
+    } catch (e) { toast(`${f.name}: ${e.message}`, 'error'); }
+  }
+  $('#results').replaceChildren(...results.map((r) => h('div', { class: 'result-row' },
+    h('img', { src: r.url, alt: '' }),
+    h('span', { class: 'file-name' }, h('span', {}, r.name), h('span', { class: 'small muted' }, `${fmtBytes(r.src.size)} → ${fmtBytes(r.blob.size)}`)),
+    h('button', { class: 'btn btn-sm', onclick: () => download(r.blob, r.name) }, 'Download'))));
+  $('#zip').disabled = results.length < 2;
+}
+
+$('#zip').addEventListener('click', () => downloadZip(results, 'converted-images.zip'));
+</script>
+</body>
+</html>

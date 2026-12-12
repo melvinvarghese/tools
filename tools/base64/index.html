@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 encode and decode online</title>
+<meta name="description" content="Encode text to Base64 or decode Base64 back to text, with full UTF-8 and URL-safe support. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/base64/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="base64">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Base64 encode and decode</h1>
+    <p>Works with any language and emoji. For images, use <a href="../image-to-base64/">Image to Base64</a>.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="plain">Text</label><textarea id="plain" spellcheck="false"></textarea></div>
+      <div class="field"><label for="b64">Base64</label><textarea id="b64" class="code" spellcheck="false"></textarea></div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="urlsafe"> URL-safe (- and _ instead of + and /)</label>
+      <span class="grow"></span>
+      <button class="btn" id="copy-plain">Copy text</button>
+      <button class="btn btn-primary" id="copy-b64">Copy Base64</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, copy } from '../../assets/js/site.js';
+
+const plain = $('#plain'), b64 = $('#b64'), err = $('#err');
+
+function encode() {
+  const bytes = new TextEncoder().encode(plain.value);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  let out = btoa(bin);
+  if ($('#urlsafe').checked) out = out.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  b64.value = out;
+  err.hidden = true;
+}
+
+function decode() {
+  let s = b64.value.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  s += '='.repeat((4 - (s.length % 4)) % 4);
+  try {
+    const bin = atob(s);
+    plain.value = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    err.hidden = true;
+  } catch {
+    err.textContent = 'This is not valid Base64 text. It may be a file or contain characters outside A–Z, a–z, 0–9, +, / and =.';
+    err.hidden = !b64.value.trim();
+  }
+}
+
+plain.addEventListener('input', encode);
+b64.addEventListener('input', decode);
+$('#urlsafe').addEventListener('change', encode);
+$('#copy-plain').addEventListener('click', (e) => copy(plain.value, e.currentTarget));
+$('#copy-b64').addEventListener('click', (e) => copy(b64.value, e.currentTarget));
+</script>
+</body>
+</html>

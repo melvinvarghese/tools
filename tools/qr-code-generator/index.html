@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code generator: free QR codes for links, text, Wi-Fi and email</title>
+<meta name="description" content="Make a QR code for a link, text, Wi-Fi network or email, with your own colours. Download as PNG or SVG. Free, no sign-up, no expiry.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/qr-code-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="qr-code-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>QR code generator</h1>
+    <p>These codes hold the data directly, so they never expire and do not track scans.</p>
+  </header>
+  <div class="cols">
+    <div class="panel stack">
+      <div class="seg" id="types" role="group" aria-label="Type">
+        <button data-type="text" aria-pressed="true">Link or text</button>
+        <button data-type="wifi" aria-pressed="false">Wi-Fi</button>
+        <button data-type="email" aria-pressed="false">Email</button>
+      </div>
+      <div data-form="text" class="stack">
+        <div class="field"><label for="t-text">Link or text</label><textarea id="t-text" style="min-height:100px">https://tools.melvinvarghese.in</textarea></div>
+      </div>
+      <div data-form="wifi" class="stack" hidden>
+        <div class="field"><label for="w-ssid">Network name</label><input type="text" id="w-ssid"></div>
+        <div class="field"><label for="w-pass">Password</label><input type="text" id="w-pass"></div>
+        <div class="field"><label for="w-enc">Security</label><select id="w-enc"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">None</option></select></div>
+        <label class="check"><input type="checkbox" id="w-hidden"> Hidden network</label>
+      </div>
+      <div data-form="email" class="stack" hidden>
+        <div class="field"><label for="e-to">To</label><input type="email" id="e-to"></div>
+        <div class="field"><label for="e-sub">Subject</label><input type="text" id="e-sub"></div>
+        <div class="field"><label for="e-body">Message</label><textarea id="e-body" style="min-height:80px"></textarea></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="fg">Colour</label><input type="color" id="fg" value="#000000"></div>
+        <div class="field"><label for="bg">Background</label><input type="color" id="bg" value="#ffffff"></div>
+        <div class="field">
+          <label for="ecl">Error correction</label>
+          <select id="ecl"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Highest</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="panel stack">
+      <div class="preview"><canvas id="qr" width="300" height="300" aria-label="QR code preview"></canvas></div>
+      <p class="msg bad" id="err" hidden></p>
+      <div class="row">
+        <div class="field"><label for="size">PNG size</label><select id="size"><option>512</option><option selected>1024</option><option>2048</option></select></div>
+        <button class="btn btn-primary" id="png">Download PNG</button>
+        <button class="btn" id="svg">Download SVG</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, loadLib, download, debounce } from '../../assets/js/site.js';
+
+let type = 'text';
+const QR = loadLib('qrcode').then((m) => m.default || m);
+const esc = (s) => s.replace(/([\\;,:"])/g, '\\$1');
+
+function payload() {
+  if (type === 'wifi') {
+    const enc = $('#w-enc').value;
+    return `WIFI:T:${enc};S:${esc($('#w-ssid').value)};${enc === 'nopass' ? '' : `P:${esc($('#w-pass').value)};`}${$('#w-hidden').checked ? 'H:true;' : ''};`;
+  }
+  if (type === 'email') {
+    const q = new URLSearchParams();
+    if ($('#e-sub').value) q.set('subject', $('#e-sub').value);
+    if ($('#e-body').value) q.set('body', $('#e-body').value);
+    const qs = q.toString().replace(/\+/g, '%20');
+    return `mailto:${$('#e-to').value}${qs ? `?${qs}` : ''}`;
+  }
+  return $('#t-text').value;
+}
+
+const opts = (width) => ({ width, margin: 2, errorCorrectionLevel: $('#ecl').value, color: { dark: $('#fg').value, light: $('#bg').value } });
+
+const draw = debounce(async () => {
+  const qr = await QR, err = $('#err');
+  try {
+    await qr.toCanvas($('#qr'), payload() || ' ', opts(300));
+    err.hidden = true;
+  } catch (e) {
+    err.textContent = 'That is too much data for a QR code. Shorten it or lower the error correction.';
+    err.hidden = false;
+  }
+}, 120);
+
+$$('#types button').forEach((b) => b.addEventListener('click', () => {
+  type = b.dataset.type;
+  $$('#types button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $$('[data-form]').forEach((f) => { f.hidden = f.dataset.form !== type; });
+  draw();
+}));
+$$('input, textarea, select').forEach((el) => el.addEventListener('input', draw));
+
+$('#png').addEventListener('click', async () => {
+  download(await (await QR).toDataURL(payload() || ' ', opts(+$('#size').value)), 'qr-code.png');
+});
+$('#svg').addEventListener('click', async () => {
+  const svg = await (await QR).toString(payload() || ' ', { ...opts(), type: 'svg' });
+  download(new Blob([svg], { type: 'image/svg+xml' }), 'qr-code.svg');
+});
+draw();
+</script>
+</body>
+</html>

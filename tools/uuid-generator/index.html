@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UUID generator: v4 and v7 UUIDs online, in bulk</title>
+<meta name="description" content="Generate random version 4 or time-ordered version 7 UUIDs, up to 1,000 at a time. Made with your browser's secure random generator.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/uuid-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="uuid-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>UUID generator</h1>
+    <p>Version 4 is fully random. Version 7 starts with the time, so it sorts in the order it was made.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field">
+        <label for="ver">Version</label>
+        <select id="ver"><option value="4">v4 (random)</option><option value="7">v7 (time-ordered)</option></select>
+      </div>
+      <div class="field"><label for="n">How many</label><input type="number" id="n" min="1" max="1000" value="5" style="width:100px"></div>
+      <label class="check"><input type="checkbox" id="upper"> Uppercase</label>
+      <label class="check"><input type="checkbox" id="nohyphen"> No hyphens</label>
+    </div>
+    <textarea id="out" class="code" aria-label="UUIDs" readonly></textarea>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy</button><button class="btn" id="again">Generate again</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+function v7() {
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  let t = Date.now();
+  for (let i = 5; i >= 0; i--) { b[i] = t % 256; t = Math.floor(t / 256); }
+  b[6] = (b[6] & 0x0f) | 0x70;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const x = [...b].map((v) => v.toString(16).padStart(2, '0')).join('');
+  return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}`;
+}
+
+function generate() {
+  const n = Math.max(1, Math.min(1000, +$('#n').value || 1));
+  const make = $('#ver').value === '7' ? v7 : () => crypto.randomUUID();
+  let ids = Array.from({ length: n }, make);
+  if ($('#upper').checked) ids = ids.map((s) => s.toUpperCase());
+  if ($('#nohyphen').checked) ids = ids.map((s) => s.replace(/-/g, ''));
+  $('#out').value = ids.join('\n');
+}
+$$('select, input').forEach((el) => el.addEventListener('input', generate));
+$('#again').addEventListener('click', generate);
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+generate();
+</script>
+</body>
+</html>

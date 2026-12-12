@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT decoder: read JSON Web Token header and payload online</title>
+<meta name="description" content="Decode a JSON Web Token to see its header, payload and expiry time. The token never leaves your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/jwt-decoder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="jwt-decoder">
+<main class="tool">
+  <header class="tool-head">
+    <h1>JWT decoder</h1>
+    <p>Paste a token to read it. This does not check the signature, so do not trust the contents on this alone.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="token" class="code" aria-label="JWT" placeholder="eyJhbGciOi…" spellcheck="false" style="min-height:120px"></textarea>
+    <p class="msg" id="status" hidden></p>
+  </div>
+  <div class="cols" id="result" hidden>
+    <div class="panel"><h2>Header</h2><pre class="out" id="header"></pre></div>
+    <div class="panel"><h2>Payload</h2><pre class="out" id="payload"></pre></div>
+  </div>
+  <div class="panel" id="times-panel" hidden>
+    <h2>Dates in this token</h2>
+    <table class="data"><tbody id="times"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const CLAIMS = { iat: 'Issued', nbf: 'Valid from', exp: 'Expires', auth_time: 'Signed in' };
+
+function part(s) {
+  const b = s.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b + '='.repeat((4 - (b.length % 4)) % 4));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+}
+
+$('#token').addEventListener('input', (e) => {
+  const t = e.target.value.trim().replace(/^Bearer\s+/i, ''), status = $('#status');
+  $('#result').hidden = $('#times-panel').hidden = true;
+  status.hidden = !t;
+  if (!t) return;
+  const bits = t.split('.');
+  try {
+    if (bits.length !== 3) throw new Error('A JWT has three parts separated by dots.');
+    const header = part(bits[0]), payload = part(bits[1]);
+    $('#header').textContent = JSON.stringify(header, null, 2);
+    $('#payload').textContent = JSON.stringify(payload, null, 2);
+    $('#result').hidden = false;
+
+    const now = Date.now() / 1000;
+    const rows = Object.keys(CLAIMS).filter((k) => typeof payload[k] === 'number')
+      .map((k) => h('tr', {}, h('th', {}, CLAIMS[k]), h('td', {}, new Date(payload[k] * 1000).toLocaleString()), h('td', { class: 'muted' }, k)));
+    $('#times').replaceChildren(...rows);
+    $('#times-panel').hidden = !rows.length;
+
+    const expired = typeof payload.exp === 'number' && payload.exp < now;
+    status.className = `msg ${expired ? 'bad' : 'ok'}`;
+    status.textContent = `Decoded. Algorithm: ${header.alg || 'none'}.${expired ? ' This token has expired.' : ''}`;
+  } catch (err) {
+    status.className = 'msg bad';
+    status.textContent = err.message.startsWith('A JWT') ? err.message : 'This does not look like a valid JWT. Check that you copied the whole token.';
+  }
+});
+</script>
+</body>
+</html>

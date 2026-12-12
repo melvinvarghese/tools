@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop image: cut photos to any size or ratio, free online</title>
+<meta name="description" content="Crop an image by dragging a selection or using a fixed ratio like 1:1 or 16:9. Runs in your browser, so your images are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/crop-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .stage { position: relative; display: inline-block; touch-action: none; user-select: none; cursor: crosshair; line-height: 0; }
+  .stage img { max-width: 100%; max-height: 520px; display: block; }
+  .sel { position: absolute; border: 2px solid var(--mark); box-shadow: 0 0 0 9999px rgb(0 0 0 / .5); cursor: move; }
+  .stage-wrap { overflow: hidden; text-align: center; }
+</style>
+</head>
+<body data-tool="crop-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Crop image</h1>
+    <p>Drag on the image to choose an area. Drag inside the box to move it.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field">
+        <label for="ratio">Ratio</label>
+        <select id="ratio">
+          <option value="0">Free</option><option value="1">1:1 square</option><option value="1.3333">4:3</option>
+          <option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="0.8">4:5 portrait</option><option value="0.5625">9:16 story</option>
+        </select>
+      </div>
+      <div class="field"><label for="cx">X</label><input type="number" id="cx" min="0" style="width:100px"></div>
+      <div class="field"><label for="cy">Y</label><input type="number" id="cy" min="0" style="width:100px"></div>
+      <div class="field"><label for="cw">Width</label><input type="number" id="cw" min="1" style="width:100px"></div>
+      <div class="field"><label for="ch">Height</label><input type="number" id="ch" min="1" style="width:100px"></div>
+    </div>
+    <div class="stage-wrap"><div class="stage" id="stage"><img id="img" alt="Image to crop"><div class="sel" id="sel"></div></div></div>
+    <div class="row">
+      <div class="field">
+        <label for="format">Save as</label>
+        <select id="format"><option value="">Same format</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+      </div>
+      <button class="btn btn-primary" id="go">Crop and download</button>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let file, img, crop = { x: 0, y: 0, w: 0, h: 0 }; // in image pixels
+const stage = $('#stage'), sel = $('#sel'), view = $('#img');
+const inputs = { x: $('#cx'), y: $('#cy'), w: $('#cw'), h: $('#ch') };
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: async ([f]) => {
+    try {
+      img = await loadImage(f);
+      file = f;
+      view.src = img.src;
+      $('#work').hidden = false;
+      crop = { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+      applyRatio();
+    } catch (e) { toast(e.message, 'error'); }
+  },
+});
+
+const scale = () => img.naturalWidth / view.clientWidth;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+function draw() {
+  const s = scale();
+  Object.assign(sel.style, { left: `${crop.x / s}px`, top: `${crop.y / s}px`, width: `${crop.w / s}px`, height: `${crop.h / s}px` });
+  for (const k in inputs) inputs[k].value = Math.round(crop[k]);
+}
+
+function applyRatio() {
+  const r = +$('#ratio').value, W = img.naturalWidth, H = img.naturalHeight;
+  if (r) {
+    let w = W, h = w / r;
+    if (h > H) { h = H; w = h * r; }
+    crop = { x: (W - w) / 2, y: (H - h) / 2, w, h };
+  }
+  draw();
+}
+$('#ratio').addEventListener('change', applyRatio);
+view.addEventListener('load', draw);
+addEventListener('resize', () => img && draw());
+
+for (const k in inputs) inputs[k].addEventListener('change', () => {
+  const W = img.naturalWidth, H = img.naturalHeight;
+  crop[k] = +inputs[k].value || 0;
+  crop.w = clamp(crop.w, 1, W); crop.h = clamp(crop.h, 1, H);
+  crop.x = clamp(crop.x, 0, W - crop.w); crop.y = clamp(crop.y, 0, H - crop.h);
+  draw();
+});
+
+let drag = null;
+stage.addEventListener('pointerdown', (e) => {
+  const rect = stage.getBoundingClientRect(), s = scale();
+  const px = (e.clientX - rect.left) * s, py = (e.clientY - rect.top) * s;
+  drag = e.target === sel ? { mode: 'move', px, py, start: { ...crop } } : { mode: 'draw', px, py };
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const rect = stage.getBoundingClientRect(), s = scale(), W = img.naturalWidth, H = img.naturalHeight;
+  const px = clamp((e.clientX - rect.left) * s, 0, W), py = clamp((e.clientY - rect.top) * s, 0, H);
+  if (drag.mode === 'move') {
+    crop.x = clamp(drag.start.x + px - drag.px, 0, W - crop.w);
+    crop.y = clamp(drag.start.y + py - drag.py, 0, H - crop.h);
+  } else {
+    const r = +$('#ratio').value;
+    let w = Math.abs(px - drag.px), h = Math.abs(py - drag.py);
+    if (r) {
+      h = w / r;
+      const maxH = py >= drag.py ? H - drag.py : drag.py;
+      if (h > maxH) { h = maxH; w = h * r; }
+    }
+    crop = { x: px >= drag.px ? drag.px : drag.px - w, y: py >= drag.py ? drag.py : drag.py - h, w: Math.max(1, w), h: Math.max(1, h) };
+  }
+  draw();
+});
+stage.addEventListener('pointerup', () => { drag = null; });
+
+$('#go').addEventListener('click', async () => {
+  const type = $('#format').value || (EXT[file.type] ? file.type : 'image/png');
+  const c = document.createElement('canvas');
+  c.width = Math.round(crop.w); c.height = Math.round(crop.h);
+  const ctx = c.getContext('2d');
+  if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+  ctx.drawImage(img, Math.round(crop.x), Math.round(crop.y), c.width, c.height, 0, 0, c.width, c.height);
+  download(await canvasToBlob(c, type, 0.92), `${baseName(file.name)}-cropped.${EXT[type]}`);
+});
+</script>
+</body>
+</html>

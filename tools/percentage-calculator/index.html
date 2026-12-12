@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage calculator: percent of, percent change, increase and decrease</title>
+<meta name="description" content="Work out a percentage of a number, what percent one number is of another, the percent change between two numbers, and more.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/percentage-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .calc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.05rem; }
+  .calc input { width: 120px; }
+  .calc output { font-weight: 750; font-size: 1.3rem; font-variation-settings: "wdth" 112; min-width: 4ch; }
+</style>
+</head>
+<body data-tool="percentage-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Percentage calculator</h1>
+    <p>Fill in any line. The answer appears as you type.</p>
+  </header>
+  <div class="panel calc" data-f="of">What is <input type="number" step="any" aria-label="Percent"> % of <input type="number" step="any" aria-label="Number"> ? <output></output></div>
+  <div class="panel calc" data-f="is"><input type="number" step="any" aria-label="Part"> is what % of <input type="number" step="any" aria-label="Whole"> ? <output></output></div>
+  <div class="panel calc" data-f="change">Change from <input type="number" step="any" aria-label="Old value"> to <input type="number" step="any" aria-label="New value"> <output></output></div>
+  <div class="panel calc" data-f="up">Increase <input type="number" step="any" aria-label="Number"> by <input type="number" step="any" aria-label="Percent"> % <output></output></div>
+  <div class="panel calc" data-f="down">Decrease <input type="number" step="any" aria-label="Number"> by <input type="number" step="any" aria-label="Percent"> % <output></output></div>
+</main>
+<script type="module">
+import { $$ } from '../../assets/js/site.js';
+
+const n = (x) => +x.toFixed(6);
+const F = {
+  of: (a, b) => n((a / 100) * b),
+  is: (a, b) => (b ? `${n((a / b) * 100)}%` : '—'),
+  change: (a, b) => (a ? `${b >= a ? '+' : ''}${n(((b - a) / Math.abs(a)) * 100)}%` : '—'),
+  up: (a, b) => n(a * (1 + b / 100)),
+  down: (a, b) => n(a * (1 - b / 100)),
+};
+for (const row of $$('[data-f]')) {
+  const [a, b] = row.querySelectorAll('input'), out = row.querySelector('output');
+  const run = () => { out.textContent = a.value !== '' && b.value !== '' ? `= ${F[row.dataset.f](+a.value, +b.value).toLocaleString()}` : ''; };
+  a.addEventListener('input', run);
+  b.addEventListener('input', run);
+}
+</script>
+</body>
+</html>

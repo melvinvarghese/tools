@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort lines and remove duplicate lines online</title>
+<meta name="description" content="Sort lines alphabetically or by number, remove duplicate and empty lines, trim spaces, reverse or shuffle. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/sort-lines/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="sort-lines">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Sort and dedupe lines</h1>
+    <p>Paste a list, one item per line. The result updates as you change the options.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field">
+        <label for="sort">Order</label>
+        <select id="sort">
+          <option value="none">Keep original</option>
+          <option value="az" selected>A to Z</option>
+          <option value="za">Z to A</option>
+          <option value="num">Numbers, smallest first</option>
+          <option value="len">Shortest first</option>
+          <option value="rev">Reverse</option>
+          <option value="shuffle">Shuffle</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="dedupe" checked> Remove duplicates</label>
+      <label class="check"><input type="checkbox" id="empty" checked> Remove empty lines</label>
+      <label class="check"><input type="checkbox" id="trim" checked> Trim spaces</label>
+      <label class="check"><input type="checkbox" id="ci"> Ignore case</label>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="in">Input</label><textarea id="in" class="code" placeholder="banana&#10;apple&#10;cherry&#10;apple"></textarea></div>
+      <div class="field"><label for="out">Result <span class="muted" id="count"></span></label><textarea id="out" class="code" readonly></textarea></div>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy result</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const collator = new Intl.Collator(undefined, { numeric: true });
+function run() {
+  const ci = $('#ci').checked;
+  let lines = $('#in').value.split(/\r?\n/);
+  const before = $('#in').value ? lines.length : 0;
+  if ($('#trim').checked) lines = lines.map((l) => l.trim());
+  if ($('#empty').checked) lines = lines.filter((l) => l.trim());
+  if ($('#dedupe').checked) {
+    const seen = new Set();
+    lines = lines.filter((l) => { const k = ci ? l.toLowerCase() : l; return !seen.has(k) && seen.add(k); });
+  }
+  const key = (l) => (ci ? l.toLowerCase() : l);
+  switch ($('#sort').value) {
+    case 'az': lines.sort((a, b) => collator.compare(key(a), key(b))); break;
+    case 'za': lines.sort((a, b) => collator.compare(key(b), key(a))); break;
+    case 'num': lines.sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0)); break;
+    case 'len': lines.sort((a, b) => a.length - b.length); break;
+    case 'rev': lines.reverse(); break;
+    case 'shuffle':
+      for (let i = lines.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lines[i], lines[j]] = [lines[j], lines[i]]; }
+  }
+  $('#out').value = lines.join('\n');
+  $('#count').textContent = before ? `${lines.length} of ${before} lines` : '';
+}
+$('#in').addEventListener('input', run);
+$$('select, input[type=checkbox]').forEach((el) => el.addEventListener('change', run));
+$('#copy').addEventListener('click', (e) => copy($('#out').value, e.currentTarget));
+</script>
+</body>
+</html>

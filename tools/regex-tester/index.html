@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex tester: test JavaScript regular expressions online</title>
+<meta name="description" content="Test a regular expression against your text with live match highlighting, capture groups and replace preview. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/regex-tester/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="regex-tester">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Regex tester</h1>
+    <p>Uses JavaScript regular expressions. Matches are highlighted as you type.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="re">Pattern</label><input type="text" id="re" class="code" spellcheck="false" placeholder="\b\w+@\w+\.\w+\b"></div>
+      <div class="field"><label for="flags">Flags</label><input type="text" id="flags" class="code" value="g" spellcheck="false" style="width:90px"></div>
+    </div>
+    <p class="muted small">Flags: g all matches, i ignore case, m multi-line, s dot matches newlines, u Unicode.</p>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="field"><label for="text">Test text</label><textarea id="text" spellcheck="false" style="min-height:160px">Write to hello@example.com or support@example.org.</textarea></div>
+    <div class="field"><span class="label">Matches <span class="muted" id="count"></span></span><pre class="out" id="hl"></pre></div>
+  </div>
+  <div class="panel stack">
+    <div class="field"><label for="rep">Replace with</label><input type="text" id="rep" class="code" placeholder="$1 refers to the first group" spellcheck="false"></div>
+    <pre class="out" id="replaced"></pre>
+  </div>
+  <div class="panel" id="groups-panel" hidden>
+    <h2>Match details</h2>
+    <table class="data"><thead><tr><th>#</th><th>Match</th><th>Position</th><th>Groups</th></tr></thead><tbody id="groups"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, escapeHtml } from '../../assets/js/site.js';
+
+function run() {
+  const src = $('#re').value, text = $('#text').value, err = $('#err');
+  err.hidden = true;
+  $('#groups-panel').hidden = true;
+  $('#hl').textContent = text;
+  $('#replaced').textContent = text;
+  $('#count').textContent = '';
+  if (!src) return;
+  let re;
+  try {
+    const flags = $('#flags').value.replace(/[^dgimsuvy]/g, '');
+    re = new RegExp(src, flags.includes('g') ? flags : `${flags}g`);
+  } catch (e) {
+    err.textContent = e.message; err.hidden = false; return;
+  }
+  const matches = [];
+  for (const m of text.matchAll(re)) {
+    matches.push(m);
+    if (matches.length >= 5000 || !$('#flags').value.includes('g')) break;
+  }
+  let html = '', last = 0;
+  for (const m of matches) {
+    html += escapeHtml(text.slice(last, m.index)) + `<mark>${escapeHtml(m[0])}</mark>`;
+    last = m.index + m[0].length;
+  }
+  $('#hl').innerHTML = html + escapeHtml(text.slice(last));
+  $('#count').textContent = `(${matches.length})`;
+  const rep = $('#rep').value;
+  $('#replaced').textContent = $('#flags').value.includes('g') ? text.replace(re, rep) : text.replace(new RegExp(re.source, re.flags.replace('g', '')), rep);
+  $('#groups').replaceChildren(...matches.slice(0, 200).map((m, i) => h('tr', {},
+    h('td', {}, i + 1), h('td', { class: 'mono' }, m[0]), h('td', {}, m.index),
+    h('td', { class: 'mono' }, m.length > 1 ? m.slice(1).map((g, j) => `$${j + 1}: ${g ?? '—'}`).join('   ') : ''))));
+  $('#groups-panel').hidden = !matches.length;
+}
+$$('#re, #flags, #text, #rep').forEach((el) => el.addEventListener('input', run));
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash generator: MD5, SHA-1, SHA-256 and SHA-512 of text or files</title>
+<meta name="description" content="Get MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or a file, to check downloads or compare data. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/hash-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="hash-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Hash generator</h1>
+    <p>Type text or choose a file. To check a download, paste the expected hash below.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="text" class="code" aria-label="Text to hash" placeholder="Text to hash" spellcheck="false" style="min-height:120px"></textarea>
+    <div id="drop" class="compact"></div>
+    <p class="muted small" id="source">Hashing the text above.</p>
+  </div>
+  <div class="panel stack">
+    <div id="out"></div>
+    <div class="field">
+      <label for="expect">Compare with</label>
+      <input type="text" id="expect" class="code" placeholder="Paste a hash to check it">
+    </div>
+    <p class="msg" id="match" hidden></p>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, copy, fmtBytes } from '../../assets/js/site.js';
+
+function md5(bytes) {
+  const K = new Uint32Array(64), S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+  for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32);
+  const len = bytes.length, blocks = ((len + 8) >> 6) + 1, M = new Uint32Array(blocks * 16);
+  for (let i = 0; i < len; i++) M[i >> 2] |= bytes[i] << ((i % 4) * 8);
+  M[len >> 2] |= 0x80 << ((len % 4) * 8);
+  M[blocks * 16 - 2] = (len * 8) >>> 0;
+  M[blocks * 16 - 1] = Math.floor(len / 0x20000000);
+  let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  for (let b = 0; b < blocks; b++) {
+    let A = a0, B = b0, C = c0, D = d0;
+    for (let i = 0; i < 64; i++) {
+      let F, g;
+      if (i < 16) { F = (B & C) | (~B & D); g = i; }
+      else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+      else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+      else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+      F = (F + A + K[i] + M[b * 16 + g]) >>> 0;
+      A = D; D = C; C = B;
+      const s = S[(i >> 4) * 4 + (i % 4)];
+      B = (B + ((F << s) | (F >>> (32 - s)))) >>> 0;
+    }
+    a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+  }
+  return [a0, b0, c0, d0].map((x) => [0, 8, 16, 24].map((s) => ((x >>> s) & 255).toString(16).padStart(2, '0')).join('')).join('');
+}
+
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const ALGOS = ['MD5', 'SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'];
+let results = {};
+
+async function run(bytes) {
+  results = {};
+  for (const a of ALGOS) results[a] = a === 'MD5' ? md5(bytes) : hex(await crypto.subtle.digest(a, bytes));
+  $('#out').replaceChildren(...ALGOS.map((a) => h('div', { class: 'out-row' },
+    h('span', { class: 'label' }, a), h('span', { class: 'val' }, results[a]),
+    h('button', { class: 'btn btn-sm', onclick: (e) => copy(results[a], e.currentTarget) }, 'Copy'))));
+  compare();
+}
+
+function compare() {
+  const want = $('#expect').value.trim().toLowerCase(), m = $('#match');
+  m.hidden = !want;
+  if (!want) return;
+  const hit = ALGOS.find((a) => results[a] === want);
+  m.className = `msg ${hit ? 'ok' : 'bad'}`;
+  m.textContent = hit ? `Match: this is the ${hit} hash.` : 'No match. The data is different from what produced that hash.';
+}
+
+$('#text').addEventListener('input', (e) => {
+  $('#source').textContent = 'Hashing the text above.';
+  run(new TextEncoder().encode(e.target.value));
+});
+dropZone($('#drop'), {
+  label: 'Or choose a file to hash', hint: 'It is read on your device, not uploaded.',
+  onFiles: async ([f]) => {
+    $('#source').textContent = `Hashing ${f.name} (${fmtBytes(f.size)}).`;
+    run(new Uint8Array(await f.arrayBuffer()));
+  },
+});
+$('#expect').addEventListener('input', compare);
+run(new Uint8Array());
+</script>
+</body>
+</html>

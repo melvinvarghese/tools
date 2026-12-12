@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF: combine PDF files online, free and private</title>
+<meta name="description" content="Combine several PDF files into one, in the order you choose. Runs in your browser, so your PDFs are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/merge-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="merge-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Merge PDF</h1>
+    <p>Combine several PDFs into one file. Put them in the order you want, then merge.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <ul class="file-list" id="list"></ul>
+    <div class="row"><button class="btn btn-primary" id="go">Merge PDFs</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, fileList, download, loadLib, busy, toast } from '../../assets/js/site.js';
+
+const files = [];
+const go = $('#go');
+const render = fileList($('#list'), files, () => {
+  $('#work').hidden = !files.length;
+  go.disabled = files.length < 2;
+});
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', multiple: true, label: 'Choose PDF files',
+  onFiles: (f) => { files.push(...f); render(); },
+});
+
+go.addEventListener('click', async () => {
+  busy(go, true, 'Merging…');
+  try {
+    const { PDFDocument } = await loadLib('pdf-lib');
+    const out = await PDFDocument.create();
+    for (const f of files) {
+      const src = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+      for (const page of await out.copyPages(src, src.getPageIndices())) out.addPage(page);
+    }
+    download(new Blob([await out.save()], { type: 'application/pdf' }), 'merged.pdf');
+  } catch (e) {
+    toast(`Could not merge: ${e.message}`, 'error');
+  } finally {
+    busy(go, false);
+  }
+});
+</script>
+</body>
+</html>

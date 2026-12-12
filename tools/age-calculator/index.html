@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age calculator: exact age in years, months and days</title>
+<meta name="description" content="Work out exact age in years, months and days from a date of birth, plus total days and the time until the next birthday.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/age-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="age-calculator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Age calculator</h1>
+    <p>Enter a date of birth. Change the second date to find an age on a past or future day.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="dob">Date of birth</label><input type="date" id="dob"></div>
+      <div class="field"><label for="on">Age on</label><input type="date" id="on"></div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div id="result" hidden>
+      <p style="font-size:1.6rem;font-weight:750;font-variation-settings:'wdth' 112" id="main"></p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const parse = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
+$('#on').value = iso(new Date());
+
+function calc() {
+  const err = $('#err');
+  $('#result').hidden = err.hidden = true;
+  if (!$('#dob').value || !$('#on').value) return;
+  const a = parse($('#dob').value), b = parse($('#on').value);
+  if (b < a) { err.textContent = 'The second date is before the date of birth.'; err.hidden = false; return; }
+
+  let y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+  if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+  if (m < 0) { y--; m += 12; }
+  const days = Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+
+  let next = new Date(b.getFullYear(), a.getMonth(), a.getDate());
+  if (next <= b) next = new Date(b.getFullYear() + 1, a.getMonth(), a.getDate());
+  const untilNext = Math.round((next - b) / 864e5);
+
+  $('#main').textContent = `${plural(y, 'year')}, ${plural(m, 'month')} and ${plural(d, 'day')}`;
+  $('#stats').replaceChildren(...[
+    [(y * 12 + m).toLocaleString(), 'months'],
+    [Math.floor(days / 7).toLocaleString(), 'weeks'],
+    [days.toLocaleString(), 'days'],
+    [(days * 24).toLocaleString(), 'hours'],
+    [untilNext.toLocaleString(), 'days to next birthday'],
+    [a.toLocaleDateString(undefined, { weekday: 'long' }), 'day of the week born'],
+  ].map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
+  $('#result').hidden = false;
+}
+$('#dob').addEventListener('input', calc);
+$('#on').addEventListener('input', calc);
+</script>
+</body>
+</html>

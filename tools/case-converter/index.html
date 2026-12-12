@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case converter: UPPERCASE, lowercase, Title Case, camelCase and more</title>
+<meta name="description" content="Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/case-converter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="case-converter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Case converter</h1>
+    <p>Paste text, then pick a case. The text changes in place.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="text" aria-label="Text" placeholder="Paste or type text here" autofocus></textarea>
+    <div class="btn-group" id="cases"></div>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy text</button><button class="btn" id="clear">Clear</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, copy } from '../../assets/js/site.js';
+
+const SMALL = new Set('a an and as at but by for in nor of on or so the to up yet via'.split(' '));
+const words = (s) => s.replace(/([a-z\d])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+
+const CASES = {
+  'UPPER CASE': (s) => s.toUpperCase(),
+  'lower case': (s) => s.toLowerCase(),
+  'Title Case': (s) => s.toLowerCase().replace(/[\p{L}\p{N}][\p{L}\p{N}'’]*/gu, (w, i) => (i > 0 && SMALL.has(w) ? w : cap(w))),
+  'Sentence case': (s) => s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu, (m, p, c) => p + c.toUpperCase()),
+  camelCase: (s) => words(s).map((w, i) => (i ? cap(w) : w.toLowerCase())).join(''),
+  PascalCase: (s) => words(s).map(cap).join(''),
+  snake_case: (s) => words(s).map((w) => w.toLowerCase()).join('_'),
+  'kebab-case': (s) => words(s).map((w) => w.toLowerCase()).join('-'),
+  CONSTANT_CASE: (s) => words(s).map((w) => w.toUpperCase()).join('_'),
+  'aLtErNaTiNg': (s) => [...s].map((c, i) => (i % 2 ? c.toUpperCase() : c.toLowerCase())).join(''),
+  'iNVERSE cASE': (s) => [...s].map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())).join(''),
+};
+
+const text = $('#text');
+$('#cases').append(...Object.entries(CASES).map(([name, fn]) =>
+  h('button', { class: 'btn', onclick: () => { text.value = fn(text.value); } }, name)));
+$('#copy').addEventListener('click', (e) => copy(text.value, e.currentTarget));
+$('#clear').addEventListener('click', () => { text.value = ''; text.focus(); });
+</script>
+</body>
+</html>

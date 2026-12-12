@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password generator: strong random passwords, made on your device</title>
+<meta name="description" content="Create strong random passwords with your browser's secure random generator. Choose length and characters. Nothing is sent anywhere.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/password-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .pw { font: 1.35rem/1.4 var(--mono); word-break: break-all; padding: 16px; background: var(--field); border-radius: 6px; min-height: 3.4em; }
+</style>
+</head>
+<body data-tool="password-generator">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Password generator</h1>
+    <p>Passwords are made on your device with a secure random generator and never sent anywhere.</p>
+  </header>
+  <div class="panel stack">
+    <div class="pw" id="pw" aria-live="polite"></div>
+    <p class="muted" id="strength"></p>
+    <div class="row"><button class="btn btn-primary" id="copy">Copy password</button><button class="btn" id="again">New password</button></div>
+  </div>
+  <div class="panel stack">
+    <div class="field"><label for="len">Length: <span id="lv">20</span></label><input type="range" id="len" min="4" max="128" value="20"></div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="upper" checked> A–Z</label>
+      <label class="check"><input type="checkbox" id="lower" checked> a–z</label>
+      <label class="check"><input type="checkbox" id="digits" checked> 0–9</label>
+      <label class="check"><input type="checkbox" id="symbols" checked> !@#$%</label>
+      <label class="check"><input type="checkbox" id="ambiguous"> Leave out look-alikes (I l 1 O 0)</label>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const SETS = { upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower: 'abcdefghijklmnopqrstuvwxyz', digits: '0123456789', symbols: '!@#$%^&*()-_=+[]{};:,.<>?/~' };
+
+// Unbiased random integer below n
+function randBelow(n) {
+  const limit = Math.floor(0x100000000 / n) * n, buf = new Uint32Array(1);
+  do crypto.getRandomValues(buf); while (buf[0] >= limit);
+  return buf[0] % n;
+}
+
+function generate() {
+  const len = +$('#len').value;
+  $('#lv').textContent = len;
+  const strip = (s) => ($('#ambiguous').checked ? s.replace(/[Il1O0o|]/g, '') : s);
+  const sets = Object.keys(SETS).filter((k) => $(`#${k}`).checked).map((k) => strip(SETS[k]));
+  if (!sets.length) { $('#pw').textContent = 'Pick at least one kind of character.'; $('#strength').textContent = ''; return; }
+  const all = sets.join('');
+  const chars = sets.map((s) => s[randBelow(s.length)]);
+  while (chars.length < len) chars.push(all[randBelow(all.length)]);
+  for (let i = chars.length - 1; i > 0; i--) { const j = randBelow(i + 1); [chars[i], chars[j]] = [chars[j], chars[i]]; }
+  $('#pw').textContent = chars.slice(0, len).join('');
+  const bits = Math.round(len * Math.log2(all.length));
+  const label = bits < 40 ? 'Weak' : bits < 64 ? 'Fair' : bits < 100 ? 'Strong' : 'Very strong';
+  $('#strength').textContent = `${label}: about ${bits} bits of randomness.`;
+}
+$$('input').forEach((el) => el.addEventListener('input', generate));
+$('#again').addEventListener('click', generate);
+$('#copy').addEventListener('click', (e) => copy($('#pw').textContent, e.currentTarget));
+generate();
+</script>
+</body>
+</html>

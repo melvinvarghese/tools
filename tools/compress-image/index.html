@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress image: reduce JPG, PNG and WebP file size online, free</title>
+<meta name="description" content="Make JPG, PNG and WebP images smaller with adjustable quality and maximum width. Runs in your browser, so your images are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/compress-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="compress-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Compress image</h1>
+    <p>Make photos and graphics smaller. Lower quality gives smaller files.</p>
+  </header>
+  <div class="panel row">
+    <div class="field grow">
+      <label for="quality">Quality: <span id="qv">75</span>%</label>
+      <input type="range" id="quality" min="10" max="95" value="75">
+    </div>
+    <div class="field">
+      <label for="format">Save as</label>
+      <select id="format">
+        <option value="auto">Same format (PNG becomes WebP)</option>
+        <option value="image/jpeg">JPG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="maxw">Max width (px)</label>
+      <input type="number" id="maxw" min="1" placeholder="No limit" style="width:130px">
+    </div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow muted" id="total"></span><button class="btn btn-primary" id="zip">Download all (ZIP)</button></div>
+    <div id="results"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadImage, canvasToBlob, fmtBytes, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let sources = [], results = [];
+$('#quality').addEventListener('input', (e) => { $('#qv').textContent = e.target.value; });
+for (const id of ['quality', 'format', 'maxw']) $(`#${id}`).addEventListener('change', () => sources.length && run());
+
+dropZone($('#drop'), {
+  accept: 'image/jpeg,image/png,image/webp', multiple: true, label: 'Choose images',
+  onFiles: (f) => { sources = f; run(); },
+});
+
+async function compress(file) {
+  const img = await loadImage(file);
+  const fmt = $('#format').value;
+  const type = fmt !== 'auto' ? fmt : file.type === 'image/png' ? 'image/webp' : file.type;
+  const maxw = +$('#maxw').value || Infinity;
+  const scale = Math.min(1, maxw / img.naturalWidth);
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+  const ctx = c.getContext('2d');
+  if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await canvasToBlob(c, type, +$('#quality').value / 100);
+  const keep = blob.size >= file.size && type === file.type && scale === 1;
+  return { file, blob: keep ? file : blob, name: `${baseName(file.name)}-min.${EXT[type]}`, keep };
+}
+
+async function run() {
+  $('#work').hidden = false;
+  $('#results').replaceChildren(h('p', { class: 'muted' }, 'Compressing…'));
+  results.forEach((r) => URL.revokeObjectURL(r.url));
+  results = [];
+  for (const f of sources) {
+    try { results.push(await compress(f)); } catch (e) { toast(`${f.name}: ${e.message}`, 'error'); }
+  }
+  let before = 0, after = 0;
+  $('#results').replaceChildren(...results.map((r) => {
+    before += r.file.size; after += r.blob.size;
+    r.url = URL.createObjectURL(r.blob);
+    const pct = Math.round((1 - r.blob.size / r.file.size) * 100);
+    return h('div', { class: 'result-row' },
+      h('img', { src: r.url, alt: '' }),
+      h('span', { class: 'file-name' }, h('span', {}, r.file.name),
+        h('span', { class: 'small muted' }, `${fmtBytes(r.file.size)} → ${fmtBytes(r.blob.size)} `,
+          r.keep ? 'already as small as it gets' : h('span', { class: 'saving' }, `${pct}% smaller`))),
+      h('button', { class: 'btn btn-sm', onclick: () => download(r.blob, r.name) }, 'Download'));
+  }));
+  $('#total').textContent = results.length ? `Total: ${fmtBytes(before)} → ${fmtBytes(after)}` : '';
+  $('#zip').disabled = results.length < 2;
+}
+
+$('#zip').addEventListener('click', () => downloadZip(results, 'compressed-images.zip'));
+</script>
+</body>
+</html>

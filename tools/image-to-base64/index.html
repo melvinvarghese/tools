@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to Base64: convert images to data URIs and back, free online</title>
+<meta name="description" content="Encode an image as a Base64 data URI for HTML or CSS, or decode a data URI back to an image. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/image-to-base64/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="image-to-base64">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Image to Base64</h1>
+    <p>Turn an image into a data URI you can paste into HTML or CSS, or turn a data URI back into an image.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <p class="muted" id="info"></p>
+    <div class="field">
+      <div class="row"><label class="grow" for="uri">Data URI</label><button class="btn btn-sm" data-copy="uri">Copy</button></div>
+      <textarea id="uri" class="code" readonly></textarea>
+    </div>
+    <div class="field">
+      <div class="row"><label class="grow" for="css">CSS</label><button class="btn btn-sm" data-copy="css">Copy</button></div>
+      <input type="text" id="css" class="code" readonly>
+    </div>
+    <div class="field">
+      <div class="row"><label class="grow" for="tag">HTML</label><button class="btn btn-sm" data-copy="tag">Copy</button></div>
+      <input type="text" id="tag" class="code" readonly>
+    </div>
+  </div>
+
+  <div class="panel stack">
+    <h2>Base64 to image</h2>
+    <textarea id="decode-in" class="code" placeholder="Paste a data URI (data:image/png;base64,…) or plain Base64" style="min-height:120px"></textarea>
+    <p class="msg bad" id="decode-err" hidden></p>
+    <div class="preview" id="decode-preview" hidden><img id="decoded" alt="Decoded image"></div>
+    <div class="row"><button class="btn" id="decode-dl" hidden>Download image</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, copy, fmtBytes } from '../../assets/js/site.js';
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose an image',
+  onFiles: ([f]) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const uri = r.result;
+      $('#uri').value = uri;
+      $('#css').value = `background-image: url("${uri}");`;
+      $('#tag').value = `<img src="${uri}" alt="">`;
+      $('#info').textContent = `${f.name}: ${fmtBytes(f.size)} file, ${fmtBytes(uri.length)} as Base64`;
+      $('#work').hidden = false;
+    };
+    r.readAsDataURL(f);
+  },
+});
+$$('[data-copy]').forEach((b) => b.addEventListener('click', () => copy($(`#${b.dataset.copy}`).value, b)));
+
+const input = $('#decode-in'), out = $('#decoded');
+input.addEventListener('input', () => {
+  let v = input.value.trim().replace(/\s+/g, '');
+  const err = $('#decode-err');
+  err.hidden = true;
+  $('#decode-preview').hidden = $('#decode-dl').hidden = true;
+  if (!v) return;
+  if (!v.startsWith('data:')) v = `data:image/png;base64,${v}`;
+  out.onload = () => { $('#decode-preview').hidden = $('#decode-dl').hidden = false; };
+  out.onerror = () => { err.textContent = 'This is not a valid Base64 image.'; err.hidden = false; };
+  out.src = v;
+});
+$('#decode-dl').addEventListener('click', () => {
+  const ext = (out.src.match(/^data:image\/(\w+)/) || [, 'png'])[1].replace('jpeg', 'jpg');
+  download(out.src, `image.${ext}`);
+});
+</script>
+</body>
+</html>

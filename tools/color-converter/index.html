@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour converter: HEX to RGB, HSL and CMYK, with contrast check</title>
+<meta name="description" content="Convert colours between HEX, RGB, HSL and CMYK, see tints and shades, and check text contrast against WCAG. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/color-converter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .swatch { height: 120px; border-radius: 6px; border: 1px solid var(--line); }
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  .ramp button { height: 52px; border: 0; cursor: pointer; font: .7rem var(--mono); }
+  .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .contrast > div { padding: 16px; border-radius: 6px; border: 1px solid var(--line); }
+  .contrast b { font-size: 1.2rem; }
+</style>
+</head>
+<body data-tool="color-converter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Colour converter</h1>
+    <p>Enter a colour in any CSS format, like #ff8800, rgb(255 136 0), hsl(32 100% 50%) or orange.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <input type="color" id="pick" value="#2563eb" aria-label="Colour picker">
+      <div class="field grow"><label for="in">Colour</label><input type="text" id="in" class="code" value="#2563eb" spellcheck="false"></div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="swatch" id="swatch"></div>
+    <div id="out"></div>
+  </div>
+  <div class="panel stack">
+    <h2>Tints and shades</h2>
+    <p class="muted small">Click one to copy its HEX code.</p>
+    <div class="ramp" id="ramp"></div>
+  </div>
+  <div class="panel stack">
+    <h2>Text contrast</h2>
+    <div class="contrast" id="contrast"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, copy } from '../../assets/js/site.js';
+
+const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+function parse(str) {
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = '#000'; ctx.fillStyle = str;
+  const a = ctx.fillStyle;
+  ctx.fillStyle = '#fff'; ctx.fillStyle = str;
+  if (a !== ctx.fillStyle || !str.trim()) return null; // browser rejected the value
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return { r, g, b };
+}
+const hex = ({ r, g, b }) => `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+function hsl({ r, g, b }) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  let hh = 0, s = 0;
+  if (d) {
+    s = d / (1 - Math.abs(2 * l - 1));
+    hh = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hh = Math.round(hh * 60 + 360) % 360;
+  }
+  return { h: hh, s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+function fromHsl(H, S, L) {
+  S /= 100; L /= 100;
+  const k = (n) => (n + H / 30) % 12, a = S * Math.min(L, 1 - L);
+  const f = (n) => Math.round(255 * (L - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));
+  return { r: f(0), g: f(8), b: f(4) };
+}
+function cmyk({ r, g, b }) {
+  const k = 1 - Math.max(r, g, b) / 255;
+  if (k === 1) return [0, 0, 0, 100];
+  return [r, g, b].map((v) => Math.round(((1 - v / 255 - k) / (1 - k)) * 100)).concat(Math.round(k * 100));
+}
+const lum = ({ r, g, b }) => {
+  const c = [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+function render(c) {
+  const H = hsl(c), [C, M, Y, K] = cmyk(c);
+  const formats = [['HEX', hex(c)], ['RGB', `rgb(${c.r}, ${c.g}, ${c.b})`], ['HSL', `hsl(${H.h}, ${H.s}%, ${H.l}%)`], ['CMYK', `cmyk(${C}%, ${M}%, ${Y}%, ${K}%)`]];
+  $('#swatch').style.background = hex(c);
+  $('#pick').value = hex(c);
+  $('#out').replaceChildren(...formats.map(([k, v]) => h('div', { class: 'out-row' },
+    h('span', { class: 'label' }, k), h('span', { class: 'val' }, v),
+    h('button', { class: 'btn btn-sm', onclick: (e) => copy(v, e.currentTarget) }, 'Copy'))));
+
+  $('#ramp').replaceChildren(...[95, 90, 80, 70, 60, 50, 40, 30, 20, 10, 5].map((l) => {
+    const x = hex(fromHsl(H.h, H.s, l));
+    return h('button', { style: `background:${x};color:${l > 55 ? '#000' : '#fff'}`, title: x, onclick: () => copy(x) }, l);
+  }));
+
+  $('#contrast').replaceChildren(...[['#ffffff', 'White text'], ['#000000', 'Black text']].map(([fg, name]) => {
+    const r = ratio(c, parse(fg));
+    const grade = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large text only' : 'Fails';
+    return h('div', { style: `background:${hex(c)};color:${fg}` }, h('b', {}, `${name}: ${r.toFixed(2)}:1`), h('div', {}, grade));
+  }));
+}
+
+$('#in').addEventListener('input', (e) => {
+  const c = parse(e.target.value);
+  $('#err').hidden = !!c || !e.target.value.trim();
+  $('#err').textContent = 'That is not a colour this tool can read. Try #ff8800 or rgb(255, 136, 0).';
+  if (c) render(c);
+});
+$('#pick').addEventListener('input', (e) => { $('#in').value = e.target.value; render(parse(e.target.value)); });
+render(parse($('#in').value));
+</script>
+</body>
+</html>

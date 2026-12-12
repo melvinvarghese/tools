@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize image: change image size in pixels or percent, free online</title>
+<meta name="description" content="Resize JPG, PNG and WebP images to an exact width and height or by percentage. Runs in your browser, so your images are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/resize-image/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="resize-image">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Resize image</h1>
+    <p>Set a new width and height, or scale by a percentage.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <p class="muted" id="info"></p>
+    <div class="row">
+      <div class="field"><label for="w">Width (px)</label><input type="number" id="w" min="1" style="width:130px"></div>
+      <div class="field"><label for="hgt">Height (px)</label><input type="number" id="hgt" min="1" style="width:130px"></div>
+      <div class="field"><label for="pct">Or percent</label><input type="number" id="pct" min="1" max="1000" placeholder="e.g. 50" style="width:110px"></div>
+      <div class="field">
+        <label for="format">Save as</label>
+        <select id="format"><option value="">Same format</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="lock" checked> Keep proportions</label>
+    <div class="row"><button class="btn btn-primary" id="go">Resize and download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+let file, img;
+const w = $('#w'), ht = $('#hgt'), pct = $('#pct'), lock = $('#lock');
+
+dropZone($('#drop'), {
+  accept: 'image/jpeg,image/png,image/webp,image/gif,image/bmp', label: 'Choose an image',
+  onFiles: async ([f]) => {
+    try {
+      img = await loadImage(f);
+      file = f;
+      w.value = img.naturalWidth; ht.value = img.naturalHeight; pct.value = '';
+      $('#info').textContent = `${f.name}: ${img.naturalWidth} × ${img.naturalHeight} px`;
+      $('#work').hidden = false;
+    } catch (e) { toast(e.message, 'error'); }
+  },
+});
+
+const ratio = () => img.naturalHeight / img.naturalWidth;
+w.addEventListener('input', () => { pct.value = ''; if (lock.checked && w.value) ht.value = Math.max(1, Math.round(w.value * ratio())); });
+ht.addEventListener('input', () => { pct.value = ''; if (lock.checked && ht.value) w.value = Math.max(1, Math.round(ht.value / ratio())); });
+pct.addEventListener('input', () => {
+  if (!pct.value) return;
+  w.value = Math.max(1, Math.round(img.naturalWidth * pct.value / 100));
+  ht.value = Math.max(1, Math.round(img.naturalHeight * pct.value / 100));
+});
+
+$('#go').addEventListener('click', async () => {
+  const W = +w.value, H = +ht.value;
+  if (!(W > 0 && H > 0)) return toast('Enter a width and height above 0', 'error');
+  const type = $('#format').value || (EXT[file.type] ? file.type : 'image/png');
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  ctx.drawImage(img, 0, 0, W, H);
+  download(await canvasToBlob(c, type, 0.92), `${baseName(file.name)}-${W}x${H}.${EXT[type]}`);
+});
+</script>
+</body>
+</html>

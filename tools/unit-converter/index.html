@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit converter: length, weight, temperature, area, volume, speed and data</title>
+<meta name="description" content="Convert between metric and imperial units for length, weight, temperature, area, volume, speed, time and data size.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/unit-converter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="unit-converter">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Unit converter</h1>
+    <p>Pick what you are measuring, enter a value, and see it in every unit.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field"><label for="kind">Measure</label><select id="kind"></select></div>
+      <div class="field grow"><label for="val">Value</label><input type="number" id="val" value="1" step="any"></div>
+      <div class="field"><label for="from">From</label><select id="from"></select></div>
+    </div>
+    <table class="data"><tbody id="out"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+// Each unit: factor to the base unit (first in list). Temperature uses functions.
+const U = {
+  Length: { m: ['Metre', 1], km: ['Kilometre', 1000], cm: ['Centimetre', 0.01], mm: ['Millimetre', 0.001], mi: ['Mile', 1609.344], yd: ['Yard', 0.9144], ft: ['Foot', 0.3048], in: ['Inch', 0.0254], nmi: ['Nautical mile', 1852] },
+  Weight: { kg: ['Kilogram', 1], g: ['Gram', 0.001], mg: ['Milligram', 1e-6], t: ['Tonne', 1000], lb: ['Pound', 0.45359237], oz: ['Ounce', 0.028349523125], st: ['Stone', 6.35029318] },
+  Temperature: { c: ['Celsius'], f: ['Fahrenheit'], k: ['Kelvin'] },
+  Area: { m2: ['Square metre', 1], km2: ['Square kilometre', 1e6], ha: ['Hectare', 1e4], acre: ['Acre', 4046.8564224], ft2: ['Square foot', 0.09290304], in2: ['Square inch', 0.00064516], mi2: ['Square mile', 2589988.110336] },
+  Volume: { l: ['Litre', 1], ml: ['Millilitre', 0.001], m3: ['Cubic metre', 1000], gal: ['US gallon', 3.785411784], qt: ['US quart', 0.946352946], cup: ['US cup', 0.2365882365], floz: ['US fluid ounce', 0.0295735295625], ukgal: ['UK gallon', 4.54609] },
+  Speed: { kmh: ['Kilometres per hour', 1], ms: ['Metres per second', 3.6], mph: ['Miles per hour', 1.609344], kn: ['Knot', 1.852], fts: ['Feet per second', 1.09728] },
+  Time: { s: ['Second', 1], ms: ['Millisecond', 0.001], min: ['Minute', 60], h: ['Hour', 3600], d: ['Day', 86400], wk: ['Week', 604800], yr: ['Year (365 days)', 31536000] },
+  Data: { B: ['Byte', 1], KB: ['Kilobyte (1000)', 1e3], MB: ['Megabyte', 1e6], GB: ['Gigabyte', 1e9], TB: ['Terabyte', 1e12], KiB: ['Kibibyte (1024)', 1024], MiB: ['Mebibyte', 1024 ** 2], GiB: ['Gibibyte', 1024 ** 3], bit: ['Bit', 0.125] },
+};
+const toC = { c: (v) => v, f: (v) => (v - 32) * 5 / 9, k: (v) => v - 273.15 };
+const fromC = { c: (v) => v, f: (v) => v * 9 / 5 + 32, k: (v) => v + 273.15 };
+const fmt = (n) => (Math.abs(n) >= 1e15 || (Math.abs(n) < 1e-6 && n !== 0) ? n.toExponential(6) : +n.toPrecision(10)).toLocaleString(undefined, { maximumFractionDigits: 10 });
+
+const kind = $('#kind'), from = $('#from');
+kind.append(...Object.keys(U).map((k) => h('option', {}, k)));
+function fillUnits() { from.replaceChildren(...Object.entries(U[kind.value]).map(([k, [n]]) => h('option', { value: k }, n))); }
+
+function convert() {
+  const v = parseFloat($('#val').value), units = U[kind.value];
+  if (isNaN(v)) return $('#out').replaceChildren();
+  $('#out').replaceChildren(...Object.entries(units).filter(([k]) => k !== from.value).map(([k, [name, f]]) => {
+    const r = kind.value === 'Temperature' ? fromC[k](toC[from.value](v)) : (v * units[from.value][1]) / f;
+    return h('tr', {}, h('th', {}, name), h('td', { class: 'mono' }, fmt(r)));
+  }));
+}
+kind.addEventListener('change', () => { fillUnits(); convert(); });
+from.addEventListener('change', convert);
+$('#val').addEventListener('input', convert);
+fillUnits(); convert();
+</script>
+</body>
+</html>

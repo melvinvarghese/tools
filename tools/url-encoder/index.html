@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL encode and decode online, with query string parser</title>
+<meta name="description" content="Percent-encode or decode URLs and URL parts, and break a URL into its host, path and query parameters. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/url-encoder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="url-encoder">
+<main class="tool">
+  <header class="tool-head">
+    <h1>URL encode and decode</h1>
+    <p>Encode text for use in a URL, decode a percent-encoded URL, or see what a URL is made of.</p>
+  </header>
+  <div class="panel stack">
+    <textarea id="text" class="code" aria-label="URL or text" spellcheck="false" style="min-height:140px" placeholder="https://example.com/search?q=hello world&amp;lang=en"></textarea>
+    <div class="row">
+      <button class="btn btn-primary" id="enc">Encode</button>
+      <button class="btn" id="dec">Decode</button>
+      <label class="check"><input type="checkbox" id="whole"> Keep URL characters like / ? &amp; =</label>
+      <span class="grow"></span>
+      <button class="btn" id="copy">Copy</button>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+  </div>
+  <div class="panel" id="parts" hidden>
+    <h2>URL parts</h2>
+    <table class="data"><tbody id="parts-body"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, h, copy } from '../../assets/js/site.js';
+
+const text = $('#text'), err = $('#err');
+
+function inspect() {
+  let u;
+  try { u = new URL(text.value.trim()); } catch { $('#parts').hidden = true; return; }
+  const rows = [['Protocol', u.protocol], ['Host', u.host], ['Path', decodeURIComponent(u.pathname)], ['Hash', u.hash]]
+    .filter(([, v]) => v)
+    .concat([...u.searchParams].map(([k, v]) => [`?${k}`, v]));
+  $('#parts-body').replaceChildren(...rows.map(([k, v]) => h('tr', {}, h('th', {}, k), h('td', { class: 'mono' }, v))));
+  $('#parts').hidden = false;
+}
+
+$('#enc').addEventListener('click', () => {
+  text.value = $('#whole').checked ? encodeURI(text.value) : encodeURIComponent(text.value);
+  err.hidden = true; inspect();
+});
+$('#dec').addEventListener('click', () => {
+  try {
+    text.value = decodeURIComponent(text.value.replace(/\+/g, ' '));
+    err.hidden = true;
+  } catch {
+    err.textContent = 'This text has a broken percent code, such as a % that is not followed by two hex digits.';
+    err.hidden = false;
+  }
+  inspect();
+});
+text.addEventListener('input', inspect);
+$('#copy').addEventListener('click', (e) => copy(text.value, e.currentTarget));
+</script>
+</body>
+</html>

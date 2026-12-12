@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free online tools that run in your browser: PDF, image, text and developer tools</title>
+<meta name="description" content="Free PDF, image, text, developer and calculator tools. Everything runs in your browser, so your files are never uploaded. No sign-up.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/site.js"></script>
+</head>
+<body data-page="home">
+<main>
+  <section class="hero wrap">
+    <h1>Tools that work in your browser.</h1>
+    <p>Merge PDFs, shrink images, format JSON and more. Nothing you open here is uploaded. Free, with no sign-up.</p>
+    <div class="search-big">
+      <input id="q" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
+    </div>
+  </section>
+  <div class="wrap catalog" id="catalog"></div>
+</main>
+<script type="module">
+import { $, h, TOOLS, CATEGORIES, toolRow } from './assets/js/site.js';
+
+const q = $('#q'), catalog = $('#catalog');
+
+function render() {
+  const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const match = (t) => {
+    const hay = `${t.name} ${t.desc} ${t.keywords} ${t.cat}`.toLowerCase();
+    return terms.every((w) => hay.includes(w));
+  };
+  const sections = CATEGORIES.map((c) => {
+    const tools = TOOLS.filter((t) => t.cat === c.id && match(t));
+    return tools.length && h('section', { id: c.id }, h('h2', {}, c.name), h('ul', { class: 'index' }, tools.map(toolRow)));
+  }).filter(Boolean);
+  catalog.replaceChildren(...(sections.length ? sections : [h('p', { class: 'no-results' }, `No tool matches “${q.value.trim()}”. Try a shorter word, like “pdf” or “image”.`)]));
+}
+
+q.addEventListener('input', render);
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+});
+
+q.value = new URLSearchParams(location.search).get('q') || '';
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>
