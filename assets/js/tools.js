@@ -1,12 +1,14 @@
-// The tool catalogue. Adding a tool = add an entry here + a folder in /tools/<slug>/.
+// The tool catalogue. Adding a tool = add an entry here, a folder in /tools/<slug>/,
+// and a how-to and FAQ in scripts/guides/, then run `node scripts/build.mjs`.
+// `path` is the category page, e.g. /pdf-tools/. Run `node scripts/build.mjs` after any change here.
 export const CATEGORIES = [
-  { id: 'pdf', name: 'PDF' },
-  { id: 'image', name: 'Image' },
-  { id: 'text', name: 'Text' },
-  { id: 'dev', name: 'Developer' },
-  { id: 'generators', name: 'Generators' },
-  { id: 'calculators', name: 'Calculators' },
-  { id: 'time', name: 'Time' },
+  { id: 'pdf', name: 'PDF', path: 'pdf-tools' },
+  { id: 'image', name: 'Image', path: 'image-tools' },
+  { id: 'text', name: 'Text', path: 'text-tools' },
+  { id: 'dev', name: 'Developer', path: 'developer-tools' },
+  { id: 'generators', name: 'Generators', path: 'generators' },
+  { id: 'calculators', name: 'Calculators', path: 'calculators' },
+  { id: 'time', name: 'Time', path: 'time-tools' },
 ];
 
 export const TOOLS = [

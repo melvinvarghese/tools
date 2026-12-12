@@ -23,23 +23,26 @@
     </div>
   </section>
   <div class="wrap catalog" id="catalog"></div>
+  <p class="wrap no-results" id="none" hidden></p>
 </main>
 <script type="module">
-import { $, h, TOOLS, CATEGORIES, toolRow } from './assets/js/site.js';
+import { $, $$ } from './assets/js/site.js';
 
-const q = $('#q'), catalog = $('#catalog');
+const q = $('#q');
 
 function render() {
   const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const match = (t) => {
-    const hay = `${t.name} ${t.desc} ${t.keywords} ${t.cat}`.toLowerCase();
-    return terms.every((w) => hay.includes(w));
-  };
-  const sections = CATEGORIES.map((c) => {
-    const tools = TOOLS.filter((t) => t.cat === c.id && match(t));
-    return tools.length && h('section', { id: c.id }, h('h2', {}, c.name), h('ul', { class: 'index' }, tools.map(toolRow)));
-  }).filter(Boolean);
-  catalog.replaceChildren(...(sections.length ? sections : [h('p', { class: 'no-results' }, `No tool matches “${q.value.trim()}”. Try a shorter word, like “pdf” or “image”.`)]));
+  let shown = 0;
+  for (const section of $$('#catalog section')) {
+    let inSection = 0;
+    for (const li of $$('li', section)) {
+      const hit = terms.every((w) => li.dataset.search.includes(w));
+      li.hidden = !hit; inSection += hit;
+    }
+    section.hidden = !inSection; shown += inSection;
+  }
+  $('#none').hidden = !!shown;
+  $('#none').textContent = shown ? '' : `No tool matches “${q.value.trim()}”. Try a shorter word, like “pdf” or “image”.`;
 }
 
 q.addEventListener('input', render);
@@ -49,7 +52,6 @@ document.addEventListener('keydown', (e) => {
 
 q.value = new URLSearchParams(location.search).get('q') || '';
 render();
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script>
 </body>
 </html>

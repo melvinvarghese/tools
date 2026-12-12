@@ -1,0 +1,301 @@
+// Writes everything search engines and AI crawlers read without running JavaScript:
+// the header, breadcrumbs, how-to and FAQ, related links and footer on every page,
+// structured data and share previews, the category pages, sitemap.xml and llms.txt.
+//
+// Run after adding or changing a tool, a guide or a category:
+//   node scripts/build.mjs
+//
+// Generated parts sit between <!-- build:name --> and <!-- /build:name --> comments.
+// Edit the sources (assets/js/tools.js, scripts/guides/), not the generated parts.
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { SITE } from '../assets/js/config.js';
+import { TOOLS, CATEGORIES, catById } from '../assets/js/tools.js';
+import { GUIDES, HOME, CATEGORY_PAGES } from './guides/index.mjs';
+
+const ROOT = new URL('../', import.meta.url);
+const TODAY = new Date().toISOString().slice(0, 10);
+const OG_IMAGE = `${SITE.url}/assets/og.png`;
+const bySlug = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
+const catPath = (c) => `/${c.path}/`;
+const toolPath = (slug) => `/tools/${slug}/`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const LINK = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g; // [[slug]] or [[slug|link text]] in guide text
+
+function html(text) {
+  return esc(text).replace(LINK, (_, slug, label) => {
+    if (!bySlug[slug]) throw new Error(`Guide links to unknown tool "${slug}"`);
+    return `<a href="${toolPath(slug)}">${label || esc(bySlug[slug].name)}</a>`;
+  });
+}
+const plain = (text) => text.replace(LINK, (_, slug, label) => label || bySlug[slug].name);
+const anchor = (q) => q.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const jsonLd = (graph) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+const owner = SITE.owner?.name ? { '@type': 'Person', name: SITE.owner.name, url: SITE.owner.url } : undefined;
+
+/* ---------- shared parts ---------- */
+const kofi = (label, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${SITE.kofi}" target="_blank" rel="noopener">${label}</a>`;
+
+const header = ({ search = true, current } = {}) => `<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">${esc(SITE.name)}</a>
+    <nav class="nav" aria-label="Categories">
+      ${CATEGORIES.map((c) => `<a href="${catPath(c)}"${c.id === current ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('\n      ')}
+    </nav>
+    <div class="bar-end">${search ? `
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>` : ''}
+      ${kofi('Support on Ko-fi', 'kofi')}
+    </div>
+  </div>
+</header>`;
+
+const footer = `<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      ${kofi('Ko-fi')}
+    </nav>
+  </div>
+</footer>`;
+
+const toolRow = (t) => `<li data-search="${esc(`${t.name} ${t.desc} ${t.keywords} ${catById(t.cat).name}`.toLowerCase())}"><a href="${toolPath(t.slug)}"><strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a></li>`;
+
+const faqHtml = (faq) => faq.map(([q, a]) => `    <h3 id="${anchor(q)}">${esc(q)}</h3>\n    <p>${html(a)}</p>`).join('\n');
+const faqLd = (faq) => ({
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
+});
+
+function shareTags({ title, description, url }) {
+  return [
+    '<meta property="og:type" content="website">',
+    `<meta property="og:site_name" content="${esc(SITE.name)}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:image" content="${OG_IMAGE}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ].join('\n');
+}
+
+/* ---------- marker editing ---------- */
+const block = (name, body) => `<!-- build:${name} -->\n${body}\n<!-- /build:${name} -->`;
+function put(doc, name, body, place) {
+  const re = new RegExp(`<!-- build:${name} -->[\\s\\S]*?<!-- /build:${name} -->`);
+  if (re.test(doc)) return doc.replace(re, () => block(name, body));
+  return place(doc, block(name, body));
+}
+const before = (needle) => (doc, b) => {
+  const i = doc.indexOf(needle);
+  if (i < 0) throw new Error(`Could not find ${needle}`);
+  return `${doc.slice(0, i)}${b}\n${doc.slice(i)}`;
+};
+const after = (re) => (doc, b) => {
+  if (!re.test(doc)) throw new Error(`Could not find ${re}`);
+  return doc.replace(re, (m) => `${m}\n${b}`);
+};
+const meta = (doc, re, what, file) => {
+  const m = doc.match(re);
+  if (!m) throw new Error(`${file}: no ${what}`);
+  return m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+};
+const pageInfo = (doc, file) => ({
+  title: meta(doc, /<title>([^<]*)<\/title>/, 'title', file),
+  description: meta(doc, /<meta name="description" content="([^"]*)">/, 'description', file),
+  url: meta(doc, /<link rel="canonical" href="([^"]*)">/, 'canonical link', file),
+});
+
+// A page keeps its date unless what the build writes into it changes.
+const dates = {};
+let written = 0;
+function save(rel, render) {
+  const file = new URL(rel, ROOT);
+  const old = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const oldDate = (old.match(/"dateModified":"(\d{4}-\d\d-\d\d)"/) || [])[1];
+  const same = render(oldDate || TODAY) === old;
+  dates[rel] = !same ? TODAY : oldDate || statSync(file).mtime.toISOString().slice(0, 10);
+  if (!same) {
+    mkdirSync(new URL('.', file), { recursive: true });
+    writeFileSync(file, render(TODAY));
+    written++;
+  }
+}
+
+/* ---------- tool pages ---------- */
+const APP_CATEGORY = { pdf: 'BusinessApplication', image: 'MultimediaApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
+const problems = [];
+
+for (const t of TOOLS) {
+  const rel = `tools/${t.slug}/index.html`, g = GUIDES[t.slug], cat = catById(t.cat);
+  if (!g) { problems.push(`${t.slug}: no guide in scripts/guides/`); continue; }
+  for (const [q, a] of g.faq) {
+    const words = plain(a).split(/\s+/).length;
+    if (words > 70) problems.push(`${t.slug}: answer to "${q}" is ${words} words; keep answers short so they can be quoted`);
+  }
+  const src = readFileSync(new URL(rel, ROOT), 'utf8');
+  const info = pageInfo(src, rel);
+  const related = TOOLS.filter((x) => x.cat === t.cat && x.slug !== t.slug);
+
+  save(rel, (date) => {
+    let doc = src;
+    doc = put(doc, 'head', `${shareTags(info)}\n${jsonLd([
+      {
+        '@type': 'WebApplication', '@id': `${info.url}#app`, name: t.name, url: info.url, description: info.description,
+        applicationCategory: APP_CATEGORY[t.cat], operatingSystem: 'Any, in a web browser', browserRequirements: 'Requires JavaScript',
+        isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, dateModified: date, publisher: owner,
+      },
+      {
+        '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: `${cat.name} tools`, item: `${SITE.url}${catPath(cat)}` },
+          { '@type': 'ListItem', position: 3, name: t.name, item: info.url },
+        ],
+      },
+      faqLd(g.faq),
+    ])}`, before('</head>'));
+    doc = put(doc, 'header', header(), after(/<body[^>]*>/));
+    doc = put(doc, 'crumbs', `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="${catPath(cat)}">${esc(cat.name)} tools</a></nav>`, after(/<main class="tool">/));
+    doc = put(doc, 'guide', `<section class="guide">
+  <h2 id="how-to">How to ${esc(g.how)}</h2>
+  <ol class="steps">
+${g.steps.map((s) => `    <li>${html(s)}</li>`).join('\n')}
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+${faqHtml(g.faq)}
+  </div>
+</section>`, before('</main>'));
+    doc = put(doc, 'after', `<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, ${kofi('buy me a coffee on Ko-fi')}.</p>
+  <h2>Other ${esc(cat.name)} tools</h2>
+  <ul class="index">
+    ${related.map(toolRow).join('\n    ')}
+  </ul>
+</aside>
+${footer}`, after(/<\/main>/));
+    return doc;
+  });
+}
+for (const slug of Object.keys(GUIDES)) if (!bySlug[slug]) problems.push(`scripts/guides/ has a guide for "${slug}", which is not in tools.js`);
+
+/* ---------- category pages ---------- */
+for (const c of CATEGORIES) {
+  const p = CATEGORY_PAGES[c.id];
+  if (!p) { problems.push(`${c.id}: no category page text in scripts/guides/site.mjs`); continue; }
+  const url = `${SITE.url}${catPath(c)}`, tools = TOOLS.filter((t) => t.cat === c.id);
+  save(`${c.path}/index.html`, (date) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.description)}">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="module" src="/assets/js/site.js"></script>
+${shareTags({ title: p.title, description: p.description, url })}
+${jsonLd([
+    {
+      '@type': 'CollectionPage', '@id': `${url}#page`, name: p.h1, url, description: p.description, dateModified: date, publisher: owner,
+      mainEntity: { '@type': 'ItemList', numberOfItems: tools.length, itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${SITE.url}${toolPath(t.slug)}` })) },
+    },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: `${c.name} tools`, item: url }] },
+  ])}
+</head>
+<body data-page="category">
+${header({ current: c.id })}
+<main class="category wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a></nav>
+  <h1>${esc(p.h1)}</h1>
+  <p class="lede">${html(p.intro)}</p>
+  <ul class="index">
+    ${tools.map(toolRow).join('\n    ')}
+  </ul>
+</main>
+${footer}
+</body>
+</html>
+`);
+}
+
+/* ---------- home ---------- */
+{
+  const rel = 'index.html', src = readFileSync(new URL(rel, ROOT), 'utf8'), info = pageInfo(src, rel);
+  save(rel, (date) => {
+    let doc = src;
+    doc = put(doc, 'head', `${shareTags(info)}\n${jsonLd([
+      { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: info.description, publisher: owner },
+      { '@type': 'WebPage', '@id': `${SITE.url}/#page`, url: `${SITE.url}/`, name: info.title, isPartOf: { '@id': `${SITE.url}/#website` }, dateModified: date },
+      faqLd(HOME.faq),
+    ])}`, before('</head>'));
+    doc = put(doc, 'header', header({ search: false }), after(/<body[^>]*>/));
+    doc = put(doc, 'catalog', CATEGORIES.map((c) => `<section id="${c.id}">
+  <h2><a href="${catPath(c)}">${esc(c.name)}</a></h2>
+  <ul class="index">
+    ${TOOLS.filter((t) => t.cat === c.id).map(toolRow).join('\n    ')}
+  </ul>
+</section>`).join('\n'), after(/<div class="wrap catalog" id="catalog">/));
+    doc = put(doc, 'about', `<section class="wrap home-about">
+  <div class="guide">
+  <h2 id="about">${esc(HOME.aboutTitle)}</h2>
+${HOME.about.map((p) => `  <p>${html(p)}</p>`).join('\n')}
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+${faqHtml(HOME.faq)}
+  </div>
+  </div>
+</section>`, before('</main>'));
+    doc = put(doc, 'footer', footer, after(/<\/main>/));
+    return doc;
+  });
+}
+
+/* ---------- privacy and 404 ---------- */
+for (const rel of ['privacy/index.html', '404.html']) {
+  const src = readFileSync(new URL(rel, ROOT), 'utf8');
+  save(rel, () => {
+    let doc = src;
+    if (rel !== '404.html') doc = put(doc, 'head', shareTags(pageInfo(src, rel)), before('</head>'));
+    doc = put(doc, 'header', header(), after(/<body[^>]*>/));
+    return put(doc, 'footer', footer, after(/<\/main>/));
+  });
+}
+
+/* ---------- sitemap.xml and llms.txt ---------- */
+const pages = [
+  ['', 'index.html'], ['privacy/', 'privacy/index.html'],
+  ...CATEGORIES.map((c) => [`${c.path}/`, `${c.path}/index.html`]),
+  ...TOOLS.map((t) => [`tools/${t.slug}/`, `tools/${t.slug}/index.html`]),
+];
+writeFileSync(new URL('sitemap.xml', ROOT), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([p, rel]) => `  <url><loc>${SITE.url}/${p}</loc><lastmod>${dates[rel] || TODAY}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+
+writeFileSync(new URL('llms.txt', ROOT), `# ${SITE.name} (${SITE.url.replace(/^https?:\/\//, '')})
+
+> ${plain(HOME.summary)}
+
+${HOME.about.map(plain).join('\n\n')}
+
+${CATEGORIES.map((c) => `## ${c.name} tools
+
+${TOOLS.filter((t) => t.cat === c.id).map((t) => `- [${t.name}](${SITE.url}${toolPath(t.slug)}): ${t.desc}`).join('\n')}`).join('\n\n')}
+
+## About
+
+- [Privacy](${SITE.url}/privacy/): how files and text are handled
+`);
+
+console.log(`Checked ${Object.keys(dates).length} pages and updated ${written}. Wrote sitemap.xml (${pages.length} URLs) and llms.txt.`);
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):\n${problems.map((p) => `  - ${p}`).join('\n')}`);
+  process.exitCode = 1;
+}

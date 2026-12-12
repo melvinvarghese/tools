@@ -1,0 +1,277 @@
+// How-to steps and questions for the text tools. [[slug]] links to another tool.
+export default {
+  'word-counter': {
+    how: 'count words',
+    steps: [
+      'Type or paste your text into the box.',
+      'Read the counts as you write: words, characters, sentences and paragraphs.',
+      'Check the reading and speaking time for talks and articles.',
+    ],
+    faq: [
+      ['How is reading time worked out?', 'Reading time assumes 238 words a minute, the average adult silent reading speed. Speaking time assumes 150 words a minute, a comfortable pace for a talk.'],
+      ['Does it count characters with and without spaces?', 'Yes. It shows both, because some forms and essay limits count spaces and others do not.'],
+      ['Does the word counter work for Hindi and other languages?', 'Yes, for languages that put spaces between words, such as Hindi, Malayalam, Tamil and Arabic. Chinese and Japanese do not use spaces, so use the character count for those.'],
+      ['Is my text saved or sent anywhere?', 'No. Counting happens in your browser as you type, and the text is gone when you close the page.'],
+    ],
+  },
+  'case-converter': {
+    how: 'change text case',
+    steps: [
+      'Paste your text into the box.',
+      'Press the case you want, such as Title Case or camelCase.',
+      'Press Copy text.',
+    ],
+    faq: [
+      ['Which cases can I convert to?', 'UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, alternating case and inverse case.'],
+      ['How does Title Case treat small words?', 'Small words such as a, and, of and the stay lower case unless they start the title, following common headline style.'],
+      ['How do I fix text typed with Caps Lock on?', 'Paste it and press Sentence case. Each sentence starts with a capital and the rest becomes lower case. Check names afterwards.'],
+    ],
+  },
+  'find-and-replace': {
+    how: 'find and replace text',
+    steps: [
+      'Paste your text.',
+      'Type what to find and what to replace it with.',
+      'Tick Match case or Whole words only if needed, then press Replace all.',
+    ],
+    faq: [
+      ['Can I undo a replace?', 'Yes. Press Undo to bring back the text from before the last Replace all.'],
+      ['How do I replace only whole words?', 'Tick Whole words only. Then replacing cat changes "cat" but leaves "category" alone.'],
+      ['Can I use regular expressions?', 'Yes. Tick Regular expression to use JavaScript regex patterns, with $1 and $2 in the replacement for captured groups. To test a pattern first, use [[regex-tester]].'],
+    ],
+  },
+  'remove-line-breaks': {
+    how: 'remove line breaks from text',
+    steps: [
+      'Paste text copied from a PDF or email.',
+      'Choose Keep paragraphs, join the rest, or Remove all.',
+      'Copy the result.',
+    ],
+    faq: [
+      ['Why does text copied from a PDF break in the middle of sentences?', 'PDFs store each printed line separately, so copying adds a line break at the end of every line. This tool joins those lines back into sentences.'],
+      ['Will it keep my paragraphs?', 'Yes, with Keep paragraphs, join the rest. Blank lines between paragraphs stay, and single line breaks inside a paragraph are removed.'],
+      ['What does Rejoin words split with a hyphen do?', 'It joins words that were hyphenated across two printed lines, so "exam-" at the end of one line and "ple" on the next become "example" again.'],
+    ],
+  },
+  'sort-lines': {
+    how: 'sort lines and remove duplicates',
+    steps: [
+      'Paste your list, one item per line.',
+      'Pick an order, such as A to Z or numbers smallest first.',
+      'Tick Remove duplicates or Remove empty lines, then copy the result.',
+    ],
+    faq: [
+      ['How do I remove duplicate lines from a list?', 'Paste the list and tick Remove duplicates. Tick Ignore case as well so "Apple" and "apple" count as the same line.'],
+      ['Does it sort numbers correctly?', 'Yes. Choose Numbers, smallest first, so 2 comes before 10 instead of after it.'],
+      ['Can I shuffle a list?', 'Yes. Choose Shuffle in Order. To pick a single winner instead, use [[random-picker]].'],
+    ],
+  },
+  'text-diff': {
+    how: 'compare two texts',
+    steps: [
+      'Paste the original text on the left.',
+      'Paste the changed text on the right.',
+      'Press Compare. Added lines are green and removed lines are red.',
+    ],
+    faq: [
+      ['How does the comparison work?', 'The two texts are compared line by line. Lines only in the new version are marked as added, and lines only in the old version as removed.'],
+      ['Can I ignore small differences?', 'Yes. Tick Ignore spaces at line ends, or Ignore case, so those changes are not shown as differences.'],
+      ['Is it safe to compare private documents?', 'Yes. Both texts are compared in your browser and never uploaded.'],
+    ],
+  },
+  'fancy-text': {
+    how: 'make fancy text',
+    steps: [
+      'Type your text.',
+      'Find a style you like, such as bold, italic or script.',
+      'Press Copy next to it and paste it into your bio, post or name.',
+    ],
+    faq: [
+      ['How does fancy text work in Instagram bios?', 'The letters are special Unicode characters, not a font, so they paste anywhere text is accepted: Instagram, WhatsApp, X and most apps.'],
+      ['Why do some fancy letters show as boxes?', 'Older phones and some apps lack these characters in their fonts. Bold and italic styles are the most widely supported.'],
+      ['Is fancy text bad for accessibility?', 'Screen readers may read these characters oddly or skip them. Use plain text for names and important information.'],
+    ],
+  },
+  'text-to-speech': {
+    how: 'turn text into speech',
+    steps: [
+      'Paste or type the text.',
+      'Pick a voice, speed and pitch.',
+      'Press Read aloud. Use Pause and Stop as needed.',
+    ],
+    faq: [
+      ['Why are the voices different on my phone and computer?', 'The tool uses the voices built into your device and browser. Windows, Mac, Android and iPhone each come with their own set.'],
+      ['Is my text sent anywhere?', 'Device voices speak the text locally. Voices marked "online" are provided by your browser maker, and the text is sent to them to be spoken.'],
+      ['Can I download the speech as an MP3?', 'No. Browsers do not let websites record their built-in voices, so the speech can only be played.'],
+    ],
+  },
+  'markdown-editor': {
+    how: 'write and preview Markdown',
+    steps: [
+      'Type Markdown on the left.',
+      'See the formatted preview on the right as you type.',
+      'Copy the HTML, or download a .md or .html file.',
+    ],
+    faq: [
+      ['Is my text saved if I close the page?', 'Yes. Your Markdown is kept in this browser on this device until you press Clear. It is not sent to any server.'],
+      ['Does it support tables and task lists?', 'Yes. It follows GitHub Flavored Markdown, including tables, strikethrough and task lists.'],
+      ['How do I turn Markdown into HTML?', 'Write or paste your Markdown, then press Copy HTML or Download .html. To go the other way, use [[html-to-markdown]].'],
+    ],
+  },
+  'slug-generator': {
+    how: 'make a URL slug',
+    steps: [
+      'Paste one title per line.',
+      'Pick a hyphen or underscore, and a maximum length if you need one.',
+      'Copy the slugs.',
+    ],
+    faq: [
+      ['What is a URL slug?', 'A slug is the readable part of a web address that names the page, such as how-to-merge-pdf in example.com/how-to-merge-pdf.'],
+      ['Should slugs use hyphens or underscores?', 'Use hyphens. Google treats a hyphen as a space between words, while an underscore joins words together.'],
+      ['What happens to accents and other languages?', 'Accented letters become plain letters, so café becomes cafe. Words in Hindi and other scripts are kept as they are.'],
+    ],
+  },
+  'email-extractor': {
+    how: 'extract emails from text',
+    steps: [
+      'Paste any text, such as a web page, spreadsheet or email thread.',
+      'Choose Emails, Links or Phone numbers.',
+      'Choose how to separate them, then copy the list.',
+    ],
+    faq: [
+      ['Does it remove duplicate email addresses?', 'Yes. Each address appears once, however many times it is in the text. Tick Sort A to Z to order the list.'],
+      ['How do I paste emails into Gmail or Outlook?', 'Choose One line, commas for Gmail, or One line, semicolons for Outlook, then paste into the To box.'],
+      ['Is the pasted text uploaded?', 'No. Addresses are found by your browser, so customer lists and email threads stay private.'],
+    ],
+  },
+  'text-to-binary': {
+    how: 'convert text to binary',
+    steps: [
+      'Type text in the first box to see it as binary, hex or decimal.',
+      'Or paste code into the second box to turn it back into text.',
+      'Copy either side.',
+    ],
+    faq: [
+      ['How is text turned into binary?', 'Each character is encoded as UTF-8, then each byte is written as eight 0s and 1s. The letter A is 01000001.'],
+      ['Why does one emoji give four bytes?', 'UTF-8 uses one byte for English letters and up to four for other characters. Most emoji take four bytes.'],
+      ['Can it convert binary back to text?', 'Yes. Paste the binary, with spaces between bytes, into the code box and the text appears.'],
+    ],
+  },
+  'morse-code': {
+    how: 'translate Morse code',
+    steps: [
+      'Type text to see it in Morse, or type Morse to see the text.',
+      'Use a space between letters and a slash between words.',
+      'Press Play sound to hear it.',
+    ],
+    faq: [
+      ['What is SOS in Morse code?', 'SOS in Morse code is ... --- ...: three short signals, three long, then three short. It is sent as one run, without the usual gap between letters.'],
+      ['How do I write spaces between words in Morse?', 'Put a slash between words, with spaces around it, for example .... .. / - .... . .-. .'],
+      ['Can I change the playback speed?', 'Yes. Choose Slow, Medium or Fast before pressing Play sound.'],
+    ],
+  },
+  'text-repeater': {
+    how: 'repeat text many times',
+    steps: [
+      'Type the word or message.',
+      'Set how many times, up to 10,000.',
+      'Choose a separator, such as a new line or a space, and press Copy.',
+    ],
+    faq: [
+      ['How many times can I repeat text?', 'Up to 10,000 times. The character count shows how long the result is before you copy it.'],
+      ['Can I number each line?', 'Yes. Tick Number each line to get 1., 2., 3. at the start of each repeat.'],
+      ['Will WhatsApp send a very long repeated message?', 'WhatsApp limits one message to roughly 65,000 characters. Keep the character count below that.'],
+    ],
+  },
+  'upside-down-text': {
+    how: 'write upside down text',
+    steps: [
+      'Type your text.',
+      'Find the version you want: upside down, backwards, mirrored or words reversed.',
+      'Press Copy next to it.',
+    ],
+    faq: [
+      ['How does upside-down text work?', 'Each letter is swapped for a Unicode character that looks like it turned over, and the order is reversed, so the text reads correctly when the screen is flipped.'],
+      ['Why do some letters not flip?', 'A few letters have no upside-down look-alike in Unicode, so they stay as they are.'],
+      ['Where can I paste upside-down text?', 'Anywhere that accepts text, including Instagram, WhatsApp, Discord and X.'],
+    ],
+  },
+  'invisible-character': {
+    how: 'copy an invisible character',
+    steps: [
+      'Press Copy next to a character.',
+      'Paste it where you need a blank name or message.',
+      'If the app rejects it, try the next character in the list.',
+    ],
+    faq: [
+      ['How do I send an empty message on WhatsApp?', 'Copy the Hangul filler (U+3164), paste it in the chat and send. WhatsApp sees a character, so it allows the message, but nothing shows.'],
+      ['Which invisible character works for game names?', 'The Hangul filler works in most games and apps. If a game rejects it, try the Braille blank (U+2800).'],
+      ['How do I check the character works?', 'Paste it into the test box on this page. The cursor moves along even though nothing shows, which means the character is there.'],
+    ],
+  },
+  'text-to-handwriting': {
+    how: 'convert text to handwriting',
+    steps: [
+      'Type or paste your text.',
+      'Pick a handwriting style, ink colour, paper and size.',
+      'Press Download PDF, or Download images for one JPG per page.',
+    ],
+    faq: [
+      ['Does it look like real handwriting?', 'Each word sits slightly unevenly and varies a little in angle and darkness, so the page looks written by hand rather than printed.'],
+      ['Can I write Hindi text in handwriting?', 'Yes. The Neat style includes Devanagari letters, so Hindi and Marathi text show in handwriting too.'],
+      ['How long can the text be?', 'There is no fixed limit. Long text flows onto as many A4 pages as it needs, and all pages go into one PDF.'],
+    ],
+  },
+  'word-frequency': {
+    how: 'count word frequency',
+    steps: [
+      'Paste your text.',
+      'Choose Words, Two-word phrases or Three-word phrases.',
+      'Read the table, or press Copy as CSV for a spreadsheet.',
+    ],
+    faq: [
+      ['How do I find the keyword density of an article?', 'Paste the article. The Share column shows each word’s count as a percentage of all words, which is its keyword density.'],
+      ['Why are words like "the" missing?', 'Skip common words is ticked, which hides words such as the, and and of. Untick it to count every word.'],
+      ['Are capital letters counted separately?', 'No. "The" and "the" count as the same word.'],
+    ],
+  },
+  'caesar-cipher': {
+    how: 'encode and decode a Caesar cipher',
+    steps: [
+      'Type your message.',
+      'Set the shift, or press ROT13.',
+      'Choose Encode or Decode and copy the result.',
+    ],
+    faq: [
+      ['What is a Caesar cipher?', 'It replaces each letter with the letter a fixed number of places further along the alphabet. With a shift of 3, A becomes D and B becomes E.'],
+      ['How do I decode a Caesar cipher without the key?', 'Paste the message and read the table of every shift below. One of the 25 lines will be readable English.'],
+      ['What is ROT13?', 'ROT13 is a Caesar shift of 13. Since the alphabet has 26 letters, applying ROT13 twice gives back the original text.'],
+    ],
+  },
+  'nato-alphabet': {
+    how: 'spell with the NATO phonetic alphabet',
+    steps: [
+      'Type a name, booking code or email address.',
+      'Read out the spelling, such as Alfa, Bravo, Charlie.',
+      'To decode, type NATO words in the second box.',
+    ],
+    faq: [
+      ['What is the NATO phonetic alphabet?', 'It is a set of code words for letters, from Alfa for A to Zulu for Z, used so letters are not confused over the phone or radio.'],
+      ['Why is it spelled Alfa and Juliett?', 'Those spellings make sure speakers of every language pronounce them correctly. Alpha and Juliet are also understood.'],
+      ['How do I spell an email address over the phone?', 'Type the address here. Letters become NATO words, and @ and . are read as At and Dot.'],
+    ],
+  },
+  'lorem-ipsum': {
+    how: 'generate lorem ipsum',
+    steps: [
+      'Choose how many paragraphs, sentences or words.',
+      'Tick Start with “Lorem ipsum dolor sit amet” for the classic opening.',
+      'Press Copy text, or Generate new text for a different version.',
+    ],
+    faq: [
+      ['What is lorem ipsum?', 'It is scrambled Latin placeholder text used in designs and mockups, so people judge the layout without being distracted by real words.'],
+      ['Where does lorem ipsum come from?', 'It comes from a passage of Cicero’s "De finibus bonorum et malorum", written in 45 BC, with words cut and altered.'],
+      ['Can I use lorem ipsum on a live website?', 'Replace it before publishing. Search engines see it as low-value content, and visitors find it confusing.'],
+    ],
+  },
+};

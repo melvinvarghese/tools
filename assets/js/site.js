@@ -1,10 +1,5 @@
 // Shared layout + helpers. Every page loads this module once.
 import { SITE, LIBS } from './config.js';
-import { TOOLS, CATEGORIES, catById } from './tools.js';
-
-export { SITE, TOOLS, CATEGORIES, catById };
-export const ROOT = new URL('../../', import.meta.url).href;
-export const toolUrl = (slug) => `${ROOT}tools/${slug}/`;
 
 /* ---------- DOM helpers ---------- */
 export const $ = (s, r = document) => r.querySelector(s);
@@ -297,65 +292,12 @@ export const outRows = (pairs) => pairs.map(([k, v]) => h('div', { class: 'out-r
   h('span', { class: 'label' }, k), h('span', { class: 'val' }, v),
   h('button', { class: 'btn btn-sm', onclick: (e) => copy(String(v), e.currentTarget) }, 'Copy')));
 
-/* ---------- layout ---------- */
-export const kofiLink = (label, cls = 'kofi') =>
-  h('a', { class: cls, href: SITE.kofi, target: '_blank', rel: 'noopener' }, label);
-
-export const toolRow = (t) =>
-  h('li', {}, h('a', { href: toolUrl(t.slug) }, h('strong', {}, t.name), h('span', {}, t.desc)));
-
-function renderHeader() {
-  const isHome = document.body.dataset.page === 'home';
-  document.body.prepend(h('header', { class: 'site-header' },
-    h('div', { class: 'wrap bar' },
-      h('a', { class: 'brand', href: ROOT }, SITE.name),
-      h('nav', { class: 'nav', 'aria-label': 'Categories' },
-        CATEGORIES.map((c) => h('a', { href: `${ROOT}#${c.id}` }, c.name))),
-      h('div', { class: 'bar-end' },
-        !isHome && h('form', { class: 'header-search', action: ROOT, role: 'search' },
-          h('input', { type: 'search', name: 'q', placeholder: 'Search tools', 'aria-label': 'Search tools' })),
-        kofiLink('Support on Ko-fi'),
-      ),
-    )));
-}
-
-function renderFooter() {
-  document.body.append(h('footer', { class: 'site-footer' },
-    h('div', { class: 'wrap footer-row' },
-      h('p', {}, 'Everything here runs in your browser. Files and text you open are never uploaded.'),
-      h('nav', { class: 'footer-links', 'aria-label': 'Site' },
-        h('a', { href: `${ROOT}privacy/` }, 'Privacy'),
-        kofiLink('Ko-fi', ''),
-      ),
-    )));
-}
-
-function renderToolChrome() {
-  const tool = TOOLS.find((t) => t.slug === document.body.dataset.tool);
-  if (!tool) return;
-  const cat = catById(tool.cat);
-  const main = $('main');
-  main.prepend(h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' },
-    h('a', { href: ROOT }, 'All tools'), ' / ', h('a', { href: `${ROOT}#${cat.id}` }, cat.name)));
-
-  const related = TOOLS.filter((t) => t.cat === tool.cat && t.slug !== tool.slug);
-  main.after(h('aside', { class: 'tool-after' },
-    h('p', { class: 'support-line' }, 'Free, with no sign-up and no uploads. If it saved you time, ',
-      kofiLink('buy me a coffee on Ko-fi', ''), '.'),
-    h('h2', {}, `Other ${cat.name} tools`),
-    h('ul', { class: 'index' }, related.map(toolRow)),
-  ));
-}
-
-function loadAds() {
-  if (!SITE.adsenseClient) return;
+/* ---------- ads ---------- */
+// The header, breadcrumbs, related tools and footer are plain HTML written by scripts/build.mjs,
+// so crawlers that do not run JavaScript still see every link.
+if (SITE.adsenseClient) {
   document.head.append(h('script', {
     async: true, crossorigin: 'anonymous',
     src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(SITE.adsenseClient)}`,
   }));
 }
-
-renderHeader();
-renderToolChrome();
-renderFooter();
-loadAds();

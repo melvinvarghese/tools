@@ -1,0 +1,237 @@
+// How-to steps and questions for the calculators. [[slug]] links to another tool.
+export default {
+  'unit-converter': {
+    how: 'convert units',
+    steps: [
+      'Pick what you are measuring: length, weight, temperature, area, volume, speed, time or data.',
+      'Type the value and choose its unit.',
+      'Read the value in every other unit at once.',
+    ],
+    faq: [
+      ['How many centimetres are in an inch?', 'One inch is exactly 2.54 centimetres, and one foot is 30.48 centimetres.'],
+      ['How do I convert Celsius to Fahrenheit?', 'Multiply by 9/5 and add 32. So 30 °C is 86 °F. Choose Temperature here to convert instantly.'],
+      ['Is a kilobyte 1000 or 1024 bytes?', 'Officially, a kilobyte (KB) is 1000 bytes and a kibibyte (KiB) is 1024 bytes. Windows still labels 1024 bytes as KB.'],
+    ],
+  },
+  'percentage-calculator': {
+    how: 'calculate percentages',
+    steps: [
+      'Find the line that matches your question.',
+      'Fill in its two numbers.',
+      'Read the answer as you type.',
+    ],
+    faq: [
+      ['How do I work out a percentage of a number?', 'Multiply the number by the percentage and divide by 100. 15% of 200 is 200 × 15 ÷ 100 = 30.'],
+      ['How do I calculate percentage change?', 'Subtract the old value from the new one, divide by the old value and multiply by 100. From 80 to 100 is a 25% increase.'],
+      ['How do I find what percent one number is of another?', 'Divide the part by the whole and multiply by 100. 45 out of 60 is 75%.'],
+    ],
+  },
+  'emi-calculator': {
+    how: 'calculate a loan EMI',
+    steps: [
+      'Enter the loan amount.',
+      'Enter the yearly interest rate and the tenure in years or months.',
+      'Read the monthly EMI, total interest and the year-by-year schedule.',
+    ],
+    faq: [
+      ['How is EMI calculated?', 'EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan, r is the monthly interest rate and n is the number of months.'],
+      ['How can I reduce the total interest on a loan?', 'Choose a shorter tenure or make part-prepayments. Both cut the balance that interest is charged on.'],
+      ['Does this include processing fees?', 'No. It shows the EMI and interest only. Add your bank’s processing fee and insurance separately.'],
+    ],
+  },
+  'sip-calculator': {
+    how: 'calculate SIP returns',
+    steps: [
+      'Enter the monthly investment.',
+      'Enter the expected yearly return and the number of years.',
+      'Optionally add a yearly step-up, then read the invested amount and estimated value.',
+    ],
+    faq: [
+      ['How much will ₹10,000 a month grow to in 10 years?', 'At a steady 12% a year, about ₹23 lakh, of which ₹12 lakh is what you invested. Real returns vary with the market.'],
+      ['What is a SIP step-up?', 'A step-up raises your monthly investment each year, such as by 10%. It usually grows the final amount a lot, because more money compounds for longer.'],
+      ['Are SIP returns guaranteed?', 'No. Mutual fund returns go up and down. This calculator assumes a steady rate, so treat the result as an estimate.'],
+    ],
+  },
+  'compound-interest': {
+    how: 'calculate compound interest',
+    steps: [
+      'Enter the starting amount and any monthly deposit.',
+      'Enter the yearly interest rate and the number of years.',
+      'Pick how often interest is compounded and read the final amount.',
+    ],
+    faq: [
+      ['What is compound interest?', 'It is interest earned on both your money and the interest already added. Over long periods it grows savings much faster than simple interest.'],
+      ['Does compounding more often make a difference?', 'A little. Monthly compounding earns slightly more than yearly at the same rate, but the rate and time matter far more.'],
+      ['What is the rule of 72?', 'Divide 72 by the yearly interest rate to estimate how many years money takes to double. At 8%, it doubles in about 9 years.'],
+    ],
+  },
+  'gst-calculator': {
+    how: 'calculate GST',
+    steps: [
+      'Enter the amount.',
+      'Choose a GST rate, such as 18%, or type your own.',
+      'Choose whether to add GST or remove GST already in the price.',
+    ],
+    faq: [
+      ['How do I remove GST from a price?', 'Divide the price by 1 plus the rate. For 18% GST, ₹1,180 ÷ 1.18 = ₹1,000 before GST, so the GST is ₹180.'],
+      ['What are CGST and SGST?', 'For a sale within one Indian state, GST is split equally between the central government (CGST) and the state (SGST). Sales between states use IGST instead.'],
+      ['Can I use this for VAT?', 'Yes. VAT works the same way. Type your country’s VAT rate and add or remove it.'],
+    ],
+  },
+  'bmi-calculator': {
+    how: 'calculate BMI',
+    steps: [
+      'Choose cm and kg, or feet, inches and pounds.',
+      'Enter your height and weight.',
+      'Read your BMI and its category.',
+    ],
+    faq: [
+      ['What is a healthy BMI?', 'For adults, 18.5 to 24.9 is the healthy range. Under 18.5 is underweight, 25 to 29.9 is overweight, and 30 or more is obese.'],
+      ['How is BMI calculated?', 'BMI is weight in kilograms divided by height in metres squared. 70 kg at 1.75 m is 70 ÷ 3.06 = 22.9.'],
+      ['Is BMI accurate for everyone?', 'No. BMI ignores muscle, age and build, so athletes can show as overweight. Many health bodies also use lower cut-offs for South Asian adults. Ask a doctor about your health.'],
+    ],
+  },
+  'number-to-words': {
+    how: 'write a number in words',
+    steps: [
+      'Type the number or amount.',
+      'Choose the Indian (lakh, crore) or international (million) style.',
+      'Choose rupees, dollars or no currency, then copy the words.',
+    ],
+    faq: [
+      ['How do I write 1,50,000 in words?', 'One lakh fifty thousand in the Indian style, or one hundred fifty thousand in the international style.'],
+      ['How do I write an amount on a cheque?', 'Write the amount in words followed by only, such as Rupees Five Thousand Only. Tick All capitals and End with only to get it in that form.'],
+      ['How many lakh are in a million?', 'Ten lakh make one million, and one crore is ten million.'],
+    ],
+  },
+  'roman-numerals': {
+    how: 'convert Roman numerals',
+    steps: [
+      'Type a number from 1 to 3999 to see it in Roman numerals.',
+      'Or type a Roman numeral to see the number.',
+      'Copy the result.',
+    ],
+    faq: [
+      ['How do I write 2026 in Roman numerals?', '2026 is MMXXVI: MM for 2000, XX for 20 and VI for 6.'],
+      ['Why does it stop at 3999?', 'Standard Roman numerals have no symbol above M (1000) and repeat a symbol at most three times, so MMMCMXCIX (3999) is the largest.'],
+      ['Why is 4 written IV and not IIII?', 'A smaller symbol before a larger one is subtracted, so IV is 5 − 1. Some clock faces still use IIII by tradition.'],
+    ],
+  },
+  'scientific-calculator': {
+    how: 'use the scientific calculator',
+    steps: [
+      'Type an expression or tap the keys.',
+      'Choose degrees or radians for sin, cos and tan.',
+      'Press Enter or = for the answer. Esc clears.',
+    ],
+    faq: [
+      ['How do I switch between degrees and radians?', 'Press Deg or Rad below the keys. Degrees are used by default, so sin(30) gives 0.5.'],
+      ['What functions does it have?', 'Sine, cosine, tangent and their inverses, log, ln, powers, square roots, factorials, percentages, π, e and brackets.'],
+      ['How do I reuse an earlier answer?', 'Use Ans for the last result, or click a line in History to bring it back.'],
+    ],
+  },
+  'discount-calculator': {
+    how: 'calculate a discount',
+    steps: [
+      'Enter the original price.',
+      'Enter the discount percentage.',
+      'For offers like 50% + 10% off, enter the second number in Extra discount.',
+    ],
+    faq: [
+      ['Is 50% + 10% off the same as 60% off?', 'No. The extra 10% comes off the already reduced price, so 50% + 10% equals 55% off in total.'],
+      ['How do I calculate a discount?', 'Multiply the price by the discount and divide by 100, then subtract. 25% off ₹2,000 is ₹500 off, so you pay ₹1,500.'],
+      ['How do I find the discount percentage from two prices?', 'Divide the amount saved by the original price and multiply by 100. Use [[percentage-calculator]] to work it out.'],
+    ],
+  },
+  'tip-calculator': {
+    how: 'split a bill and tip',
+    steps: [
+      'Enter the bill amount.',
+      'Pick a tip percentage.',
+      'Enter how many people are paying and read each share.',
+    ],
+    faq: [
+      ['How much should I tip?', 'It depends on the country. In the US, 15–20% is usual at restaurants. In India and the UK, around 10% is common unless service is included.'],
+      ['How do I split a bill evenly?', 'Enter the total and the number of people. Tick Round each share up so everyone pays a whole amount.'],
+      ['Is the tip worked out before or after tax?', 'This calculator tips on the amount you enter. Enter the amount before tax if you prefer to tip on that.'],
+    ],
+  },
+  'fd-calculator': {
+    how: 'calculate FD maturity',
+    steps: [
+      'Enter the deposit amount and the yearly interest rate.',
+      'Enter the period in years, months or days.',
+      'Pick the compounding, usually quarterly, and read the maturity amount.',
+    ],
+    faq: [
+      ['How do banks calculate FD interest?', 'Most Indian banks compound fixed deposit interest every quarter. Deposits shorter than six months earn simple interest instead.'],
+      ['Is FD interest taxable?', 'Yes. In India, FD interest is added to your income and taxed at your slab rate, and banks may deduct TDS above a yearly limit.'],
+      ['What is the difference between an FD and a SIP?', 'An FD pays a fixed, known rate. A SIP invests in mutual funds, whose returns can be higher but go up and down. Compare with [[sip-calculator]].'],
+    ],
+  },
+  'cgpa-to-percentage': {
+    how: 'convert CGPA to percentage',
+    steps: [
+      'Choose the formula your board or university uses.',
+      'Type your CGPA to see the percentage.',
+      'Or type a percentage to see the CGPA.',
+    ],
+    faq: [
+      ['How do I convert CBSE CGPA to percentage?', 'Multiply the CGPA by 9.5. A CGPA of 8.4 is 79.8%.'],
+      ['Which formula does my university use?', 'Many universities multiply by 10, and VTU uses (CGPA − 0.75) × 10. If your mark sheet prints a formula, that one is official.'],
+      ['Can I convert a percentage back to CGPA?', 'Yes. Type the percentage in the second box and the CGPA appears, using the same formula.'],
+    ],
+  },
+  'statistics-calculator': {
+    how: 'find the mean, median and mode',
+    steps: [
+      'Paste numbers separated by spaces, commas or new lines.',
+      'Read the mean, median and count at the top.',
+      'See the mode, range, quartiles, variance and standard deviation below.',
+    ],
+    faq: [
+      ['What is the difference between mean and median?', 'The mean is the total divided by the count. The median is the middle value when sorted, so it is less affected by a few very large or small numbers.'],
+      ['Sample or population standard deviation: which should I use?', 'Use population when your numbers are the whole group, and sample when they are a part of a larger group. Both are shown.'],
+      ['Can I paste a column from Excel?', 'Yes. Copy the column and paste it. Each cell arrives on its own line, which the tool reads as separate numbers.'],
+    ],
+  },
+  'fraction-calculator': {
+    how: 'calculate with fractions',
+    steps: [
+      'Type the first fraction, such as 3/4 or 1 1/2.',
+      'Press +, −, × or ÷.',
+      'Type the second fraction and read the answer, simplified and as a decimal.',
+    ],
+    faq: [
+      ['How do I add fractions with different denominators?', 'Find a common denominator, convert both fractions, then add the tops. 1/2 + 1/3 = 3/6 + 2/6 = 5/6.'],
+      ['How do I type a mixed number?', 'Put a space between the whole number and the fraction, such as 2 3/4.'],
+      ['Is the answer simplified?', 'Yes. It is shown in lowest terms, as a mixed number when it is larger than 1, and as a decimal.'],
+    ],
+  },
+  'aspect-ratio-calculator': {
+    how: 'calculate an aspect ratio',
+    steps: [
+      'Enter a ratio such as 16:9.',
+      'Type a width to get the height, or a height to get the width.',
+      'Or type any size to find its ratio.',
+    ],
+    faq: [
+      ['What size is 16:9?', 'Common 16:9 sizes are 1280 × 720 (HD), 1920 × 1080 (Full HD) and 3840 × 2160 (4K).'],
+      ['What aspect ratio is 1080 × 1350?', '4:5, the tallest ratio Instagram allows for feed posts.'],
+      ['How do I resize without stretching?', 'Keep the same ratio. Enter the original ratio and your new width, and use the height shown. Then resize with [[resize-image]].'],
+    ],
+  },
+  'calorie-calculator': {
+    how: 'calculate daily calories',
+    steps: [
+      'Choose male or female and enter your age.',
+      'Enter your height and weight.',
+      'Pick your activity level and read the calories to keep, lose or gain weight.',
+    ],
+    faq: [
+      ['How many calories should I eat to lose weight?', 'Eating about 550 calories a day below your maintenance level loses roughly 0.5 kg a week. The calculator shows targets for losing 0.25, 0.5 and 1 kg a week.'],
+      ['Which formula does this use?', 'The Mifflin-St Jeor equation, which studies show is the most accurate common formula for estimating calorie needs in adults.'],
+      ['Is it safe to eat very few calories?', 'No. The tool warns you when a target falls below a safe level. Very low-calorie diets need a doctor’s supervision.'],
+    ],
+  },
+};

@@ -1,0 +1,120 @@
+// How-to steps and questions for the time tools. [[slug]] links to another tool.
+export default {
+  'stopwatch': {
+    how: 'use the online stopwatch',
+    steps: [
+      'Press Start, or the Space bar.',
+      'Press Lap, or L, to record a lap time.',
+      'Press Space to stop and R to reset.',
+    ],
+    faq: [
+      ['Does the stopwatch keep running in a background tab?', 'Yes. Time is measured from the clock, not counted in steps, so it stays accurate when you switch tabs.'],
+      ['How accurate is it?', 'It shows hundredths of a second and is accurate to a few milliseconds, which is plenty for sports and timing tasks.'],
+      ['What do the lap columns show?', 'Lap time is how long that lap took. Total is the time on the stopwatch when you pressed Lap.'],
+    ],
+  },
+  'countdown-timer': {
+    how: 'set a countdown timer',
+    steps: [
+      'Enter the hours, minutes and seconds.',
+      'Press Start.',
+      'An alarm plays when the time is up. Keep the tab open.',
+    ],
+    faq: [
+      ['Will the timer work if I switch tabs?', 'Yes. The timer keeps time from the clock, and the time left shows in the tab title. Keep the tab open and your sound on.'],
+      ['Can I set a timer for over an hour?', 'Yes. Enter any number of hours, minutes and seconds.'],
+      ['How do I time work and breaks?', 'Use [[pomodoro-timer]]. It switches between focus blocks and breaks on its own.'],
+    ],
+  },
+  'time-zone-converter': {
+    how: 'convert time zones',
+    steps: [
+      'Set a date and time, and the place it is in.',
+      'Read the same moment in every other place.',
+      'Add the cities you need. Your list is remembered in this browser.',
+    ],
+    faq: [
+      ['Does it handle daylight saving time?', 'Yes. Each place uses its own daylight saving rules for the date you pick, so a meeting next month shows the right time.'],
+      ['What is the time difference between India and the UK?', 'India is 5 hours 30 minutes ahead of the UK in winter and 4 hours 30 minutes ahead in British summer time.'],
+      ['How do I plan a meeting across time zones?', 'Set the meeting time in your own city, then read the time for each person’s city, with its offset from UTC. Move the time until it suits everyone.'],
+    ],
+  },
+  'days-between-dates': {
+    how: 'count the days between two dates',
+    steps: [
+      'Pick the start and end dates.',
+      'Tick Count the end date too if both days should count.',
+      'Or use the second panel to add or subtract days, working days, weeks, months or years.',
+    ],
+    faq: [
+      ['How many working days are between two dates?', 'The tool counts Monday to Friday and shows the number of working days. Public holidays are not taken out.'],
+      ['Should I count the end date?', 'For durations such as a hotel stay, leave it unticked. For counting days such as leave from Monday to Friday, tick it so both ends count.'],
+      ['How do I find the date 90 days from today?', 'In the second panel, keep today as the start date, choose Add, type 90 and pick Days.'],
+    ],
+  },
+  'hours-calculator': {
+    how: 'calculate hours worked',
+    steps: [
+      'Enter the start time, end time and break in minutes.',
+      'Press Add a day for each extra day.',
+      'Optionally enter an hourly rate to see the pay.',
+    ],
+    faq: [
+      ['How do I calculate hours for a night shift?', 'Enter the times as they are, such as 22:00 to 06:00. An end time earlier than the start counts as the next day.'],
+      ['How do I convert minutes to decimal hours?', 'Divide the minutes by 60. 7 hours 45 minutes is 7.75 hours. The total is shown both ways.'],
+      ['Can I add up a whole week?', 'Yes. Add a row for each day. The weekly total and pay update as you type.'],
+    ],
+  },
+  'pomodoro-timer': {
+    how: 'use the Pomodoro timer',
+    steps: [
+      'Set the focus length, usually 25 minutes, and the break lengths.',
+      'Press Start and work until the sound plays.',
+      'Take the break. A long break comes after every few focus blocks.',
+    ],
+    faq: [
+      ['What is the Pomodoro technique?', 'You work in focused blocks of about 25 minutes with a 5-minute break after each, and a longer break after four blocks.'],
+      ['Can I change the times?', 'Yes. Set any focus, short break and long break length, and how many focus blocks come before a long break.'],
+      ['Does it start the next block by itself?', 'Only if you tick Start the next block on its own. Otherwise it waits for you to press Start.'],
+    ],
+  },
+  'alarm-clock': {
+    how: 'set an online alarm',
+    steps: [
+      'Pick the alarm time and add a label if you like.',
+      'Press Set alarm.',
+      'Keep the tab open, your sound on and your computer awake.',
+    ],
+    faq: [
+      ['Will the alarm ring if my computer sleeps?', 'No. A sleeping computer pauses the browser. Change your power settings to keep it awake, or use your phone’s alarm.'],
+      ['Can I set more than one alarm?', 'Yes. Set as many as you need. Each one appears in the list with its time and label.'],
+      ['How do I snooze the alarm?', 'Press Snooze 5 minutes when it rings, or Stop to turn it off.'],
+    ],
+  },
+  'week-number': {
+    how: 'find the week number',
+    steps: [
+      'Pick a date, or press Today.',
+      'Read its ISO week number and the US week number.',
+      'See every week of the year in the table.',
+    ],
+    faq: [
+      ['What week number is it today?', 'Press Today to see this week’s ISO week number and the dates of its Monday and Sunday.'],
+      ['How are ISO week numbers counted?', 'ISO weeks start on Monday. Week 1 is the week that contains the year’s first Thursday, so early January can belong to the last week of the year before.'],
+      ['Why does the US week number differ?', 'US weeks start on Sunday, and week 1 is the week that contains 1 January. The two systems can differ by one week.'],
+    ],
+  },
+  'age-calculator': {
+    how: 'calculate age',
+    steps: [
+      'Enter the date of birth.',
+      'Leave Age on as today, or pick another date.',
+      'Read the age in years, months and days, plus the days until the next birthday.',
+    ],
+    faq: [
+      ['How do I calculate exact age?', 'Count full years from the birth date, then full months, then the remaining days. The tool does this for you, including leap years.'],
+      ['How do I find someone’s age on a past date?', 'Change the Age on date. This is useful for forms that ask for age on a cut-off date, such as exams and job applications.'],
+      ['How many days old am I?', 'The tool shows your age in total days as well as years, months and days.'],
+    ],
+  },
+};

@@ -5,6 +5,9 @@ export const SITE = {
   // Your Cloudflare Pages domain, no trailing slash. Used by scripts/sitemap.mjs.
   url: 'https://tools.melvinvarghese.in',
   kofi: 'https://ko-fi.com/melvinvarghese',
+  // Who runs the site. Search engines and AI answers use this to judge who stands behind the tools.
+  // Set name to '' to leave it out.
+  owner: { name: 'Melvin Varghese', url: 'https://melvinvarghese.in' },
   // Google AdSense publisher ID, e.g. 'ca-pub-1234567890123456'.
   // Leave empty until AdSense approves the site; when set, Auto ads load on every page.
   adsenseClient: '',

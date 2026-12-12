@@ -1,0 +1,355 @@
+// How-to steps and questions for the developer tools. [[slug]] links to another tool.
+export default {
+  'json-formatter': {
+    how: 'format and validate JSON',
+    steps: [
+      'Paste your JSON or open a .json file.',
+      'Pick 2 spaces, 4 spaces or tabs, and tick Sort keys if you want.',
+      'Press Format to pretty-print, or Minify to remove all spacing.',
+    ],
+    faq: [
+      ['How do I find the error in invalid JSON?', 'Paste it and press Format. If the JSON is invalid, the tool shows the error message with its line and column, so you can go straight to the problem.'],
+      ['What are the most common JSON mistakes?', 'A comma after the last item, single quotes instead of double quotes, and keys without quotes. JSON allows none of these.'],
+      ['Is my JSON sent to a server?', 'No. Formatting runs in your browser, so API responses and config files with secrets stay on your device.'],
+    ],
+  },
+  'csv-to-json': {
+    how: 'convert CSV to JSON',
+    steps: [
+      'Paste CSV in the CSV box, or open a .csv file.',
+      'Check the delimiter and whether the first row holds headers.',
+      'Copy or download the JSON. Edit the JSON box to convert the other way.',
+    ],
+    faq: [
+      ['Can it convert JSON back to CSV?', 'Yes. Paste a JSON array of objects into the JSON box and the CSV updates. Each key becomes a column.'],
+      ['Does it handle commas inside values?', 'Yes. Quoted fields such as "Mumbai, India" stay as one value, and line breaks inside quotes are kept.'],
+      ['Why are my numbers in quotes?', 'Tick Turn numbers and true/false into values. Numbers and true or false then become real JSON values instead of text.'],
+    ],
+  },
+  'yaml-to-json': {
+    how: 'convert YAML to JSON',
+    steps: [
+      'Paste YAML on the left to see JSON on the right.',
+      'Or paste JSON on the right to get YAML on the left.',
+      'Copy either side.',
+    ],
+    faq: [
+      ['What is the difference between YAML and JSON?', 'They hold the same kinds of data. YAML uses indentation and is easier for people to write, while JSON uses brackets and quotes and is easier for programs to read.'],
+      ['Are YAML comments kept?', 'No. JSON has no comments, so comments are dropped when converting from YAML.'],
+      ['Why does my YAML give an error?', 'Most YAML errors come from mixed tabs and spaces or uneven indentation. YAML must be indented with spaces only.'],
+    ],
+  },
+  'xml-formatter': {
+    how: 'format XML',
+    steps: [
+      'Paste your XML.',
+      'Choose the indent.',
+      'Press Format or Minify, then copy or download it.',
+    ],
+    faq: [
+      ['How do I check if XML is valid?', 'Paste it and press Format. Broken XML, such as a tag that is not closed, shows an error message instead of formatted output.'],
+      ['Does formatting change my data?', 'No. Only whitespace between tags is changed. Elements, attributes and text stay the same.'],
+      ['Can it format SVG and sitemap files?', 'Yes. SVG, RSS feeds and sitemaps are all XML, so they format the same way.'],
+    ],
+  },
+  'base64': {
+    how: 'encode and decode Base64',
+    steps: [
+      'Type text in the Text box to see its Base64.',
+      'Or paste Base64 in the Base64 box to read it as text.',
+      'Tick URL-safe for Base64 that goes in web addresses.',
+    ],
+    faq: [
+      ['Is Base64 encryption?', 'No. Base64 only changes how data is written, and anyone can decode it. Never use it to hide passwords or secrets.'],
+      ['Does it work with emoji and other languages?', 'Yes. Text is encoded as UTF-8 first, so Hindi, Arabic, Chinese and emoji encode and decode correctly.'],
+      ['How do I convert an image to Base64?', 'Use [[image-to-base64]]. It turns an image file into a data URI you can paste into HTML or CSS.'],
+    ],
+  },
+  'url-encoder': {
+    how: 'encode and decode URLs',
+    steps: [
+      'Paste the text or URL.',
+      'Press Encode or Decode.',
+      'Read the parts of a full URL, including each query parameter, below the result.',
+    ],
+    faq: [
+      ['What is URL encoding?', 'It replaces characters that are not allowed in web addresses with a % and two hex digits. A space becomes %20 and & becomes %26.'],
+      ['When should I keep URL characters like / and ?', 'Tick that option when encoding a whole URL, so its structure stays intact. Untick it when encoding a single value to put inside a URL.'],
+      ['Why does decoding fail?', 'The text has a % that is not followed by two hex digits. Encode the text first, or fix the broken code.'],
+    ],
+  },
+  'html-entities': {
+    how: 'escape HTML characters',
+    steps: [
+      'Type or paste text into the Text box to see it escaped.',
+      'Or paste escaped HTML into the second box to read it as text.',
+      'Copy either side.',
+    ],
+    faq: [
+      ['Which characters must be escaped in HTML?', 'The five that matter are < > & " and \'. Escaping them stops text from being read as HTML tags.'],
+      ['How do I show code on a web page?', 'Escape the code here and paste the result inside <pre><code>. The browser then shows the tags as text instead of running them.'],
+      ['Should I escape accented letters and emoji?', 'Usually not, because pages saved as UTF-8 show them as they are. Tick the non-ASCII option only for systems that cannot handle UTF-8.'],
+    ],
+  },
+  'hash-generator': {
+    how: 'generate a hash',
+    steps: [
+      'Type text, or choose a file of any size.',
+      'Read the MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes.',
+      'To check a download, paste the expected hash in Compare with.',
+    ],
+    faq: [
+      ['How do I verify a downloaded file?', 'Choose the file, then paste the checksum from the download page into Compare with. A match means the file is complete and unchanged.'],
+      ['Which hash should I use?', 'Use SHA-256 for checking files and data. MD5 and SHA-1 are fine for spotting accidental changes but are no longer safe against deliberate tampering.'],
+      ['Can I hash passwords with this?', 'Do not store passwords as plain SHA or MD5 hashes. Use a slow password hash such as bcrypt, which [[bcrypt-generator]] makes.'],
+      ['Are my files uploaded to be hashed?', 'No. Files are read and hashed by your browser, so even large or private files stay on your device.'],
+    ],
+  },
+  'uuid-generator': {
+    how: 'generate UUIDs',
+    steps: [
+      'Pick version 4 or version 7.',
+      'Set how many you need.',
+      'Press Copy, or Generate again for a new batch.',
+    ],
+    faq: [
+      ['What is the difference between UUID v4 and v7?', 'Version 4 is completely random. Version 7 starts with a timestamp, so new IDs sort in creation order, which makes database indexes faster.'],
+      ['Can two UUIDs ever be the same?', 'In practice, no. A version 4 UUID has 122 random bits, so a duplicate is far less likely than a hardware fault.'],
+      ['Is a GUID the same as a UUID?', 'Yes. GUID is Microsoft’s name for a UUID. Tick Uppercase if your system expects capital letters.'],
+    ],
+  },
+  'jwt-decoder': {
+    how: 'decode a JWT',
+    steps: [
+      'Paste the token.',
+      'Read the header and payload as formatted JSON.',
+      'Check the issued, valid-from and expiry times shown in plain dates.',
+    ],
+    faq: [
+      ['Does decoding check the JWT signature?', 'No. Decoding only reads the token. Anyone can create a token with any payload, so your server must verify the signature before trusting it.'],
+      ['Is it safe to paste a real token here?', 'The token is decoded in your browser and never sent anywhere. Still, treat live tokens like passwords and avoid sharing them.'],
+      ['How do I tell if a JWT has expired?', 'Paste it here. The exp claim is shown as a date, and the tool says when the token has already expired.'],
+    ],
+  },
+  'regex-tester': {
+    how: 'test a regular expression',
+    steps: [
+      'Type the pattern and flags, such as g and i.',
+      'Paste test text. Matches are highlighted as you type.',
+      'Optionally type a replacement to preview the result.',
+    ],
+    faq: [
+      ['Which regex flavour does it use?', 'JavaScript. Most patterns work the same in Python, Java and PHP, but lookbehind and named groups can differ slightly.'],
+      ['What do the g, i and m flags do?', 'g finds every match instead of the first, i ignores case, and m makes ^ and $ match at the start and end of each line.'],
+      ['How do I use a captured group in the replacement?', 'Write $1 for the first group in brackets, $2 for the second, and so on. Named groups use $<name>.'],
+    ],
+  },
+  'cron-parser': {
+    how: 'read a cron expression',
+    steps: [
+      'Paste a five-field cron expression, such as 0 9 * * 1-5.',
+      'Read what it means in plain English.',
+      'Check the next run times, shown in your time zone.',
+    ],
+    faq: [
+      ['What do the five cron fields mean?', 'In order: minute, hour, day of the month, month and day of the week. 30 6 * * 1 means 6:30 every Monday.'],
+      ['What does */15 mean in cron?', 'It means every 15th value. In the minute field, */15 runs at minutes 0, 15, 30 and 45 of every hour.'],
+      ['Which time zone does cron use?', 'The server’s own time zone, often UTC. The next runs here use your time zone, so convert if your server differs.'],
+    ],
+  },
+  'number-base-converter': {
+    how: 'convert between binary, decimal and hex',
+    steps: [
+      'Type a whole number in any box, such as decimal or hex.',
+      'Read it in binary, octal, decimal, hexadecimal and base 36 at once.',
+      'Copy the one you need.',
+    ],
+    faq: [
+      ['How do I convert decimal to binary?', 'Type the number in the decimal box. The binary box updates at once. For example, 10 in decimal is 1010 in binary.'],
+      ['Does it handle very large numbers?', 'Yes. It uses whole-number arithmetic with no size limit, so 64-bit values and larger convert exactly.'],
+      ['What is hexadecimal used for?', 'Hex writes each byte as two characters from 0–9 and A–F. It appears in colour codes, memory addresses and hashes.'],
+    ],
+  },
+  'timestamp-converter': {
+    how: 'convert a Unix timestamp',
+    steps: [
+      'Paste a Unix timestamp. Seconds and milliseconds are detected for you.',
+      'Read the date in your time zone and in UTC.',
+      'Or pick a date and time to get its timestamp.',
+    ],
+    faq: [
+      ['What is a Unix timestamp?', 'It is the number of seconds since 1 January 1970 at midnight UTC. Many systems and APIs store dates this way.'],
+      ['How do I know if a timestamp is in seconds or milliseconds?', 'Current timestamps in seconds have 10 digits, and in milliseconds 13 digits. The tool checks the length for you.'],
+      ['What is the year 2038 problem?', 'Systems that store seconds in a signed 32-bit number overflow on 19 January 2038. Modern systems use 64-bit numbers and are not affected.'],
+    ],
+  },
+  'meta-tag-generator': {
+    how: 'make meta tags for a web page',
+    steps: [
+      'Fill in the page title, description, URL and share image.',
+      'Check the search result preview and character counts.',
+      'Press Copy tags and paste them into your page’s head.',
+    ],
+    faq: [
+      ['How long should a title and meta description be?', 'Keep titles to about 60 characters and descriptions to about 155. Longer text is usually cut off in Google results.'],
+      ['What are Open Graph tags?', 'They tell Facebook, LinkedIn, WhatsApp and other apps which title, description and image to show when your link is shared.'],
+      ['What size should a share image be?', '1200 × 630 pixels works on all major platforms. Make one with [[placeholder-image]] or [[resize-image]].'],
+    ],
+  },
+  'utm-builder': {
+    how: 'build a UTM link',
+    steps: [
+      'Paste your website URL.',
+      'Fill in source, medium and campaign. Term and content are optional.',
+      'Press Copy link.',
+    ],
+    faq: [
+      ['What are UTM parameters?', 'They are tags added to a link, such as utm_source=newsletter, that tell Google Analytics and similar tools where a visitor came from.'],
+      ['Which UTM fields are required?', 'Source, medium and campaign. Source says where the link was placed, medium says how, and campaign names the promotion.'],
+      ['Why should UTM values be lowercase?', 'Analytics tools treat Email and email as different sources, which splits your reports. Lowercase values keep them together.'],
+    ],
+  },
+  'html-formatter': {
+    how: 'format HTML',
+    steps: [
+      'Paste your HTML.',
+      'Choose the indent.',
+      'Press Format to make it readable, or Minify to make it smaller, then copy it.',
+    ],
+    faq: [
+      ['Does minifying HTML break my page?', 'No. Only spacing between tags is removed. Code inside pre, script and style is left as it is.'],
+      ['How much smaller does minified HTML get?', 'It depends on how much spacing the file has, and the tool shows the size before and after. Server compression such as gzip saves more on top.'],
+      ['Can I format CSS and JavaScript too?', 'Yes, with [[css-formatter]] and [[js-formatter]].'],
+    ],
+  },
+  'css-formatter': {
+    how: 'format CSS',
+    steps: [
+      'Paste your CSS.',
+      'Choose the indent.',
+      'Press Format or Minify, then copy it.',
+    ],
+    faq: [
+      ['What does minifying CSS do?', 'It removes spaces, line breaks and comments that browsers do not need, making the file smaller and faster to load.'],
+      ['Can I make minified CSS readable again?', 'Yes. Paste it and press Format. Each rule and property goes on its own line. Removed comments cannot come back.'],
+      ['Does it change how my styles work?', 'No. Only whitespace and comments change. Selectors, properties and values stay the same.'],
+    ],
+  },
+  'js-formatter': {
+    how: 'format JavaScript',
+    steps: [
+      'Paste your JavaScript.',
+      'Choose the indent.',
+      'Press Format to make it readable, or Minify to shrink it, then copy it.',
+    ],
+    faq: [
+      ['How does it minify JavaScript?', 'It uses Terser, the minifier behind most build tools. It removes whitespace and comments and shortens variable names.'],
+      ['Can I un-minify JavaScript?', 'Format adds indentation and line breaks back, which makes the code readable. Original variable names and comments cannot be recovered.'],
+      ['Why does minifying fail?', 'The code has a syntax error. The message shows the line, so you can fix it and try again.'],
+    ],
+  },
+  'sql-formatter': {
+    how: 'format SQL',
+    steps: [
+      'Paste your SQL query.',
+      'Pick your database, such as MySQL or PostgreSQL.',
+      'Choose keyword case and indent, press Format, then copy it.',
+    ],
+    faq: [
+      ['Why do I need to pick a database?', 'Each database has its own syntax, such as backticks in MySQL or :: casts in PostgreSQL. Picking the right one keeps that syntax intact.'],
+      ['Does formatting change what the query does?', 'No. Only spacing, line breaks and keyword case change. The query returns the same results.'],
+      ['Is my query sent anywhere?', 'No. Queries are formatted in your browser, so table names and data in them stay private.'],
+    ],
+  },
+  'json-to-typescript': {
+    how: 'generate TypeScript types from JSON',
+    steps: [
+      'Paste a JSON example, such as an API response.',
+      'Set the root name and choose interface or type.',
+      'Press Copy TypeScript.',
+    ],
+    faq: [
+      ['How are optional fields detected?', 'In an array of objects, a field missing from some items is marked optional with a ?.'],
+      ['What happens with mixed values?', 'A field that is sometimes a string and sometimes a number becomes a union type, such as string | number.'],
+      ['Should I use interface or type?', 'Both work for object shapes. Interfaces can be extended and merged, and many teams use them for API data. Pick whichever your codebase uses.'],
+    ],
+  },
+  'html-to-markdown': {
+    how: 'convert HTML to Markdown',
+    steps: [
+      'Paste HTML in the first box.',
+      'Choose a heading style and bullet character.',
+      'Copy the Markdown or download it as a .md file.',
+    ],
+    faq: [
+      ['What does it convert?', 'Headings, paragraphs, bold and italic text, links, images, lists, quotes and code blocks. Tables are not turned into Markdown tables.'],
+      ['What happens to styles and scripts?', 'They are dropped. Markdown only keeps content such as headings, links, lists, images and code.'],
+      ['How do I go from Markdown back to HTML?', 'Use [[markdown-editor]]. It shows a preview and lets you copy or download the HTML.'],
+    ],
+  },
+  'chmod-calculator': {
+    how: 'work out chmod permissions',
+    steps: [
+      'Tick read, write and execute for owner, group and others.',
+      'Or type a number such as 755.',
+      'Copy the number or the letters, such as rwxr-xr-x.',
+    ],
+    faq: [
+      ['What does chmod 755 mean?', 'The owner can read, write and run the file. Group and others can read and run it. It is the usual setting for scripts and folders.'],
+      ['What does chmod 644 mean?', 'The owner can read and write, and everyone else can only read. It is the usual setting for web pages and config files.'],
+      ['Why should I avoid chmod 777?', '777 lets every user on the system change and run the file. That is a security risk, especially on web servers.'],
+    ],
+  },
+  'bcrypt-generator': {
+    how: 'hash a password with bcrypt',
+    steps: [
+      'Type the password and pick a cost.',
+      'Press Hash, then copy the result.',
+      'To check a password, enter it with a hash and press Check.',
+    ],
+    faq: [
+      ['Why is the hash different every time?', 'Each hash includes its own random salt. The same password gives a new hash each time, and every one still checks as correct.'],
+      ['Which cost should I choose?', 'Cost 10 or 12 suits most websites. Each step up doubles the time to hash, which slows attackers but also your logins.'],
+      ['Is my password sent anywhere?', 'No. Hashing runs in your browser. Even so, use test passwords here rather than ones you use on real accounts.'],
+    ],
+  },
+  'subnet-calculator': {
+    how: 'calculate a subnet',
+    steps: [
+      'Type an IPv4 address with a prefix, such as 192.168.1.10/24.',
+      'Or type an address and a netmask, such as 10.0.0.5 255.255.0.0.',
+      'Read the network, broadcast, host range and number of hosts.',
+    ],
+    faq: [
+      ['How many hosts are in a /24 network?', 'A /24 has 256 addresses and 254 usable hosts. The first is the network address and the last is the broadcast address.'],
+      ['What is the netmask for /24?', '255.255.255.0. Each prefix has a matching netmask, and the tool shows both.'],
+      ['Does it support IPv6?', 'No. It works with IPv4 addresses only.'],
+    ],
+  },
+  'keycode-finder': {
+    how: 'find a JavaScript key code',
+    steps: [
+      'Click the page and press any key.',
+      'Read its key, code and keyCode values.',
+      'Check which modifier keys were held down.',
+    ],
+    faq: [
+      ['What is the difference between key and code?', 'key is the character typed, which changes with keyboard layout. code is the physical key position, which stays the same on every layout.'],
+      ['Should I still use keyCode?', 'No. keyCode is deprecated. Use event.key for text and shortcuts, and event.code for game controls.'],
+      ['Why do some shortcuts not show?', 'Some keys, such as the Windows key or browser shortcuts, are handled by the system before the page sees them.'],
+    ],
+  },
+  'px-to-rem': {
+    how: 'convert px to rem',
+    steps: [
+      'Set the root font size, 16px by default.',
+      'Type a pixel or rem value to convert it.',
+      'Or paste CSS to convert every px value at once, then copy it.',
+    ],
+    faq: [
+      ['How many pixels is 1rem?', '16 pixels in every major browser, unless the page’s CSS or the reader’s settings change the root font size.'],
+      ['Why use rem instead of px?', 'Sizes in rem grow when a reader raises their browser’s font size. That makes text easier to read for people who need larger type.'],
+      ['Should borders use rem?', 'Usually not. Tick Leave 1px values as pixels so thin borders stay crisp at every size.'],
+    ],
+  },
+};
