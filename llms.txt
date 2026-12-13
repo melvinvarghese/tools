@@ -1,0 +1,161 @@
+# tools. (tools.melvinvarghese.in)
+
+> Free online tools for PDFs, images, text, code, numbers and time. Every tool runs in the browser, so files and text are processed on the user’s own device and never uploaded. No sign-up.
+
+Most free online tools upload your file to a server, process it there and send it back. These tools do the work inside your browser instead. Your PDF, photo or text is read on your own device and is never sent to this site or anyone else.
+
+That makes them safe for private documents such as bank statements, ID scans, contracts and payslips. It also makes them fast, because nothing has to upload or download. Popular tools include Merge PDF, Compress image to KB, Passport photo maker, JSON formatter and EMI and loan calculator.
+
+## PDF tools
+
+- [Merge PDF](https://tools.melvinvarghese.in/tools/merge-pdf/): Combine several PDFs into one
+- [Split PDF](https://tools.melvinvarghese.in/tools/split-pdf/): Pull out pages, or save each page as a file
+- [Compress PDF](https://tools.melvinvarghese.in/tools/compress-pdf/): Make a scanned or image-heavy PDF smaller
+- [Rotate PDF](https://tools.melvinvarghese.in/tools/rotate-pdf/): Turn all pages or only the ones you pick
+- [Delete PDF pages](https://tools.melvinvarghese.in/tools/delete-pdf-pages/): Remove the pages you do not need
+- [Reorder PDF pages](https://tools.melvinvarghese.in/tools/organize-pdf/): Change the order of pages in a PDF
+- [Add page numbers](https://tools.melvinvarghese.in/tools/add-page-numbers/): Number the pages of a PDF
+- [Watermark PDF](https://tools.melvinvarghese.in/tools/watermark-pdf/): Stamp text like “Confidential” on every page
+- [Images to PDF](https://tools.melvinvarghese.in/tools/jpg-to-pdf/): Make a PDF from JPG, PNG or WebP images
+- [PDF to images](https://tools.melvinvarghese.in/tools/pdf-to-jpg/): Save each page as a JPG or PNG
+- [PDF to text](https://tools.melvinvarghese.in/tools/pdf-to-text/): Copy the text out of a PDF
+- [Sign PDF](https://tools.melvinvarghese.in/tools/sign-pdf/): Draw your signature and place it on a page
+- [Crop PDF](https://tools.melvinvarghese.in/tools/crop-pdf/): Trim the margins of PDF pages
+- [Resize PDF pages](https://tools.melvinvarghese.in/tools/resize-pdf/): Fit pages to A4, Letter or another size
+- [Black and white PDF](https://tools.melvinvarghese.in/tools/grayscale-pdf/): Turn a colour PDF into grayscale
+- [Edit PDF metadata](https://tools.melvinvarghese.in/tools/pdf-metadata/): Change the title, author and keywords of a PDF
+
+## Image tools
+
+- [Compress image](https://tools.melvinvarghese.in/tools/compress-image/): Make JPG, PNG and WebP files smaller
+- [Compress image to KB](https://tools.melvinvarghese.in/tools/compress-image-to-kb/): Shrink a photo to 20 KB, 50 KB or any size
+- [Passport photo maker](https://tools.melvinvarghese.in/tools/passport-photo/): Crop to passport size and print 4 × 6 sheets
+- [Circle crop](https://tools.melvinvarghese.in/tools/circle-crop/): Crop an image into a circle for profile pictures
+- [Add border to image](https://tools.melvinvarghese.in/tools/image-border/): Borders, padding and rounded corners
+- [Blur or pixelate image](https://tools.melvinvarghese.in/tools/blur-image/): Hide faces, names or numbers in a photo
+- [SVG to PNG](https://tools.melvinvarghese.in/tools/svg-to-png/): Convert SVG files to PNG at any size
+- [Split image into grid](https://tools.melvinvarghese.in/tools/split-image/): Cut an image into tiles for Instagram grids
+- [Change image DPI](https://tools.melvinvarghese.in/tools/change-dpi/): Set 300 DPI for printing without changing pixels
+- [GIF maker](https://tools.melvinvarghese.in/tools/gif-maker/): Turn images into an animated GIF
+- [Resize image](https://tools.melvinvarghese.in/tools/resize-image/): Change width and height in pixels or percent
+- [Convert image](https://tools.melvinvarghese.in/tools/convert-image/): Switch between PNG, JPG and WebP
+- [Crop image](https://tools.melvinvarghese.in/tools/crop-image/): Cut an image to a selection or a set ratio
+- [Rotate and flip image](https://tools.melvinvarghese.in/tools/rotate-flip-image/): Turn or mirror a photo
+- [HEIC to JPG](https://tools.melvinvarghese.in/tools/heic-to-jpg/): Open iPhone photos anywhere
+- [Image to text (OCR)](https://tools.melvinvarghese.in/tools/image-to-text/): Copy the text out of a photo or screenshot
+- [Photo filters](https://tools.melvinvarghese.in/tools/photo-filters/): Brightness, contrast, grayscale, blur and more
+- [Watermark image](https://tools.melvinvarghese.in/tools/watermark-image/): Add your name or a logo text to photos
+- [Meme generator](https://tools.melvinvarghese.in/tools/meme-generator/): Add top and bottom text to any image
+- [Combine images](https://tools.melvinvarghese.in/tools/combine-images/): Join images side by side or top to bottom
+- [Image colour picker](https://tools.melvinvarghese.in/tools/image-color-picker/): Get the colour of any pixel in an image
+- [Remove photo location data](https://tools.melvinvarghese.in/tools/remove-exif/): Strip EXIF data such as GPS before sharing
+- [Favicon generator](https://tools.melvinvarghese.in/tools/favicon-generator/): Make favicon.ico and app icons from an image
+- [Image to Base64](https://tools.melvinvarghese.in/tools/image-to-base64/): Turn an image into a data URI and back
+
+## Text tools
+
+- [Word counter](https://tools.melvinvarghese.in/tools/word-counter/): Words, characters, sentences and reading time
+- [Case converter](https://tools.melvinvarghese.in/tools/case-converter/): UPPER, lower, Title, camelCase, snake_case
+- [Find and replace](https://tools.melvinvarghese.in/tools/find-and-replace/): Replace words or phrases across a text
+- [Remove line breaks](https://tools.melvinvarghese.in/tools/remove-line-breaks/): Join lines and clean up extra spaces
+- [Sort and dedupe lines](https://tools.melvinvarghese.in/tools/sort-lines/): Sort lines and remove duplicates or blanks
+- [Text diff](https://tools.melvinvarghese.in/tools/text-diff/): Compare two texts line by line
+- [Fancy text](https://tools.melvinvarghese.in/tools/fancy-text/): Bold, italic and script letters for bios and posts
+- [Text to speech](https://tools.melvinvarghese.in/tools/text-to-speech/): Have your text read aloud
+- [Markdown editor](https://tools.melvinvarghese.in/tools/markdown-editor/): Write Markdown and see it rendered, or export HTML
+- [Slug generator](https://tools.melvinvarghese.in/tools/slug-generator/): Turn a title into a clean URL slug
+- [Email and link extractor](https://tools.melvinvarghese.in/tools/email-extractor/): Pull every email address or URL out of text
+- [Text to binary](https://tools.melvinvarghese.in/tools/text-to-binary/): Convert text to binary and back
+- [Morse code translator](https://tools.melvinvarghese.in/tools/morse-code/): Text to Morse code and back, with sound
+- [Text repeater](https://tools.melvinvarghese.in/tools/text-repeater/): Repeat a word or message many times
+- [Upside down text](https://tools.melvinvarghese.in/tools/upside-down-text/): Flip, mirror or reverse text
+- [Invisible character](https://tools.melvinvarghese.in/tools/invisible-character/): Copy a blank character for empty names and messages
+- [Text to handwriting](https://tools.melvinvarghese.in/tools/text-to-handwriting/): Turn typed text into handwriting on ruled paper
+- [Word frequency counter](https://tools.melvinvarghese.in/tools/word-frequency/): See which words appear most in a text
+- [Caesar cipher and ROT13](https://tools.melvinvarghese.in/tools/caesar-cipher/): Shift letters to encode or decode a message
+- [NATO phonetic alphabet](https://tools.melvinvarghese.in/tools/nato-alphabet/): Spell text as Alfa, Bravo, Charlie
+- [Lorem ipsum](https://tools.melvinvarghese.in/tools/lorem-ipsum/): Placeholder paragraphs, sentences or words
+
+## Developer tools
+
+- [JSON formatter](https://tools.melvinvarghese.in/tools/json-formatter/): Format, minify and check JSON
+- [CSV to JSON](https://tools.melvinvarghese.in/tools/csv-to-json/): Convert CSV to JSON and JSON to CSV
+- [YAML to JSON](https://tools.melvinvarghese.in/tools/yaml-to-json/): Convert YAML to JSON and JSON to YAML
+- [XML formatter](https://tools.melvinvarghese.in/tools/xml-formatter/): Format, minify and check XML
+- [Base64 encode and decode](https://tools.melvinvarghese.in/tools/base64/): Convert text to Base64 and back
+- [URL encode and decode](https://tools.melvinvarghese.in/tools/url-encoder/): Encode, decode and read query strings
+- [HTML entities](https://tools.melvinvarghese.in/tools/html-entities/): Escape and unescape HTML characters
+- [Hash generator](https://tools.melvinvarghese.in/tools/hash-generator/): MD5, SHA-1, SHA-256 and SHA-512
+- [UUID generator](https://tools.melvinvarghese.in/tools/uuid-generator/): Version 4 and 7 UUIDs, in bulk
+- [JWT decoder](https://tools.melvinvarghese.in/tools/jwt-decoder/): Read the header and payload of a token
+- [Regex tester](https://tools.melvinvarghese.in/tools/regex-tester/): Try a regular expression on your text
+- [Cron expression explainer](https://tools.melvinvarghese.in/tools/cron-parser/): Read a cron schedule in plain English
+- [Number base converter](https://tools.melvinvarghese.in/tools/number-base-converter/): Binary, octal, decimal and hex
+- [Timestamp converter](https://tools.melvinvarghese.in/tools/timestamp-converter/): Unix time to a date, and back
+- [Meta tag generator](https://tools.melvinvarghese.in/tools/meta-tag-generator/): SEO, Open Graph and Twitter tags for a page
+- [UTM link builder](https://tools.melvinvarghese.in/tools/utm-builder/): Add campaign tracking to a link
+- [HTML formatter](https://tools.melvinvarghese.in/tools/html-formatter/): Beautify or minify HTML
+- [CSS formatter](https://tools.melvinvarghese.in/tools/css-formatter/): Beautify or minify CSS
+- [JavaScript formatter](https://tools.melvinvarghese.in/tools/js-formatter/): Beautify or minify JavaScript
+- [SQL formatter](https://tools.melvinvarghese.in/tools/sql-formatter/): Format SQL for MySQL, PostgreSQL and more
+- [JSON to TypeScript](https://tools.melvinvarghese.in/tools/json-to-typescript/): Generate TypeScript interfaces from JSON
+- [HTML to Markdown](https://tools.melvinvarghese.in/tools/html-to-markdown/): Convert HTML to clean Markdown
+- [Chmod calculator](https://tools.melvinvarghese.in/tools/chmod-calculator/): Linux file permissions in numbers and letters
+- [Bcrypt generator](https://tools.melvinvarghese.in/tools/bcrypt-generator/): Hash a password with bcrypt, or check one
+- [Subnet calculator](https://tools.melvinvarghese.in/tools/subnet-calculator/): IPv4 network, broadcast and host range
+- [Keycode finder](https://tools.melvinvarghese.in/tools/keycode-finder/): Press a key to see its key, code and keyCode
+- [PX to REM converter](https://tools.melvinvarghese.in/tools/px-to-rem/): Convert pixels to rem and back
+
+## Generators
+
+- [Password generator](https://tools.melvinvarghese.in/tools/password-generator/): Strong random passwords
+- [QR code generator](https://tools.melvinvarghese.in/tools/qr-code-generator/): QR codes for links, text, Wi-Fi and email
+- [Barcode generator](https://tools.melvinvarghese.in/tools/barcode-generator/): Code 128, EAN-13, UPC and more
+- [Random number generator](https://tools.melvinvarghese.in/tools/random-number/): Pick random numbers in a range, or roll dice
+- [Random name picker](https://tools.melvinvarghese.in/tools/random-picker/): Pick a winner or shuffle a list of names
+- [Signature maker](https://tools.melvinvarghese.in/tools/signature-maker/): Draw your signature and save it as a PNG
+- [Colour converter](https://tools.melvinvarghese.in/tools/color-converter/): HEX, RGB, HSL and CMYK, with contrast check
+- [Colour palette generator](https://tools.melvinvarghese.in/tools/color-palette/): Matching colour schemes from one colour
+- [CSS gradient generator](https://tools.melvinvarghese.in/tools/gradient-generator/): Make a gradient and copy the CSS
+- [CSS box shadow generator](https://tools.melvinvarghese.in/tools/box-shadow-generator/): Design a shadow and copy the CSS
+- [Spin the wheel](https://tools.melvinvarghese.in/tools/spin-wheel/): A wheel of names or choices to spin
+- [Flip a coin](https://tools.melvinvarghese.in/tools/coin-flip/): Heads or tails
+- [Placeholder image generator](https://tools.melvinvarghese.in/tools/placeholder-image/): Blank images in any size, with a label
+- [QR code scanner](https://tools.melvinvarghese.in/tools/qr-code-scanner/): Read a QR code from an image or your camera
+
+## Calculators
+
+- [Unit converter](https://tools.melvinvarghese.in/tools/unit-converter/): Length, weight, temperature, data and more
+- [Percentage calculator](https://tools.melvinvarghese.in/tools/percentage-calculator/): Percent of a number, and percent change
+- [EMI and loan calculator](https://tools.melvinvarghese.in/tools/emi-calculator/): Monthly payment and total interest on a loan
+- [SIP calculator](https://tools.melvinvarghese.in/tools/sip-calculator/): What a monthly investment could grow to
+- [Compound interest calculator](https://tools.melvinvarghese.in/tools/compound-interest/): Growth of savings with compounding
+- [GST calculator](https://tools.melvinvarghese.in/tools/gst-calculator/): Add or remove GST from a price
+- [BMI calculator](https://tools.melvinvarghese.in/tools/bmi-calculator/): Body mass index in metric or imperial
+- [Number to words](https://tools.melvinvarghese.in/tools/number-to-words/): Write a number or amount in words
+- [Roman numeral converter](https://tools.melvinvarghese.in/tools/roman-numerals/): Numbers to Roman numerals and back
+- [Scientific calculator](https://tools.melvinvarghese.in/tools/scientific-calculator/): Trigonometry, logs, powers and roots
+- [Discount calculator](https://tools.melvinvarghese.in/tools/discount-calculator/): Sale price after a percentage off
+- [Tip and bill splitter](https://tools.melvinvarghese.in/tools/tip-calculator/): Split a bill and tip between people
+- [FD calculator](https://tools.melvinvarghese.in/tools/fd-calculator/): Fixed deposit maturity amount and interest
+- [CGPA to percentage](https://tools.melvinvarghese.in/tools/cgpa-to-percentage/): Convert CGPA to percentage and back
+- [Mean, median and mode](https://tools.melvinvarghese.in/tools/statistics-calculator/): Average, median, mode, range and standard deviation
+- [Fraction calculator](https://tools.melvinvarghese.in/tools/fraction-calculator/): Add, subtract, multiply and divide fractions
+- [Aspect ratio calculator](https://tools.melvinvarghese.in/tools/aspect-ratio-calculator/): Width or height for a ratio like 16:9
+- [Calorie calculator](https://tools.melvinvarghese.in/tools/calorie-calculator/): Daily calories to keep, lose or gain weight
+
+## Time tools
+
+- [Stopwatch](https://tools.melvinvarghese.in/tools/stopwatch/): Time anything, with laps
+- [Countdown timer](https://tools.melvinvarghese.in/tools/countdown-timer/): Set a timer with an alarm
+- [Time zone converter](https://tools.melvinvarghese.in/tools/time-zone-converter/): See a time in other cities
+- [Days between dates](https://tools.melvinvarghese.in/tools/days-between-dates/): Count days, or add days to a date
+- [Hours calculator](https://tools.melvinvarghese.in/tools/hours-calculator/): Hours worked between two times, with breaks
+- [Pomodoro timer](https://tools.melvinvarghese.in/tools/pomodoro-timer/): Work and break intervals
+- [Alarm clock](https://tools.melvinvarghese.in/tools/alarm-clock/): Set an alarm in your browser
+- [Week number](https://tools.melvinvarghese.in/tools/week-number/): Which week of the year a date falls in
+- [Age calculator](https://tools.melvinvarghese.in/tools/age-calculator/): Exact age in years, months and days
+
+## About
+
+- [Privacy](https://tools.melvinvarghese.in/privacy/): how files and text are handled

@@ -11,7 +11,7 @@ export const HOME = {
     ['Are my files uploaded to a server?', 'No. Files and text are processed by your browser on your own device and are never uploaded. A few tools download a code library the first time you use them, but your files are never sent with it.'],
     ['Do I need to create an account?', 'No. Open a tool and use it straight away. There are no accounts, logins or email sign-ups.'],
     ['Do the tools work offline?', 'Once a page has loaded, most tools keep working without a connection. Tools that need a library, such as the PDF and OCR tools, must be online the first time you use them.'],
-    ['Do the tools work on a phone?', 'Yes. Every tool works in mobile browsers on Android and iPhone, and you can pick files straight from your phone’s gallery or files app.'],
+    ['Do the tools work on a phone?', 'Yes. The tools work in mobile browsers on Android and iPhone, and you can pick files straight from your phone’s gallery or files app.'],
   ],
 };
 

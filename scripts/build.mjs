@@ -17,6 +17,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const OG_IMAGE = `${SITE.url}/assets/og.png`;
 const bySlug = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
 const catPath = (c) => `/${c.path}/`;
+const catLabel = (c) => CATEGORY_PAGES[c.id].h1;
 const toolPath = (slug) => `/tools/${slug}/`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const LINK = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g; // [[slug]] or [[slug|link text]] in guide text
@@ -58,7 +59,8 @@ const footer = `<footer class="site-footer">
   </div>
 </footer>`;
 
-const toolRow = (t) => `<li data-search="${esc(`${t.name} ${t.desc} ${t.keywords} ${catById(t.cat).name}`.toLowerCase())}"><a href="${toolPath(t.slug)}"><strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a></li>`;
+const searchText = (t) => esc(`${t.name} ${t.desc} ${t.keywords} ${catById(t.cat).name}`.toLowerCase());
+const toolRow = (t, { search = false } = {}) => `<li${search ? ` data-search="${searchText(t)}"` : ''}><a href="${toolPath(t.slug)}"><strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a></li>`;
 
 const faqHtml = (faq) => faq.map(([q, a]) => `    <h3 id="${anchor(q)}">${esc(q)}</h3>\n    <p>${html(a)}</p>`).join('\n');
 const faqLd = (faq) => ({
@@ -149,14 +151,14 @@ for (const t of TOOLS) {
       {
         '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: `${cat.name} tools`, item: `${SITE.url}${catPath(cat)}` },
+          { '@type': 'ListItem', position: 2, name: catLabel(cat), item: `${SITE.url}${catPath(cat)}` },
           { '@type': 'ListItem', position: 3, name: t.name, item: info.url },
         ],
       },
       faqLd(g.faq),
     ])}`, before('</head>'));
     doc = put(doc, 'header', header(), after(/<body[^>]*>/));
-    doc = put(doc, 'crumbs', `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="${catPath(cat)}">${esc(cat.name)} tools</a></nav>`, after(/<main class="tool">/));
+    doc = put(doc, 'crumbs', `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="${catPath(cat)}">${esc(catLabel(cat))}</a></nav>`, after(/<main class="tool">/));
     doc = put(doc, 'guide', `<section class="guide">
   <h2 id="how-to">How to ${esc(g.how)}</h2>
   <ol class="steps">
@@ -169,9 +171,9 @@ ${faqHtml(g.faq)}
 </section>`, before('</main>'));
     doc = put(doc, 'after', `<aside class="tool-after">
   <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, ${kofi('buy me a coffee on Ko-fi')}.</p>
-  <h2>Other ${esc(cat.name)} tools</h2>
+  <h2>Other ${esc(catLabel(cat).replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()))}</h2>
   <ul class="index">
-    ${related.map(toolRow).join('\n    ')}
+    ${related.map((x) => toolRow(x)).join('\n    ')}
   </ul>
 </aside>
 ${footer}`, after(/<\/main>/));
@@ -183,7 +185,6 @@ for (const slug of Object.keys(GUIDES)) if (!bySlug[slug]) problems.push(`script
 /* ---------- category pages ---------- */
 for (const c of CATEGORIES) {
   const p = CATEGORY_PAGES[c.id];
-  if (!p) { problems.push(`${c.id}: no category page text in scripts/guides/site.mjs`); continue; }
   const url = `${SITE.url}${catPath(c)}`, tools = TOOLS.filter((t) => t.cat === c.id);
   save(`${c.path}/index.html`, (date) => `<!doctype html>
 <html lang="en">
@@ -205,7 +206,7 @@ ${jsonLd([
       '@type': 'CollectionPage', '@id': `${url}#page`, name: p.h1, url, description: p.description, dateModified: date, publisher: owner,
       mainEntity: { '@type': 'ItemList', numberOfItems: tools.length, itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${SITE.url}${toolPath(t.slug)}` })) },
     },
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: `${c.name} tools`, item: url }] },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: catLabel(c), item: url }] },
   ])}
 </head>
 <body data-page="category">
@@ -215,7 +216,7 @@ ${header({ current: c.id })}
   <h1>${esc(p.h1)}</h1>
   <p class="lede">${html(p.intro)}</p>
   <ul class="index">
-    ${tools.map(toolRow).join('\n    ')}
+    ${tools.map((t) => toolRow(t)).join('\n    ')}
   </ul>
 </main>
 ${footer}
@@ -238,7 +239,7 @@ ${footer}
     doc = put(doc, 'catalog', CATEGORIES.map((c) => `<section id="${c.id}">
   <h2><a href="${catPath(c)}">${esc(c.name)}</a></h2>
   <ul class="index">
-    ${TOOLS.filter((t) => t.cat === c.id).map(toolRow).join('\n    ')}
+    ${TOOLS.filter((t) => t.cat === c.id).map((t) => toolRow(t, { search: true })).join('\n    ')}
   </ul>
 </section>`).join('\n'), after(/<div class="wrap catalog" id="catalog">/));
     doc = put(doc, 'about', `<section class="wrap home-about">
@@ -285,7 +286,7 @@ writeFileSync(new URL('llms.txt', ROOT), `# ${SITE.name} (${SITE.url.replace(/^h
 
 ${HOME.about.map(plain).join('\n\n')}
 
-${CATEGORIES.map((c) => `## ${c.name} tools
+${CATEGORIES.map((c) => `## ${catLabel(c)}
 
 ${TOOLS.filter((t) => t.cat === c.id).map((t) => `- [${t.name}](${SITE.url}${toolPath(t.slug)}): ${t.desc}`).join('\n')}`).join('\n\n')}
 

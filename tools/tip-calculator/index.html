@@ -12,9 +12,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Tip calculator and bill splitter">
+<meta property="og:description" content="Add a tip to a restaurant bill and split it between friends. Shows the tip, the total and what each person pays, with optional rounding up.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/tip-calculator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/tip-calculator/#app","name":"Tip and bill splitter","url":"https://tools.melvinvarghese.in/tools/tip-calculator/","description":"Add a tip to a restaurant bill and split it between friends. Shows the tip, the total and what each person pays, with optional rounding up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tools.melvinvarghese.in/calculators/"},{"@type":"ListItem","position":3,"name":"Tip and bill splitter","item":"https://tools.melvinvarghese.in/tools/tip-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should I tip?","acceptedAnswer":{"@type":"Answer","text":"It depends on the country. In the US, 15–20% is usual at restaurants. In India and the UK, around 10% is common unless service is included."}},{"@type":"Question","name":"How do I split a bill evenly?","acceptedAnswer":{"@type":"Answer","text":"Enter the total and the number of people. Tick Round each share up so everyone pays a whole amount."}},{"@type":"Question","name":"Is the tip worked out before or after tax?","acceptedAnswer":{"@type":"Answer","text":"This calculator tips on the amount you enter. Enter the amount before tax if you prefer to tip on that."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="tip-calculator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/calculators/">Calculators</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Tip and bill splitter</h1>
     <p>Enter the bill, pick a tip and say how many people are paying.</p>
@@ -31,7 +66,60 @@
     <label class="check"><input type="checkbox" id="round"> Round each share up to a whole number</label>
     <div class="stats" id="stats"></div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to split a bill and tip</h2>
+  <ol class="steps">
+    <li>Enter the bill amount.</li>
+    <li>Pick a tip percentage.</li>
+    <li>Enter how many people are paying and read each share.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-much-should-i-tip">How much should I tip?</h3>
+    <p>It depends on the country. In the US, 15–20% is usual at restaurants. In India and the UK, around 10% is common unless service is included.</p>
+    <h3 id="how-do-i-split-a-bill-evenly">How do I split a bill evenly?</h3>
+    <p>Enter the total and the number of people. Tick Round each share up so everyone pays a whole amount.</p>
+    <h3 id="is-the-tip-worked-out-before-or-after-tax">Is the tip worked out before or after tax?</h3>
+    <p>This calculator tips on the amount you enter. Enter the amount before tax if you prefer to tip on that.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other calculators</h2>
+  <ul class="index">
+    <li><a href="/tools/unit-converter/"><strong>Unit converter</strong><span>Length, weight, temperature, data and more</span></a></li>
+    <li><a href="/tools/percentage-calculator/"><strong>Percentage calculator</strong><span>Percent of a number, and percent change</span></a></li>
+    <li><a href="/tools/emi-calculator/"><strong>EMI and loan calculator</strong><span>Monthly payment and total interest on a loan</span></a></li>
+    <li><a href="/tools/sip-calculator/"><strong>SIP calculator</strong><span>What a monthly investment could grow to</span></a></li>
+    <li><a href="/tools/compound-interest/"><strong>Compound interest calculator</strong><span>Growth of savings with compounding</span></a></li>
+    <li><a href="/tools/gst-calculator/"><strong>GST calculator</strong><span>Add or remove GST from a price</span></a></li>
+    <li><a href="/tools/bmi-calculator/"><strong>BMI calculator</strong><span>Body mass index in metric or imperial</span></a></li>
+    <li><a href="/tools/number-to-words/"><strong>Number to words</strong><span>Write a number or amount in words</span></a></li>
+    <li><a href="/tools/roman-numerals/"><strong>Roman numeral converter</strong><span>Numbers to Roman numerals and back</span></a></li>
+    <li><a href="/tools/scientific-calculator/"><strong>Scientific calculator</strong><span>Trigonometry, logs, powers and roots</span></a></li>
+    <li><a href="/tools/discount-calculator/"><strong>Discount calculator</strong><span>Sale price after a percentage off</span></a></li>
+    <li><a href="/tools/fd-calculator/"><strong>FD calculator</strong><span>Fixed deposit maturity amount and interest</span></a></li>
+    <li><a href="/tools/cgpa-to-percentage/"><strong>CGPA to percentage</strong><span>Convert CGPA to percentage and back</span></a></li>
+    <li><a href="/tools/statistics-calculator/"><strong>Mean, median and mode</strong><span>Average, median, mode, range and standard deviation</span></a></li>
+    <li><a href="/tools/fraction-calculator/"><strong>Fraction calculator</strong><span>Add, subtract, multiply and divide fractions</span></a></li>
+    <li><a href="/tools/aspect-ratio-calculator/"><strong>Aspect ratio calculator</strong><span>Width or height for a ratio like 16:9</span></a></li>
+    <li><a href="/tools/calorie-calculator/"><strong>Calorie calculator</strong><span>Daily calories to keep, lose or gain weight</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, $$, h } from '../../assets/js/site.js';
 

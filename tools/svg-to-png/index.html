@@ -12,9 +12,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="SVG to PNG converter: export SVG at any size">
+<meta property="og:description" content="Convert SVG files or SVG code to sharp PNG or JPG images at any width. Batch convert several files. Runs in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/svg-to-png/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/svg-to-png/#app","name":"SVG to PNG","url":"https://tools.melvinvarghese.in/tools/svg-to-png/","description":"Convert SVG files or SVG code to sharp PNG or JPG images at any width. Batch convert several files. Runs in your browser.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://tools.melvinvarghese.in/image-tools/"},{"@type":"ListItem","position":3,"name":"SVG to PNG","item":"https://tools.melvinvarghese.in/tools/svg-to-png/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the PNG be blurry if I make it large?","acceptedAnswer":{"@type":"Answer","text":"No. The SVG is drawn fresh at the width you choose, so a 4000-pixel PNG is as sharp as a small one."}},{"@type":"Question","name":"Does the PNG keep a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you choose PNG. JPG cannot be transparent, so the JPG option fills the background with white."}},{"@type":"Question","name":"Why does my SVG show the wrong font?","acceptedAnswer":{"@type":"Answer","text":"An SVG that uses a font not installed on your device is drawn with a fallback font. Convert text to outlines in your design app before exporting the SVG."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="svg-to-png">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/image-tools/">Image tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>SVG to PNG</h1>
     <p>SVGs are drawn fresh at the size you choose, so they stay sharp at any width.</p>
@@ -33,7 +68,66 @@
     <div class="row" style="margin-bottom:8px"><span class="grow"></span><button class="btn" id="zip" disabled>Download all as ZIP</button></div>
     <ul class="file-list" id="results"></ul>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to convert SVG to PNG</h2>
+  <ol class="steps">
+    <li>Choose SVG files, or paste SVG code and press Convert code.</li>
+    <li>Set the width in pixels.</li>
+    <li>Choose transparent PNG or JPG with a white background, then download.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="will-the-png-be-blurry-if-i-make-it-large">Will the PNG be blurry if I make it large?</h3>
+    <p>No. The SVG is drawn fresh at the width you choose, so a 4000-pixel PNG is as sharp as a small one.</p>
+    <h3 id="does-the-png-keep-a-transparent-background">Does the PNG keep a transparent background?</h3>
+    <p>Yes, when you choose PNG. JPG cannot be transparent, so the JPG option fills the background with white.</p>
+    <h3 id="why-does-my-svg-show-the-wrong-font">Why does my SVG show the wrong font?</h3>
+    <p>An SVG that uses a font not installed on your device is drawn with a fallback font. Convert text to outlines in your design app before exporting the SVG.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other image tools</h2>
+  <ul class="index">
+    <li><a href="/tools/compress-image/"><strong>Compress image</strong><span>Make JPG, PNG and WebP files smaller</span></a></li>
+    <li><a href="/tools/compress-image-to-kb/"><strong>Compress image to KB</strong><span>Shrink a photo to 20 KB, 50 KB or any size</span></a></li>
+    <li><a href="/tools/passport-photo/"><strong>Passport photo maker</strong><span>Crop to passport size and print 4 × 6 sheets</span></a></li>
+    <li><a href="/tools/circle-crop/"><strong>Circle crop</strong><span>Crop an image into a circle for profile pictures</span></a></li>
+    <li><a href="/tools/image-border/"><strong>Add border to image</strong><span>Borders, padding and rounded corners</span></a></li>
+    <li><a href="/tools/blur-image/"><strong>Blur or pixelate image</strong><span>Hide faces, names or numbers in a photo</span></a></li>
+    <li><a href="/tools/split-image/"><strong>Split image into grid</strong><span>Cut an image into tiles for Instagram grids</span></a></li>
+    <li><a href="/tools/change-dpi/"><strong>Change image DPI</strong><span>Set 300 DPI for printing without changing pixels</span></a></li>
+    <li><a href="/tools/gif-maker/"><strong>GIF maker</strong><span>Turn images into an animated GIF</span></a></li>
+    <li><a href="/tools/resize-image/"><strong>Resize image</strong><span>Change width and height in pixels or percent</span></a></li>
+    <li><a href="/tools/convert-image/"><strong>Convert image</strong><span>Switch between PNG, JPG and WebP</span></a></li>
+    <li><a href="/tools/crop-image/"><strong>Crop image</strong><span>Cut an image to a selection or a set ratio</span></a></li>
+    <li><a href="/tools/rotate-flip-image/"><strong>Rotate and flip image</strong><span>Turn or mirror a photo</span></a></li>
+    <li><a href="/tools/heic-to-jpg/"><strong>HEIC to JPG</strong><span>Open iPhone photos anywhere</span></a></li>
+    <li><a href="/tools/image-to-text/"><strong>Image to text (OCR)</strong><span>Copy the text out of a photo or screenshot</span></a></li>
+    <li><a href="/tools/photo-filters/"><strong>Photo filters</strong><span>Brightness, contrast, grayscale, blur and more</span></a></li>
+    <li><a href="/tools/watermark-image/"><strong>Watermark image</strong><span>Add your name or a logo text to photos</span></a></li>
+    <li><a href="/tools/meme-generator/"><strong>Meme generator</strong><span>Add top and bottom text to any image</span></a></li>
+    <li><a href="/tools/combine-images/"><strong>Combine images</strong><span>Join images side by side or top to bottom</span></a></li>
+    <li><a href="/tools/image-color-picker/"><strong>Image colour picker</strong><span>Get the colour of any pixel in an image</span></a></li>
+    <li><a href="/tools/remove-exif/"><strong>Remove photo location data</strong><span>Strip EXIF data such as GPS before sharing</span></a></li>
+    <li><a href="/tools/favicon-generator/"><strong>Favicon generator</strong><span>Make favicon.ico and app icons from an image</span></a></li>
+    <li><a href="/tools/image-to-base64/"><strong>Image to Base64</strong><span>Turn an image into a data URI and back</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, h, dropZone, download, downloadZip, loadImage, canvasToBlob, fmtBytes, baseName, EXT, toast } from '../../assets/js/site.js';
 

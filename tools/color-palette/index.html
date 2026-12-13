@@ -16,9 +16,44 @@
   .pal { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
   .pal button { height: 84px; border: 0; cursor: pointer; font: .78rem var(--mono); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
 </style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Colour palette generator: matching colour schemes from one colour">
+<meta property="og:description" content="Pick a colour to get complementary, analogous, triadic and monochrome palettes, with HEX codes and CSS variables to copy.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/color-palette/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/color-palette/#app","name":"Colour palette generator","url":"https://tools.melvinvarghese.in/tools/color-palette/","description":"Pick a colour to get complementary, analogous, triadic and monochrome palettes, with HEX codes and CSS variables to copy.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"Colour palette generator","item":"https://tools.melvinvarghese.in/tools/color-palette/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a complementary colour?","acceptedAnswer":{"@type":"Answer","text":"It is the colour opposite on the colour wheel, such as blue and orange. Complementary pairs give the strongest contrast."}},{"@type":"Question","name":"Which palette should I use for a website?","acceptedAnswer":{"@type":"Answer","text":"A monochrome palette is safest for backgrounds and text. Add one complementary colour for buttons and links."}},{"@type":"Question","name":"How do I get colours from a photo?","acceptedAnswer":{"@type":"Answer","text":"Use Image colour picker. It shows the main colours in any image."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="color-palette">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/generators/">Generators</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Colour palette generator</h1>
     <p>Pick a starting colour. Click any swatch to copy its HEX code.</p>
@@ -29,7 +64,56 @@
     <button class="btn" id="random">Random colour</button>
   </div>
   <div id="palettes"></div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to make a colour palette</h2>
+  <ol class="steps">
+    <li>Pick a starting colour, or press Random colour.</li>
+    <li>Browse the complementary, analogous, triadic and monochrome palettes.</li>
+    <li>Click a swatch to copy its HEX code.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="what-is-a-complementary-colour">What is a complementary colour?</h3>
+    <p>It is the colour opposite on the colour wheel, such as blue and orange. Complementary pairs give the strongest contrast.</p>
+    <h3 id="which-palette-should-i-use-for-a-website">Which palette should I use for a website?</h3>
+    <p>A monochrome palette is safest for backgrounds and text. Add one complementary colour for buttons and links.</p>
+    <h3 id="how-do-i-get-colours-from-a-photo">How do I get colours from a photo?</h3>
+    <p>Use <a href="/tools/image-color-picker/">Image colour picker</a>. It shows the main colours in any image.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other generators</h2>
+  <ul class="index">
+    <li><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li><a href="/tools/random-number/"><strong>Random number generator</strong><span>Pick random numbers in a range, or roll dice</span></a></li>
+    <li><a href="/tools/random-picker/"><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
+    <li><a href="/tools/signature-maker/"><strong>Signature maker</strong><span>Draw your signature and save it as a PNG</span></a></li>
+    <li><a href="/tools/color-converter/"><strong>Colour converter</strong><span>HEX, RGB, HSL and CMYK, with contrast check</span></a></li>
+    <li><a href="/tools/gradient-generator/"><strong>CSS gradient generator</strong><span>Make a gradient and copy the CSS</span></a></li>
+    <li><a href="/tools/box-shadow-generator/"><strong>CSS box shadow generator</strong><span>Design a shadow and copy the CSS</span></a></li>
+    <li><a href="/tools/spin-wheel/"><strong>Spin the wheel</strong><span>A wheel of names or choices to spin</span></a></li>
+    <li><a href="/tools/coin-flip/"><strong>Flip a coin</strong><span>Heads or tails</span></a></li>
+    <li><a href="/tools/placeholder-image/"><strong>Placeholder image generator</strong><span>Blank images in any size, with a label</span></a></li>
+    <li><a href="/tools/qr-code-scanner/"><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, h, copy } from '../../assets/js/site.js';
 

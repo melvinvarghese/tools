@@ -16,9 +16,44 @@
   .clock { font-size: clamp(3.2rem, 14vw, 7.5rem); font-weight: 800; font-variation-settings: "wdth" 112; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.02em; }
   .clock.done { background: var(--mark); color: var(--on-mark); display: inline-block; padding: 0 .15em; border-radius: 6px; }
 </style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Online countdown timer with alarm">
+<meta property="og:description" content="Set a countdown timer for any number of hours, minutes and seconds, with an alarm sound when it ends. Keeps time even in a background tab.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/countdown-timer/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/countdown-timer/#app","name":"Countdown timer","url":"https://tools.melvinvarghese.in/tools/countdown-timer/","description":"Set a countdown timer for any number of hours, minutes and seconds, with an alarm sound when it ends. Keeps time even in a background tab.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Time tools","item":"https://tools.melvinvarghese.in/time-tools/"},{"@type":"ListItem","position":3,"name":"Countdown timer","item":"https://tools.melvinvarghese.in/tools/countdown-timer/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the timer work if I switch tabs?","acceptedAnswer":{"@type":"Answer","text":"Yes. The timer keeps time from the clock, and the time left shows in the tab title. Keep the tab open and your sound on."}},{"@type":"Question","name":"Can I set a timer for over an hour?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter any number of hours, minutes and seconds."}},{"@type":"Question","name":"How do I time work and breaks?","acceptedAnswer":{"@type":"Answer","text":"Use Pomodoro timer. It switches between focus blocks and breaks on its own."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="countdown-timer">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/time-tools/">Time tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Countdown timer</h1>
     <p>An alarm plays when the time is up. Keep this tab open.</p>
@@ -36,7 +71,51 @@
       <button class="btn" id="reset">Reset</button>
     </div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to set a countdown timer</h2>
+  <ol class="steps">
+    <li>Enter the hours, minutes and seconds.</li>
+    <li>Press Start.</li>
+    <li>An alarm plays when the time is up. Keep the tab open.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="will-the-timer-work-if-i-switch-tabs">Will the timer work if I switch tabs?</h3>
+    <p>Yes. The timer keeps time from the clock, and the time left shows in the tab title. Keep the tab open and your sound on.</p>
+    <h3 id="can-i-set-a-timer-for-over-an-hour">Can I set a timer for over an hour?</h3>
+    <p>Yes. Enter any number of hours, minutes and seconds.</p>
+    <h3 id="how-do-i-time-work-and-breaks">How do I time work and breaks?</h3>
+    <p>Use <a href="/tools/pomodoro-timer/">Pomodoro timer</a>. It switches between focus blocks and breaks on its own.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other time tools</h2>
+  <ul class="index">
+    <li><a href="/tools/stopwatch/"><strong>Stopwatch</strong><span>Time anything, with laps</span></a></li>
+    <li><a href="/tools/time-zone-converter/"><strong>Time zone converter</strong><span>See a time in other cities</span></a></li>
+    <li><a href="/tools/days-between-dates/"><strong>Days between dates</strong><span>Count days, or add days to a date</span></a></li>
+    <li><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
+    <li><a href="/tools/pomodoro-timer/"><strong>Pomodoro timer</strong><span>Work and break intervals</span></a></li>
+    <li><a href="/tools/alarm-clock/"><strong>Alarm clock</strong><span>Set an alarm in your browser</span></a></li>
+    <li><a href="/tools/week-number/"><strong>Week number</strong><span>Which week of the year a date falls in</span></a></li>
+    <li><a href="/tools/age-calculator/"><strong>Age calculator</strong><span>Exact age in years, months and days</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, $$, h } from '../../assets/js/site.js';
 

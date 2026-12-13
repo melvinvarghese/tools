@@ -12,9 +12,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Time zone converter: convert a time between cities and time zones">
+<meta property="og:description" content="Pick a time in one city and see it in others, such as IST, UTC, London, New York, Dubai and Singapore. Handles daylight saving time.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/time-zone-converter/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/time-zone-converter/#app","name":"Time zone converter","url":"https://tools.melvinvarghese.in/tools/time-zone-converter/","description":"Pick a time in one city and see it in others, such as IST, UTC, London, New York, Dubai and Singapore. Handles daylight saving time.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Time tools","item":"https://tools.melvinvarghese.in/time-tools/"},{"@type":"ListItem","position":3,"name":"Time zone converter","item":"https://tools.melvinvarghese.in/tools/time-zone-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it handle daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each place uses its own daylight saving rules for the date you pick, so a meeting next month shows the right time."}},{"@type":"Question","name":"What is the time difference between India and the UK?","acceptedAnswer":{"@type":"Answer","text":"India is 5 hours 30 minutes ahead of the UK in winter and 4 hours 30 minutes ahead in British summer time."}},{"@type":"Question","name":"How do I plan a meeting across time zones?","acceptedAnswer":{"@type":"Answer","text":"Set the meeting time in your own city, then read the time for each person’s city, with its offset from UTC. Move the time until it suits everyone."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="time-zone-converter">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/time-tools/">Time tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Time zone converter</h1>
     <p>Set a date and time in one place to see it everywhere else. Daylight saving is taken into account.</p>
@@ -33,7 +68,51 @@
       <button class="btn" id="add-btn">Add</button>
     </div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to convert time zones</h2>
+  <ol class="steps">
+    <li>Set a date and time, and the place it is in.</li>
+    <li>Read the same moment in every other place.</li>
+    <li>Add the cities you need. Your list is remembered in this browser.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-handle-daylight-saving-time">Does it handle daylight saving time?</h3>
+    <p>Yes. Each place uses its own daylight saving rules for the date you pick, so a meeting next month shows the right time.</p>
+    <h3 id="what-is-the-time-difference-between-india-and-the-uk">What is the time difference between India and the UK?</h3>
+    <p>India is 5 hours 30 minutes ahead of the UK in winter and 4 hours 30 minutes ahead in British summer time.</p>
+    <h3 id="how-do-i-plan-a-meeting-across-time-zones">How do I plan a meeting across time zones?</h3>
+    <p>Set the meeting time in your own city, then read the time for each person’s city, with its offset from UTC. Move the time until it suits everyone.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other time tools</h2>
+  <ul class="index">
+    <li><a href="/tools/stopwatch/"><strong>Stopwatch</strong><span>Time anything, with laps</span></a></li>
+    <li><a href="/tools/countdown-timer/"><strong>Countdown timer</strong><span>Set a timer with an alarm</span></a></li>
+    <li><a href="/tools/days-between-dates/"><strong>Days between dates</strong><span>Count days, or add days to a date</span></a></li>
+    <li><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
+    <li><a href="/tools/pomodoro-timer/"><strong>Pomodoro timer</strong><span>Work and break intervals</span></a></li>
+    <li><a href="/tools/alarm-clock/"><strong>Alarm clock</strong><span>Set an alarm in your browser</span></a></li>
+    <li><a href="/tools/week-number/"><strong>Week number</strong><span>Which week of the year a date falls in</span></a></li>
+    <li><a href="/tools/age-calculator/"><strong>Age calculator</strong><span>Exact age in years, months and days</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, h } from '../../assets/js/site.js';
 

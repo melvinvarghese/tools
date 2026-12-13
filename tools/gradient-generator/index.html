@@ -13,9 +13,44 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
 <style>#preview { height: 240px; border-radius: 6px; border: 1px solid var(--line); }</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="CSS gradient generator: linear and radial gradients">
+<meta property="og:description" content="Make a linear or radial CSS gradient with any colours and angle, preview it, and copy the CSS or download it as an image.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/gradient-generator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/gradient-generator/#app","name":"CSS gradient generator","url":"https://tools.melvinvarghese.in/tools/gradient-generator/","description":"Make a linear or radial CSS gradient with any colours and angle, preview it, and copy the CSS or download it as an image.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"CSS gradient generator","item":"https://tools.melvinvarghese.in/tools/gradient-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add more than two colours?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Add colour for each extra stop, and set its position along the gradient."}},{"@type":"Question","name":"Do CSS gradients work in every browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. linear-gradient and radial-gradient work in every current browser without prefixes."}},{"@type":"Question","name":"Can I use the gradient as an image?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Download as image to save it as a PNG for slides, wallpapers or social posts."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="gradient-generator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/generators/">Generators</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>CSS gradient generator</h1>
     <p>Set the colours and direction, then copy the CSS.</p>
@@ -33,7 +68,56 @@
     <textarea id="css" class="code" readonly style="min-height:70px" aria-label="CSS"></textarea>
     <div class="row"><button class="btn btn-primary" id="copy">Copy CSS</button><button class="btn" id="png">Download as image</button></div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to make a CSS gradient</h2>
+  <ol class="steps">
+    <li>Choose Linear or Radial.</li>
+    <li>Set the colours, their positions and the angle.</li>
+    <li>Press Copy CSS, or Download as image.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="can-i-add-more-than-two-colours">Can I add more than two colours?</h3>
+    <p>Yes. Press Add colour for each extra stop, and set its position along the gradient.</p>
+    <h3 id="do-css-gradients-work-in-every-browser">Do CSS gradients work in every browser?</h3>
+    <p>Yes. linear-gradient and radial-gradient work in every current browser without prefixes.</p>
+    <h3 id="can-i-use-the-gradient-as-an-image">Can I use the gradient as an image?</h3>
+    <p>Yes. Press Download as image to save it as a PNG for slides, wallpapers or social posts.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other generators</h2>
+  <ul class="index">
+    <li><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li><a href="/tools/random-number/"><strong>Random number generator</strong><span>Pick random numbers in a range, or roll dice</span></a></li>
+    <li><a href="/tools/random-picker/"><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
+    <li><a href="/tools/signature-maker/"><strong>Signature maker</strong><span>Draw your signature and save it as a PNG</span></a></li>
+    <li><a href="/tools/color-converter/"><strong>Colour converter</strong><span>HEX, RGB, HSL and CMYK, with contrast check</span></a></li>
+    <li><a href="/tools/color-palette/"><strong>Colour palette generator</strong><span>Matching colour schemes from one colour</span></a></li>
+    <li><a href="/tools/box-shadow-generator/"><strong>CSS box shadow generator</strong><span>Design a shadow and copy the CSS</span></a></li>
+    <li><a href="/tools/spin-wheel/"><strong>Spin the wheel</strong><span>A wheel of names or choices to spin</span></a></li>
+    <li><a href="/tools/coin-flip/"><strong>Flip a coin</strong><span>Heads or tails</span></a></li>
+    <li><a href="/tools/placeholder-image/"><strong>Placeholder image generator</strong><span>Blank images in any size, with a label</span></a></li>
+    <li><a href="/tools/qr-code-scanner/"><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, $$, h, copy, download, canvasToBlob } from '../../assets/js/site.js';
 

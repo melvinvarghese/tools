@@ -208,7 +208,7 @@ export default {
       'Wait while the text is read, then copy or download it.',
     ],
     faq: [
-      ['Which languages can it read?', 'English, Hindi, Malayalam, Tamil, Telugu, Kannada, Bengali, Marathi, Arabic, Spanish, French and German. Pick the language before adding the image.'],
+      ['Which languages can it read?', 'It reads 18 languages, including English, Hindi, Malayalam, Tamil, Telugu, Kannada, Bengali, Marathi, Arabic, Spanish, French, German, Chinese and Japanese. Pick the language before adding the image.'],
       ['How do I get the most accurate result?', 'Use a sharp, well-lit image where the text is straight and fills most of the picture. Crop out everything else with [[crop-image]] first.'],
       ['Is my image sent to a server?', 'No. The reading engine and language data download once, then the image is read on your own device.'],
       ['Can it read handwriting?', 'Neat printed handwriting sometimes works, but the engine is built for printed and typed text, so expect mistakes with joined-up writing.'],

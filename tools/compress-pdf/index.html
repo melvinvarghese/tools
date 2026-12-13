@@ -12,9 +12,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Compress PDF: reduce PDF file size online, free and private">
+<meta property="og:description" content="Make scanned and image-heavy PDFs smaller. Runs in your browser, so your PDF is never uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/compress-pdf/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/compress-pdf/#app","name":"Compress PDF","url":"https://tools.melvinvarghese.in/tools/compress-pdf/","description":"Make scanned and image-heavy PDFs smaller. Runs in your browser, so your PDF is never uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://tools.melvinvarghese.in/pdf-tools/"},{"@type":"ListItem","position":3,"name":"Compress PDF","item":"https://tools.melvinvarghese.in/tools/compress-pdf/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this tool make a PDF smaller?","acceptedAnswer":{"@type":"Answer","text":"Each page is redrawn as a compressed JPEG image at a lower resolution. This shrinks scanned documents, photos and slides the most."}},{"@type":"Question","name":"Can I still select text after compressing?","acceptedAnswer":{"@type":"Answer","text":"No. Each page becomes an image, so the text can no longer be selected, copied or searched. Keep your original file if you need the text."}},{"@type":"Question","name":"Why did my PDF not get much smaller?","acceptedAnswer":{"@type":"Answer","text":"PDFs that are mostly typed text are already small, and turning their pages into images may not help. Compression works best on scans and image-heavy files. Choose Smallest file for the biggest reduction."}},{"@type":"Question","name":"Is it safe to compress private documents here?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PDF is compressed in your browser and never uploaded, so payslips, statements and ID scans stay on your device."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="compress-pdf">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/pdf-tools/">PDF tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Compress PDF</h1>
     <p>Works best on scanned documents and PDFs full of photos. Pages are saved as images, so text in the result cannot be selected.</p>
@@ -34,7 +69,60 @@
     <p id="info"></p>
     <div class="row"><button class="btn btn-primary" id="dl" disabled>Download compressed PDF</button></div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to compress a PDF</h2>
+  <ol class="steps">
+    <li>Choose the PDF.</li>
+    <li>Pick Balanced, Smallest file or Best quality.</li>
+    <li>Press Download compressed PDF.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-does-this-tool-make-a-pdf-smaller">How does this tool make a PDF smaller?</h3>
+    <p>Each page is redrawn as a compressed JPEG image at a lower resolution. This shrinks scanned documents, photos and slides the most.</p>
+    <h3 id="can-i-still-select-text-after-compressing">Can I still select text after compressing?</h3>
+    <p>No. Each page becomes an image, so the text can no longer be selected, copied or searched. Keep your original file if you need the text.</p>
+    <h3 id="why-did-my-pdf-not-get-much-smaller">Why did my PDF not get much smaller?</h3>
+    <p>PDFs that are mostly typed text are already small, and turning their pages into images may not help. Compression works best on scans and image-heavy files. Choose Smallest file for the biggest reduction.</p>
+    <h3 id="is-it-safe-to-compress-private-documents-here">Is it safe to compress private documents here?</h3>
+    <p>Yes. The PDF is compressed in your browser and never uploaded, so payslips, statements and ID scans stay on your device.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other PDF tools</h2>
+  <ul class="index">
+    <li><a href="/tools/merge-pdf/"><strong>Merge PDF</strong><span>Combine several PDFs into one</span></a></li>
+    <li><a href="/tools/split-pdf/"><strong>Split PDF</strong><span>Pull out pages, or save each page as a file</span></a></li>
+    <li><a href="/tools/rotate-pdf/"><strong>Rotate PDF</strong><span>Turn all pages or only the ones you pick</span></a></li>
+    <li><a href="/tools/delete-pdf-pages/"><strong>Delete PDF pages</strong><span>Remove the pages you do not need</span></a></li>
+    <li><a href="/tools/organize-pdf/"><strong>Reorder PDF pages</strong><span>Change the order of pages in a PDF</span></a></li>
+    <li><a href="/tools/add-page-numbers/"><strong>Add page numbers</strong><span>Number the pages of a PDF</span></a></li>
+    <li><a href="/tools/watermark-pdf/"><strong>Watermark PDF</strong><span>Stamp text like “Confidential” on every page</span></a></li>
+    <li><a href="/tools/jpg-to-pdf/"><strong>Images to PDF</strong><span>Make a PDF from JPG, PNG or WebP images</span></a></li>
+    <li><a href="/tools/pdf-to-jpg/"><strong>PDF to images</strong><span>Save each page as a JPG or PNG</span></a></li>
+    <li><a href="/tools/pdf-to-text/"><strong>PDF to text</strong><span>Copy the text out of a PDF</span></a></li>
+    <li><a href="/tools/sign-pdf/"><strong>Sign PDF</strong><span>Draw your signature and place it on a page</span></a></li>
+    <li><a href="/tools/crop-pdf/"><strong>Crop PDF</strong><span>Trim the margins of PDF pages</span></a></li>
+    <li><a href="/tools/resize-pdf/"><strong>Resize PDF pages</strong><span>Fit pages to A4, Letter or another size</span></a></li>
+    <li><a href="/tools/grayscale-pdf/"><strong>Black and white PDF</strong><span>Turn a colour PDF into grayscale</span></a></li>
+    <li><a href="/tools/pdf-metadata/"><strong>Edit PDF metadata</strong><span>Change the title, author and keywords of a PDF</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, dropZone, download, loadLib, openPdf, renderPdfPage, canvasToBlob, fmtBytes, baseName, toast } from '../../assets/js/site.js';
 

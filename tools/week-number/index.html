@@ -13,9 +13,44 @@
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
 <style>#weeks tr.here td, #weeks tr.here th { background: var(--mark); color: var(--on-mark); }</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="What week is it? Week number of any date">
+<meta property="og:description" content="Find the ISO week number of today or any date, the dates of that week, and a full list of week numbers for the year.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/week-number/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/week-number/#app","name":"Week number","url":"https://tools.melvinvarghese.in/tools/week-number/","description":"Find the ISO week number of today or any date, the dates of that week, and a full list of week numbers for the year.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Time tools","item":"https://tools.melvinvarghese.in/time-tools/"},{"@type":"ListItem","position":3,"name":"Week number","item":"https://tools.melvinvarghese.in/tools/week-number/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What week number is it today?","acceptedAnswer":{"@type":"Answer","text":"Press Today to see this week’s ISO week number and the dates of its Monday and Sunday."}},{"@type":"Question","name":"How are ISO week numbers counted?","acceptedAnswer":{"@type":"Answer","text":"ISO weeks start on Monday. Week 1 is the week that contains the year’s first Thursday, so early January can belong to the last week of the year before."}},{"@type":"Question","name":"Why does the US week number differ?","acceptedAnswer":{"@type":"Answer","text":"US weeks start on Sunday, and week 1 is the week that contains 1 January. The two systems can differ by one week."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="week-number">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/time-tools/">Time tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Week number</h1>
     <p>ISO weeks start on Monday. Week 1 is the week with the year’s first Thursday, which is the rule used in Europe and most of Asia.</p>
@@ -32,7 +67,51 @@
     <h2 id="year-head">Weeks</h2>
     <table class="data"><thead><tr><th>Week</th><th>Monday</th><th>Sunday</th></tr></thead><tbody id="weeks"></tbody></table>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to find the week number</h2>
+  <ol class="steps">
+    <li>Pick a date, or press Today.</li>
+    <li>Read its ISO week number and the US week number.</li>
+    <li>See every week of the year in the table.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="what-week-number-is-it-today">What week number is it today?</h3>
+    <p>Press Today to see this week’s ISO week number and the dates of its Monday and Sunday.</p>
+    <h3 id="how-are-iso-week-numbers-counted">How are ISO week numbers counted?</h3>
+    <p>ISO weeks start on Monday. Week 1 is the week that contains the year’s first Thursday, so early January can belong to the last week of the year before.</p>
+    <h3 id="why-does-the-us-week-number-differ">Why does the US week number differ?</h3>
+    <p>US weeks start on Sunday, and week 1 is the week that contains 1 January. The two systems can differ by one week.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other time tools</h2>
+  <ul class="index">
+    <li><a href="/tools/stopwatch/"><strong>Stopwatch</strong><span>Time anything, with laps</span></a></li>
+    <li><a href="/tools/countdown-timer/"><strong>Countdown timer</strong><span>Set a timer with an alarm</span></a></li>
+    <li><a href="/tools/time-zone-converter/"><strong>Time zone converter</strong><span>See a time in other cities</span></a></li>
+    <li><a href="/tools/days-between-dates/"><strong>Days between dates</strong><span>Count days, or add days to a date</span></a></li>
+    <li><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
+    <li><a href="/tools/pomodoro-timer/"><strong>Pomodoro timer</strong><span>Work and break intervals</span></a></li>
+    <li><a href="/tools/alarm-clock/"><strong>Alarm clock</strong><span>Set an alarm in your browser</span></a></li>
+    <li><a href="/tools/age-calculator/"><strong>Age calculator</strong><span>Exact age in years, months and days</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, h, outRows } from '../../assets/js/site.js';
 

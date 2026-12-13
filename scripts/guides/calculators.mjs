@@ -100,7 +100,7 @@ export default {
     ],
     faq: [
       ['How do I write 1,50,000 in words?', 'One lakh fifty thousand in the Indian style, or one hundred fifty thousand in the international style.'],
-      ['How do I write an amount on a cheque?', 'Write the amount in words followed by only, such as Rupees Five Thousand Only. Tick All capitals and End with only to get it in that form.'],
+      ['How do I write an amount on a cheque?', 'Write the amount in words followed by only, such as Five Thousand Rupees Only, so nothing can be added after it. Keep End with only ticked and copy the result.'],
       ['How many lakh are in a million?', 'Ten lakh make one million, and one crore is ten million.'],
     ],
   },

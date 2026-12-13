@@ -6,18 +6,22 @@ Live at https://tools.melvinvarghese.in
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript modules. No framework, no build step.
+Plain HTML, CSS and JavaScript modules. No framework and no bundler. One script, `node scripts/build.mjs`, writes the shared HTML (header, how-to, FAQ, related links, structured data) into the pages. Commit what it writes; Cloudflare just serves the files.
 
 ```
 index.html              home page: search + tool index
 tools/<slug>/index.html one page per tool (its UI and script)
 assets/js/config.js     site name, URL, Ko-fi link, AdSense ID, library versions
-assets/js/tools.js      the tool list (drives the home page, related links, sitemap)
-assets/js/site.js       shared header, footer, Ko-fi link and helpers
+assets/js/tools.js      the tool list (drives every generated part)
+assets/js/site.js       shared helpers
 assets/css/style.css    all styles
 privacy/                privacy page (needed for AdSense)
-404.html, robots.txt, sitemap.xml
-scripts/sitemap.mjs     regenerates sitemap.xml
+pdf-tools/, image-tools/, ... category pages (generated)
+404.html, robots.txt
+sitemap.xml, llms.txt   generated
+assets/og.png           share image
+scripts/guides/         how-to steps, questions and page text
+scripts/build.mjs       writes all the generated parts
 ```
 
 Heavy libraries (pdf-lib, pdf.js, JSZip, qrcode, Tesseract.js, heic2any, marked, DOMPurify, js-yaml, JsBarcode, cronstrue, js-beautify, Terser, sql-formatter, Turndown, bcryptjs, jsQR, gifenc) load from jsDelivr only when a tool needs them. Versions are pinned in `config.js`.
@@ -45,7 +49,10 @@ Every push to `main` redeploys.
 1. Copy a similar tool's folder in `tools/` and rename it to the new slug.
 2. Change the title, description, canonical URL, `data-tool` and the UI and script.
 3. Add an entry to `TOOLS` in `assets/js/tools.js`.
-4. Run `node scripts/sitemap.mjs`.
+4. Add its how-to steps and questions to the matching file in `scripts/guides/`.
+5. Run `node scripts/build.mjs`. It lists any tool that has no guide.
+
+Do not edit HTML between `<!-- build:... -->` comments by hand; the next build replaces it.
 
 ## Turn on AdSense
 

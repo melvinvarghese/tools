@@ -3,7 +3,7 @@ export default {
   'json-formatter': {
     how: 'format and validate JSON',
     steps: [
-      'Paste your JSON or open a .json file.',
+      'Paste your JSON.',
       'Pick 2 spaces, 4 spaces or tabs, and tick Sort keys if you want.',
       'Press Format to pretty-print, or Minify to remove all spacing.',
     ],
@@ -94,7 +94,7 @@ export default {
   'hash-generator': {
     how: 'generate a hash',
     steps: [
-      'Type text, or choose a file of any size.',
+      'Type text, or choose a file.',
       'Read the MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes.',
       'To check a download, paste the expected hash in Compare with.',
     ],
@@ -217,7 +217,7 @@ export default {
       'Press Format to make it readable, or Minify to make it smaller, then copy it.',
     ],
     faq: [
-      ['Does minifying HTML break my page?', 'No. Only spacing between tags is removed. Code inside pre, script and style is left as it is.'],
+      ['Does minifying HTML break my page?', 'No. Only comments and extra spacing are removed. Code inside pre, script and style is left as it is.'],
       ['How much smaller does minified HTML get?', 'It depends on how much spacing the file has, and the tool shows the size before and after. Server compression such as gzip saves more on top.'],
       ['Can I format CSS and JavaScript too?', 'Yes, with [[css-formatter]] and [[js-formatter]].'],
     ],

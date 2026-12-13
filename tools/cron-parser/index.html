@@ -12,9 +12,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Cron expression explainer: read crontab schedules in plain English">
+<meta property="og:description" content="Paste a cron expression to see what it means in plain English and when it will run next. Runs in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/cron-parser/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/cron-parser/#app","name":"Cron expression explainer","url":"https://tools.melvinvarghese.in/tools/cron-parser/","description":"Paste a cron expression to see what it means in plain English and when it will run next. Runs in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"Cron expression explainer","item":"https://tools.melvinvarghese.in/tools/cron-parser/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do the five cron fields mean?","acceptedAnswer":{"@type":"Answer","text":"In order: minute, hour, day of the month, month and day of the week. 30 6 * * 1 means 6:30 every Monday."}},{"@type":"Question","name":"What does */15 mean in cron?","acceptedAnswer":{"@type":"Answer","text":"It means every 15th value. In the minute field, */15 runs at minutes 0, 15, 30 and 45 of every hour."}},{"@type":"Question","name":"Which time zone does cron use?","acceptedAnswer":{"@type":"Answer","text":"The server’s own time zone, often UTC. The next runs here use your time zone, so convert if your server differs."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="cron-parser">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Cron expression explainer</h1>
     <p>Five fields: minute, hour, day of month, month, day of week. Next run times are in your time zone.</p>
@@ -29,7 +64,69 @@
     <h2>Next runs</h2>
     <table class="data"><tbody id="next"></tbody></table>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to read a cron expression</h2>
+  <ol class="steps">
+    <li>Paste a five-field cron expression, such as 0 9 * * 1-5.</li>
+    <li>Read what it means in plain English.</li>
+    <li>Check the next run times, shown in your time zone.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="what-do-the-five-cron-fields-mean">What do the five cron fields mean?</h3>
+    <p>In order: minute, hour, day of the month, month and day of the week. 30 6 * * 1 means 6:30 every Monday.</p>
+    <h3 id="what-does-15-mean-in-cron">What does */15 mean in cron?</h3>
+    <p>It means every 15th value. In the minute field, */15 runs at minutes 0, 15, 30 and 45 of every hour.</p>
+    <h3 id="which-time-zone-does-cron-use">Which time zone does cron use?</h3>
+    <p>The server’s own time zone, often UTC. The next runs here use your time zone, so convert if your server differs.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/json-formatter/"><strong>JSON formatter</strong><span>Format, minify and check JSON</span></a></li>
+    <li><a href="/tools/csv-to-json/"><strong>CSV to JSON</strong><span>Convert CSV to JSON and JSON to CSV</span></a></li>
+    <li><a href="/tools/yaml-to-json/"><strong>YAML to JSON</strong><span>Convert YAML to JSON and JSON to YAML</span></a></li>
+    <li><a href="/tools/xml-formatter/"><strong>XML formatter</strong><span>Format, minify and check XML</span></a></li>
+    <li><a href="/tools/base64/"><strong>Base64 encode and decode</strong><span>Convert text to Base64 and back</span></a></li>
+    <li><a href="/tools/url-encoder/"><strong>URL encode and decode</strong><span>Encode, decode and read query strings</span></a></li>
+    <li><a href="/tools/html-entities/"><strong>HTML entities</strong><span>Escape and unescape HTML characters</span></a></li>
+    <li><a href="/tools/hash-generator/"><strong>Hash generator</strong><span>MD5, SHA-1, SHA-256 and SHA-512</span></a></li>
+    <li><a href="/tools/uuid-generator/"><strong>UUID generator</strong><span>Version 4 and 7 UUIDs, in bulk</span></a></li>
+    <li><a href="/tools/jwt-decoder/"><strong>JWT decoder</strong><span>Read the header and payload of a token</span></a></li>
+    <li><a href="/tools/regex-tester/"><strong>Regex tester</strong><span>Try a regular expression on your text</span></a></li>
+    <li><a href="/tools/number-base-converter/"><strong>Number base converter</strong><span>Binary, octal, decimal and hex</span></a></li>
+    <li><a href="/tools/timestamp-converter/"><strong>Timestamp converter</strong><span>Unix time to a date, and back</span></a></li>
+    <li><a href="/tools/meta-tag-generator/"><strong>Meta tag generator</strong><span>SEO, Open Graph and Twitter tags for a page</span></a></li>
+    <li><a href="/tools/utm-builder/"><strong>UTM link builder</strong><span>Add campaign tracking to a link</span></a></li>
+    <li><a href="/tools/html-formatter/"><strong>HTML formatter</strong><span>Beautify or minify HTML</span></a></li>
+    <li><a href="/tools/css-formatter/"><strong>CSS formatter</strong><span>Beautify or minify CSS</span></a></li>
+    <li><a href="/tools/js-formatter/"><strong>JavaScript formatter</strong><span>Beautify or minify JavaScript</span></a></li>
+    <li><a href="/tools/sql-formatter/"><strong>SQL formatter</strong><span>Format SQL for MySQL, PostgreSQL and more</span></a></li>
+    <li><a href="/tools/json-to-typescript/"><strong>JSON to TypeScript</strong><span>Generate TypeScript interfaces from JSON</span></a></li>
+    <li><a href="/tools/html-to-markdown/"><strong>HTML to Markdown</strong><span>Convert HTML to clean Markdown</span></a></li>
+    <li><a href="/tools/chmod-calculator/"><strong>Chmod calculator</strong><span>Linux file permissions in numbers and letters</span></a></li>
+    <li><a href="/tools/bcrypt-generator/"><strong>Bcrypt generator</strong><span>Hash a password with bcrypt, or check one</span></a></li>
+    <li><a href="/tools/subnet-calculator/"><strong>Subnet calculator</strong><span>IPv4 network, broadcast and host range</span></a></li>
+    <li><a href="/tools/keycode-finder/"><strong>Keycode finder</strong><span>Press a key to see its key, code and keyCode</span></a></li>
+    <li><a href="/tools/px-to-rem/"><strong>PX to REM converter</strong><span>Convert pixels to rem and back</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, h, loadLib } from '../../assets/js/site.js';
 

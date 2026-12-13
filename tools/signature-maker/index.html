@@ -15,9 +15,44 @@
 <style>
   #pad { width: 100%; height: 260px; background: #fff; border: 1px solid var(--line-strong); border-radius: 6px; touch-action: none; cursor: crosshair; display: block; }
 </style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Signature maker: draw your signature and download a transparent PNG">
+<meta property="og:description" content="Draw your signature with a mouse, finger or stylus and save it as a transparent PNG for documents. Nothing is uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/signature-maker/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/signature-maker/#app","name":"Signature maker","url":"https://tools.melvinvarghese.in/tools/signature-maker/","description":"Draw your signature with a mouse, finger or stylus and save it as a transparent PNG for documents. Nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"Signature maker","item":"https://tools.melvinvarghese.in/tools/signature-maker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the signature have a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PNG has no background, so it sits cleanly on documents, letters and forms."}},{"@type":"Question","name":"How do I add the signature to a PDF?","acceptedAnswer":{"@type":"Answer","text":"Open Sign PDF, where you can draw your signature or add this PNG and place it on any page."}},{"@type":"Question","name":"Is my signature saved?","acceptedAnswer":{"@type":"Answer","text":"No. It stays in your browser until you leave the page and is never uploaded."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="signature-maker">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/generators/">Generators</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Signature maker</h1>
     <p>Sign in the box with your mouse, finger or stylus. The PNG has a transparent background, ready to place on documents.</p>
@@ -33,7 +68,56 @@
       <button class="btn btn-primary" id="dl">Download PNG</button>
     </div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to make a signature image</h2>
+  <ol class="steps">
+    <li>Sign in the box with a mouse, finger or stylus.</li>
+    <li>Pick the ink colour and pen width. Use Undo for the last stroke.</li>
+    <li>Press Download PNG.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-the-signature-have-a-transparent-background">Does the signature have a transparent background?</h3>
+    <p>Yes. The PNG has no background, so it sits cleanly on documents, letters and forms.</p>
+    <h3 id="how-do-i-add-the-signature-to-a-pdf">How do I add the signature to a PDF?</h3>
+    <p>Open <a href="/tools/sign-pdf/">Sign PDF</a>, where you can draw your signature or add this PNG and place it on any page.</p>
+    <h3 id="is-my-signature-saved">Is my signature saved?</h3>
+    <p>No. It stays in your browser until you leave the page and is never uploaded.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other generators</h2>
+  <ul class="index">
+    <li><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li><a href="/tools/random-number/"><strong>Random number generator</strong><span>Pick random numbers in a range, or roll dice</span></a></li>
+    <li><a href="/tools/random-picker/"><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
+    <li><a href="/tools/color-converter/"><strong>Colour converter</strong><span>HEX, RGB, HSL and CMYK, with contrast check</span></a></li>
+    <li><a href="/tools/color-palette/"><strong>Colour palette generator</strong><span>Matching colour schemes from one colour</span></a></li>
+    <li><a href="/tools/gradient-generator/"><strong>CSS gradient generator</strong><span>Make a gradient and copy the CSS</span></a></li>
+    <li><a href="/tools/box-shadow-generator/"><strong>CSS box shadow generator</strong><span>Design a shadow and copy the CSS</span></a></li>
+    <li><a href="/tools/spin-wheel/"><strong>Spin the wheel</strong><span>A wheel of names or choices to spin</span></a></li>
+    <li><a href="/tools/coin-flip/"><strong>Flip a coin</strong><span>Heads or tails</span></a></li>
+    <li><a href="/tools/placeholder-image/"><strong>Placeholder image generator</strong><span>Blank images in any size, with a label</span></a></li>
+    <li><a href="/tools/qr-code-scanner/"><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, download, canvasToBlob, toast } from '../../assets/js/site.js';
 

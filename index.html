@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free online tools that run in your browser: PDF, image, text and developer tools</title>
+<title>Free online PDF, image, text and developer tools, no uploads</title>
 <meta name="description" content="Free PDF, image, text, developer and calculator tools. Everything runs in your browser, so your files are never uploaded. No sign-up.">
 <link rel="canonical" href="https://tools.melvinvarghese.in/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -12,8 +12,39 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Free online PDF, image, text and developer tools, no uploads">
+<meta property="og:description" content="Free PDF, image, text, developer and calculator tools. Everything runs in your browser, so your files are never uploaded. No sign-up.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tools.melvinvarghese.in/#website","name":"tools.","url":"https://tools.melvinvarghese.in/","description":"Free PDF, image, text, developer and calculator tools. Everything runs in your browser, so your files are never uploaded. No sign-up.","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"WebPage","@id":"https://tools.melvinvarghese.in/#page","url":"https://tools.melvinvarghese.in/","name":"Free online PDF, image, text and developer tools, no uploads","isPartOf":{"@id":"https://tools.melvinvarghese.in/#website"},"dateModified":"2026-12-13"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these tools really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool is free to use, with no sign-up, no watermark and no daily limit. The site may show ads, and you can support it on Ko-fi if it saves you time."}},{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Files and text are processed by your browser on your own device and are never uploaded. A few tools download a code library the first time you use them, but your files are never sent with it."}},{"@type":"Question","name":"Do I need to create an account?","acceptedAnswer":{"@type":"Answer","text":"No. Open a tool and use it straight away. There are no accounts, logins or email sign-ups."}},{"@type":"Question","name":"Do the tools work offline?","acceptedAnswer":{"@type":"Answer","text":"Once a page has loaded, most tools keep working without a connection. Tools that need a library, such as the PDF and OCR tools, must be online the first time you use them."}},{"@type":"Question","name":"Do the tools work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tools work in mobile browsers on Android and iPhone, and you can pick files straight from your phone’s gallery or files app."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-page="home">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main>
   <section class="hero wrap">
     <h1>Tools that work in your browser.</h1>
@@ -22,9 +53,208 @@
       <input id="q" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
     </div>
   </section>
-  <div class="wrap catalog" id="catalog"></div>
+  <div class="wrap catalog" id="catalog">
+<!-- build:catalog -->
+<section id="pdf">
+  <h2><a href="/pdf-tools/">PDF</a></h2>
+  <ul class="index">
+    <li data-search="merge pdf combine several pdfs into one join combine pdf"><a href="/tools/merge-pdf/"><strong>Merge PDF</strong><span>Combine several PDFs into one</span></a></li>
+    <li data-search="split pdf pull out pages, or save each page as a file extract pages separate pdf"><a href="/tools/split-pdf/"><strong>Split PDF</strong><span>Pull out pages, or save each page as a file</span></a></li>
+    <li data-search="compress pdf make a scanned or image-heavy pdf smaller reduce size shrink optimize pdf"><a href="/tools/compress-pdf/"><strong>Compress PDF</strong><span>Make a scanned or image-heavy PDF smaller</span></a></li>
+    <li data-search="rotate pdf turn all pages or only the ones you pick turn orientation pdf"><a href="/tools/rotate-pdf/"><strong>Rotate PDF</strong><span>Turn all pages or only the ones you pick</span></a></li>
+    <li data-search="delete pdf pages remove the pages you do not need remove pages pdf"><a href="/tools/delete-pdf-pages/"><strong>Delete PDF pages</strong><span>Remove the pages you do not need</span></a></li>
+    <li data-search="reorder pdf pages change the order of pages in a pdf organize rearrange sort move pages pdf"><a href="/tools/organize-pdf/"><strong>Reorder PDF pages</strong><span>Change the order of pages in a PDF</span></a></li>
+    <li data-search="add page numbers number the pages of a pdf pagination numbering footer pdf"><a href="/tools/add-page-numbers/"><strong>Add page numbers</strong><span>Number the pages of a PDF</span></a></li>
+    <li data-search="watermark pdf stamp text like “confidential” on every page stamp draft confidential pdf"><a href="/tools/watermark-pdf/"><strong>Watermark PDF</strong><span>Stamp text like “Confidential” on every page</span></a></li>
+    <li data-search="images to pdf make a pdf from jpg, png or webp images jpg png image convert photo pdf"><a href="/tools/jpg-to-pdf/"><strong>Images to PDF</strong><span>Make a PDF from JPG, PNG or WebP images</span></a></li>
+    <li data-search="pdf to images save each page as a jpg or png jpg png convert export pdf"><a href="/tools/pdf-to-jpg/"><strong>PDF to images</strong><span>Save each page as a JPG or PNG</span></a></li>
+    <li data-search="pdf to text copy the text out of a pdf extract text txt copy pdf"><a href="/tools/pdf-to-text/"><strong>PDF to text</strong><span>Copy the text out of a PDF</span></a></li>
+    <li data-search="sign pdf draw your signature and place it on a page signature esign fill pdf"><a href="/tools/sign-pdf/"><strong>Sign PDF</strong><span>Draw your signature and place it on a page</span></a></li>
+    <li data-search="crop pdf trim the margins of pdf pages margins trim cut pdf"><a href="/tools/crop-pdf/"><strong>Crop PDF</strong><span>Trim the margins of PDF pages</span></a></li>
+    <li data-search="resize pdf pages fit pages to a4, letter or another size page size a4 letter scale pdf"><a href="/tools/resize-pdf/"><strong>Resize PDF pages</strong><span>Fit pages to A4, Letter or another size</span></a></li>
+    <li data-search="black and white pdf turn a colour pdf into grayscale grayscale greyscale monochrome print pdf"><a href="/tools/grayscale-pdf/"><strong>Black and white PDF</strong><span>Turn a colour PDF into grayscale</span></a></li>
+    <li data-search="edit pdf metadata change the title, author and keywords of a pdf properties title author pdf"><a href="/tools/pdf-metadata/"><strong>Edit PDF metadata</strong><span>Change the title, author and keywords of a PDF</span></a></li>
+  </ul>
+</section>
+<section id="image">
+  <h2><a href="/image-tools/">Image</a></h2>
+  <ul class="index">
+    <li data-search="compress image make jpg, png and webp files smaller reduce size optimize shrink image"><a href="/tools/compress-image/"><strong>Compress image</strong><span>Make JPG, PNG and WebP files smaller</span></a></li>
+    <li data-search="compress image to kb shrink a photo to 20 kb, 50 kb or any size reduce kb form upload 100kb 50kb 20kb image"><a href="/tools/compress-image-to-kb/"><strong>Compress image to KB</strong><span>Shrink a photo to 20 KB, 50 KB or any size</span></a></li>
+    <li data-search="passport photo maker crop to passport size and print 4 × 6 sheets visa id photo 35x45 2x2 image"><a href="/tools/passport-photo/"><strong>Passport photo maker</strong><span>Crop to passport size and print 4 × 6 sheets</span></a></li>
+    <li data-search="circle crop crop an image into a circle for profile pictures round profile picture dp image"><a href="/tools/circle-crop/"><strong>Circle crop</strong><span>Crop an image into a circle for profile pictures</span></a></li>
+    <li data-search="add border to image borders, padding and rounded corners frame rounded corners padding image"><a href="/tools/image-border/"><strong>Add border to image</strong><span>Borders, padding and rounded corners</span></a></li>
+    <li data-search="blur or pixelate image hide faces, names or numbers in a photo censor pixelate redact hide image"><a href="/tools/blur-image/"><strong>Blur or pixelate image</strong><span>Hide faces, names or numbers in a photo</span></a></li>
+    <li data-search="svg to png convert svg files to png at any size svg png jpg convert vector image"><a href="/tools/svg-to-png/"><strong>SVG to PNG</strong><span>Convert SVG files to PNG at any size</span></a></li>
+    <li data-search="split image into grid cut an image into tiles for instagram grids grid tiles instagram slice image"><a href="/tools/split-image/"><strong>Split image into grid</strong><span>Cut an image into tiles for Instagram grids</span></a></li>
+    <li data-search="change image dpi set 300 dpi for printing without changing pixels dpi ppi resolution print image"><a href="/tools/change-dpi/"><strong>Change image DPI</strong><span>Set 300 DPI for printing without changing pixels</span></a></li>
+    <li data-search="gif maker turn images into an animated gif animated gif animation image"><a href="/tools/gif-maker/"><strong>GIF maker</strong><span>Turn images into an animated GIF</span></a></li>
+    <li data-search="resize image change width and height in pixels or percent scale dimensions width height image"><a href="/tools/resize-image/"><strong>Resize image</strong><span>Change width and height in pixels or percent</span></a></li>
+    <li data-search="convert image switch between png, jpg and webp format png jpg webp image"><a href="/tools/convert-image/"><strong>Convert image</strong><span>Switch between PNG, JPG and WebP</span></a></li>
+    <li data-search="crop image cut an image to a selection or a set ratio trim cut aspect ratio image"><a href="/tools/crop-image/"><strong>Crop image</strong><span>Cut an image to a selection or a set ratio</span></a></li>
+    <li data-search="rotate and flip image turn or mirror a photo rotate flip mirror turn image"><a href="/tools/rotate-flip-image/"><strong>Rotate and flip image</strong><span>Turn or mirror a photo</span></a></li>
+    <li data-search="heic to jpg open iphone photos anywhere heic heif iphone convert jpeg png image"><a href="/tools/heic-to-jpg/"><strong>HEIC to JPG</strong><span>Open iPhone photos anywhere</span></a></li>
+    <li data-search="image to text (ocr) copy the text out of a photo or screenshot ocr extract text scan read image"><a href="/tools/image-to-text/"><strong>Image to text (OCR)</strong><span>Copy the text out of a photo or screenshot</span></a></li>
+    <li data-search="photo filters brightness, contrast, grayscale, blur and more edit brightness contrast black white sepia blur image"><a href="/tools/photo-filters/"><strong>Photo filters</strong><span>Brightness, contrast, grayscale, blur and more</span></a></li>
+    <li data-search="watermark image add your name or a logo text to photos copyright text overlay image"><a href="/tools/watermark-image/"><strong>Watermark image</strong><span>Add your name or a logo text to photos</span></a></li>
+    <li data-search="meme generator add top and bottom text to any image meme caption text image"><a href="/tools/meme-generator/"><strong>Meme generator</strong><span>Add top and bottom text to any image</span></a></li>
+    <li data-search="combine images join images side by side or top to bottom merge stitch collage join image"><a href="/tools/combine-images/"><strong>Combine images</strong><span>Join images side by side or top to bottom</span></a></li>
+    <li data-search="image colour picker get the colour of any pixel in an image eyedropper color picker hex image"><a href="/tools/image-color-picker/"><strong>Image colour picker</strong><span>Get the colour of any pixel in an image</span></a></li>
+    <li data-search="remove photo location data strip exif data such as gps before sharing exif metadata gps privacy strip image"><a href="/tools/remove-exif/"><strong>Remove photo location data</strong><span>Strip EXIF data such as GPS before sharing</span></a></li>
+    <li data-search="favicon generator make favicon.ico and app icons from an image ico icon apple touch website image"><a href="/tools/favicon-generator/"><strong>Favicon generator</strong><span>Make favicon.ico and app icons from an image</span></a></li>
+    <li data-search="image to base64 turn an image into a data uri and back data uri encode css image"><a href="/tools/image-to-base64/"><strong>Image to Base64</strong><span>Turn an image into a data URI and back</span></a></li>
+  </ul>
+</section>
+<section id="text">
+  <h2><a href="/text-tools/">Text</a></h2>
+  <ul class="index">
+    <li data-search="word counter words, characters, sentences and reading time character count length text"><a href="/tools/word-counter/"><strong>Word counter</strong><span>Words, characters, sentences and reading time</span></a></li>
+    <li data-search="case converter upper, lower, title, camelcase, snake_case uppercase lowercase title camel snake kebab text"><a href="/tools/case-converter/"><strong>Case converter</strong><span>UPPER, lower, Title, camelCase, snake_case</span></a></li>
+    <li data-search="find and replace replace words or phrases across a text search substitute text"><a href="/tools/find-and-replace/"><strong>Find and replace</strong><span>Replace words or phrases across a text</span></a></li>
+    <li data-search="remove line breaks join lines and clean up extra spaces newlines extra spaces whitespace join pdf text text"><a href="/tools/remove-line-breaks/"><strong>Remove line breaks</strong><span>Join lines and clean up extra spaces</span></a></li>
+    <li data-search="sort and dedupe lines sort lines and remove duplicates or blanks remove duplicate lines alphabetical unique text"><a href="/tools/sort-lines/"><strong>Sort and dedupe lines</strong><span>Sort lines and remove duplicates or blanks</span></a></li>
+    <li data-search="text diff compare two texts line by line compare difference changes text"><a href="/tools/text-diff/"><strong>Text diff</strong><span>Compare two texts line by line</span></a></li>
+    <li data-search="fancy text bold, italic and script letters for bios and posts font generator instagram unicode stylish cursive text"><a href="/tools/fancy-text/"><strong>Fancy text</strong><span>Bold, italic and script letters for bios and posts</span></a></li>
+    <li data-search="text to speech have your text read aloud tts read aloud voice text"><a href="/tools/text-to-speech/"><strong>Text to speech</strong><span>Have your text read aloud</span></a></li>
+    <li data-search="markdown editor write markdown and see it rendered, or export html md preview html convert text"><a href="/tools/markdown-editor/"><strong>Markdown editor</strong><span>Write Markdown and see it rendered, or export HTML</span></a></li>
+    <li data-search="slug generator turn a title into a clean url slug url permalink seo text"><a href="/tools/slug-generator/"><strong>Slug generator</strong><span>Turn a title into a clean URL slug</span></a></li>
+    <li data-search="email and link extractor pull every email address or url out of text extract emails urls links text"><a href="/tools/email-extractor/"><strong>Email and link extractor</strong><span>Pull every email address or URL out of text</span></a></li>
+    <li data-search="text to binary convert text to binary and back binary translator 01 text"><a href="/tools/text-to-binary/"><strong>Text to binary</strong><span>Convert text to binary and back</span></a></li>
+    <li data-search="morse code translator text to morse code and back, with sound morse translator text"><a href="/tools/morse-code/"><strong>Morse code translator</strong><span>Text to Morse code and back, with sound</span></a></li>
+    <li data-search="text repeater repeat a word or message many times repeat whatsapp copy text"><a href="/tools/text-repeater/"><strong>Text repeater</strong><span>Repeat a word or message many times</span></a></li>
+    <li data-search="upside down text flip, mirror or reverse text reverse backwards mirror flip text"><a href="/tools/upside-down-text/"><strong>Upside down text</strong><span>Flip, mirror or reverse text</span></a></li>
+    <li data-search="invisible character copy a blank character for empty names and messages blank empty space whatsapp text"><a href="/tools/invisible-character/"><strong>Invisible character</strong><span>Copy a blank character for empty names and messages</span></a></li>
+    <li data-search="text to handwriting turn typed text into handwriting on ruled paper assignment handwritten notes text"><a href="/tools/text-to-handwriting/"><strong>Text to handwriting</strong><span>Turn typed text into handwriting on ruled paper</span></a></li>
+    <li data-search="word frequency counter see which words appear most in a text keyword density count text"><a href="/tools/word-frequency/"><strong>Word frequency counter</strong><span>See which words appear most in a text</span></a></li>
+    <li data-search="caesar cipher and rot13 shift letters to encode or decode a message rot13 encrypt decode shift text"><a href="/tools/caesar-cipher/"><strong>Caesar cipher and ROT13</strong><span>Shift letters to encode or decode a message</span></a></li>
+    <li data-search="nato phonetic alphabet spell text as alfa, bravo, charlie phonetic spelling alpha bravo text"><a href="/tools/nato-alphabet/"><strong>NATO phonetic alphabet</strong><span>Spell text as Alfa, Bravo, Charlie</span></a></li>
+    <li data-search="lorem ipsum placeholder paragraphs, sentences or words placeholder dummy text filler text"><a href="/tools/lorem-ipsum/"><strong>Lorem ipsum</strong><span>Placeholder paragraphs, sentences or words</span></a></li>
+  </ul>
+</section>
+<section id="dev">
+  <h2><a href="/developer-tools/">Developer</a></h2>
+  <ul class="index">
+    <li data-search="json formatter format, minify and check json pretty print beautify validator lint developer"><a href="/tools/json-formatter/"><strong>JSON formatter</strong><span>Format, minify and check JSON</span></a></li>
+    <li data-search="csv to json convert csv to json and json to csv json to csv spreadsheet convert developer"><a href="/tools/csv-to-json/"><strong>CSV to JSON</strong><span>Convert CSV to JSON and JSON to CSV</span></a></li>
+    <li data-search="yaml to json convert yaml to json and json to yaml yml json convert developer"><a href="/tools/yaml-to-json/"><strong>YAML to JSON</strong><span>Convert YAML to JSON and JSON to YAML</span></a></li>
+    <li data-search="xml formatter format, minify and check xml pretty print beautify validator developer"><a href="/tools/xml-formatter/"><strong>XML formatter</strong><span>Format, minify and check XML</span></a></li>
+    <li data-search="base64 encode and decode convert text to base64 and back encode decode developer"><a href="/tools/base64/"><strong>Base64 encode and decode</strong><span>Convert text to Base64 and back</span></a></li>
+    <li data-search="url encode and decode encode, decode and read query strings percent encoding query parser developer"><a href="/tools/url-encoder/"><strong>URL encode and decode</strong><span>Encode, decode and read query strings</span></a></li>
+    <li data-search="html entities escape and unescape html characters encode decode escape html developer"><a href="/tools/html-entities/"><strong>HTML entities</strong><span>Escape and unescape HTML characters</span></a></li>
+    <li data-search="hash generator md5, sha-1, sha-256 and sha-512 md5 sha256 sha1 checksum developer"><a href="/tools/hash-generator/"><strong>Hash generator</strong><span>MD5, SHA-1, SHA-256 and SHA-512</span></a></li>
+    <li data-search="uuid generator version 4 and 7 uuids, in bulk guid unique id developer"><a href="/tools/uuid-generator/"><strong>UUID generator</strong><span>Version 4 and 7 UUIDs, in bulk</span></a></li>
+    <li data-search="jwt decoder read the header and payload of a token token json web decode developer"><a href="/tools/jwt-decoder/"><strong>JWT decoder</strong><span>Read the header and payload of a token</span></a></li>
+    <li data-search="regex tester try a regular expression on your text regular expression match replace developer"><a href="/tools/regex-tester/"><strong>Regex tester</strong><span>Try a regular expression on your text</span></a></li>
+    <li data-search="cron expression explainer read a cron schedule in plain english crontab schedule next run developer"><a href="/tools/cron-parser/"><strong>Cron expression explainer</strong><span>Read a cron schedule in plain English</span></a></li>
+    <li data-search="number base converter binary, octal, decimal and hex binary hex octal decimal radix developer"><a href="/tools/number-base-converter/"><strong>Number base converter</strong><span>Binary, octal, decimal and hex</span></a></li>
+    <li data-search="timestamp converter unix time to a date, and back unix epoch time date developer"><a href="/tools/timestamp-converter/"><strong>Timestamp converter</strong><span>Unix time to a date, and back</span></a></li>
+    <li data-search="meta tag generator seo, open graph and twitter tags for a page seo og open graph twitter card html head developer"><a href="/tools/meta-tag-generator/"><strong>Meta tag generator</strong><span>SEO, Open Graph and Twitter tags for a page</span></a></li>
+    <li data-search="utm link builder add campaign tracking to a link utm campaign url analytics developer"><a href="/tools/utm-builder/"><strong>UTM link builder</strong><span>Add campaign tracking to a link</span></a></li>
+    <li data-search="html formatter beautify or minify html beautify minify pretty developer"><a href="/tools/html-formatter/"><strong>HTML formatter</strong><span>Beautify or minify HTML</span></a></li>
+    <li data-search="css formatter beautify or minify css beautify minify minifier developer"><a href="/tools/css-formatter/"><strong>CSS formatter</strong><span>Beautify or minify CSS</span></a></li>
+    <li data-search="javascript formatter beautify or minify javascript js beautify minify minifier uglify developer"><a href="/tools/js-formatter/"><strong>JavaScript formatter</strong><span>Beautify or minify JavaScript</span></a></li>
+    <li data-search="sql formatter format sql for mysql, postgresql and more beautify query developer"><a href="/tools/sql-formatter/"><strong>SQL formatter</strong><span>Format SQL for MySQL, PostgreSQL and more</span></a></li>
+    <li data-search="json to typescript generate typescript interfaces from json ts interface types developer"><a href="/tools/json-to-typescript/"><strong>JSON to TypeScript</strong><span>Generate TypeScript interfaces from JSON</span></a></li>
+    <li data-search="html to markdown convert html to clean markdown md convert developer"><a href="/tools/html-to-markdown/"><strong>HTML to Markdown</strong><span>Convert HTML to clean Markdown</span></a></li>
+    <li data-search="chmod calculator linux file permissions in numbers and letters permissions 755 644 unix developer"><a href="/tools/chmod-calculator/"><strong>Chmod calculator</strong><span>Linux file permissions in numbers and letters</span></a></li>
+    <li data-search="bcrypt generator hash a password with bcrypt, or check one hash password verify developer"><a href="/tools/bcrypt-generator/"><strong>Bcrypt generator</strong><span>Hash a password with bcrypt, or check one</span></a></li>
+    <li data-search="subnet calculator ipv4 network, broadcast and host range ip cidr netmask network developer"><a href="/tools/subnet-calculator/"><strong>Subnet calculator</strong><span>IPv4 network, broadcast and host range</span></a></li>
+    <li data-search="keycode finder press a key to see its key, code and keycode javascript keyboard event developer"><a href="/tools/keycode-finder/"><strong>Keycode finder</strong><span>Press a key to see its key, code and keyCode</span></a></li>
+    <li data-search="px to rem converter convert pixels to rem and back css units em developer"><a href="/tools/px-to-rem/"><strong>PX to REM converter</strong><span>Convert pixels to rem and back</span></a></li>
+  </ul>
+</section>
+<section id="generators">
+  <h2><a href="/generators/">Generators</a></h2>
+  <ul class="index">
+    <li data-search="password generator strong random passwords secure random strong generators"><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li data-search="qr code generator qr codes for links, text, wi-fi and email qr wifi link barcode generators"><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li data-search="barcode generator code 128, ean-13, upc and more ean upc code128 product label generators"><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li data-search="random number generator pick random numbers in a range, or roll dice rng dice lottery generators"><a href="/tools/random-number/"><strong>Random number generator</strong><span>Pick random numbers in a range, or roll dice</span></a></li>
+    <li data-search="random name picker pick a winner or shuffle a list of names raffle draw choose wheel giveaway team generators"><a href="/tools/random-picker/"><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
+    <li data-search="signature maker draw your signature and save it as a png sign draw e-signature transparent generators"><a href="/tools/signature-maker/"><strong>Signature maker</strong><span>Draw your signature and save it as a PNG</span></a></li>
+    <li data-search="colour converter hex, rgb, hsl and cmyk, with contrast check color hex rgb hsl picker palette contrast generators"><a href="/tools/color-converter/"><strong>Colour converter</strong><span>HEX, RGB, HSL and CMYK, with contrast check</span></a></li>
+    <li data-search="colour palette generator matching colour schemes from one colour color scheme complementary analogous triadic generators"><a href="/tools/color-palette/"><strong>Colour palette generator</strong><span>Matching colour schemes from one colour</span></a></li>
+    <li data-search="css gradient generator make a gradient and copy the css linear radial background css generators"><a href="/tools/gradient-generator/"><strong>CSS gradient generator</strong><span>Make a gradient and copy the CSS</span></a></li>
+    <li data-search="css box shadow generator design a shadow and copy the css shadow css generators"><a href="/tools/box-shadow-generator/"><strong>CSS box shadow generator</strong><span>Design a shadow and copy the CSS</span></a></li>
+    <li data-search="spin the wheel a wheel of names or choices to spin wheel picker random decision generators"><a href="/tools/spin-wheel/"><strong>Spin the wheel</strong><span>A wheel of names or choices to spin</span></a></li>
+    <li data-search="flip a coin heads or tails coin toss heads tails generators"><a href="/tools/coin-flip/"><strong>Flip a coin</strong><span>Heads or tails</span></a></li>
+    <li data-search="placeholder image generator blank images in any size, with a label dummy image size generators"><a href="/tools/placeholder-image/"><strong>Placeholder image generator</strong><span>Blank images in any size, with a label</span></a></li>
+    <li data-search="qr code scanner read a qr code from an image or your camera qr reader decode scan generators"><a href="/tools/qr-code-scanner/"><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+  </ul>
+</section>
+<section id="calculators">
+  <h2><a href="/calculators/">Calculators</a></h2>
+  <ul class="index">
+    <li data-search="unit converter length, weight, temperature, data and more convert metric imperial calculators"><a href="/tools/unit-converter/"><strong>Unit converter</strong><span>Length, weight, temperature, data and more</span></a></li>
+    <li data-search="percentage calculator percent of a number, and percent change percent increase decrease calculators"><a href="/tools/percentage-calculator/"><strong>Percentage calculator</strong><span>Percent of a number, and percent change</span></a></li>
+    <li data-search="emi and loan calculator monthly payment and total interest on a loan loan mortgage home car emi interest calculators"><a href="/tools/emi-calculator/"><strong>EMI and loan calculator</strong><span>Monthly payment and total interest on a loan</span></a></li>
+    <li data-search="sip calculator what a monthly investment could grow to mutual fund investment returns calculators"><a href="/tools/sip-calculator/"><strong>SIP calculator</strong><span>What a monthly investment could grow to</span></a></li>
+    <li data-search="compound interest calculator growth of savings with compounding savings interest investment fd calculators"><a href="/tools/compound-interest/"><strong>Compound interest calculator</strong><span>Growth of savings with compounding</span></a></li>
+    <li data-search="gst calculator add or remove gst from a price tax vat india cgst sgst calculators"><a href="/tools/gst-calculator/"><strong>GST calculator</strong><span>Add or remove GST from a price</span></a></li>
+    <li data-search="bmi calculator body mass index in metric or imperial body mass index weight health calculators"><a href="/tools/bmi-calculator/"><strong>BMI calculator</strong><span>Body mass index in metric or imperial</span></a></li>
+    <li data-search="number to words write a number or amount in words cheque amount lakh crore spell calculators"><a href="/tools/number-to-words/"><strong>Number to words</strong><span>Write a number or amount in words</span></a></li>
+    <li data-search="roman numeral converter numbers to roman numerals and back roman numbers calculators"><a href="/tools/roman-numerals/"><strong>Roman numeral converter</strong><span>Numbers to Roman numerals and back</span></a></li>
+    <li data-search="scientific calculator trigonometry, logs, powers and roots calculator sin cos log calculators"><a href="/tools/scientific-calculator/"><strong>Scientific calculator</strong><span>Trigonometry, logs, powers and roots</span></a></li>
+    <li data-search="discount calculator sale price after a percentage off sale off price calculators"><a href="/tools/discount-calculator/"><strong>Discount calculator</strong><span>Sale price after a percentage off</span></a></li>
+    <li data-search="tip and bill splitter split a bill and tip between people split bill restaurant calculators"><a href="/tools/tip-calculator/"><strong>Tip and bill splitter</strong><span>Split a bill and tip between people</span></a></li>
+    <li data-search="fd calculator fixed deposit maturity amount and interest fixed deposit bank interest calculators"><a href="/tools/fd-calculator/"><strong>FD calculator</strong><span>Fixed deposit maturity amount and interest</span></a></li>
+    <li data-search="cgpa to percentage convert cgpa to percentage and back gpa cbse grade calculators"><a href="/tools/cgpa-to-percentage/"><strong>CGPA to percentage</strong><span>Convert CGPA to percentage and back</span></a></li>
+    <li data-search="mean, median and mode average, median, mode, range and standard deviation average statistics standard deviation calculators"><a href="/tools/statistics-calculator/"><strong>Mean, median and mode</strong><span>Average, median, mode, range and standard deviation</span></a></li>
+    <li data-search="fraction calculator add, subtract, multiply and divide fractions fractions simplify calculators"><a href="/tools/fraction-calculator/"><strong>Fraction calculator</strong><span>Add, subtract, multiply and divide fractions</span></a></li>
+    <li data-search="aspect ratio calculator width or height for a ratio like 16:9 16:9 resolution calculators"><a href="/tools/aspect-ratio-calculator/"><strong>Aspect ratio calculator</strong><span>Width or height for a ratio like 16:9</span></a></li>
+    <li data-search="calorie calculator daily calories to keep, lose or gain weight bmr tdee diet calculators"><a href="/tools/calorie-calculator/"><strong>Calorie calculator</strong><span>Daily calories to keep, lose or gain weight</span></a></li>
+  </ul>
+</section>
+<section id="time">
+  <h2><a href="/time-tools/">Time</a></h2>
+  <ul class="index">
+    <li data-search="stopwatch time anything, with laps timer lap time"><a href="/tools/stopwatch/"><strong>Stopwatch</strong><span>Time anything, with laps</span></a></li>
+    <li data-search="countdown timer set a timer with an alarm timer alarm countdown minutes time"><a href="/tools/countdown-timer/"><strong>Countdown timer</strong><span>Set a timer with an alarm</span></a></li>
+    <li data-search="time zone converter see a time in other cities timezone world clock meeting ist utc time"><a href="/tools/time-zone-converter/"><strong>Time zone converter</strong><span>See a time in other cities</span></a></li>
+    <li data-search="days between dates count days, or add days to a date date difference calculator duration working days time"><a href="/tools/days-between-dates/"><strong>Days between dates</strong><span>Count days, or add days to a date</span></a></li>
+    <li data-search="hours calculator hours worked between two times, with breaks time duration timesheet work hours time"><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
+    <li data-search="pomodoro timer work and break intervals focus study timer time"><a href="/tools/pomodoro-timer/"><strong>Pomodoro timer</strong><span>Work and break intervals</span></a></li>
+    <li data-search="alarm clock set an alarm in your browser online alarm wake time"><a href="/tools/alarm-clock/"><strong>Alarm clock</strong><span>Set an alarm in your browser</span></a></li>
+    <li data-search="week number which week of the year a date falls in iso week calendar time"><a href="/tools/week-number/"><strong>Week number</strong><span>Which week of the year a date falls in</span></a></li>
+    <li data-search="age calculator exact age in years, months and days birthday date difference time"><a href="/tools/age-calculator/"><strong>Age calculator</strong><span>Exact age in years, months and days</span></a></li>
+  </ul>
+</section>
+<!-- /build:catalog --></div>
   <p class="wrap no-results" id="none" hidden></p>
+<!-- build:about -->
+<section class="wrap home-about">
+  <div class="guide">
+  <h2 id="about">Why these tools are different</h2>
+  <p>Most free online tools upload your file to a server, process it there and send it back. These tools do the work inside your browser instead. Your PDF, photo or text is read on your own device and is never sent to this site or anyone else.</p>
+  <p>That makes them safe for private documents such as bank statements, ID scans, contracts and payslips. It also makes them fast, because nothing has to upload or download. Popular tools include <a href="/tools/merge-pdf/">Merge PDF</a>, <a href="/tools/compress-image-to-kb/">Compress image to KB</a>, <a href="/tools/passport-photo/">Passport photo maker</a>, <a href="/tools/json-formatter/">JSON formatter</a> and <a href="/tools/emi-calculator/">EMI and loan calculator</a>.</p>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="are-these-tools-really-free">Are these tools really free?</h3>
+    <p>Yes. Every tool is free to use, with no sign-up, no watermark and no daily limit. The site may show ads, and you can support it on Ko-fi if it saves you time.</p>
+    <h3 id="are-my-files-uploaded-to-a-server">Are my files uploaded to a server?</h3>
+    <p>No. Files and text are processed by your browser on your own device and are never uploaded. A few tools download a code library the first time you use them, but your files are never sent with it.</p>
+    <h3 id="do-i-need-to-create-an-account">Do I need to create an account?</h3>
+    <p>No. Open a tool and use it straight away. There are no accounts, logins or email sign-ups.</p>
+    <h3 id="do-the-tools-work-offline">Do the tools work offline?</h3>
+    <p>Once a page has loaded, most tools keep working without a connection. Tools that need a library, such as the PDF and OCR tools, must be online the first time you use them.</p>
+    <h3 id="do-the-tools-work-on-a-phone">Do the tools work on a phone?</h3>
+    <p>Yes. The tools work in mobile browsers on Android and iPhone, and you can pick files straight from your phone’s gallery or files app.</p>
+  </div>
+  </div>
+</section>
+<!-- /build:about -->
 </main>
+<!-- build:footer -->
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:footer -->
 <script type="module">
 import { $, $$ } from './assets/js/site.js';
 
