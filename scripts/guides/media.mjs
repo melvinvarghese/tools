@@ -89,4 +89,19 @@ export default {
       ['Will zipping photos or PDFs make them smaller?', 'Not by much. JPG, MP4 and most PDF files are already compressed. Use [[compress-image]] or [[compress-pdf]] to shrink those.'],
     ],
   },
+  'torrent-to-magnet': {
+    how: 'convert a torrent to a magnet link',
+    steps: [
+      'Choose the .torrent file, or drop it on the box.',
+      'Check the name and the list of files inside.',
+      'Press Copy link, or Open in torrent app.',
+    ],
+    faq: [
+      ['What is a magnet link?', 'A magnet link is a web address that names a torrent by its info hash. Your torrent app uses the hash to find people sharing the files, so no .torrent file is needed.'],
+      ['Can I turn a magnet link back into a .torrent file?', 'Not here. A magnet link holds only the hash, name and trackers. The rest has to come from other people sharing the torrent, which a torrent app does when you add the link.'],
+      ['Should I include the trackers?', 'Usually yes. Trackers help your app find other people faster. Without them the link still works for public torrents, but it can be slower to start.'],
+      ['Does this tool download the files in the torrent?', 'No. It only reads the .torrent file on your device and makes a link. Nothing is uploaded or downloaded. Only share and download files you have the right to.'],
+      ['Does it support BitTorrent v2?', 'Yes. Version 1, version 2 and hybrid torrents all work. A hybrid torrent gets both hashes in its link.'],
+    ],
+  },
 };

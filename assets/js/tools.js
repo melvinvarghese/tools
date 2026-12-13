@@ -71,6 +71,7 @@ export const TOOLS = [
   { slug: 'screen-recorder', cat: 'media', name: 'Screen recorder', desc: 'Record your screen, a window or a tab', keywords: 'screen capture record video tutorial' },
   { slug: 'video-to-gif', cat: 'media', name: 'Video to GIF', desc: 'Turn a few seconds of video into a GIF', keywords: 'mp4 to gif animated convert clip' },
   { slug: 'zip-files', cat: 'media', name: 'Create and open ZIP files', desc: 'Zip files and folders, or open a ZIP', keywords: 'unzip zip extractor compress archive password folder' },
+  { slug: 'torrent-to-magnet', cat: 'media', name: 'Torrent to magnet', desc: 'Turn a .torrent file into a magnet link', keywords: 'torrent magnet link converter info hash infohash trackers bittorrent' },
 
   { slug: 'word-counter', cat: 'text', name: 'Word counter', desc: 'Words, characters, sentences and reading time', keywords: 'character count length' },
   { slug: 'case-converter', cat: 'text', name: 'Case converter', desc: 'UPPER, lower, Title, camelCase, snake_case', keywords: 'uppercase lowercase title camel snake kebab' },

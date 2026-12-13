@@ -69,6 +69,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Screen recorder](https://tools.melvinvarghese.in/tools/screen-recorder/): Record your screen, a window or a tab
 - [Video to GIF](https://tools.melvinvarghese.in/tools/video-to-gif/): Turn a few seconds of video into a GIF
 - [Create and open ZIP files](https://tools.melvinvarghese.in/tools/zip-files/): Zip files and folders, or open a ZIP
+- [Torrent to magnet](https://tools.melvinvarghese.in/tools/torrent-to-magnet/): Turn a .torrent file into a magnet link
 
 ## Text tools
 

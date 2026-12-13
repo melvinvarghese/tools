@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Torrent to magnet: convert a .torrent file to a link</title>
+<meta name="description" content="Turn a .torrent file into a magnet link and see its info hash, trackers and file list. Works in your browser, so the file is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/torrent-to-magnet/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #link { font-family: var(--mono); font-size: .85rem; min-height: 110px; word-break: break-all; }
+  #files { max-height: 340px; overflow: auto; position: relative; }
+</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Torrent to magnet: convert a .torrent file to a link">
+<meta property="og:description" content="Turn a .torrent file into a magnet link and see its info hash, trackers and file list. Works in your browser, so the file is never uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/torrent-to-magnet/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/torrent-to-magnet/#app","name":"Torrent to magnet","url":"https://tools.melvinvarghese.in/tools/torrent-to-magnet/","description":"Turn a .torrent file into a magnet link and see its info hash, trackers and file list. Works in your browser, so the file is never uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Audio, video and file tools","item":"https://tools.melvinvarghese.in/audio-video-tools/"},{"@type":"ListItem","position":3,"name":"Torrent to magnet","item":"https://tools.melvinvarghese.in/tools/torrent-to-magnet/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a magnet link?","acceptedAnswer":{"@type":"Answer","text":"A magnet link is a web address that names a torrent by its info hash. Your torrent app uses the hash to find people sharing the files, so no .torrent file is needed."}},{"@type":"Question","name":"Can I turn a magnet link back into a .torrent file?","acceptedAnswer":{"@type":"Answer","text":"Not here. A magnet link holds only the hash, name and trackers. The rest has to come from other people sharing the torrent, which a torrent app does when you add the link."}},{"@type":"Question","name":"Should I include the trackers?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Trackers help your app find other people faster. Without them the link still works for public torrents, but it can be slower to start."}},{"@type":"Question","name":"Does this tool download the files in the torrent?","acceptedAnswer":{"@type":"Answer","text":"No. It only reads the .torrent file on your device and makes a link. Nothing is uploaded or downloaded. Only share and download files you have the right to."}},{"@type":"Question","name":"Does it support BitTorrent v2?","acceptedAnswer":{"@type":"Answer","text":"Yes. Version 1, version 2 and hybrid torrents all work. A hybrid torrent gets both hashes in its link."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="torrent-to-magnet">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/audio-video-tools/">Audio, video and file tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Torrent to magnet converter</h1>
+    <p>Choose a .torrent file to get its magnet link. You can also see which files are inside.</p>
+  </header>
+  <div id="drop"></div>
+  <p class="msg bad" id="err" role="alert" hidden></p>
+  <div id="work" hidden>
+    <div class="panel stack">
+      <div class="field"><label for="link">Magnet link</label><textarea id="link" readonly spellcheck="false"></textarea></div>
+      <div class="row" style="align-items:center">
+        <button class="btn btn-primary" id="copy">Copy link</button>
+        <button class="btn" id="open">Open in torrent app</button>
+        <label class="check" id="trf"><input type="checkbox" id="tr" checked> Include trackers</label>
+      </div>
+      <p class="msg" id="private" hidden>This is a private torrent. Its magnet link usually only works with the private tracker, and many trackers do not allow magnet links.</p>
+    </div>
+    <div class="panel" id="info"></div>
+    <div class="panel"><h2 id="fhead"></h2><div id="files"><table class="data"><thead><tr><th>File</th><th>Size</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+  </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to convert a torrent to a magnet link</h2>
+  <ol class="steps">
+    <li>Choose the .torrent file, or drop it on the box.</li>
+    <li>Check the name and the list of files inside.</li>
+    <li>Press Copy link, or Open in torrent app.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="what-is-a-magnet-link">What is a magnet link?</h3>
+    <p>A magnet link is a web address that names a torrent by its info hash. Your torrent app uses the hash to find people sharing the files, so no .torrent file is needed.</p>
+    <h3 id="can-i-turn-a-magnet-link-back-into-a-torrent-file">Can I turn a magnet link back into a .torrent file?</h3>
+    <p>Not here. A magnet link holds only the hash, name and trackers. The rest has to come from other people sharing the torrent, which a torrent app does when you add the link.</p>
+    <h3 id="should-i-include-the-trackers">Should I include the trackers?</h3>
+    <p>Usually yes. Trackers help your app find other people faster. Without them the link still works for public torrents, but it can be slower to start.</p>
+    <h3 id="does-this-tool-download-the-files-in-the-torrent">Does this tool download the files in the torrent?</h3>
+    <p>No. It only reads the .torrent file on your device and makes a link. Nothing is uploaded or downloaded. Only share and download files you have the right to.</p>
+    <h3 id="does-it-support-bittorrent-v2">Does it support BitTorrent v2?</h3>
+    <p>Yes. Version 1, version 2 and hybrid torrents all work. A hybrid torrent gets both hashes in its link.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other audio, video and file tools</h2>
+  <ul class="index">
+    <li><a href="/tools/video-to-mp3/"><strong>Video to MP3</strong><span>Save the sound of a video as MP3 or WAV</span></a></li>
+    <li><a href="/tools/audio-trimmer/"><strong>Audio trimmer</strong><span>Cut a song or recording to the part you want</span></a></li>
+    <li><a href="/tools/voice-recorder/"><strong>Voice recorder</strong><span>Record your microphone and save an MP3</span></a></li>
+    <li><a href="/tools/screen-recorder/"><strong>Screen recorder</strong><span>Record your screen, a window or a tab</span></a></li>
+    <li><a href="/tools/video-to-gif/"><strong>Video to GIF</strong><span>Turn a few seconds of video into a GIF</span></a></li>
+    <li><a href="/tools/zip-files/"><strong>Create and open ZIP files</strong><span>Zip files and folders, or open a ZIP</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module">
+import { $, h, dropZone, copy, outRows, fmtBytes } from '../../assets/js/site.js';
+
+const LIMIT = 1000;
+const text = (b) => new TextDecoder().decode(b);
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+
+// Bencode, the format of .torrent files. Strings stay as bytes. `info` is also kept as the exact
+// bytes from the file, because the hash is taken over those.
+function parse(b) {
+  let i = 0, info = null;
+  const until = (end) => { const at = b.indexOf(end, i); if (at < 0) throw new Error(); const s = text(b.subarray(i, at)); i = at + 1; return s; };
+  function value(depth) {
+    if (depth > 100 || i >= b.length) throw new Error();
+    const c = b[i];
+    if (c === 0x69) { i++; const s = until(0x65); if (!/^-?\d+$/.test(s)) throw new Error(); return Number(s); } // i…e
+    if (c === 0x6c) { i++; const list = []; while (b[i] !== 0x65) list.push(value(depth + 1)); i++; return list; } // l…e
+    if (c === 0x64) { // d…e
+      i++;
+      const dict = new Map();
+      while (b[i] !== 0x65) {
+        const key = text(value(depth + 1)), start = i;
+        dict.set(key, value(depth + 1));
+        if (depth === 0 && key === 'info') info = b.slice(start, i);
+      }
+      i++; return dict;
+    }
+    const s = until(0x3a); // 4:spam
+    if (!/^\d+$/.test(s) || i + +s > b.length) throw new Error();
+    return b.subarray(i, (i += +s));
+  }
+  const root = value(0);
+  if (!(root instanceof Map) || !(root.get('info') instanceof Map)) throw new Error();
+  return { root, info };
+}
+const str = (v) => (v instanceof Uint8Array ? text(v) : '');
+
+function listFiles(info, name) {
+  const padding = (f) => str(f.get('attr')).includes('p'); // filler between files, never shown by torrent apps
+  if (Array.isArray(info.get('files'))) return info.get('files').filter((f) => !padding(f)).map((f) => ({ path: (f.get('path.utf-8') || f.get('path')).map(str).join('/'), size: f.get('length') }));
+  if (info.get('file tree') instanceof Map) {
+    const out = [], walk = (dir, path) => {
+      for (const [k, v] of dir) if (k === '') { if (!padding(v)) out.push({ path, size: v.get('length') }); } else walk(v, path ? `${path}/${k}` : k);
+    };
+    walk(info.get('file tree'), '');
+    return out;
+  }
+  return [{ path: name, size: info.get('length') }];
+}
+
+let parts;
+const link = () => `magnet:?${[...parts.hashes.map((x) => `xt=${x}`), `dn=${encodeURIComponent(parts.name)}`, `xl=${parts.size}`, ...($('#tr').checked ? parts.trackers.map((t) => `tr=${encodeURIComponent(t)}`) : []), ...parts.seeds.map((s) => `ws=${encodeURIComponent(s)}`)].join('&')}`;
+const show = () => { $('#link').value = link(); };
+
+dropZone($('#drop'), {
+  accept: '.torrent,application/x-bittorrent', label: 'Choose a .torrent file',
+  onFiles: async ([f]) => {
+    $('#err').hidden = true; $('#work').hidden = true;
+    try {
+      const { root, info: raw } = parse(new Uint8Array(await f.arrayBuffer())), info = root.get('info');
+      const name = str(info.get('name.utf-8')) || str(info.get('name')) || f.name.replace(/\.torrent$/i, ''), files = listFiles(info, name);
+      const v1 = info.has('pieces') && hex(await crypto.subtle.digest('SHA-1', raw)), v2 = info.get('meta version') === 2 && hex(await crypto.subtle.digest('SHA-256', raw));
+      if (!v1 && !v2) throw new Error();
+      const list = (v) => (Array.isArray(v) ? v.flat(2) : [v]).map(str).filter(Boolean);
+      parts = {
+        name, size: files.reduce((s, x) => s + x.size, 0),
+        hashes: [...(v1 ? [`urn:btih:${v1}`] : []), ...(v2 ? [`urn:btmh:1220${v2}`] : [])], // 1220 marks a SHA-256 hash
+        trackers: [...new Set([...list(root.get('announce')), ...list(root.get('announce-list'))])], seeds: list(root.get('url-list')),
+      };
+      $('#trf').hidden = !parts.trackers.length; $('#private').hidden = info.get('private') !== 1;
+      $('#info').replaceChildren(...outRows([['Name', name], ...(v1 ? [['Info hash', v1]] : []), ...(v2 ? [['Info hash v2', v2]] : []), ...parts.trackers.map((t, i) => [i ? '' : parts.trackers.length > 1 ? 'Trackers' : 'Tracker', t])]));
+      $('#fhead').textContent = `${files.length.toLocaleString()} ${files.length === 1 ? 'file' : 'files'}, ${fmtBytes(parts.size)}${files.length > LIMIT ? `. The first ${LIMIT.toLocaleString()} are shown` : ''}`;
+      $('#rows').replaceChildren(...files.slice(0, LIMIT).map((x) => h('tr', {}, h('td', { style: 'word-break:break-word' }, x.path), h('td', { style: 'white-space:nowrap' }, fmtBytes(x.size)))));
+      show(); $('#work').hidden = false;
+    } catch { $('#err').hidden = false; $('#err').textContent = `“${f.name}” is damaged or is not a torrent file.`; }
+  },
+});
+$('#tr').addEventListener('change', show);
+$('#link').addEventListener('focus', () => $('#link').select());
+$('#copy').addEventListener('click', (e) => copy(link(), e.currentTarget));
+// a button, not a link: analytics records the address of links that are clicked
+$('#open').addEventListener('click', () => { location.href = link(); });
+</script>
+</body>
+</html>
