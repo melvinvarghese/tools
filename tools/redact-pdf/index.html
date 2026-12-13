@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redact PDF: black out text so it cannot be recovered</title>
+<meta name="description" content="Cover names, account numbers and signatures in a PDF with black boxes. The text underneath is really removed, and nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/redact-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .sheet { position: relative; width: 100%; max-width: 760px; margin: 0 auto; box-shadow: 0 0 0 1px var(--line); touch-action: none; cursor: crosshair; user-select: none; }
+  .sheet canvas { display: block; width: 100%; height: auto; }
+  .box { position: absolute; background: #000; }
+  .box button { position: absolute; top: -11px; right: -11px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: var(--bad); color: #fff; cursor: pointer; font-size: .7rem; line-height: 1; padding: 0; }
+</style>
+</head>
+<body data-tool="redact-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Redact PDF</h1>
+    <p>Drag a box over anything you want to hide. The text underneath is removed from the file, not just covered.</p>
+  </header>
+  <div id="drop"></div>
+  <p class="msg bad" id="err" hidden></p>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="Previous page">←</button>
+      <span id="pageinfo"></span>
+      <button class="btn" id="next" aria-label="Next page">→</button>
+      <span class="grow muted" id="count"></span>
+      <button class="btn" id="undo" disabled>Undo</button>
+      <button class="btn btn-primary" id="save" disabled>Download redacted PDF</button>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <p class="muted small">Pages in the new PDF are images, so hidden text cannot be brought back. The rest of the text can no longer be selected either.</p>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, loadLib, renderPdfPage, canvasToBlob, baseName, busy, toast } from '../../assets/js/site.js';
+import { pager, openError, clearError } from '../../assets/js/pdf-extra.js';
+
+let view, name, boxes = [], start = null, live = null;
+const sheet = $('#sheet');
+
+const at = (e) => { const r = sheet.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+const place = (el, b) => { el.style.cssText = `left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%`; };
+
+function paint() {
+  sheet.querySelectorAll('.box').forEach((el) => el.remove());
+  for (const b of boxes.filter((x) => x.page === view.page)) {
+    const el = h('div', { class: 'box' }, h('button', { 'aria-label': 'Remove this box', onclick: () => { boxes.splice(boxes.indexOf(b), 1); paint(); } }, '✕'));
+    place(el, b); sheet.append(el);
+  }
+  $('#undo').disabled = $('#save').disabled = !boxes.length;
+  $('#count').textContent = boxes.length ? `${boxes.length} ${boxes.length === 1 ? 'box' : 'boxes'}` : 'Drag on the page to hide something';
+}
+
+sheet.addEventListener('pointerdown', (e) => {
+  if (e.target.tagName === 'BUTTON' || e.button) return;
+  sheet.setPointerCapture(e.pointerId);
+  start = at(e); live = sheet.appendChild(h('div', { class: 'box' }));
+});
+sheet.addEventListener('pointermove', (e) => {
+  if (!start) return;
+  const [x, y] = at(e);
+  place(live, { x: Math.min(x, start[0]), y: Math.min(y, start[1]), w: Math.abs(x - start[0]), h: Math.abs(y - start[1]) });
+});
+const finish = (e) => {
+  if (!start) return;
+  const [x, y] = at(e), b = { page: view.page, x: Math.min(x, start[0]), y: Math.min(y, start[1]), w: Math.abs(x - start[0]), h: Math.abs(y - start[1]) };
+  start = null;
+  if (b.w > 0.004 && b.h > 0.003) boxes.push(b);
+  paint();
+};
+sheet.addEventListener('pointerup', finish);
+sheet.addEventListener('pointercancel', () => { start = null; paint(); });
+$('#undo').addEventListener('click', () => { boxes.pop(); paint(); });
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    clearError($('#err')); boxes = []; name = baseName(f.name); $('#work').hidden = false;
+    view = { page: 1 };
+    try { view = await pager(f, { sheet, prev: $('#prev'), next: $('#next'), info: $('#pageinfo'), onPage: (_, no) => { view.page === no || (view = { ...view, page: no }); paint(); } }); }
+    catch (e) { $('#work').hidden = true; openError($('#err'), e); }
+  },
+});
+
+$('#save').addEventListener('click', async () => {
+  const btn = $('#save');
+  busy(btn, true, 'Redacting…');
+  try {
+    const { PDFDocument } = await loadLib('pdf-lib'), out = await PDFDocument.create(), doc = view.doc;
+    for (let i = 1; i <= doc.numPages; i++) {
+      btn.textContent = `Page ${i} of ${doc.numPages}…`;
+      const page = await doc.getPage(i), { width, height } = page.getViewport({ scale: 1 });
+      const c = await renderPdfPage(page, Math.min(200 / 72, 5000 / Math.max(width, height))), ctx = c.getContext('2d');
+      ctx.fillStyle = '#000';
+      for (const b of boxes.filter((x) => x.page === i)) ctx.fillRect(Math.floor(b.x * c.width), Math.floor(b.y * c.height), Math.ceil(b.w * c.width) + 1, Math.ceil(b.h * c.height) + 1);
+      const img = await out.embedJpg(await (await canvasToBlob(c, 'image/jpeg', 0.9)).arrayBuffer());
+      out.addPage([width, height]).drawImage(img, { x: 0, y: 0, width, height });
+    }
+    download(new Blob([await out.save()], { type: 'application/pdf' }), `${name}-redacted.pdf`);
+  } catch (e) { toast(`Could not redact that PDF: ${e.message}`, 'error'); }
+  busy(btn, false);
+});
+</script>
+</body>
+</html>

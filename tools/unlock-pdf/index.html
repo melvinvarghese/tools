@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock PDF: remove a password you know from a PDF</title>
+<meta name="description" content="Save a copy of a password-protected PDF that opens without the password. You need to know the password. Nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/unlock-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="unlock-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Unlock PDF</h1>
+    <p>Save a copy that opens without a password. You need to know the password: this tool cannot guess or crack it.</p>
+  </header>
+  <div id="drop"></div>
+  <form class="panel row" id="ask" hidden>
+    <div class="field grow"><label for="pw" id="pwl">Password</label><input type="password" id="pw" autocomplete="off"></div>
+    <label class="check"><input type="checkbox" id="show"> Show password</label>
+    <button class="btn btn-primary" type="submit">Unlock and download</button>
+  </form>
+  <p class="msg" id="msg" hidden></p>
+</main>
+<script type="module">
+import { $, dropZone, download, baseName } from '../../assets/js/site.js';
+import { qpdf, pdfLock } from '../../assets/js/pdf-extra.js';
+
+let file;
+const msg = (text, bad) => { $('#msg').hidden = !text; $('#msg').className = `msg ${bad ? 'bad' : 'ok'}`; $('#msg').textContent = text; };
+$('#show').addEventListener('change', () => { $('#pw').type = $('#show').checked ? 'text' : 'password'; });
+
+async function save(pw) {
+  const out = await qpdf(new Uint8Array(await file.arrayBuffer()), [...(pw ? [`--password=${pw}`] : []), '--decrypt']);
+  download(new Blob([out], { type: 'application/pdf' }), `${baseName(file.name)}-unlocked.pdf`);
+}
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a locked PDF',
+  onFiles: async ([f]) => {
+    file = f; $('#ask').hidden = true; msg('');
+    try {
+      if (await pdfLock(f) === 'locked') {
+        $('#pwl').textContent = `Password for ${f.name}`; $('#pw').value = ''; $('#ask').hidden = false; $('#pw').focus();
+        return;
+      }
+      const pdf = new TextDecoder('latin1').decode(await f.arrayBuffer());
+      if (!/\/Encrypt\b/.test(pdf)) { msg('This PDF has no password, so there is nothing to unlock.'); return; }
+      await save();
+      msg('This PDF opened without a password but had limits on printing or copying. The copy you downloaded has none.');
+    } catch (e) { msg(`Could not open that PDF: ${e.message}`, true); }
+  },
+});
+
+$('#ask').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pw = $('#pw').value;
+  if (!pw) { $('#pw').focus(); return; }
+  try {
+    if (await pdfLock(file, pw) !== 'open') { msg('That password is not right. Check capital letters and try again.', true); $('#pw').select(); return; }
+    await save(pw);
+    msg('Done. The copy you downloaded opens without a password.');
+  } catch (err) { msg(`Could not unlock that PDF: ${err.message}`, true); }
+});
+</script>
+</body>
+</html>

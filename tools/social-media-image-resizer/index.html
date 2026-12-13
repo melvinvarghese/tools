@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social media image resizer: Instagram, YouTube and more</title>
+<meta name="description" content="Resize a photo to the right size for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest or WhatsApp. Crop it or add a blurred background.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/social-media-image-resizer/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .fit { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: start; }
+  #frame { display: block; margin: 0 auto; max-height: 520px; border-radius: 4px; }
+  @media (max-width: 720px) { .fit { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-tool="social-media-image-resizer">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Social media image resizer</h1>
+    <p>Pick where the picture is going and it is cut to the right size. Drag the photo to choose what shows.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel" id="work" hidden>
+    <div class="fit">
+      <canvas id="frame" aria-label="Picture preview. Drag to move the photo."></canvas>
+      <div class="stack">
+        <div class="field"><label for="size">Size</label><select id="size"></select></div>
+        <div class="field"><label for="fit">Photo</label><select id="fit"><option value="crop">Fill the picture, crop the rest</option><option value="blur">Show all of it, blurred edges</option><option value="color">Show all of it, plain edges</option></select></div>
+        <div class="field" id="zf"><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></div>
+        <div class="field" id="bf" hidden><label for="bg">Edge colour</label><input type="color" id="bg" value="#ffffff"></div>
+        <p class="muted small" id="note" hidden></p>
+        <div><button class="btn btn-primary" id="dl">Download JPG</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, dropZone, download, loadImage, canvasToBlob, framer, baseName, toast } from '../../assets/js/site.js';
+
+const SIZES = {
+  Instagram: [['Post, portrait', 1080, 1350], ['Post, square', 1080, 1080], ['Post, landscape', 1080, 566], ['Story or Reel', 1080, 1920]],
+  Facebook: [['Post', 1080, 1350], ['Link image', 1200, 630], ['Cover photo', 1640, 624], ['Story', 1080, 1920]],
+  YouTube: [['Thumbnail', 1280, 720], ['Channel banner', 2560, 1440]],
+  X: [['Post', 1600, 900], ['Header', 1500, 500]],
+  LinkedIn: [['Post', 1200, 627], ['Profile banner', 1584, 396]],
+  WhatsApp: [['Status', 1080, 1920], ['Profile photo', 640, 640]],
+  Pinterest: [['Pin', 1000, 1500]],
+  TikTok: [['Video cover', 1080, 1920]],
+};
+$('#size').append(...Object.entries(SIZES).map(([site, list]) => h('optgroup', { label: site }, list.map(([n, w, hh]) => h('option', { value: `${w}x${hh}` }, `${n} (${w} × ${hh})`)))));
+
+let img, name, frame;
+const canvas = $('#frame'), dims = () => $('#size').value.split('x').map(Number);
+
+// draws the finished picture at w × hh
+function paint(ctx, w, hh) {
+  ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = $('#fit').value === 'color' ? $('#bg').value : '#fff'; ctx.fillRect(0, 0, w, hh);
+  if ($('#fit').value === 'crop') { const r = frame.rect(); ctx.drawImage(img, r.sx, r.sy, r.sw, r.sh, 0, 0, w, hh); return; }
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  if ($('#fit').value === 'blur') {
+    // shrink to a few pixels and enlarge in steps: a smooth blur that works in every browser
+    const k = Math.max(w / iw, hh / ih), small = document.createElement('canvas'), s = 24 / Math.max(w, hh);
+    small.width = Math.max(2, Math.round(w * s)); small.height = Math.max(2, Math.round(hh * s));
+    const sc = small.getContext('2d'); sc.imageSmoothingQuality = 'high';
+    sc.drawImage(img, (small.width - iw * k * s) / 2, (small.height - ih * k * s) / 2, iw * k * s, ih * k * s);
+    let cur = small;
+    while (cur.width * 2 < w) {
+      const n = document.createElement('canvas'); n.width = cur.width * 2; n.height = cur.height * 2;
+      const nc = n.getContext('2d'); nc.imageSmoothingQuality = 'high'; nc.drawImage(cur, 0, 0, n.width, n.height); cur = n;
+    }
+    ctx.drawImage(cur, 0, 0, w, hh);
+    ctx.fillStyle = 'rgb(0 0 0 / .12)'; ctx.fillRect(0, 0, w, hh);
+  }
+  const s = Math.min(w / iw, hh / ih);
+  ctx.drawImage(img, (w - iw * s) / 2, (hh - ih * s) / 2, iw * s, ih * s);
+}
+
+function setup() {
+  if (!img) return;
+  const [w, hh] = dims(), fit = $('#fit').value, k = Math.min(1, 900 / Math.max(w, hh));
+  canvas.width = Math.round(w * k); canvas.height = Math.round(hh * k);
+  $('#zoom').value = 1;
+  $('#zf').hidden = fit !== 'crop'; $('#bf').hidden = fit !== 'color';
+  frame = framer(canvas, img, w / hh);
+  if (fit !== 'crop') {
+    canvas.onpointerdown = canvas.onpointermove = canvas.onpointerup = null;
+    canvas.style.cursor = 'default'; canvas.style.touchAction = '';
+    paint(canvas.getContext('2d'), canvas.width, canvas.height);
+  }
+  note();
+}
+function note() {
+  const [w, hh] = dims(), need = $('#fit').value === 'crop' ? w / frame.rect().sw : Math.min(w / img.naturalWidth, hh / img.naturalHeight);
+  $('#note').hidden = need <= 1.15;
+  $('#note').textContent = 'This photo is smaller than the size you picked, so it may look soft.';
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose a photo',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    name = baseName(f.name); $('#work').hidden = false; setup();
+  },
+});
+$$('#size, #fit').forEach((el) => el.addEventListener('change', setup));
+$('#bg').addEventListener('input', setup);
+$('#zoom').addEventListener('input', () => { frame.setZoom(+$('#zoom').value); note(); });
+$('#dl').addEventListener('click', async () => {
+  const [w, hh] = dims(), c = document.createElement('canvas'); c.width = w; c.height = hh;
+  paint(c.getContext('2d'), w, hh);
+  const o = $('#size').selectedOptions[0], slug = `${o.parentElement.label} ${o.textContent.replace(/ \(.*/, '')}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  download(await canvasToBlob(c, 'image/jpeg', 0.92), `${name}-${slug}.jpg`);
+});
+</script>
+</body>
+</html>

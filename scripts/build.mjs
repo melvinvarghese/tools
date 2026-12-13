@@ -82,6 +82,13 @@ function shareTags({ title, description, url }) {
   ].join('\n');
 }
 
+const analytics = SITE.gtmId ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${SITE.gtmId}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>` : '';
+
 /* ---------- marker editing ---------- */
 const block = (name, body) => `<!-- build:${name} -->\n${body}\n<!-- /build:${name} -->`;
 function put(doc, name, body, place) {
@@ -98,6 +105,8 @@ const after = (re) => (doc, b) => {
   if (!re.test(doc)) throw new Error(`Could not find ${re}`);
   return doc.replace(re, (m) => `${m}\n${b}`);
 };
+const VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">';
+const addAnalytics = (doc) => put(doc, 'analytics', analytics, after(new RegExp(VIEWPORT)));
 const meta = (doc, re, what, file) => {
   const m = doc.match(re);
   if (!m) throw new Error(`${file}: no ${what}`);
@@ -141,7 +150,7 @@ for (const t of TOOLS) {
   const related = TOOLS.filter((x) => x.cat === t.cat && x.slug !== t.slug);
 
   save(rel, (date) => {
-    let doc = src;
+    let doc = addAnalytics(src);
     doc = put(doc, 'head', `${shareTags(info)}\n${jsonLd([
       {
         '@type': 'WebApplication', '@id': `${info.url}#app`, name: t.name, url: info.url, description: info.description,
@@ -190,7 +199,8 @@ for (const c of CATEGORIES) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${VIEWPORT}
+${block('analytics', analytics)}
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
@@ -229,7 +239,7 @@ ${footer}
 {
   const rel = 'index.html', src = readFileSync(new URL(rel, ROOT), 'utf8'), info = pageInfo(src, rel);
   save(rel, (date) => {
-    let doc = src;
+    let doc = addAnalytics(src);
     doc = put(doc, 'head', `${shareTags(info)}\n${jsonLd([
       { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: info.description, publisher: owner },
       { '@type': 'WebPage', '@id': `${SITE.url}/#page`, url: `${SITE.url}/`, name: info.title, isPartOf: { '@id': `${SITE.url}/#website` }, dateModified: date },
@@ -261,7 +271,7 @@ ${faqHtml(HOME.faq)}
 for (const rel of ['privacy/index.html', '404.html']) {
   const src = readFileSync(new URL(rel, ROOT), 'utf8');
   save(rel, () => {
-    let doc = src;
+    let doc = addAnalytics(src);
     if (rel !== '404.html') doc = put(doc, 'head', shareTags(pageInfo(src, rel)), before('</head>'));
     doc = put(doc, 'header', header(), after(/<body[^>]*>/));
     return put(doc, 'footer', footer, after(/<\/main>/));

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature background remover: transparent PNG, free</title>
+<meta name="description" content="Turn a photo of your signature on paper into a clean transparent PNG for documents. Works in your browser, so it is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/signature-background-remover/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #out { cursor: default; }
+</style>
+</head>
+<body data-tool="signature-background-remover">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Signature background remover</h1>
+    <p>Sign on plain white paper and take a photo. The paper and its shadows are removed, and only the ink is left.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field grow"><label for="level">Remove more paper, or keep more ink</label><input type="range" id="level" min="1" max="60" value="22" aria-describedby="hint"></div>
+      <div class="field"><label for="ink">Ink</label><select id="ink"><option value="keep">As in the photo</option><option value="#000000">Black</option><option value="#10308a">Blue</option><option value="custom">Other colour</option></select></div>
+      <div class="field" id="cf" hidden><label for="color">Colour</label><input type="color" id="color" value="#7a1010"></div>
+      <label class="check"><input type="checkbox" id="thick"> Thicker lines</label>
+      <button class="btn btn-primary" id="dl">Download PNG</button>
+    </div>
+    <p class="muted small" id="hint">Grey specks left? Move the slider left. Thin strokes missing? Move it right.</p>
+    <div class="preview"><canvas id="out" role="img" aria-label="Your signature with no background"></canvas></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadImage, canvasToBlob, baseName, debounce, toast } from '../../assets/js/site.js';
+
+const MAX = 2400;
+let dark, pixels, paper, W, H, name;
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+
+// The paper colour around each spot, so shadows and yellow light do not count as ink:
+// split the photo into blocks, take the bright end of each, then smooth between blocks.
+function paperMap(d) {
+  const B = Math.max(8, Math.round(Math.max(W, H) / 40)), bw = Math.ceil(W / B), bh = Math.ceil(H / B), map = canvas(bw, bh), m = map.getContext('2d'), px = m.createImageData(bw, bh);
+  for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) for (let c = 0; c < 3; c++) {
+    const v = [];
+    for (let y = by * B; y < Math.min(H, (by + 1) * B); y += 2) for (let x = bx * B; x < Math.min(W, (bx + 1) * B); x += 2) v.push(d[(y * W + x) * 4 + c]);
+    v.sort((a, b) => a - b);
+    const i = (by * bw + bx) * 4;
+    px.data[i + c] = v[Math.floor(v.length * 0.8)]; px.data[i + 3] = 255;
+  }
+  // a block filled with ink takes the brightness of its neighbours
+  const src = px.data.slice();
+  for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) for (let c = 0; c < 3; c++) {
+    let best = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const X = x + i, Y = y + j; if (X >= 0 && Y >= 0 && X < bw && Y < bh) best = Math.max(best, src[(Y * bw + X) * 4 + c]); }
+    px.data[(y * bw + x) * 4 + c] = best;
+  }
+  m.putImageData(px, 0, 0);
+  const big = canvas(W, H).getContext('2d', { willReadFrequently: true });
+  big.imageSmoothingQuality = 'high';
+  big.drawImage(map, 0, 0, bw * B, bh * B);
+  return big.getImageData(0, 0, W, H).data;
+}
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose a photo of your signature',
+  onFiles: async ([f]) => {
+    let img;
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    const k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+    W = Math.round(img.naturalWidth * k); H = Math.round(img.naturalHeight * k); name = baseName(f.name);
+    const c = canvas(W, H).getContext('2d', { willReadFrequently: true });
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    c.drawImage(img, 0, 0, W, H);
+    pixels = c.getImageData(0, 0, W, H).data; paper = paperMap(pixels);
+    // how much darker than the paper each pixel is, in its strongest colour channel
+    dark = new Float32Array(W * H);
+    for (let i = 0, j = 0; i < dark.length; i++, j += 4) dark[i] = Math.max(0, 1 - pixels[j] / paper[j], 1 - pixels[j + 1] / paper[j + 1], 1 - pixels[j + 2] / paper[j + 2]);
+    $('#work').hidden = false; draw();
+  },
+});
+
+// Drops specks: groups of ink pixels that are tiny next to the signature
+function clean(on) {
+  const seen = new Uint8Array(W * H), min = Math.max(6, Math.round((W * H) / 60000)), stack = [];
+  for (let s = 0; s < on.length; s++) {
+    if (!on[s] || seen[s]) continue;
+    const group = [s]; seen[s] = 1; stack.push(s);
+    while (stack.length) {
+      const p = stack.pop(), x = p % W;
+      for (const q of [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, p - W, p + W]) if (q >= 0 && q < on.length && on[q] && !seen[q]) { seen[q] = 1; stack.push(q); group.push(q); }
+    }
+    if (group.length < min) for (const p of group) on[p] = 0;
+  }
+}
+
+function draw() {
+  const lo = 0.62 - (+$('#level').value / 60) * 0.56, hi = lo + 0.18, on = new Uint8Array(W * H);
+  for (let i = 0; i < on.length; i++) on[i] = dark[i] > lo ? 1 : 0;
+  clean(on);
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let i = 0; i < on.length; i++) if (on[i]) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const out = $('#out'), empty = x1 < 0;
+  $('#dl').disabled = empty;
+  if (empty) { out.width = out.height = 1; toast('No ink found. Move the slider to the right.', 'error'); return; }
+  const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.04) + 4, w = x1 - x0 + 1 + pad * 2, hh = y1 - y0 + 1 + pad * 2;
+  const ink = $('#ink').value === 'custom' ? $('#color').value : $('#ink').value, fixed = ink !== 'keep' && [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16));
+  const c = canvas(w, hh), ctx = c.getContext('2d'), px = ctx.createImageData(w, hh);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const p = y * W + x;
+    if (!on[p]) continue;
+    const a = Math.min(1, 0.25 + (0.75 * (dark[p] - lo)) / (hi - lo)), i = ((y - y0 + pad) * w + x - x0 + pad) * 4;
+    for (let k = 0; k < 3; k++) px.data[i + k] = fixed ? fixed[k] : Math.max(0, Math.min(255, (pixels[p * 4 + k] - (1 - a) * paper[p * 4 + k]) / a)); // take the paper out of the soft edges
+    px.data[i + 3] = a * 255;
+  }
+  ctx.putImageData(px, 0, 0);
+  out.width = w; out.height = hh;
+  const o = out.getContext('2d');
+  if ($('#thick').checked) { const r = Math.max(1, Math.max(w, hh) / 500); for (let i = 0; i < 12; i++) o.drawImage(c, Math.cos((i * Math.PI) / 6) * r, Math.sin((i * Math.PI) / 6) * r); }
+  o.drawImage(c, 0, 0);
+}
+const redraw = debounce(draw, 60);
+$$('#level, #ink, #color, #thick').forEach((el) => el.addEventListener('input', () => { $('#cf').hidden = $('#ink').value !== 'custom'; redraw(); }));
+$('#dl').addEventListener('click', async () => download(await canvasToBlob($('#out')), `${name}-transparent.png`));
+</script>
+</body>
+</html>

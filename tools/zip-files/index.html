@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZIP files online: create a ZIP or open one, free</title>
+<meta name="description" content="Put files and folders into a ZIP, with a password if you want, or open a ZIP and save what is inside. Nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/zip-files/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="zip-files">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Create and open ZIP files</h1>
+    <p>Make a ZIP from your files, or open one and take out what you need. No app to install.</p>
+  </header>
+  <div class="seg" role="group" aria-label="What to do" style="margin-bottom:16px"><button data-mode="make" aria-pressed="true">Create a ZIP</button><button data-mode="open" aria-pressed="false">Open a ZIP</button></div>
+  <div id="make">
+    <div id="add"></div>
+    <div class="row" style="margin:12px 0 16px"><button class="btn" id="folder">Add a folder</button><input type="file" id="dir" webkitdirectory hidden></div>
+    <div class="panel stack" id="mwork" hidden>
+      <ul class="file-list" id="mlist"></ul>
+      <div class="row">
+        <div class="field grow"><label for="zname">ZIP name</label><input type="text" id="zname" value="files"></div>
+        <div class="field grow"><label for="zpw">Password (optional)</label><input type="text" id="zpw" autocomplete="off" spellcheck="false"></div>
+        <button class="btn btn-primary" id="zip">Create ZIP</button>
+      </div>
+      <p class="muted small" id="pwnote" hidden>Protected with AES-256. The ZIP tool built into Windows cannot open these; 7-Zip, WinRAR, macOS apps such as Keka, and this page can. File names stay visible.</p>
+    </div>
+  </div>
+  <div id="open" hidden>
+    <div id="odrop"></div>
+    <form class="panel row" id="ask" hidden><div class="field grow"><label for="opw">This ZIP has a password</label><input type="text" id="opw" autocomplete="off" spellcheck="false"></div><button class="btn btn-primary" type="submit">Unlock</button></form>
+    <p class="msg bad" id="err" role="alert" hidden></p>
+    <div class="panel" id="owork" hidden><div class="row"><span class="grow muted" id="info"></span><button class="btn btn-sm" id="all">Save every file</button></div><ul class="file-list" id="olist"></ul></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, dropZone, download, loadLib, fmtBytes, busy, toast } from '../../assets/js/site.js';
+
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+  $$('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('#make').hidden = b.dataset.mode !== 'make'; $('#open').hidden = b.dataset.mode !== 'open';
+}));
+
+/* create */
+let files = []; // { path, file }
+function add(list) {
+  for (const file of list) {
+    let path = file.webkitRelativePath || file.name;
+    // two files with the same name: keep both
+    for (let i = 2; files.some((x) => x.path === path); i++) path = (file.webkitRelativePath || file.name).replace(/(\.[^./]*)?$/, (ext) => ` (${i})${ext}`);
+    files.push({ path, file });
+  }
+  showFiles();
+}
+function showFiles() {
+  $('#mwork').hidden = !files.length;
+  $('#mlist').replaceChildren(...files.map((f) => h('li', { class: 'file-row' }, h('span', { class: 'file-name', title: f.path }, f.path), h('span', { class: 'muted small' }, fmtBytes(f.file.size)),
+    h('button', { class: 'icon-btn', 'aria-label': `Remove ${f.path}`, onclick: () => { files.splice(files.indexOf(f), 1); showFiles(); } }, '✕'))));
+}
+dropZone($('#add'), { multiple: true, label: 'Choose files', hint: 'or drop them here. Use the button below for a whole folder.', onFiles: add });
+$('#folder').addEventListener('click', () => $('#dir').click());
+$('#dir').addEventListener('change', () => { add([...$('#dir').files]); $('#dir').value = ''; });
+$('#zpw').addEventListener('input', () => { $('#pwnote').hidden = !$('#zpw').value; });
+$('#zip').addEventListener('click', async () => {
+  const btn = $('#zip'), password = $('#zpw').value;
+  busy(btn, true, 'Zipping…');
+  try {
+    const z = await loadLib('zip'), w = new z.ZipWriter(new z.BlobWriter('application/zip'), password ? { password, encryptionStrength: 3 } : {});
+    for (const [i, f] of files.entries()) {
+      btn.textContent = `File ${i + 1} of ${files.length}…`;
+      try { await w.add(f.path, new z.BlobReader(f.file), { lastModDate: new Date(f.file.lastModified) }); }
+      catch { throw new Error(`“${f.path}” could not be read. If it is a folder, add it with the folder button`); }
+    }
+    const name = $('#zname').value.trim().replace(/[\\/:*?"<>|]/g, '-').replace(/\.zip$/i, '') || 'files';
+    download(await w.close(), `${name}.zip`);
+  } catch (e) { toast(`Could not make the ZIP: ${e.message}`, 'error'); }
+  busy(btn, false);
+});
+
+/* open */
+let entries = [], password, z;
+const fail = (m) => { $('#err').hidden = !m; $('#err').textContent = m; };
+const unpack = (e) => e.getData(new z.BlobWriter(), { password });
+const leaf = (path) => path.split('/').pop();
+async function grab(list, btn) {
+  busy(btn, true, 'Saving…');
+  try { for (const e of list) { download(await unpack(e), leaf(e.filename)); if (list.length > 1) await new Promise((r) => setTimeout(r, 250)); } }
+  catch (e) { toast(`Could not take that file out: ${e.message}`, 'error'); }
+  busy(btn, false);
+}
+function showEntries() {
+  $('#ask').hidden = true; $('#owork').hidden = false;
+  $('#info').textContent = `${entries.length} ${entries.length === 1 ? 'file' : 'files'}, ${fmtBytes(entries.reduce((s, e) => s + e.uncompressedSize, 0))}`;
+  $('#olist').replaceChildren(...entries.map((e) => h('li', { class: 'file-row' }, h('span', { class: 'file-name', title: e.filename }, e.filename), h('span', { class: 'muted small' }, fmtBytes(e.uncompressedSize)),
+    h('button', { class: 'btn btn-sm', onclick: (ev) => grab([e], ev.currentTarget) }, 'Save'))));
+}
+dropZone($('#odrop'), {
+  accept: '.zip,application/zip,application/x-zip-compressed', label: 'Choose a ZIP file',
+  onFiles: async ([f]) => {
+    fail(''); $('#owork').hidden = $('#ask').hidden = true; password = undefined; $('#opw').value = '';
+    try {
+      z = await loadLib('zip');
+      entries = (await new z.ZipReader(new z.BlobReader(f)).getEntries()).filter((e) => !e.directory && !e.filename.startsWith('__MACOSX/'));
+    } catch { return fail(`“${f.name}” is damaged or is not a ZIP file.`); }
+    if (!entries.length) return fail('This ZIP is empty.');
+    if (entries.some((e) => e.encrypted)) { $('#ask').hidden = false; $('#opw').focus(); } else showEntries();
+  },
+});
+$('#ask').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); fail(''); password = $('#opw').value;
+  // the smallest locked file is enough to check the password
+  const probe = entries.filter((e) => e.encrypted).sort((a, b) => a.uncompressedSize - b.uncompressedSize)[0];
+  try { await unpack(probe); showEntries(); } catch { fail('That password is not right. Check capital letters and try again.'); $('#opw').select(); }
+});
+$('#all').addEventListener('click', () => grab(entries, $('#all')));
+</script>
+</body>
+</html>

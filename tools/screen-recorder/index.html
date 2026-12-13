@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen recorder: record your screen online, no watermark</title>
+<meta name="description" content="Record your screen, a window or a browser tab with sound and your microphone. No install, no watermark and no time limit. Nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/screen-recorder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #time { font-size: 2.6rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  #video { width: 100%; max-height: 520px; background: #000; border-radius: 6px; }
+</style>
+</head>
+<body data-tool="screen-recorder">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Screen recorder</h1>
+    <p>Record your whole screen, one window or one tab. No watermark and no time limit.</p>
+  </header>
+  <p class="msg bad" id="none" hidden>Phones and tablets do not let web pages record the screen. Open this page on a computer, or use the screen recorder built into your phone.</p>
+  <div class="panel stack" id="setup">
+    <div class="row">
+      <label class="check"><input type="checkbox" id="sys" checked> Record computer or tab sound</label>
+      <label class="check"><input type="checkbox" id="mic"> Record my microphone</label>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="start">Start recording</button></div>
+    <p class="muted small" style="margin:0">Your browser asks what to share. For sound, choose a tab and turn on its “share audio” switch. On Windows, sharing the entire screen can include sound too.</p>
+  </div>
+  <div class="panel row" id="live" style="align-items:center" hidden>
+    <div id="time" class="grow">0:00</div>
+    <button class="btn" id="pause">Pause</button>
+    <button class="btn btn-primary" id="stop">Stop</button>
+  </div>
+  <p class="msg bad" id="err" role="alert" hidden></p>
+  <div class="panel stack" id="work" hidden>
+    <video id="video" controls playsinline></video>
+    <div class="row"><span class="grow muted" id="info" role="status"></span><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, download, fmtBytes } from '../../assets/js/site.js';
+import { seekable, clock } from '../../assets/js/media.js';
+
+let rec, streams = [], ctx, timer, ms = 0, since = 0, result, name, saved = true;
+const elapsed = () => ms + (since ? performance.now() - since : 0);
+const fail = (m) => { $('#err').hidden = !m; $('#err').textContent = m; };
+if (!navigator.mediaDevices?.getDisplayMedia || !window.MediaRecorder) { $('#none').hidden = false; $('#setup').hidden = true; }
+
+function cleanup() {
+  streams.forEach((s) => s.getTracks().forEach((t) => t.stop())); streams = [];
+  ctx?.close(); ctx = null; clearInterval(timer);
+}
+$('#start').addEventListener('click', async () => {
+  fail('');
+  let screen, mic;
+  try { screen = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: $('#sys').checked }); streams.push(screen); }
+  catch (e) { if (e.name !== 'NotAllowedError') fail(`The screen could not be recorded: ${e.message}`); return; }
+  if ($('#mic').checked) {
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: true }); streams.push(mic); }
+    catch { cleanup(); fail('The microphone is blocked or missing. Allow it next to the address bar, or untick the microphone, then start again.'); return; }
+  }
+  const tracks = [screen.getVideoTracks()[0]], sound = [screen, mic].filter((s) => s?.getAudioTracks().length);
+  if (sound.length === 1) tracks.push(sound[0].getAudioTracks()[0]);
+  if (sound.length === 2) {
+    ctx = new AudioContext();
+    const mix = ctx.createMediaStreamDestination();
+    sound.forEach((s) => ctx.createMediaStreamSource(new MediaStream(s.getAudioTracks())).connect(mix));
+    tracks.push(mix.stream.getAudioTracks()[0]);
+  }
+  // WebM first: it keeps going when a recorded window is resized, MP4 does not
+  const type = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find((t) => MediaRecorder.isTypeSupported(t));
+  const parts = [];
+  rec = new MediaRecorder(new MediaStream(tracks), { mimeType: type, videoBitsPerSecond: 6e6 });
+  rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+  rec.onerror = () => fail('Recording stopped early. The part before that is below.');
+  rec.onstop = async () => {
+    const length = elapsed() / 1000;
+    ms = since = 0; cleanup();
+    $('#live').hidden = true; $('#setup').hidden = false;
+    if (!parts.length) return fail('Nothing was recorded. Start again and let it run for a few seconds.');
+    $('#work').hidden = false; $('#dl').disabled = true; $('#info').textContent = 'Finishing the video…';
+    result = new Blob(parts, { type: rec.mimeType });
+    try { result = await seekable(result); } catch { /* keep the recording as the browser wrote it */ }
+    URL.revokeObjectURL($('#video').src); $('#video').src = URL.createObjectURL(result);
+    const ext = result.type.includes('mp4') ? 'mp4' : 'webm', d = new Date(), p = (v) => String(v).padStart(2, '0');
+    name = `screen-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.${ext}`;
+    $('#info').textContent = `${clock(length)}, ${fmtBytes(result.size)}, ${ext.toUpperCase()}`; $('#dl').disabled = false; saved = false;
+  };
+  tracks[0].onended = () => { if (rec.state !== 'inactive') rec.stop(); }; // "Stop sharing" in the browser's own bar
+  rec.start(1000); ms = 0; since = performance.now();
+  $('#setup').hidden = $('#work').hidden = true; $('#live').hidden = false; $('#time').textContent = '0:00'; $('#pause').textContent = 'Pause';
+  timer = setInterval(() => { $('#time').textContent = clock(elapsed() / 1000); }, 250);
+});
+$('#stop').addEventListener('click', () => rec.stop());
+$('#pause').addEventListener('click', () => {
+  if (rec.state === 'recording') { rec.pause(); ms = elapsed(); since = 0; $('#pause').textContent = 'Resume'; }
+  else { rec.resume(); since = performance.now(); $('#pause').textContent = 'Pause'; }
+});
+$('#dl').addEventListener('click', () => { download(result, name); saved = true; });
+addEventListener('beforeunload', (e) => { if (!saved || (rec && rec.state !== 'inactive')) e.preventDefault(); });
+</script>
+</body>
+</html>

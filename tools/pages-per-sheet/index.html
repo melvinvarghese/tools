@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiple PDF pages per sheet: print 2, 4 or 6 on one page</title>
+<meta name="description" content="Put 2, 4, 6, 8, 9 or 16 PDF pages on one sheet to save paper when printing notes and slides. Text stays sharp, and nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/pages-per-sheet/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="pages-per-sheet">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Several PDF pages per sheet</h1>
+    <p>Puts 2 or more pages on each sheet to save paper. Good for printing slides and notes.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="n">Pages per sheet</label><select id="n"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>9</option><option>16</option></select></div>
+    <div class="field"><label for="paper">Paper</label><select id="paper"><option value="210x297">A4</option><option value="215.9x279.4">Letter</option><option value="297x420">A3</option></select></div>
+    <div class="field"><label for="order">Order</label><select id="order"><option value="row">Left to right, then down</option><option value="col">Top to bottom, then across</option></select></div>
+    <label class="check"><input type="checkbox" id="lines" checked> Draw a line around each page</label>
+  </div>
+  <div id="drop"></div>
+  <p class="msg bad" id="err" hidden></p>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow" id="info" role="status"></span><button class="btn btn-primary" id="dl">Download PDF</button></div>
+    <div class="preview" id="preview"></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadLib, openPdf, renderPdfPage, baseName, toast } from '../../assets/js/site.js';
+import { editablePdf, pdfLock, openError, clearError } from '../../assets/js/pdf-extra.js';
+
+const MM = 72 / 25.4;
+let src, name, result, run = 0;
+
+async function make() {
+  if (!src) return;
+  const mine = ++run, { PDFDocument, degrees, rgb } = await loadLib('pdf-lib');
+  const out = await PDFDocument.create(), n = +$('#n').value, pages = src.getPages();
+  const [pw, ph] = $('#paper').value.split('x').map((v) => +v * MM);
+  const size = (page) => { const b = page.getCropBox(); return page.getRotation().angle % 180 ? [b.height, b.width] : [b.width, b.height]; };
+  // try every grid and both paper directions, and keep the one that prints the first page largest
+  const [w0, h0] = size(pages[0]), m = 18, gap = 8;
+  let best = { s: 0 };
+  for (const [W, H] of [[pw, ph], [ph, pw]]) for (let cols = 1; cols <= n; cols++) {
+    if (n % cols) continue;
+    const rows = n / cols, cw = (W - 2 * m - (cols - 1) * gap) / cols, ch = (H - 2 * m - (rows - 1) * gap) / rows, s = Math.min(cw / w0, ch / h0);
+    if (s > best.s + 1e-9) best = { s, W, H, cols, rows, cw, ch };
+  }
+  const { W, H, cols, rows, cw, ch } = best;
+  let sheet;
+  for (let i = 0; i < pages.length; i++) {
+    const k = i % n, page = pages[i];
+    if (!k) sheet = out.addPage([W, H]);
+    const [c, r] = $('#order').value === 'row' ? [k % cols, Math.floor(k / cols)] : [Math.floor(k / rows), k % rows];
+    const box = page.getCropBox(), R = ((page.getRotation().angle % 360) + 360) % 360, [vw, vh] = size(page);
+    const s = Math.min(cw / vw, ch / vh), x = m + c * (cw + gap) + (cw - vw * s) / 2, y = H - m - r * (ch + gap) - ch + (ch - vh * s) / 2;
+    if (page.node.Contents()) { // a blank page has nothing to place
+      const emb = await out.embedPage(page, { left: box.x, bottom: box.y, right: box.x + box.width, top: box.y + box.height });
+      const at = { 0: [x, y], 90: [x, y + box.width * s], 180: [x + box.width * s, y + box.height * s], 270: [x + box.height * s, y] }[R];
+      sheet.drawPage(emb, { x: at[0], y: at[1], xScale: s, yScale: s, rotate: degrees(-R) });
+    }
+    if ($('#lines').checked) sheet.drawRectangle({ x, y, width: vw * s, height: vh * s, borderWidth: 0.5, borderColor: rgb(0.6, 0.6, 0.6) });
+  }
+  const blob = new Blob([await out.save()], { type: 'application/pdf' });
+  const canvas = await renderPdfPage(await (await openPdf(blob)).getPage(1), 1.2);
+  if (mine !== run) return;
+  result = blob;
+  const sheets = out.getPageCount();
+  $('#info').textContent = `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} on ${sheets} ${sheets === 1 ? 'sheet' : 'sheets'}. First sheet:`;
+  $('#preview').replaceChildren(canvas);
+}
+const redo = () => make().catch((e) => toast(`Could not arrange that PDF: ${e.message}`, 'error'));
+$$('#n, #paper, #order, #lines').forEach((el) => el.addEventListener('change', redo));
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    clearError($('#err')); $('#work').hidden = true; src = null;
+    try {
+      if (await pdfLock(f) === 'locked') throw Object.assign(new Error(), { name: 'PasswordException' });
+      src = await editablePdf(f); name = baseName(f.name);
+      await make();
+      $('#work').hidden = false;
+    } catch (e) { openError($('#err'), e); }
+  },
+});
+$('#dl').addEventListener('click', () => download(result, `${name}-${$('#n').value}-per-sheet.pdf`));
+</script>
+</body>
+</html>

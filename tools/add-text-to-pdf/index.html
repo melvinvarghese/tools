@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add text to PDF: fill in and write on a PDF online</title>
+<meta name="description" content="Type on any PDF to fill in forms, add notes, dates or tick marks. Text stays sharp and selectable, and the PDF is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/add-text-to-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+  .sheet { position: relative; width: 100%; max-width: 760px; margin: 0 auto; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+  .sheet canvas { display: block; width: 100%; height: auto; cursor: text; }
+  .txt { position: absolute; font-family: Roboto, sans-serif; line-height: 1.172; white-space: pre; cursor: move; touch-action: none; user-select: none; min-width: 10px; min-height: 1em; }
+  .txt.sel { box-shadow: 0 0 0 4px rgb(255 212 0 / .35), 0 0 0 5px var(--mark); }
+  #text { min-height: 64px; }
+</style>
+</head>
+<body data-tool="add-text-to-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Add text to PDF</h1>
+    <p>Click where the text should go and type. Drag it to move it. Good for forms that cannot be filled in on a computer.</p>
+  </header>
+  <div id="drop"></div>
+  <p class="msg bad" id="err" hidden></p>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field grow"><label for="text">Text</label><textarea id="text" rows="2" placeholder="Click the page first, then type here"></textarea></div>
+      <div class="field"><label for="size">Size</label><input type="number" id="size" value="12" min="4" max="144" style="width:80px"></div>
+      <div class="field"><label for="color">Colour</label><input type="color" id="color" value="#10204a"></div>
+      <label class="check"><input type="checkbox" id="bold"> Bold</label>
+      <button class="btn" id="del" disabled>Delete</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="Previous page">←</button>
+      <span id="pageinfo"></span>
+      <button class="btn" id="next" aria-label="Next page">→</button>
+      <button class="btn btn-sm" data-add="✓">Add ✓</button>
+      <button class="btn btn-sm" data-add="✗">Add ✗</button>
+      <button class="btn btn-sm" data-add="date">Add today’s date</button>
+      <span class="grow"></span>
+      <button class="btn btn-primary" id="save" disabled>Download PDF</button>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, h, dropZone, download, baseName, busy, toast } from '../../assets/js/site.js';
+import { pager, editablePdf, pdfText, openError, clearError } from '../../assets/js/pdf-extra.js';
+
+const ASCENT = 0.9277; // Roboto: from the top of a line to its baseline, as a share of the size
+let view, file, items = [], sel = null, scale = 1;
+const sheet = $('#sheet'), opts = { text: $('#text'), size: $('#size'), color: $('#color'), bold: $('#bold') };
+
+function paint() {
+  sheet.querySelectorAll('.txt').forEach((el) => el.remove());
+  for (const t of items.filter((x) => x.page === view.page)) {
+    const el = h('div', { class: `txt${t === sel ? ' sel' : ''}` }, t.text || ' ');
+    style(el, t);
+    let start = null;
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); el.setPointerCapture(e.pointerId); start = [e.clientX, e.clientY, t.x, t.y];
+      if (sel !== t) { sel = t; load(); sheet.querySelectorAll('.txt').forEach((x) => x.classList.toggle('sel', x === el)); }
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!start) return;
+      t.x = start[2] + (e.clientX - start[0]) / scale; t.y = start[3] + (e.clientY - start[1]) / scale; style(el, t);
+    });
+    el.addEventListener('pointerup', () => { start = null; opts.text.focus(); });
+    sheet.append(el);
+  }
+  $('#save').disabled = !items.some((t) => t.text.trim());
+  $('#del').disabled = !sel;
+}
+// x and y are PDF points from the top left of the page as you see it
+function style(el, t) {
+  Object.assign(el.style, { left: `${t.x * scale}px`, top: `${t.y * scale}px`, fontSize: `${t.size * scale}px`, color: t.color, fontWeight: t.bold ? 700 : 400 });
+}
+function load() { opts.text.value = sel.text; opts.size.value = sel.size; opts.color.value = sel.color; opts.bold.checked = sel.bold; $('#del').disabled = false; }
+
+function add(x, y, text = '') {
+  items = items.filter((t) => t.text.trim()); // drop boxes left empty
+  const size = Math.min(144, Math.max(4, +opts.size.value || 12));
+  sel = { page: view.page, x, y: y - size * 0.6, text, size, color: opts.color.value, bold: opts.bold.checked };
+  items.push(sel); load(); paint(); opts.text.focus();
+}
+for (const el of Object.values(opts)) el.addEventListener('input', () => {
+  if (!sel) return;
+  sel.text = opts.text.value; sel.color = opts.color.value; sel.bold = opts.bold.checked;
+  sel.size = Math.min(144, Math.max(4, +opts.size.value || 12));
+  paint();
+});
+$('#del').addEventListener('click', () => { items = items.filter((t) => t !== sel); sel = null; opts.text.value = ''; paint(); });
+$$('[data-add]').forEach((b) => b.addEventListener('click', () => {
+  const r = sheet.getBoundingClientRect(), y = Math.min(r.height - 20, Math.max(20, innerHeight / 2 - r.top));
+  add(r.width / 2 / scale, y / scale, b.dataset.add === 'date' ? new Date().toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' }) : b.dataset.add);
+}));
+addEventListener('resize', () => { if (view?.doc) { scale = sheet.clientWidth / view.width; paint(); } });
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    clearError($('#err')); items = []; sel = null; file = f; opts.text.value = ''; $('#work').hidden = false;
+    view = { page: 1 };
+    try {
+      const v = await pager(f, {
+        sheet, prev: $('#prev'), next: $('#next'), info: $('#pageinfo'),
+        onPage: async (canvas, no) => {
+          view.page = no; sel = null; opts.text.value = '';
+          const doc = view.doc;
+          if (doc) await measure(doc);
+          canvas.addEventListener('click', (e) => { const r = canvas.getBoundingClientRect(); add((e.clientX - r.left) / scale, (e.clientY - r.top) / scale); });
+          paint();
+        },
+      });
+      view.doc = v.doc; await measure(v.doc); paint();
+    } catch (e) { $('#work').hidden = true; openError($('#err'), e); }
+  },
+});
+async function measure(doc) {
+  view.width = (await doc.getPage(view.page)).getViewport({ scale: 1 }).width;
+  scale = sheet.clientWidth / view.width;
+}
+
+$('#save').addEventListener('click', async () => {
+  busy($('#save'), true);
+  try {
+    const out = await editablePdf(file), type = await pdfText(out);
+    for (const t of items.filter((x) => x.text.trim())) {
+      const page = out.getPage(t.page - 1), vp = (await view.doc.getPage(t.page)).getViewport({ scale: 1 });
+      const lines = t.text.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const [x, y] = vp.convertToPdfPoint(t.x, t.y + (i * 1.172 + ASCENT) * t.size);
+        await type.draw(page, lines[i], { x, y, size: t.size, bold: t.bold, color: t.color, angle: page.getRotation().angle });
+      }
+    }
+    download(new Blob([await out.save()], { type: 'application/pdf' }), `${baseName(file.name)}-filled.pdf`);
+  } catch (e) { toast(`Could not save that PDF: ${e.message}`, 'error'); }
+  busy($('#save'), false);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extract images from PDF: save every picture, free</title>
+<meta name="description" content="Pull the photos and pictures out of a PDF at their full resolution and save them one by one or as a ZIP. Nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/extract-images-from-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="extract-images-from-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Extract images from PDF</h1>
+    <p>Saves the pictures inside a PDF at full size. To save whole pages as images, use <a href="/tools/pdf-to-jpg/">PDF to images</a>.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="min">Skip images smaller than</label><select id="min"><option value="1">Keep everything</option><option value="32" selected>32 pixels</option><option value="100">100 pixels</option><option value="300">300 pixels</option></select></div>
+  </div>
+  <div id="drop"></div>
+  <p class="msg bad" id="err" hidden></p>
+  <div class="panel stack" id="work" hidden>
+    <div class="row"><span class="grow muted" id="info" role="status"></span><button class="btn btn-primary" id="zip" hidden>Download all (ZIP)</button></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</main>
+<script type="module">
+import { $, h, dropZone, download, downloadZip, loadLib, openPdf, canvasToBlob, baseName, toast } from '../../assets/js/site.js';
+import { openError, clearError } from '../../assets/js/pdf-extra.js';
+
+let found = [], name, run = 0;
+
+// pdf.js hands back either a bitmap or raw pixels: 1 bit per pixel, RGB or RGBA
+function toCanvas(img, KIND) {
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = img.height;
+  const ctx = c.getContext('2d');
+  if (img.bitmap) { ctx.drawImage(img.bitmap, 0, 0); return c; }
+  const px = ctx.createImageData(img.width, img.height), d = px.data, s = img.data, n = img.width * img.height;
+  if (img.kind === KIND.RGBA_32BPP) d.set(s);
+  else if (img.kind === KIND.RGB_24BPP) for (let i = 0, j = 0; i < n; i++) { d[i * 4] = s[j++]; d[i * 4 + 1] = s[j++]; d[i * 4 + 2] = s[j++]; d[i * 4 + 3] = 255; }
+  else {
+    const row = (img.width + 7) >> 3;
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
+      const v = s[y * row + (x >> 3)] & (128 >> (x & 7)) ? 255 : 0, i = (y * img.width + x) * 4;
+      d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(px, 0, 0);
+  return c;
+}
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF',
+  onFiles: async ([f]) => {
+    const mine = ++run;
+    clearError($('#err')); found = []; name = baseName(f.name);
+    $('#work').hidden = false; $('#zip').hidden = true; $('#thumbs').replaceChildren(); $('#info').textContent = 'Reading…';
+    try {
+      const [{ OPS, ImageKind }, doc] = await Promise.all([loadLib('pdfjs'), openPdf(f)]), seen = new Set(), min = +$('#min').value;
+      let small = 0;
+      for (let p = 1; p <= doc.numPages; p++) {
+        if (mine !== run) return;
+        $('#info').textContent = `Reading page ${p} of ${doc.numPages}…`;
+        const page = await doc.getPage(p), ops = await page.getOperatorList();
+        for (let i = 0; i < ops.fnArray.length; i++) {
+          const fn = ops.fnArray[i], inline = fn === OPS.paintInlineImageXObject;
+          if (!inline && fn !== OPS.paintImageXObject && fn !== OPS.paintImageXObjectRepeat) continue;
+          const arg = ops.argsArray[i][0];
+          if (!inline) { const key = arg.startsWith('g_') ? arg : `${p}:${arg}`; if (seen.has(key)) continue; seen.add(key); }
+          const img = inline ? arg : await new Promise((res) => (arg.startsWith('g_') ? page.commonObjs : page.objs).get(arg, res));
+          if (!img) continue;
+          if (Math.min(img.width, img.height) < min) { small++; continue; }
+          const blob = await canvasToBlob(toCanvas(img, ImageKind)), n = found.length + 1;
+          const item = { blob, name: `${name}-image-${n}-page-${p}.png` };
+          found.push(item);
+          $('#thumbs').append(h('div', { class: 'thumb' }, h('img', { src: URL.createObjectURL(blob), alt: `Image ${n}, page ${p}` }),
+            h('span', { class: 'muted' }, `Page ${p}, ${img.width} × ${img.height}`),
+            h('button', { class: 'btn btn-sm', onclick: () => download(item.blob, item.name) }, 'Download')));
+        }
+        page.cleanup();
+      }
+      const skipped = small ? ` ${small} small ${small === 1 ? 'one was' : 'ones were'} skipped.` : '';
+      $('#info').textContent = found.length ? `${found.length} ${found.length === 1 ? 'image' : 'images'} found.${skipped}`
+        : `No pictures found.${skipped} Charts and logos are often drawn as shapes, not pictures. To keep those, save the page with PDF to images.`;
+      $('#zip').hidden = found.length < 2;
+    } catch (e) { $('#work').hidden = true; openError($('#err'), e); }
+  },
+});
+$('#zip').addEventListener('click', () => downloadZip(found, `${name}-images.zip`).catch((e) => toast(e.message, 'error')));
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice recorder: record your microphone online, free</title>
+<meta name="description" content="Record your voice in the browser and save it as an MP3 or WAV. No app, no sign-up and no time limit, and recordings stay on your device.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/voice-recorder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .rec { text-align: center; }
+  #time { font-size: clamp(3rem, 12vw, 5rem); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  #level { width: min(360px, 100%); height: 10px; margin: 12px auto 20px; border-radius: 5px; background: var(--field); overflow: hidden; }
+  #level i { display: block; height: 100%; width: 0; background: var(--ok); }
+  .rec .btn-group { justify-content: center; }
+  .take { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .take audio { flex: 1 1 240px; }
+</style>
+</head>
+<body data-tool="voice-recorder">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Voice recorder</h1>
+    <p>Press record and allow the microphone when your browser asks. Nothing you say leaves your device.</p>
+  </header>
+  <div class="panel rec">
+    <div id="time">0:00</div>
+    <div id="level" aria-hidden="true"><i></i></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="start">Record</button>
+      <button class="btn" id="pause" hidden>Pause</button>
+      <button class="btn btn-primary" id="stop" hidden>Stop</button>
+    </div>
+    <p class="msg bad" id="err" role="alert" style="margin:16px 0 0" hidden></p>
+  </div>
+  <div class="panel" id="takes" hidden><h2>Your recordings</h2><div id="list"></div><p class="muted small" style="margin:12px 0 0">Save the ones you want. They are gone when you close this page.</p></div>
+</main>
+<script type="module">
+import { $, h, download, busy, toast } from '../../assets/js/site.js';
+import { decodeAudio, encodeAudio, clock } from '../../assets/js/media.js';
+
+let rec, stream, ctx, timer, ms = 0, since = 0, n = 0, unsaved = 0;
+const elapsed = () => ms + (since ? performance.now() - since : 0);
+const fail = (m) => { $('#err').hidden = !m; $('#err').textContent = m; };
+const ui = (on) => { $('#start').hidden = on; $('#pause').hidden = $('#stop').hidden = !on; };
+
+$('#start').addEventListener('click', async () => {
+  fail('');
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return fail('This browser cannot record audio. Try the latest Chrome, Edge, Firefox or Safari.');
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) {
+    return fail(e.name === 'NotFoundError' ? 'No microphone was found. Plug one in and try again.'
+      : e.name === 'NotAllowedError' ? 'The microphone is blocked. Click the icon next to the address, allow the microphone, then press record again.'
+        : 'The microphone could not be opened. Another app may be using it.');
+  }
+  const parts = [];
+  rec = new MediaRecorder(stream, { audioBitsPerSecond: 160000 });
+  rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+  rec.onstop = () => {
+    const length = elapsed() / 1000;
+    stream.getTracks().forEach((t) => t.stop()); ctx.close(); clearInterval(timer);
+    ms = since = 0; $('#time').textContent = '0:00'; $('#level i').style.width = 0; ui(false);
+    if (parts.length) take(new Blob(parts, { type: rec.mimeType }), length);
+  };
+  stream.getAudioTracks()[0].onended = () => { if (rec.state !== 'inactive') rec.stop(); }; // microphone unplugged
+  ctx = new AudioContext();
+  const an = ctx.createAnalyser(), data = new Float32Array(an.fftSize = 1024);
+  ctx.createMediaStreamSource(stream).connect(an);
+  rec.start(1000); ms = 0; since = performance.now(); ui(true); $('#pause').textContent = 'Pause'; $('#stop').focus();
+  timer = setInterval(() => {
+    $('#time').textContent = clock(elapsed() / 1000);
+    an.getFloatTimeDomainData(data);
+    const rms = Math.sqrt(data.reduce((s, v) => s + v * v, 0) / data.length);
+    $('#level i').style.width = rec.state === 'recording' ? `${Math.min(100, rms * 400)}%` : 0;
+  }, 80);
+});
+$('#stop').addEventListener('click', () => rec.stop());
+$('#pause').addEventListener('click', () => {
+  if (rec.state === 'recording') { rec.pause(); ms = elapsed(); since = 0; $('#pause').textContent = 'Resume'; }
+  else { rec.resume(); since = performance.now(); $('#pause').textContent = 'Pause'; }
+});
+
+function take(blob, length) {
+  const no = ++n, buffer = decodeAudio(blob), audio = h('audio', { controls: true });
+  unsaved++;
+  // a WAV copy to listen to: browser recordings have no length in them, so their player cannot skip around
+  buffer.then((b) => encodeAudio(b, { format: 'wav' })).then((w) => { audio.src = URL.createObjectURL(w); }).catch(() => { audio.src = URL.createObjectURL(blob); });
+  let saved = false;
+  const save = (format) => h('button', {
+    class: 'btn btn-sm', onclick: async (e) => {
+      const btn = e.currentTarget;
+      busy(btn, true, 'Saving…');
+      try { download(await encodeAudio(await buffer, { format, bitrate: 128000 }), `recording-${no}.${format}`); if (!saved) { saved = true; unsaved--; } }
+      catch (err) { toast(`Could not save that: ${err.message}`, 'error'); }
+      busy(btn, false);
+    },
+  }, `Save ${format.toUpperCase()}`);
+  $('#list').prepend(h('div', { class: 'take' }, h('span', {}, `Recording ${no}, ${clock(length)}`), audio, save('mp3'), save('wav')));
+  $('#takes').hidden = false;
+}
+addEventListener('beforeunload', (e) => { if (unsaved || (rec && rec.state !== 'inactive')) e.preventDefault(); });
+</script>
+</body>
+</html>

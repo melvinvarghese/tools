@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to GIF: turn part of a video into a GIF, free</title>
+<meta name="description" content="Pick a few seconds of a video and save them as an animated GIF. Choose the size and speed. No watermark, and your video is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/video-to-gif/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #video { width: 100%; max-height: 420px; background: #000; border-radius: 6px; }
+</style>
+</head>
+<body data-tool="video-to-gif">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Video to GIF</h1>
+    <p>Choose a video, pick up to 20 seconds, and make a GIF. Short clips give the best results.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <video id="video" controls muted playsinline></video>
+    <div class="row">
+      <div class="field"><label for="from">Start (seconds)</label><input type="number" id="from" min="0" step="0.1" value="0" style="width:110px"></div>
+      <button class="btn" data-now="from">Use current</button>
+      <div class="field"><label for="to">End (seconds)</label><input type="number" id="to" min="0" step="0.1" value="3" style="width:110px"></div>
+      <button class="btn" data-now="to">Use current</button>
+    </div>
+    <div class="row">
+      <div class="field"><label for="width">Width</label><select id="width"><option value="240">240 pixels</option><option value="320">320 pixels</option><option value="480" selected>480 pixels</option><option value="640">640 pixels</option></select></div>
+      <div class="field"><label for="fps">Smoothness</label><select id="fps"><option value="8">8 frames a second</option><option value="12.5" selected>12 frames a second</option><option value="20">20 frames a second</option></select></div>
+      <div class="field"><label for="speed">Speed</label><select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Double</option></select></div>
+      <button class="btn btn-primary" id="make">Make GIF</button>
+    </div>
+    <p class="msg bad" id="err" role="alert" hidden></p>
+    <div id="done" class="stack" hidden><div class="preview"><img id="gif" alt="Your GIF"></div><div class="row"><span class="grow muted" id="info" role="status"></span><button class="btn btn-primary" id="dl">Download GIF</button></div></div>
+  </div>
+</main>
+<script type="module">
+import { $, $$, dropZone, download, loadLib, baseName, fmtBytes, toast } from '../../assets/js/site.js';
+
+const MAX = 20, video = $('#video');
+let name, gif, duration = 0;
+const fail = (m) => { $('#err').hidden = !m; $('#err').textContent = m; };
+const on = (type, ms = 15000) => new Promise((res, rej) => {
+  const done = (fn) => () => { clearTimeout(t); video.removeEventListener(type, ok); video.removeEventListener('error', bad); fn(); };
+  const ok = done(res), bad = done(() => rej(new Error('This browser cannot play that video'))), t = setTimeout(done(() => rej(new Error('The video stopped responding'))), ms);
+  video.addEventListener(type, ok); video.addEventListener('error', bad);
+});
+async function seek(t) {
+  const there = on('seeked'); video.currentTime = t; await there;
+}
+
+dropZone($('#drop'), {
+  accept: 'video/*,.mkv,.mov,.m4v', label: 'Choose a video',
+  onFiles: async ([f]) => {
+    fail(''); $('#done').hidden = true; name = baseName(f.name);
+    URL.revokeObjectURL(video.src);
+    const ready = on('loadeddata'); video.src = URL.createObjectURL(f);
+    try { await ready; } catch (e) { $('#work').hidden = true; return toast(e.message, 'error'); }
+    if (!Number.isFinite(video.duration)) { await seek(1e7); await seek(0); } // recordings with no length: going to the end reveals it
+    duration = Number.isFinite(video.duration) ? video.duration : MAX;
+    $('#from').value = 0; $('#to').value = Math.min(3, Math.floor(duration * 10) / 10);
+    $('#work').hidden = false;
+  },
+});
+$$('[data-now]').forEach((b) => b.addEventListener('click', () => { $(`#${b.dataset.now}`).value = video.currentTime.toFixed(1); }));
+
+$('#make').addEventListener('click', async () => {
+  fail('');
+  const from = Math.max(0, +$('#from').value || 0), to = Math.min(duration, +$('#to').value || 0);
+  if (to - from < 0.1) return fail('The end must come after the start.');
+  if (to - from > MAX) return fail(`That is ${(to - from).toFixed(1)} seconds. Pick ${MAX} seconds or less.`);
+  const btn = $('#make'), label = btn.textContent;
+  btn.disabled = true; $('#done').hidden = true; video.pause(); video.controls = false;
+  try {
+    const { GIFEncoder, quantize, applyPalette } = await loadLib('gifenc');
+    const W = Math.min(+$('#width').value, video.videoWidth), H = Math.max(1, Math.round((W * video.videoHeight) / video.videoWidth));
+    const fps = +$('#fps').value, speed = +$('#speed').value, step = speed / fps, n = Math.max(1, Math.floor((to - from) / step + 1e-6));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d', { willReadFrequently: true }), enc = GIFEncoder(), delay = Math.round(100 / fps) * 10; // GIF counts in hundredths of a second
+    ctx.imageSmoothingQuality = 'high';
+    for (let i = 0; i < n; i++) {
+      btn.textContent = `Frame ${i + 1} of ${n}…`;
+      await seek(Math.min(duration - 0.01, from + i * step));
+      ctx.drawImage(video, 0, 0, W, H);
+      const { data } = ctx.getImageData(0, 0, W, H), palette = quantize(data, 256);
+      enc.writeFrame(applyPalette(data, palette), W, H, { palette, delay, repeat: 0 });
+    }
+    enc.finish();
+    gif = new Blob([enc.bytes()], { type: 'image/gif' });
+    URL.revokeObjectURL($('#gif').src); $('#gif').src = URL.createObjectURL(gif);
+    $('#info').textContent = `${W} × ${H}, ${n} frames, ${fmtBytes(gif.size)}`;
+    $('#done').hidden = false;
+  } catch (e) { fail(`Could not make the GIF: ${e.message}`); }
+  btn.textContent = label; btn.disabled = false; video.controls = true;
+});
+$('#dl').addEventListener('click', () => download(gif, `${name}.gif`));
+</script>
+</body>
+</html>

@@ -2,12 +2,14 @@
 export const SITE = {
   name: 'tools.',
   tagline: 'Free tools that run in your browser',
-  // Your Cloudflare Pages domain, no trailing slash. Used by scripts/sitemap.mjs.
+  // Your Cloudflare Pages domain, no trailing slash. Used by scripts/build.mjs.
   url: 'https://tools.melvinvarghese.in',
   kofi: 'https://ko-fi.com/melvinvarghese',
   // Who runs the site. Search engines and AI answers use this to judge who stands behind the tools.
   // Set name to '' to leave it out.
   owner: { name: 'Melvin Varghese', url: 'https://melvinvarghese.in' },
+  // Google Tag Manager container, written into every page by scripts/build.mjs. Leave empty to turn analytics off.
+  gtmId: 'GTM-PNT6X7B9',
   // Google AdSense publisher ID, e.g. 'ca-pub-1234567890123456'.
   // Leave empty until AdSense approves the site; when set, Auto ads load on every page.
   adsenseClient: '',
@@ -35,4 +37,13 @@ export const LIBS = {
   'bcryptjs': 'https://cdn.jsdelivr.net/npm/bcryptjs@3.0.2/+esm',
   'jsqr': 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/+esm',
   'gifenc': 'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm',
+  'qpdf': 'https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.1/+esm',
+  'qpdf-wasm': 'https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.1/dist/qpdf.wasm',
+  'fontkit': 'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/+esm',
+  'roboto': 'https://cdn.jsdelivr.net/npm/@expo-google-fonts/roboto@0.4.3/400Regular/Roboto_400Regular.ttf',
+  'roboto-bold': 'https://cdn.jsdelivr.net/npm/@expo-google-fonts/roboto@0.4.3/700Bold/Roboto_700Bold.ttf',
+  'mediabunny': 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/dist/bundles/mediabunny.min.mjs',
+  'mp3-encoder': 'https://cdn.jsdelivr.net/npm/@mediabunny/mp3-encoder@1.66.7/dist/bundles/mediabunny-mp3-encoder.min.mjs',
+  'zip': 'https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.25.1/+esm',
+  'svgo': 'https://cdn.jsdelivr.net/npm/svgo@4.1.0/dist/svgo.browser.js',
 };

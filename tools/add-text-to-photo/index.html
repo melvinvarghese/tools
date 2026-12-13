@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add text to a photo online: free, no watermark</title>
+<meta name="description" content="Write on a photo with your choice of font, colour, outline or background, then save it at full size. Your photo is never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/add-text-to-photo/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@400;700&family=Bebas+Neue&family=Pacifico&family=Caveat:wght@400;700&family=Roboto+Slab:wght@400;700&display=swap");
+  #out { touch-action: none; cursor: grab; max-height: 560px; }
+  #text { min-height: 64px; }
+</style>
+</head>
+<body data-tool="add-text-to-photo">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Add text to a photo</h1>
+    <p>Type your text, then drag it where you want it. Add as many pieces as you need.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field grow"><label for="text">Text</label><textarea id="text" rows="2"></textarea></div>
+      <div class="btn-group"><button class="btn" id="add">Add another</button><button class="btn" id="del">Delete</button></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="font">Font</label><select id="font"><option>Roboto</option><option>Playfair Display</option><option>Roboto Slab</option><option>Bebas Neue</option><option>Pacifico</option><option>Caveat</option></select></div>
+      <div class="field grow"><label for="size">Size</label><input type="range" id="size" min="2" max="30" step="0.5" value="8"></div>
+      <div class="field grow"><label for="angle">Tilt</label><input type="range" id="angle" min="-45" max="45" value="0"></div>
+      <div class="field"><label for="color">Colour</label><input type="color" id="color" value="#ffffff"></div>
+      <div class="field"><label for="style">Make it stand out</label><select id="style"><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="box">Background</option><option value="none">Nothing</option></select></div>
+      <div class="field"><label for="color2">Second colour</label><input type="color" id="color2" value="#000000"></div>
+      <label class="check"><input type="checkbox" id="bold" checked> Bold</label>
+    </div>
+    <div class="preview"><canvas id="out" aria-label="Your photo. Drag the text to move it."></canvas></div>
+    <div><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, loadImage, canvasToBlob, baseName, EXT, toast } from '../../assets/js/site.js';
+
+const KEYS = ['text', 'font', 'size', 'angle', 'color', 'style', 'color2', 'bold'];
+const out = $('#out'), ctx = out.getContext('2d');
+let img, file, items = [], sel, drag = null;
+
+const read = () => Object.fromEntries(KEYS.map((k) => [k, k === 'bold' ? $('#bold').checked : k === 'size' || k === 'angle' ? +$(`#${k}`).value : $(`#${k}`).value]));
+const write = (t) => KEYS.forEach((k) => { if (k === 'bold') $('#bold').checked = t.bold; else $(`#${k}`).value = t[k]; });
+const single = new Set(['Bebas Neue', 'Pacifico']); // these come in one weight
+const fontOf = (t, px) => `${t.bold && !single.has(t.font) ? 700 : 400} ${px}px "${t.font}", sans-serif`;
+
+// size is a share of the photo's width, so text keeps its place at any resolution
+function layout(c, t) {
+  const px = (t.size / 100) * out.width, lines = t.text.split('\n'), lh = px * 1.22;
+  c.font = fontOf(t, px);
+  return { px, lines, lh, w: Math.max(...lines.map((l) => c.measureText(l).width)), h: lh * lines.length };
+}
+function paint(c, t, selected) {
+  const { px, lines, lh, w, h } = layout(c, t);
+  c.save();
+  c.translate(t.x * out.width, t.y * out.height); c.rotate((t.angle * Math.PI) / 180);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  if (t.style === 'box' && t.text.trim()) { c.fillStyle = t.color2; c.beginPath(); c.roundRect(-w / 2 - px * 0.3, -h / 2 - px * 0.12, w + px * 0.6, h + px * 0.24, px * 0.15); c.fill(); }
+  lines.forEach((line, i) => {
+    const y = -h / 2 + lh * (i + 0.5);
+    if (t.style === 'outline') { c.strokeStyle = t.color2; c.lineWidth = px * 0.16; c.strokeText(line, 0, y); }
+    if (t.style === 'shadow') { c.shadowColor = t.color2; c.shadowBlur = px * 0.18; c.shadowOffsetY = px * 0.05; }
+    c.fillStyle = t.color; c.fillText(line, 0, y);
+    c.shadowColor = 'transparent';
+  });
+  if (selected) { c.strokeStyle = '#ffd400'; c.lineWidth = Math.max(2, out.width / 400); c.setLineDash([c.lineWidth * 4, c.lineWidth * 3]); c.strokeRect(-w / 2 - px * 0.4, -h / 2 - px * 0.2, w + px * 0.8, h + px * 0.4); }
+  c.restore();
+}
+async function draw() {
+  await Promise.all(items.map((t) => document.fonts.load(fontOf(t, 40), t.text || 'a'))).catch(() => {});
+  ctx.drawImage(img, 0, 0);
+  for (const t of items) paint(ctx, t, t === sel);
+  $('#del').disabled = items.length < 2;
+}
+function add(text) {
+  sel = { ...read(), text, angle: 0, x: 0.5, y: Math.min(0.9, 0.5 + items.length * 0.14) };
+  items.push(sel); write(sel); draw(); $('#text').focus(); $('#text').select();
+}
+KEYS.forEach((k) => $(`#${k}`).addEventListener('input', () => { if (sel) { Object.assign(sel, read()); draw(); } }));
+$('#add').addEventListener('click', () => add('More text'));
+$('#del').addEventListener('click', () => { items = items.filter((t) => t !== sel); sel = items.at(-1); write(sel); draw(); });
+
+const pos = (e) => { const r = out.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+function hit([x, y]) {
+  return items.findLast((t) => {
+    const { px, w, h } = layout(ctx, t), a = (-t.angle * Math.PI) / 180, dx = (x - t.x) * out.width, dy = (y - t.y) * out.height;
+    return Math.abs(dx * Math.cos(a) - dy * Math.sin(a)) < w / 2 + px * 0.5 && Math.abs(dx * Math.sin(a) + dy * Math.cos(a)) < h / 2 + px * 0.3;
+  });
+}
+out.addEventListener('pointerdown', (e) => {
+  const p = pos(e), t = hit(p);
+  if (!t) return;
+  out.setPointerCapture(e.pointerId); sel = t; write(t); drag = [p[0] - t.x, p[1] - t.y]; draw();
+});
+out.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const p = pos(e);
+  sel.x = Math.min(1, Math.max(0, p[0] - drag[0])); sel.y = Math.min(1, Math.max(0, p[1] - drag[1])); draw();
+});
+out.addEventListener('pointerup', () => { drag = null; });
+
+dropZone($('#drop'), {
+  accept: 'image/*', label: 'Choose a photo',
+  onFiles: async ([f]) => {
+    try { img = await loadImage(f); } catch (e) { return toast(e.message, 'error'); }
+    file = f; out.width = img.naturalWidth; out.height = img.naturalHeight; $('#work').hidden = false;
+    if (items.length) draw(); else add('Your text');
+  },
+});
+$('#dl').addEventListener('click', async () => {
+  const c = document.createElement('canvas'); c.width = out.width; c.height = out.height;
+  const cx = c.getContext('2d');
+  cx.drawImage(img, 0, 0);
+  for (const t of items) paint(cx, t, false);
+  const type = EXT[file.type] ? file.type : 'image/png';
+  download(await canvasToBlob(c, type, 0.93), `${baseName(file.name)}-text.${EXT[type]}`);
+});
+</script>
+</body>
+</html>

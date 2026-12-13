@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to MP3: take the sound out of a video, free</title>
+<meta name="description" content="Convert MP4, MOV, WebM or MKV video to an MP3 or WAV file in your browser. No upload, no waiting in a queue and no size limit set by a server.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/video-to-mp3/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="video-to-mp3">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Video to MP3</h1>
+    <p>Choose a video and save its sound as an MP3 or WAV. Long videos work too, because nothing is uploaded.</p>
+  </header>
+  <div class="panel row">
+    <div class="field"><label for="format">Save as</label><select id="format"><option value="mp3,192000">MP3, good quality (192 kbps)</option><option value="mp3,320000">MP3, best quality (320 kbps)</option><option value="mp3,96000">MP3, small file for speech (96 kbps)</option><option value="wav,0">WAV, no quality loss</option></select></div>
+  </div>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <p id="info" role="status" style="margin:0"></p>
+    <progress id="bar" max="1" value="0" style="width:100%"></progress>
+    <div class="row" id="done" hidden><audio id="play" controls class="grow"></audio><button class="btn btn-primary" id="dl">Download</button></div>
+  </div>
+</main>
+<script type="module">
+import { $, dropZone, download, baseName, fmtBytes } from '../../assets/js/site.js';
+import { extractAudio } from '../../assets/js/media.js';
+
+let file, result, name, run = 0;
+async function convert() {
+  if (!file) return;
+  const mine = ++run, [format, rate] = $('#format').value.split(',');
+  $('#work').hidden = false; $('#done').hidden = true; $('#bar').hidden = false; $('#bar').value = 0;
+  $('#info').textContent = `Taking the sound out of ${file.name}…`;
+  try {
+    const blob = await extractAudio(file, { format, bitrate: +rate, onProgress: (p) => { if (mine === run) $('#bar').value = p; } });
+    if (mine !== run) return;
+    result = blob; name = `${baseName(file.name)}.${format}`;
+    URL.revokeObjectURL($('#play').src);
+    $('#play').src = URL.createObjectURL(blob);
+    $('#info').textContent = `${name}, ${fmtBytes(blob.size)}`;
+    $('#done').hidden = false;
+  } catch (e) { if (mine === run) $('#info').textContent = `${e.message}.`; }
+  if (mine === run) $('#bar').hidden = true;
+}
+dropZone($('#drop'), {
+  accept: 'video/*,audio/*,.mkv,.mov,.m4v,.ts', label: 'Choose a video',
+  onFiles: ([f]) => { file = f; convert(); },
+});
+$('#format').addEventListener('change', convert);
+$('#dl').addEventListener('click', () => download(result, name));
+</script>
+</body>
+</html>

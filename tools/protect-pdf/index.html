@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protect PDF: add a password to a PDF online, free</title>
+<meta name="description" content="Lock a PDF with a password using AES-256 encryption. It happens in your browser, so the PDF and the password are never uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/protect-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+</head>
+<body data-tool="protect-pdf">
+<main class="tool">
+  <header class="tool-head">
+    <h1>Protect PDF</h1>
+    <p>Lock a PDF so it asks for a password to open. Keep the password safe: nobody can recover it, including this site.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="pw">Password</label><input type="password" id="pw" autocomplete="new-password" maxlength="127"></div>
+      <div class="field grow"><label for="pw2">Type it again</label><input type="password" id="pw2" autocomplete="new-password" maxlength="127"></div>
+    </div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="show"> Show password</label>
+      <label class="check"><input type="checkbox" id="noprint"> Do not allow printing</label>
+      <label class="check"><input type="checkbox" id="nocopy"> Do not allow copying or editing</label>
+    </div>
+  </div>
+  <div id="drop"></div>
+  <p class="msg" id="msg" hidden></p>
+</main>
+<script type="module">
+import { $, h, dropZone, download, baseName } from '../../assets/js/site.js';
+import { qpdf, pdfLock } from '../../assets/js/pdf-extra.js';
+
+const msg = (text, bad) => { $('#msg').hidden = false; $('#msg').className = `msg ${bad ? 'bad' : 'ok'}`; $('#msg').textContent = text; };
+$('#show').addEventListener('change', () => { $('#pw').type = $('#pw2').type = $('#show').checked ? 'text' : 'password'; });
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf', label: 'Choose a PDF', hint: 'The locked copy downloads straight away.',
+  onFiles: async ([file]) => {
+    const pw = $('#pw').value;
+    if (!pw) { msg('Type a password first.', true); $('#pw').focus(); return; }
+    if (pw !== $('#pw2').value) { msg('The two passwords are not the same.', true); $('#pw2').focus(); return; }
+    msg('Locking…');
+    try {
+      if (await pdfLock(file) === 'locked') { msg('This PDF already has a password. Remove it with Unlock PDF first.', true); return; }
+      const limits = [...($('#noprint').checked ? ['--print=none'] : []), ...($('#nocopy').checked ? ['--modify=none', '--extract=n'] : [])];
+      // the owner password controls the limits; a random one means they cannot be lifted with the opening password
+      const owner = limits.length ? crypto.randomUUID() : pw;
+      const out = await qpdf(new Uint8Array(await file.arrayBuffer()), ['--decrypt', '--encrypt', `--user-password=${pw}`, `--owner-password=${owner}`, '--bits=256', ...limits, '--']);
+      if (await pdfLock(new Blob([out]), pw) !== 'open' || await pdfLock(new Blob([out])) !== 'locked') throw new Error('the password could not be set');
+      download(new Blob([out], { type: 'application/pdf' }), `${baseName(file.name)}-protected.pdf`);
+      msg('Done. The copy you downloaded now asks for your password.');
+    } catch (e) { msg(`Could not protect that PDF: ${e.message}`, true); }
+  },
+});
+</script>
+</body>
+</html>
