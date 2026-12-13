@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
 <title>Audio trimmer: cut MP3 and other audio files online</title>
 <meta name="description" content="Cut a song or recording to the part you want, add a fade, and save it as MP3 or WAV. Runs in your browser, so nothing is uploaded.">
 <link rel="canonical" href="https://tools.melvinvarghese.in/tools/audio-trimmer/">
@@ -20,9 +28,46 @@
   .handle::after { content: ""; position: absolute; left: 6px; top: 38%; bottom: 38%; width: 2px; background: var(--on-mark); }
   #head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bad); pointer-events: none; }
 </style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Audio trimmer: cut MP3 and other audio files online">
+<meta property="og:description" content="Cut a song or recording to the part you want, add a fade, and save it as MP3 or WAV. Runs in your browser, so nothing is uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/audio-trimmer/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/audio-trimmer/#app","name":"Audio trimmer","url":"https://tools.melvinvarghese.in/tools/audio-trimmer/","description":"Cut a song or recording to the part you want, add a fade, and save it as MP3 or WAV. Runs in your browser, so nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Audio, video and file tools","item":"https://tools.melvinvarghese.in/audio-video-tools/"},{"@type":"ListItem","position":3,"name":"Audio trimmer","item":"https://tools.melvinvarghese.in/tools/audio-trimmer/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which audio files can I trim?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, AAC, OGG and FLAC work in most browsers. The part you choose is saved as an MP3 or a WAV file."}},{"@type":"Question","name":"Does trimming lower the sound quality?","acceptedAnswer":{"@type":"Answer","text":"Saving as WAV adds no further loss. Saving as MP3 compresses the sound again at 192 kbps, which most people cannot hear."}},{"@type":"Question","name":"How do I type an exact time?","acceptedAnswer":{"@type":"Answer","text":"Type minutes and seconds, such as 1:23.5, or just seconds, such as 83.5. Both boxes accept hundredths of a second."}},{"@type":"Question","name":"Can I make a ringtone with this?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cut about 30 seconds, add a short fade out and save it as MP3. Android phones use MP3 ringtones directly. An iPhone needs its own M4R format, which this tool does not make."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="audio-trimmer">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/audio-video-tools/">Audio, video and file tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Audio trimmer</h1>
     <p>Drag the two yellow handles to choose the part you want to keep, then save it.</p>
@@ -46,7 +91,51 @@
       <button class="btn btn-primary" id="dl">Download</button>
     </div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to cut an audio file</h2>
+  <ol class="steps">
+    <li>Choose an audio file. A video works too: you get its sound.</li>
+    <li>Drag the two yellow handles, or type the start and end times.</li>
+    <li>Press Play selection to check it, and add a fade if you want one.</li>
+    <li>Pick MP3 or WAV and press Download.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="which-audio-files-can-i-trim">Which audio files can I trim?</h3>
+    <p>MP3, WAV, M4A, AAC, OGG and FLAC work in most browsers. The part you choose is saved as an MP3 or a WAV file.</p>
+    <h3 id="does-trimming-lower-the-sound-quality">Does trimming lower the sound quality?</h3>
+    <p>Saving as WAV adds no further loss. Saving as MP3 compresses the sound again at 192 kbps, which most people cannot hear.</p>
+    <h3 id="how-do-i-type-an-exact-time">How do I type an exact time?</h3>
+    <p>Type minutes and seconds, such as 1:23.5, or just seconds, such as 83.5. Both boxes accept hundredths of a second.</p>
+    <h3 id="can-i-make-a-ringtone-with-this">Can I make a ringtone with this?</h3>
+    <p>Yes. Cut about 30 seconds, add a short fade out and save it as MP3. Android phones use MP3 ringtones directly. An iPhone needs its own M4R format, which this tool does not make.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other audio, video and file tools</h2>
+  <ul class="index">
+    <li><a href="/tools/video-to-mp3/"><strong>Video to MP3</strong><span>Save the sound of a video as MP3 or WAV</span></a></li>
+    <li><a href="/tools/voice-recorder/"><strong>Voice recorder</strong><span>Record your microphone and save an MP3</span></a></li>
+    <li><a href="/tools/screen-recorder/"><strong>Screen recorder</strong><span>Record your screen, a window or a tab</span></a></li>
+    <li><a href="/tools/video-to-gif/"><strong>Video to GIF</strong><span>Turn a few seconds of video into a GIF</span></a></li>
+    <li><a href="/tools/zip-files/"><strong>Create and open ZIP files</strong><span>Zip files and folders, or open a ZIP</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, $$, dropZone, download, baseName, busy, toast } from '../../assets/js/site.js';
 import { decodeAudio, encodeAudio, seconds } from '../../assets/js/media.js';

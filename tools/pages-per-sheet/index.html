@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
 <title>Multiple PDF pages per sheet: print 2, 4 or 6 on one page</title>
 <meta name="description" content="Put 2, 4, 6, 8, 9 or 16 PDF pages on one sheet to save paper when printing notes and slides. Text stays sharp, and nothing is uploaded.">
 <link rel="canonical" href="https://tools.melvinvarghese.in/tools/pages-per-sheet/">
@@ -12,9 +20,46 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Multiple PDF pages per sheet: print 2, 4 or 6 on one page">
+<meta property="og:description" content="Put 2, 4, 6, 8, 9 or 16 PDF pages on one sheet to save paper when printing notes and slides. Text stays sharp, and nothing is uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/pages-per-sheet/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/pages-per-sheet/#app","name":"Several PDF pages per sheet","url":"https://tools.melvinvarghese.in/tools/pages-per-sheet/","description":"Put 2, 4, 6, 8, 9 or 16 PDF pages on one sheet to save paper when printing notes and slides. Text stays sharp, and nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://tools.melvinvarghese.in/pdf-tools/"},{"@type":"ListItem","position":3,"name":"Several PDF pages per sheet","item":"https://tools.melvinvarghese.in/tools/pages-per-sheet/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pages can go on one sheet?","acceptedAnswer":{"@type":"Answer","text":"2, 4, 6, 8, 9 or 16. Two or four stays easy to read on A4. Use 6 or 9 for slides with large text."}},{"@type":"Question","name":"Does the text stay sharp?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pages are made smaller, not turned into images, so text prints sharply and can still be selected."}},{"@type":"Question","name":"Is the sheet upright or on its side?","acceptedAnswer":{"@type":"Answer","text":"The tool picks whichever makes your pages larger. Two upright pages go side by side on a sheet turned on its side."}},{"@type":"Question","name":"How much paper does this save?","acceptedAnswer":{"@type":"Answer","text":"Four pages on each sheet uses a quarter of the paper. Printing on both sides as well uses an eighth."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="pages-per-sheet">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/pdf-tools/">PDF tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Several PDF pages per sheet</h1>
     <p>Puts 2 or more pages on each sheet to save paper. Good for printing slides and notes.</p>
@@ -31,7 +76,66 @@
     <div class="row"><span class="grow" id="info" role="status"></span><button class="btn btn-primary" id="dl">Download PDF</button></div>
     <div class="preview" id="preview"></div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to put several PDF pages on one sheet</h2>
+  <ol class="steps">
+    <li>Choose how many pages go on each sheet, and the paper size.</li>
+    <li>Choose the PDF.</li>
+    <li>Check the preview of the first sheet, then press Download PDF.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-many-pages-can-go-on-one-sheet">How many pages can go on one sheet?</h3>
+    <p>2, 4, 6, 8, 9 or 16. Two or four stays easy to read on A4. Use 6 or 9 for slides with large text.</p>
+    <h3 id="does-the-text-stay-sharp">Does the text stay sharp?</h3>
+    <p>Yes. Pages are made smaller, not turned into images, so text prints sharply and can still be selected.</p>
+    <h3 id="is-the-sheet-upright-or-on-its-side">Is the sheet upright or on its side?</h3>
+    <p>The tool picks whichever makes your pages larger. Two upright pages go side by side on a sheet turned on its side.</p>
+    <h3 id="how-much-paper-does-this-save">How much paper does this save?</h3>
+    <p>Four pages on each sheet uses a quarter of the paper. Printing on both sides as well uses an eighth.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other PDF tools</h2>
+  <ul class="index">
+    <li><a href="/tools/merge-pdf/"><strong>Merge PDF</strong><span>Combine several PDFs into one</span></a></li>
+    <li><a href="/tools/split-pdf/"><strong>Split PDF</strong><span>Pull out pages, or save each page as a file</span></a></li>
+    <li><a href="/tools/compress-pdf/"><strong>Compress PDF</strong><span>Make a scanned or image-heavy PDF smaller</span></a></li>
+    <li><a href="/tools/rotate-pdf/"><strong>Rotate PDF</strong><span>Turn all pages or only the ones you pick</span></a></li>
+    <li><a href="/tools/delete-pdf-pages/"><strong>Delete PDF pages</strong><span>Remove the pages you do not need</span></a></li>
+    <li><a href="/tools/organize-pdf/"><strong>Reorder PDF pages</strong><span>Change the order of pages in a PDF</span></a></li>
+    <li><a href="/tools/add-page-numbers/"><strong>Add page numbers</strong><span>Number the pages of a PDF</span></a></li>
+    <li><a href="/tools/watermark-pdf/"><strong>Watermark PDF</strong><span>Stamp text like “Confidential” on every page</span></a></li>
+    <li><a href="/tools/jpg-to-pdf/"><strong>Images to PDF</strong><span>Make a PDF from JPG, PNG or WebP images</span></a></li>
+    <li><a href="/tools/pdf-to-jpg/"><strong>PDF to images</strong><span>Save each page as a JPG or PNG</span></a></li>
+    <li><a href="/tools/pdf-to-text/"><strong>PDF to text</strong><span>Copy the text out of a PDF</span></a></li>
+    <li><a href="/tools/sign-pdf/"><strong>Sign PDF</strong><span>Draw your signature and place it on a page</span></a></li>
+    <li><a href="/tools/crop-pdf/"><strong>Crop PDF</strong><span>Trim the margins of PDF pages</span></a></li>
+    <li><a href="/tools/resize-pdf/"><strong>Resize PDF pages</strong><span>Fit pages to A4, Letter or another size</span></a></li>
+    <li><a href="/tools/grayscale-pdf/"><strong>Black and white PDF</strong><span>Turn a colour PDF into grayscale</span></a></li>
+    <li><a href="/tools/pdf-metadata/"><strong>Edit PDF metadata</strong><span>Change the title, author and keywords of a PDF</span></a></li>
+    <li><a href="/tools/protect-pdf/"><strong>Protect PDF</strong><span>Lock a PDF with a password</span></a></li>
+    <li><a href="/tools/unlock-pdf/"><strong>Unlock PDF</strong><span>Remove a password you know from a PDF</span></a></li>
+    <li><a href="/tools/redact-pdf/"><strong>Redact PDF</strong><span>Black out text so it cannot be recovered</span></a></li>
+    <li><a href="/tools/add-text-to-pdf/"><strong>Add text to PDF</strong><span>Type on a PDF to fill in forms</span></a></li>
+    <li><a href="/tools/extract-images-from-pdf/"><strong>Extract images from PDF</strong><span>Save the pictures inside a PDF at full size</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, $$, dropZone, download, loadLib, openPdf, renderPdfPage, baseName, toast } from '../../assets/js/site.js';
 import { editablePdf, pdfLock, openError, clearError } from '../../assets/js/pdf-extra.js';

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Salary calculator: hourly, monthly and yearly pay</title>
+<meta name="description" content="Convert pay between hourly, daily, weekly, monthly and yearly, and see what a raise would be worth. Set your own hours and weeks.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/salary-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Salary calculator: hourly, monthly and yearly pay">
+<meta property="og:description" content="Convert pay between hourly, daily, weekly, monthly and yearly, and see what a raise would be worth. Set your own hours and weeks.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/salary-calculator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/salary-calculator/#app","name":"Salary calculator","url":"https://tools.melvinvarghese.in/tools/salary-calculator/","description":"Convert pay between hourly, daily, weekly, monthly and yearly, and see what a raise would be worth. Set your own hours and weeks.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Business tools","item":"https://tools.melvinvarghese.in/business-tools/"},{"@type":"ListItem","position":3,"name":"Salary calculator","item":"https://tools.melvinvarghese.in/tools/salary-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I turn an hourly wage into a yearly salary?","acceptedAnswer":{"@type":"Answer","text":"Multiply the hourly wage by hours a day, days a week and paid weeks a year. At 20 an hour, 8 hours a day, 5 days a week and 52 weeks, that is 41,600 a year."}},{"@type":"Question","name":"How is monthly pay worked out?","acceptedAnswer":{"@type":"Answer","text":"Yearly pay is divided by 12. Months are not all the same length, so this is slightly more than four weeks of pay."}},{"@type":"Question","name":"Does this show take-home pay after tax?","acceptedAnswer":{"@type":"Answer","text":"No. All amounts are before tax and other deductions, which depend on your country and your situation."}},{"@type":"Question","name":"What if I have unpaid weeks off?","acceptedAnswer":{"@type":"Answer","text":"Lower the paid weeks a year. With two unpaid weeks, use 50 instead of 52."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="salary-calculator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/business-tools/">Business tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Salary calculator</h1>
+    <p>See what your pay comes to by the hour, day, week, month and year. Amounts are before tax.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="pay">Pay</label><input type="number" id="pay" value="50000" min="0" step="any" inputmode="decimal"></div>
+      <div class="field grow"><label for="per">For each</label><select id="per"><option value="hour">Hour</option><option value="day">Day</option><option value="week">Week</option><option value="month" selected>Month</option><option value="year">Year</option></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="hours">Hours a day</label><input type="number" id="hours" value="8" min="0.5" max="24" step="any" style="width:120px"></div>
+      <div class="field"><label for="days">Days a week</label><input type="number" id="days" value="5" min="0.5" max="7" step="any" style="width:120px"></div>
+      <div class="field"><label for="weeks">Paid weeks a year</label><input type="number" id="weeks" value="52" min="1" max="52" step="any" style="width:140px"></div>
+      <div class="field"><label for="raise">Raise (%)</label><input type="number" id="raise" value="0" step="any" style="width:110px"></div>
+    </div>
+  </div>
+  <p class="msg bad" id="err" role="alert" hidden></p>
+  <div class="panel" id="res"><table class="data" aria-live="polite"><thead><tr><th>For each</th><th>Pay</th><th data-raise>After raise</th><th data-raise>Difference</th></tr></thead><tbody id="rows"></tbody></table></div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to convert your salary</h2>
+  <ol class="steps">
+    <li>Type your pay and choose whether it is for an hour, day, week, month or year.</li>
+    <li>Set your hours a day, days a week and paid weeks a year.</li>
+    <li>Type a raise to see your new pay and the difference.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-do-i-turn-an-hourly-wage-into-a-yearly-salary">How do I turn an hourly wage into a yearly salary?</h3>
+    <p>Multiply the hourly wage by hours a day, days a week and paid weeks a year. At 20 an hour, 8 hours a day, 5 days a week and 52 weeks, that is 41,600 a year.</p>
+    <h3 id="how-is-monthly-pay-worked-out">How is monthly pay worked out?</h3>
+    <p>Yearly pay is divided by 12. Months are not all the same length, so this is slightly more than four weeks of pay.</p>
+    <h3 id="does-this-show-take-home-pay-after-tax">Does this show take-home pay after tax?</h3>
+    <p>No. All amounts are before tax and other deductions, which depend on your country and your situation.</p>
+    <h3 id="what-if-i-have-unpaid-weeks-off">What if I have unpaid weeks off?</h3>
+    <p>Lower the paid weeks a year. With two unpaid weeks, use 50 instead of 52.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other business tools</h2>
+  <ul class="index">
+    <li><a href="/tools/invoice-generator/"><strong>Invoice generator</strong><span>Make a PDF invoice with GST, VAT or sales tax</span></a></li>
+    <li><a href="/tools/quotation-generator/"><strong>Quotation generator</strong><span>Make a price quotation or estimate as a PDF</span></a></li>
+    <li><a href="/tools/receipt-generator/"><strong>Receipt generator</strong><span>Make a receipt for a payment you received</span></a></li>
+    <li><a href="/tools/profit-margin-calculator/"><strong>Profit margin calculator</strong><span>Margin, markup and the price to charge</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module">
+import { $, $$, h } from '../../assets/js/site.js';
+
+const num = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function calc() {
+  const v = (id) => parseFloat($(`#${id}`).value), pay = v('pay'), hours = v('hours'), days = v('days'), weeks = v('weeks'), raise = v('raise') || 0;
+  let error = '';
+  if (!(pay >= 0)) error = 'Type your pay.';
+  else if (!(hours > 0 && hours <= 24)) error = 'Hours a day must be between 0 and 24.';
+  else if (!(days > 0 && days <= 7)) error = 'Days a week must be between 0 and 7.';
+  else if (!(weeks > 0 && weeks <= 52)) error = 'Paid weeks a year must be between 0 and 52.';
+  $('#err').hidden = !error; $('#err').textContent = error; $('#res').hidden = Boolean(error);
+  if (error) return;
+  const perYear = { Hour: hours * days * weeks, Day: days * weeks, Week: weeks, Month: 12, Year: 1 }; // how many of each are paid in a year
+  const key = $('#per').value, year = pay * perYear[key[0].toUpperCase() + key.slice(1)], up = raise / 100;
+  $('#rows').replaceChildren(...Object.entries(perYear).map(([k, n]) => h('tr', {}, h('td', {}, k), h('td', {}, num(year / n)), ...(raise ? [h('td', {}, num((year / n) * (1 + up))), h('td', {}, num((year / n) * up))] : []))));
+  $$('[data-raise]').forEach((el) => { el.hidden = !raise; });
+}
+$$('#pay, #per, #hours, #days, #weeks, #raise').forEach((el) => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

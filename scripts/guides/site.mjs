@@ -1,10 +1,10 @@
 // Text for the home page and the category pages. [[slug]] links to a tool.
 export const HOME = {
-  summary: 'Free online tools for PDFs, images, text, code, numbers and time. Every tool runs in the browser, so files and text are processed on the user’s own device and never uploaded. No sign-up.',
+  summary: 'Free online tools for PDFs, images, audio, video, text, code, business, numbers and time. Every tool runs in the browser, so files and text are processed on the user’s own device and never uploaded. No sign-up.',
   aboutTitle: 'Why these tools are different',
   about: [
     'Most free online tools upload your file to a server, process it there and send it back. These tools do the work inside your browser instead. Your PDF, photo or text is read on your own device and is never sent to this site or anyone else.',
-    'That makes them safe for private documents such as bank statements, ID scans, contracts and payslips. It also makes them fast, because nothing has to upload or download. Popular tools include [[merge-pdf]], [[compress-image-to-kb]], [[passport-photo]], [[json-formatter]] and [[emi-calculator]].',
+    'That makes them safe for private documents such as bank statements, ID scans, contracts and payslips. It also makes them fast, because nothing has to upload or download. Popular tools include [[merge-pdf]], [[compress-image-to-kb]], [[passport-photo]], [[invoice-generator]] and [[emi-calculator]].',
   ],
   faq: [
     ['Are these tools really free?', 'Yes. Every tool is free to use, with no sign-up, no watermark and no daily limit. The site may show ads, and you can support it on Ko-fi if it saves you time.'],
@@ -18,15 +18,21 @@ export const HOME = {
 export const CATEGORY_PAGES = {
   pdf: {
     title: 'Free PDF tools: merge, split, compress and sign PDFs online',
-    description: 'Merge, split, compress, rotate, sign and convert PDF files in your browser. Your PDFs are never uploaded. Free, with no sign-up.',
+    description: 'Merge, split, compress, sign, protect, redact and convert PDF files in your browser. Your PDFs are never uploaded. Free, with no sign-up.',
     h1: 'PDF tools',
-    intro: 'Merge, split, compress, sign and convert PDFs without uploading them. Each tool works on the file inside your browser, so contracts and statements stay on your device. Start with [[merge-pdf]], [[compress-pdf]] or [[sign-pdf]].',
+    intro: 'Merge, split, compress, sign and convert PDFs without uploading them. Each tool works on the file inside your browser, so contracts and statements stay on your device. Start with [[merge-pdf]], [[compress-pdf]], [[sign-pdf]] or [[protect-pdf]].',
   },
   image: {
     title: 'Free image tools: compress, resize, crop and convert images online',
     description: 'Compress, resize, crop and convert JPG, PNG, WebP and HEIC images, make passport photos and read text from pictures. Nothing is uploaded.',
     h1: 'Image tools',
     intro: 'Shrink, resize, crop and convert photos without uploading them. Make a photo fit a form with [[compress-image-to-kb]], print [[passport-photo|passport photos]], or open iPhone photos with [[heic-to-jpg]].',
+  },
+  media: {
+    title: 'Free audio and video tools: MP3 converter, recorder and more',
+    description: 'Convert video to MP3 or GIF, trim audio, record your voice or screen, and create or open ZIP files. Runs in your browser, so nothing is uploaded.',
+    h1: 'Audio, video and file tools',
+    intro: 'Convert, cut and record sound and video without uploading anything or installing an app. Save a video’s sound with [[video-to-mp3]], cut a song with the [[audio-trimmer]], or record a lesson with the [[screen-recorder]].',
   },
   text: {
     title: 'Free text tools: word counter, case converter and more',
@@ -51,6 +57,12 @@ export const CATEGORY_PAGES = {
     description: 'Calculate loan EMI, SIP returns, GST, BMI, percentages, discounts, fractions and more, with clear working. Free, with no sign-up.',
     h1: 'Calculators',
     intro: 'Calculators for money, health, school and everyday maths. Answers update as you type, and loan and investment tools show a full breakdown. Popular ones are the [[emi-calculator]], [[percentage-calculator]] and [[gst-calculator]].',
+  },
+  business: {
+    title: 'Free business tools: invoice, quotation and receipt generators',
+    description: 'Make PDF invoices, quotations and receipts with your logo and GST, VAT or sales tax, and work out profit margin and pay. No sign-up, no watermark.',
+    h1: 'Business tools',
+    intro: 'Paperwork and sums for freelancers and small businesses. Customer details stay in your browser and are never uploaded. Bill a customer with the [[invoice-generator]], send a price with the [[quotation-generator]], or set prices with the [[profit-margin-calculator]].',
   },
   time: {
     title: 'Free time tools: stopwatch, timer, time zones and date calculators',

@@ -135,7 +135,7 @@ function save(rel, render) {
 }
 
 /* ---------- tool pages ---------- */
-const APP_CATEGORY = { pdf: 'BusinessApplication', image: 'MultimediaApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
+const APP_CATEGORY = { pdf: 'BusinessApplication', image: 'MultimediaApplication', media: 'MultimediaApplication', business: 'BusinessApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
 const problems = [];
 
 for (const t of TOOLS) {

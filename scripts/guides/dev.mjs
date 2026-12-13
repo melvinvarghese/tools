@@ -352,4 +352,32 @@ export default {
       ['Should borders use rem?', 'Usually not. Tick Leave 1px values as pixels so thin borders stay crisp at every size.'],
     ],
   },
+  'json-compare': {
+    how: 'compare two JSON files',
+    steps: [
+      'Paste the original JSON on the left and the changed one on the right, or open files.',
+      'Read the list of what was added, removed or changed.',
+      'Tick Ignore the order of lists if order does not matter to you.',
+    ],
+    faq: [
+      ['How is this different from a text diff?', 'It compares values, not lines. Spacing, line breaks and the order of keys are ignored, so you only see real changes. To compare plain text, use [[text-diff]].'],
+      ['Does the order of keys matter?', 'No. In JSON, {"a":1,"b":2} and {"b":2,"a":1} mean the same thing, so they count as equal.'],
+      ['What does a path like users[0].name mean?', 'It shows where the value is: the name of the first item in the users list. Counting starts at 0.'],
+      ['Is it safe to paste private data?', 'Yes. The comparison runs in your browser and the JSON is never uploaded.'],
+    ],
+  },
+  'svg-optimizer': {
+    how: 'make an SVG file smaller',
+    steps: [
+      'Choose one or more SVG files, or paste SVG code.',
+      'Pick how many decimal places to keep.',
+      'Compare the sizes, then copy or download the result.',
+    ],
+    faq: [
+      ['Does optimizing change how an SVG looks?', 'Not visibly in most cases. It removes comments, editor data and extra digits. If a detailed drawing looks slightly off, choose more decimal places.'],
+      ['Why is my SVG so large?', 'Design apps save layers, notes and very precise numbers that a browser does not need. A photo placed inside an SVG also makes it large, and this tool does not shrink photos.'],
+      ['Can optimizing break animations or scripts?', 'It can. Names used as IDs may be shortened or removed, so CSS or JavaScript outside the file that looks for them will stop working. Keep the original.'],
+      ['Which tool does the work?', 'SVGO, a widely used open-source optimizer, running inside your browser. To turn an SVG into a picture file, use [[svg-to-png]].'],
+    ],
+  },
 };

@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
 <title>Redact PDF: black out text so it cannot be recovered</title>
 <meta name="description" content="Cover names, account numbers and signatures in a PDF with black boxes. The text underneath is really removed, and nothing is uploaded.">
 <link rel="canonical" href="https://tools.melvinvarghese.in/tools/redact-pdf/">
@@ -18,9 +26,46 @@
   .box { position: absolute; background: #000; }
   .box button { position: absolute; top: -11px; right: -11px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: var(--bad); color: #fff; cursor: pointer; font-size: .7rem; line-height: 1; padding: 0; }
 </style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Redact PDF: black out text so it cannot be recovered">
+<meta property="og:description" content="Cover names, account numbers and signatures in a PDF with black boxes. The text underneath is really removed, and nothing is uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/redact-pdf/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/redact-pdf/#app","name":"Redact PDF","url":"https://tools.melvinvarghese.in/tools/redact-pdf/","description":"Cover names, account numbers and signatures in a PDF with black boxes. The text underneath is really removed, and nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://tools.melvinvarghese.in/pdf-tools/"},{"@type":"ListItem","position":3,"name":"Redact PDF","item":"https://tools.melvinvarghese.in/tools/redact-pdf/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the hidden text really removed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every page is turned into an image with the black boxes drawn in, so there is no text left underneath to copy or recover."}},{"@type":"Question","name":"Why is drawing a black box in another app not safe?","acceptedAnswer":{"@type":"Answer","text":"Many apps only place a shape on top of the text. The text is still in the file, and anyone can copy it or move the shape. Redaction has to take the text out."}},{"@type":"Question","name":"Can I still select text in the redacted PDF?","acceptedAnswer":{"@type":"Answer","text":"No. Pages become images at 200 dots per inch, so they print clearly but no text can be selected or searched."}},{"@type":"Question","name":"Does it remove the author name and other hidden details?","acceptedAnswer":{"@type":"Answer","text":"Yes. A new PDF is made from the page images only, so the old title, author, comments and attachments are not carried over."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="redact-pdf">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/pdf-tools/">PDF tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Redact PDF</h1>
     <p>Drag a box over anything you want to hide. The text underneath is removed from the file, not just covered.</p>
@@ -39,7 +84,67 @@
     <div class="sheet" id="sheet"></div>
     <p class="muted small">Pages in the new PDF are images, so hidden text cannot be brought back. The rest of the text can no longer be selected either.</p>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to redact a PDF</h2>
+  <ol class="steps">
+    <li>Choose the PDF.</li>
+    <li>Drag a box over each thing you want to hide. Use the arrows to change page.</li>
+    <li>Press Undo, or the cross on a box, to take one away.</li>
+    <li>Press Download redacted PDF.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="is-the-hidden-text-really-removed">Is the hidden text really removed?</h3>
+    <p>Yes. Every page is turned into an image with the black boxes drawn in, so there is no text left underneath to copy or recover.</p>
+    <h3 id="why-is-drawing-a-black-box-in-another-app-not-safe">Why is drawing a black box in another app not safe?</h3>
+    <p>Many apps only place a shape on top of the text. The text is still in the file, and anyone can copy it or move the shape. Redaction has to take the text out.</p>
+    <h3 id="can-i-still-select-text-in-the-redacted-pdf">Can I still select text in the redacted PDF?</h3>
+    <p>No. Pages become images at 200 dots per inch, so they print clearly but no text can be selected or searched.</p>
+    <h3 id="does-it-remove-the-author-name-and-other-hidden-details">Does it remove the author name and other hidden details?</h3>
+    <p>Yes. A new PDF is made from the page images only, so the old title, author, comments and attachments are not carried over.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other PDF tools</h2>
+  <ul class="index">
+    <li><a href="/tools/merge-pdf/"><strong>Merge PDF</strong><span>Combine several PDFs into one</span></a></li>
+    <li><a href="/tools/split-pdf/"><strong>Split PDF</strong><span>Pull out pages, or save each page as a file</span></a></li>
+    <li><a href="/tools/compress-pdf/"><strong>Compress PDF</strong><span>Make a scanned or image-heavy PDF smaller</span></a></li>
+    <li><a href="/tools/rotate-pdf/"><strong>Rotate PDF</strong><span>Turn all pages or only the ones you pick</span></a></li>
+    <li><a href="/tools/delete-pdf-pages/"><strong>Delete PDF pages</strong><span>Remove the pages you do not need</span></a></li>
+    <li><a href="/tools/organize-pdf/"><strong>Reorder PDF pages</strong><span>Change the order of pages in a PDF</span></a></li>
+    <li><a href="/tools/add-page-numbers/"><strong>Add page numbers</strong><span>Number the pages of a PDF</span></a></li>
+    <li><a href="/tools/watermark-pdf/"><strong>Watermark PDF</strong><span>Stamp text like “Confidential” on every page</span></a></li>
+    <li><a href="/tools/jpg-to-pdf/"><strong>Images to PDF</strong><span>Make a PDF from JPG, PNG or WebP images</span></a></li>
+    <li><a href="/tools/pdf-to-jpg/"><strong>PDF to images</strong><span>Save each page as a JPG or PNG</span></a></li>
+    <li><a href="/tools/pdf-to-text/"><strong>PDF to text</strong><span>Copy the text out of a PDF</span></a></li>
+    <li><a href="/tools/sign-pdf/"><strong>Sign PDF</strong><span>Draw your signature and place it on a page</span></a></li>
+    <li><a href="/tools/crop-pdf/"><strong>Crop PDF</strong><span>Trim the margins of PDF pages</span></a></li>
+    <li><a href="/tools/resize-pdf/"><strong>Resize PDF pages</strong><span>Fit pages to A4, Letter or another size</span></a></li>
+    <li><a href="/tools/grayscale-pdf/"><strong>Black and white PDF</strong><span>Turn a colour PDF into grayscale</span></a></li>
+    <li><a href="/tools/pdf-metadata/"><strong>Edit PDF metadata</strong><span>Change the title, author and keywords of a PDF</span></a></li>
+    <li><a href="/tools/protect-pdf/"><strong>Protect PDF</strong><span>Lock a PDF with a password</span></a></li>
+    <li><a href="/tools/unlock-pdf/"><strong>Unlock PDF</strong><span>Remove a password you know from a PDF</span></a></li>
+    <li><a href="/tools/add-text-to-pdf/"><strong>Add text to PDF</strong><span>Type on a PDF to fill in forms</span></a></li>
+    <li><a href="/tools/extract-images-from-pdf/"><strong>Extract images from PDF</strong><span>Save the pictures inside a PDF at full size</span></a></li>
+    <li><a href="/tools/pages-per-sheet/"><strong>Several PDF pages per sheet</strong><span>Print 2, 4 or more pages on one sheet</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, h, dropZone, download, loadLib, renderPdfPage, canvasToBlob, baseName, busy, toast } from '../../assets/js/site.js';
 import { pager, openError, clearError } from '../../assets/js/pdf-extra.js';

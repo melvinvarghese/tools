@@ -318,4 +318,49 @@ export default {
       ['How do I turn Base64 back into an image?', 'Paste the data URI into the box below and press Download image.'],
     ],
   },
+  'signature-background-remover': {
+    how: 'make a signature transparent',
+    steps: [
+      'Sign on plain white paper with a dark pen and take a photo in good light.',
+      'Choose the photo.',
+      'Move the slider until the paper is gone and every stroke is still there.',
+      'Pick an ink colour if you want one, and press Download PNG.',
+    ],
+    faq: [
+      ['Does it work if the photo has shadows?', 'Yes. The tool measures how bright the paper is around each spot, so soft shadows and yellow light are removed with the paper. A sharp, dark shadow across the signature can still leave a mark.'],
+      ['What paper and pen work best?', 'Plain white paper and a black or blue pen. Ruled lines count as ink, so they stay in the picture.'],
+      ['How do I put the signature on a PDF?', 'Save the PNG here, open [[sign-pdf]] and add it under your signature. The clear background means only the ink covers the page.'],
+      ['Can I draw a signature instead of taking a photo?', 'Yes. The [[signature-maker]] lets you sign with a finger, mouse or pen and saves a transparent PNG.'],
+    ],
+  },
+  'social-media-image-resizer': {
+    how: 'resize a photo for social media',
+    steps: [
+      'Choose a photo.',
+      'Pick where it is going, such as Instagram post or YouTube thumbnail.',
+      'Fill the picture and drag to position it, or show the whole photo with blurred or plain edges.',
+      'Press Download JPG.',
+    ],
+    faq: [
+      ['What size is an Instagram post?', 'This tool makes 1080 × 1350 pixels for a portrait post, 1080 × 1080 for a square one and 1080 × 1920 for a Story or Reel.'],
+      ['What size is a YouTube thumbnail?', '1280 × 720 pixels, which is a 16:9 shape.'],
+      ['How do I post a wide photo without cropping it?', 'Choose Show all of it, blurred edges. The whole photo stays visible and a blurred copy fills the space around it.'],
+      ['Why does my photo look soft?', 'The photo has fewer pixels than the size you picked, so it was enlarged. The tool tells you when this happens. Use a larger original if you have one.'],
+    ],
+  },
+  'add-text-to-photo': {
+    how: 'add text to a photo',
+    steps: [
+      'Choose a photo.',
+      'Type your text and drag it into place.',
+      'Pick a font, size, colour and tilt, and add a shadow, outline or background.',
+      'Press Add another for more text, then Download.',
+    ],
+    faq: [
+      ['Does it lower the quality of my photo?', 'The photo keeps its full size in pixels. PNG files lose nothing. JPG and WebP files are saved at high quality.'],
+      ['How do I make text easy to read on a busy photo?', 'Use the Background style, which puts a solid block behind the words. White text with a dark outline also works on most photos.'],
+      ['Is there a watermark on the picture?', 'No. Only your own text is added.'],
+      ['How is this different from the meme generator?', 'Here you can place any number of texts anywhere and choose the font. The [[meme-generator]] is quicker for the classic top and bottom caption.'],
+    ],
+  },
 };

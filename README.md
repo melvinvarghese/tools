@@ -1,6 +1,6 @@
 # tools
 
-Free online tools that run entirely in the browser: PDF, image, text, developer, generator, calculator and time tools. Files and text are processed on the visitor's device and never uploaded.
+Free online tools that run entirely in the browser: PDF, image, audio, video, text, developer, generator, calculator, business and time tools. Files and text are processed on the visitor's device and never uploaded.
 
 Live at https://tools.melvinvarghese.in
 
@@ -11,9 +11,12 @@ Plain HTML, CSS and JavaScript modules. No framework and no bundler. One script,
 ```
 index.html              home page: search + tool index
 tools/<slug>/index.html one page per tool (its UI and script)
-assets/js/config.js     site name, URL, Ko-fi link, AdSense ID, library versions
+assets/js/config.js     site name, URL, Ko-fi link, Tag Manager and AdSense IDs, library versions
 assets/js/tools.js      the tool list (drives every generated part)
 assets/js/site.js       shared helpers
+assets/js/pdf-extra.js  PDF passwords, text in any language, page viewer
+assets/js/media.js      audio and video helpers
+assets/js/bill.js       invoice, quotation and receipt form and PDF
 assets/css/style.css    all styles
 privacy/                privacy page (needed for AdSense)
 pdf-tools/, image-tools/, ... category pages (generated)
@@ -24,7 +27,7 @@ scripts/guides/         how-to steps, questions and page text
 scripts/build.mjs       writes all the generated parts
 ```
 
-Heavy libraries (pdf-lib, pdf.js, JSZip, qrcode, Tesseract.js, heic2any, marked, DOMPurify, js-yaml, JsBarcode, cronstrue, js-beautify, Terser, sql-formatter, Turndown, bcryptjs, jsQR, gifenc) load from jsDelivr only when a tool needs them. Versions are pinned in `config.js`.
+Heavy libraries (pdf-lib, pdf.js, JSZip, qrcode, Tesseract.js, heic2any, marked, DOMPurify, js-yaml, JsBarcode, cronstrue, js-beautify, Terser, sql-formatter, Turndown, bcryptjs, jsQR, gifenc, qpdf, fontkit, Mediabunny, zip.js, SVGO) load from jsDelivr only when a tool needs them. Versions are pinned in `config.js`.
 
 ## Run locally
 
@@ -53,6 +56,10 @@ Every push to `main` redeploys.
 5. Run `node scripts/build.mjs`. It lists any tool that has no guide.
 
 Do not edit HTML between `<!-- build:... -->` comments by hand; the next build replaces it.
+
+## Analytics
+
+Google Analytics loads through Tag Manager on every page. The container ID is `gtmId` in `assets/js/config.js`. After changing it, run `node scripts/build.mjs`. The privacy page describes what is collected, so update it if you turn on more tracking.
 
 ## Turn on AdSense
 

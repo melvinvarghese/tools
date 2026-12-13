@@ -212,4 +212,89 @@ export default {
       ['Does editing metadata change the pages?', 'No. Only the document details change. The pages, text and images are kept exactly as they were.'],
     ],
   },
+  'protect-pdf': {
+    how: 'password-protect a PDF',
+    steps: [
+      'Type a password, then type it again.',
+      'Tick the limits you want, such as no printing.',
+      'Choose the PDF. The locked copy downloads straight away.',
+    ],
+    faq: [
+      ['How strong is the protection?', 'The PDF is encrypted with AES-256, the strongest encryption the PDF format has. The weak point is the password, so use a long one. The [[password-generator]] can make one for you.'],
+      ['What if I forget the password?', 'Nobody can recover it, including this site, because the password is never sent or stored. Your original PDF is not changed, so keep it somewhere safe.'],
+      ['Can people still print or copy a protected PDF?', 'Someone with the password can, unless you tick the limits. Most PDF apps respect those limits, but some ignore them, so treat them as a request and the password as the real lock.'],
+      ['Are my PDF and password uploaded?', 'No. The PDF is encrypted inside your browser. Neither the file nor the password leaves your device.'],
+    ],
+  },
+  'unlock-pdf': {
+    how: 'remove a password from a PDF',
+    steps: [
+      'Choose the locked PDF.',
+      'Type its password.',
+      'Press Unlock and download to save a copy that opens without it.',
+    ],
+    faq: [
+      ['Can this tool open a PDF if I do not know the password?', 'No. You need the password that opens the PDF. This tool does not guess or crack passwords.'],
+      ['What is the password for my bank statement or Aadhaar PDF?', 'Banks and government sites usually explain it in the email or on the download page. It is often made from parts of your name, date of birth or account number.'],
+      ['Can it remove limits on printing and copying?', 'Yes. If a PDF opens without a password but blocks printing or copying, the downloaded copy has no limits. Only do this with files you have the right to change.'],
+      ['Does unlocking change the PDF?', 'No. The pages, text and pictures stay the same. Only the encryption is removed.'],
+    ],
+  },
+  'redact-pdf': {
+    how: 'redact a PDF',
+    steps: [
+      'Choose the PDF.',
+      'Drag a box over each thing you want to hide. Use the arrows to change page.',
+      'Press Undo, or the cross on a box, to take one away.',
+      'Press Download redacted PDF.',
+    ],
+    faq: [
+      ['Is the hidden text really removed?', 'Yes. Every page is turned into an image with the black boxes drawn in, so there is no text left underneath to copy or recover.'],
+      ['Why is drawing a black box in another app not safe?', 'Many apps only place a shape on top of the text. The text is still in the file, and anyone can copy it or move the shape. Redaction has to take the text out.'],
+      ['Can I still select text in the redacted PDF?', 'No. Pages become images at 200 dots per inch, so they print clearly but no text can be selected or searched.'],
+      ['Does it remove the author name and other hidden details?', 'Yes. A new PDF is made from the page images only, so the old title, author, comments and attachments are not carried over.'],
+    ],
+  },
+  'add-text-to-pdf': {
+    how: 'write on a PDF',
+    steps: [
+      'Choose the PDF.',
+      'Click where the text should go, then type.',
+      'Drag the text to move it, and set its size and colour.',
+      'Press Download PDF.',
+    ],
+    faq: [
+      ['Can I fill in a form that is not fillable?', 'Yes. Click on each blank line and type. There are buttons for a tick, a cross and today’s date. To add a signature as well, use [[sign-pdf]].'],
+      ['Can I change text that is already in the PDF?', 'No. This tool adds new text on top. To hide the old text first, use [[redact-pdf]], then add the new text.'],
+      ['Can I type in Hindi or other languages?', 'Yes. Text in Latin, Greek and Cyrillic letters stays selectable. Other scripts, such as Hindi, Tamil or Arabic, are added as a sharp picture so every letter looks right.'],
+      ['Will the rest of the PDF change?', 'No. The original pages stay as they were, with sharp, selectable text.'],
+    ],
+  },
+  'extract-images-from-pdf': {
+    how: 'extract images from a PDF',
+    steps: [
+      'Choose the smallest picture size worth keeping.',
+      'Choose the PDF.',
+      'Download one picture, or all of them in a ZIP.',
+    ],
+    faq: [
+      ['What quality are the extracted images?', 'Each picture is saved as a PNG at the full size stored in the PDF, which is often larger than it looks on the page.'],
+      ['Why were some pictures not found?', 'Charts, logos and drawings are often stored as shapes instead of pictures, so there is no image to extract. Save the whole page with [[pdf-to-jpg]] to keep those.'],
+      ['Why does a scanned PDF give one image for each page?', 'A scan is a photo of the whole page, so that is the picture inside the PDF. To cut out one part, use [[crop-image]].'],
+    ],
+  },
+  'pages-per-sheet': {
+    how: 'put several PDF pages on one sheet',
+    steps: [
+      'Choose how many pages go on each sheet, and the paper size.',
+      'Choose the PDF.',
+      'Check the preview of the first sheet, then press Download PDF.',
+    ],
+    faq: [
+      ['How many pages can go on one sheet?', '2, 4, 6, 8, 9 or 16. Two or four stays easy to read on A4. Use 6 or 9 for slides with large text.'],
+      ['Does the text stay sharp?', 'Yes. Pages are made smaller, not turned into images, so text prints sharply and can still be selected.'],
+      ['Is the sheet upright or on its side?', 'The tool picks whichever makes your pages larger. Two upright pages go side by side on a sheet turned on its side.'],
+      ['How much paper does this save?', 'Four pages on each sheet uses a quarter of the paper. Printing on both sides as well uses an eighth.'],
+    ],
+  },
 };

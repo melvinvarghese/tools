@@ -4,10 +4,12 @@
 export const CATEGORIES = [
   { id: 'pdf', name: 'PDF', path: 'pdf-tools' },
   { id: 'image', name: 'Image', path: 'image-tools' },
+  { id: 'media', name: 'Media', path: 'audio-video-tools' },
   { id: 'text', name: 'Text', path: 'text-tools' },
   { id: 'dev', name: 'Developer', path: 'developer-tools' },
   { id: 'generators', name: 'Generators', path: 'generators' },
   { id: 'calculators', name: 'Calculators', path: 'calculators' },
+  { id: 'business', name: 'Business', path: 'business-tools' },
   { id: 'time', name: 'Time', path: 'time-tools' },
 ];
 
@@ -28,6 +30,12 @@ export const TOOLS = [
   { slug: 'resize-pdf', cat: 'pdf', name: 'Resize PDF pages', desc: 'Fit pages to A4, Letter or another size', keywords: 'page size a4 letter scale' },
   { slug: 'grayscale-pdf', cat: 'pdf', name: 'Black and white PDF', desc: 'Turn a colour PDF into grayscale', keywords: 'grayscale greyscale monochrome print' },
   { slug: 'pdf-metadata', cat: 'pdf', name: 'Edit PDF metadata', desc: 'Change the title, author and keywords of a PDF', keywords: 'properties title author' },
+  { slug: 'protect-pdf', cat: 'pdf', name: 'Protect PDF', desc: 'Lock a PDF with a password', keywords: 'password encrypt lock secure' },
+  { slug: 'unlock-pdf', cat: 'pdf', name: 'Unlock PDF', desc: 'Remove a password you know from a PDF', keywords: 'remove password decrypt unprotect' },
+  { slug: 'redact-pdf', cat: 'pdf', name: 'Redact PDF', desc: 'Black out text so it cannot be recovered', keywords: 'hide blackout censor remove text' },
+  { slug: 'add-text-to-pdf', cat: 'pdf', name: 'Add text to PDF', desc: 'Type on a PDF to fill in forms', keywords: 'write fill form edit type date tick' },
+  { slug: 'extract-images-from-pdf', cat: 'pdf', name: 'Extract images from PDF', desc: 'Save the pictures inside a PDF at full size', keywords: 'photos pictures get save' },
+  { slug: 'pages-per-sheet', cat: 'pdf', name: 'Several PDF pages per sheet', desc: 'Print 2, 4 or more pages on one sheet', keywords: 'n-up nup handout slides multiple 2 in 1 4 in 1 save paper' },
 
   { slug: 'compress-image', cat: 'image', name: 'Compress image', desc: 'Make JPG, PNG and WebP files smaller', keywords: 'reduce size optimize shrink' },
   { slug: 'compress-image-to-kb', cat: 'image', name: 'Compress image to KB', desc: 'Shrink a photo to 20 KB, 50 KB or any size', keywords: 'reduce kb form upload 100kb 50kb 20kb' },
@@ -53,6 +61,16 @@ export const TOOLS = [
   { slug: 'remove-exif', cat: 'image', name: 'Remove photo location data', desc: 'Strip EXIF data such as GPS before sharing', keywords: 'exif metadata gps privacy strip' },
   { slug: 'favicon-generator', cat: 'image', name: 'Favicon generator', desc: 'Make favicon.ico and app icons from an image', keywords: 'ico icon apple touch website' },
   { slug: 'image-to-base64', cat: 'image', name: 'Image to Base64', desc: 'Turn an image into a data URI and back', keywords: 'data uri encode css' },
+  { slug: 'signature-background-remover', cat: 'image', name: 'Signature background remover', desc: 'Turn a photo of a signature into a clear PNG', keywords: 'transparent sign remove paper white png' },
+  { slug: 'social-media-image-resizer', cat: 'image', name: 'Social media image resizer', desc: 'The right size for Instagram, YouTube and more', keywords: 'instagram facebook youtube thumbnail linkedin banner story post cover whatsapp dp status' },
+  { slug: 'add-text-to-photo', cat: 'image', name: 'Add text to a photo', desc: 'Write on a photo with your choice of font', keywords: 'caption write quote font image text' },
+
+  { slug: 'video-to-mp3', cat: 'media', name: 'Video to MP3', desc: 'Save the sound of a video as MP3 or WAV', keywords: 'mp4 to mp3 extract audio convert mov wav music' },
+  { slug: 'audio-trimmer', cat: 'media', name: 'Audio trimmer', desc: 'Cut a song or recording to the part you want', keywords: 'mp3 cutter cut trim ringtone song fade' },
+  { slug: 'voice-recorder', cat: 'media', name: 'Voice recorder', desc: 'Record your microphone and save an MP3', keywords: 'audio recorder microphone mic sound record' },
+  { slug: 'screen-recorder', cat: 'media', name: 'Screen recorder', desc: 'Record your screen, a window or a tab', keywords: 'screen capture record video tutorial' },
+  { slug: 'video-to-gif', cat: 'media', name: 'Video to GIF', desc: 'Turn a few seconds of video into a GIF', keywords: 'mp4 to gif animated convert clip' },
+  { slug: 'zip-files', cat: 'media', name: 'Create and open ZIP files', desc: 'Zip files and folders, or open a ZIP', keywords: 'unzip zip extractor compress archive password folder' },
 
   { slug: 'word-counter', cat: 'text', name: 'Word counter', desc: 'Words, characters, sentences and reading time', keywords: 'character count length' },
   { slug: 'case-converter', cat: 'text', name: 'Case converter', desc: 'UPPER, lower, Title, camelCase, snake_case', keywords: 'uppercase lowercase title camel snake kebab' },
@@ -103,6 +121,8 @@ export const TOOLS = [
   { slug: 'subnet-calculator', cat: 'dev', name: 'Subnet calculator', desc: 'IPv4 network, broadcast and host range', keywords: 'ip cidr netmask network' },
   { slug: 'keycode-finder', cat: 'dev', name: 'Keycode finder', desc: 'Press a key to see its key, code and keyCode', keywords: 'javascript keyboard event' },
   { slug: 'px-to-rem', cat: 'dev', name: 'PX to REM converter', desc: 'Convert pixels to rem and back', keywords: 'css units em' },
+  { slug: 'json-compare', cat: 'dev', name: 'JSON compare', desc: 'See what changed between two JSON files', keywords: 'json diff difference' },
+  { slug: 'svg-optimizer', cat: 'dev', name: 'SVG optimizer', desc: 'Make SVG files smaller without visible change', keywords: 'svgo compress minify vector' },
 
   { slug: 'password-generator', cat: 'generators', name: 'Password generator', desc: 'Strong random passwords', keywords: 'secure random strong' },
   { slug: 'qr-code-generator', cat: 'generators', name: 'QR code generator', desc: 'QR codes for links, text, Wi-Fi and email', keywords: 'qr wifi link barcode' },
@@ -137,6 +157,12 @@ export const TOOLS = [
   { slug: 'fraction-calculator', cat: 'calculators', name: 'Fraction calculator', desc: 'Add, subtract, multiply and divide fractions', keywords: 'fractions simplify' },
   { slug: 'aspect-ratio-calculator', cat: 'calculators', name: 'Aspect ratio calculator', desc: 'Width or height for a ratio like 16:9', keywords: '16:9 resolution' },
   { slug: 'calorie-calculator', cat: 'calculators', name: 'Calorie calculator', desc: 'Daily calories to keep, lose or gain weight', keywords: 'bmr tdee diet' },
+
+  { slug: 'invoice-generator', cat: 'business', name: 'Invoice generator', desc: 'Make a PDF invoice with GST, VAT or sales tax', keywords: 'bill gst invoice maker tax billing' },
+  { slug: 'quotation-generator', cat: 'business', name: 'Quotation generator', desc: 'Make a price quotation or estimate as a PDF', keywords: 'quote estimate proforma price' },
+  { slug: 'receipt-generator', cat: 'business', name: 'Receipt generator', desc: 'Make a receipt for a payment you received', keywords: 'rent receipt payment cash bill' },
+  { slug: 'profit-margin-calculator', cat: 'business', name: 'Profit margin calculator', desc: 'Margin, markup and the price to charge', keywords: 'markup profit selling price cost' },
+  { slug: 'salary-calculator', cat: 'business', name: 'Salary calculator', desc: 'Convert hourly, monthly and yearly pay', keywords: 'wage hourly annual pay raise hike' },
 
   { slug: 'stopwatch', cat: 'time', name: 'Stopwatch', desc: 'Time anything, with laps', keywords: 'timer lap' },
   { slug: 'countdown-timer', cat: 'time', name: 'Countdown timer', desc: 'Set a timer with an alarm', keywords: 'timer alarm countdown minutes' },

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>JSON compare: find the differences between two JSON files</title>
+<meta name="description" content="Compare two JSON documents by their values, not their layout. Shows what was added, removed or changed, and where. Nothing is uploaded.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/json-compare/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #a, #b { font-family: var(--mono); font-size: .85rem; min-height: 260px; }
+  td.path { font-family: var(--mono); font-size: .85rem; word-break: break-word; }
+  td.val { font-family: var(--mono); font-size: .85rem; word-break: break-word; white-space: pre-wrap; max-width: 320px; }
+  .kind { font-weight: 600; white-space: nowrap; } .kind.added { color: var(--ok); } .kind.removed { color: var(--bad); }
+</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="JSON compare: find the differences between two JSON files">
+<meta property="og:description" content="Compare two JSON documents by their values, not their layout. Shows what was added, removed or changed, and where. Nothing is uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/json-compare/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/json-compare/#app","name":"JSON compare","url":"https://tools.melvinvarghese.in/tools/json-compare/","description":"Compare two JSON documents by their values, not their layout. Shows what was added, removed or changed, and where. Nothing is uploaded.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"JSON compare","item":"https://tools.melvinvarghese.in/tools/json-compare/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is this different from a text diff?","acceptedAnswer":{"@type":"Answer","text":"It compares values, not lines. Spacing, line breaks and the order of keys are ignored, so you only see real changes. To compare plain text, use Text diff."}},{"@type":"Question","name":"Does the order of keys matter?","acceptedAnswer":{"@type":"Answer","text":"No. In JSON, {\"a\":1,\"b\":2} and {\"b\":2,\"a\":1} mean the same thing, so they count as equal."}},{"@type":"Question","name":"What does a path like users[0].name mean?","acceptedAnswer":{"@type":"Answer","text":"It shows where the value is: the name of the first item in the users list. Counting starts at 0."}},{"@type":"Question","name":"Is it safe to paste private data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The comparison runs in your browser and the JSON is never uploaded."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="json-compare">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>JSON compare</h1>
+    <p>Shows which values were added, removed or changed. Spacing and the order of keys do not matter.</p>
+  </header>
+  <div class="cols">
+    <div class="field"><label for="a">Original</label><textarea id="a" spellcheck="false" placeholder="Paste JSON here"></textarea><div class="row" style="margin-top:8px"><button class="btn btn-sm" data-open="a">Open a file</button></div></div>
+    <div class="field"><label for="b">Changed</label><textarea id="b" spellcheck="false" placeholder="Paste JSON here"></textarea><div class="row" style="margin-top:8px"><button class="btn btn-sm" data-open="b">Open a file</button></div></div>
+  </div>
+  <input type="file" id="file" accept=".json,application/json,text/plain" hidden>
+  <div class="row" style="margin:16px 0;align-items:center">
+    <label class="check"><input type="checkbox" id="order"> Ignore the order of lists</label><span class="grow"></span>
+    <button class="btn" id="swap">Swap sides</button><button class="btn" id="copy">Copy result</button>
+  </div>
+  <p class="msg" id="msg" role="status" hidden></p>
+  <div style="overflow-x:auto"><table class="data" id="table" hidden><thead><tr><th>Where</th><th>What</th><th>Original</th><th>Changed</th></tr></thead><tbody id="rows"></tbody></table></div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to compare two JSON files</h2>
+  <ol class="steps">
+    <li>Paste the original JSON on the left and the changed one on the right, or open files.</li>
+    <li>Read the list of what was added, removed or changed.</li>
+    <li>Tick Ignore the order of lists if order does not matter to you.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-is-this-different-from-a-text-diff">How is this different from a text diff?</h3>
+    <p>It compares values, not lines. Spacing, line breaks and the order of keys are ignored, so you only see real changes. To compare plain text, use <a href="/tools/text-diff/">Text diff</a>.</p>
+    <h3 id="does-the-order-of-keys-matter">Does the order of keys matter?</h3>
+    <p>No. In JSON, {&quot;a&quot;:1,&quot;b&quot;:2} and {&quot;b&quot;:2,&quot;a&quot;:1} mean the same thing, so they count as equal.</p>
+    <h3 id="what-does-a-path-like-users-0-name-mean">What does a path like users[0].name mean?</h3>
+    <p>It shows where the value is: the name of the first item in the users list. Counting starts at 0.</p>
+    <h3 id="is-it-safe-to-paste-private-data">Is it safe to paste private data?</h3>
+    <p>Yes. The comparison runs in your browser and the JSON is never uploaded.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/json-formatter/"><strong>JSON formatter</strong><span>Format, minify and check JSON</span></a></li>
+    <li><a href="/tools/csv-to-json/"><strong>CSV to JSON</strong><span>Convert CSV to JSON and JSON to CSV</span></a></li>
+    <li><a href="/tools/yaml-to-json/"><strong>YAML to JSON</strong><span>Convert YAML to JSON and JSON to YAML</span></a></li>
+    <li><a href="/tools/xml-formatter/"><strong>XML formatter</strong><span>Format, minify and check XML</span></a></li>
+    <li><a href="/tools/base64/"><strong>Base64 encode and decode</strong><span>Convert text to Base64 and back</span></a></li>
+    <li><a href="/tools/url-encoder/"><strong>URL encode and decode</strong><span>Encode, decode and read query strings</span></a></li>
+    <li><a href="/tools/html-entities/"><strong>HTML entities</strong><span>Escape and unescape HTML characters</span></a></li>
+    <li><a href="/tools/hash-generator/"><strong>Hash generator</strong><span>MD5, SHA-1, SHA-256 and SHA-512</span></a></li>
+    <li><a href="/tools/uuid-generator/"><strong>UUID generator</strong><span>Version 4 and 7 UUIDs, in bulk</span></a></li>
+    <li><a href="/tools/jwt-decoder/"><strong>JWT decoder</strong><span>Read the header and payload of a token</span></a></li>
+    <li><a href="/tools/regex-tester/"><strong>Regex tester</strong><span>Try a regular expression on your text</span></a></li>
+    <li><a href="/tools/cron-parser/"><strong>Cron expression explainer</strong><span>Read a cron schedule in plain English</span></a></li>
+    <li><a href="/tools/number-base-converter/"><strong>Number base converter</strong><span>Binary, octal, decimal and hex</span></a></li>
+    <li><a href="/tools/timestamp-converter/"><strong>Timestamp converter</strong><span>Unix time to a date, and back</span></a></li>
+    <li><a href="/tools/meta-tag-generator/"><strong>Meta tag generator</strong><span>SEO, Open Graph and Twitter tags for a page</span></a></li>
+    <li><a href="/tools/utm-builder/"><strong>UTM link builder</strong><span>Add campaign tracking to a link</span></a></li>
+    <li><a href="/tools/html-formatter/"><strong>HTML formatter</strong><span>Beautify or minify HTML</span></a></li>
+    <li><a href="/tools/css-formatter/"><strong>CSS formatter</strong><span>Beautify or minify CSS</span></a></li>
+    <li><a href="/tools/js-formatter/"><strong>JavaScript formatter</strong><span>Beautify or minify JavaScript</span></a></li>
+    <li><a href="/tools/sql-formatter/"><strong>SQL formatter</strong><span>Format SQL for MySQL, PostgreSQL and more</span></a></li>
+    <li><a href="/tools/json-to-typescript/"><strong>JSON to TypeScript</strong><span>Generate TypeScript interfaces from JSON</span></a></li>
+    <li><a href="/tools/html-to-markdown/"><strong>HTML to Markdown</strong><span>Convert HTML to clean Markdown</span></a></li>
+    <li><a href="/tools/chmod-calculator/"><strong>Chmod calculator</strong><span>Linux file permissions in numbers and letters</span></a></li>
+    <li><a href="/tools/bcrypt-generator/"><strong>Bcrypt generator</strong><span>Hash a password with bcrypt, or check one</span></a></li>
+    <li><a href="/tools/subnet-calculator/"><strong>Subnet calculator</strong><span>IPv4 network, broadcast and host range</span></a></li>
+    <li><a href="/tools/keycode-finder/"><strong>Keycode finder</strong><span>Press a key to see its key, code and keyCode</span></a></li>
+    <li><a href="/tools/px-to-rem/"><strong>PX to REM converter</strong><span>Convert pixels to rem and back</span></a></li>
+    <li><a href="/tools/svg-optimizer/"><strong>SVG optimizer</strong><span>Make SVG files smaller without visible change</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module">
+import { $, $$, h, copy, debounce } from '../../assets/js/site.js';
+
+const LIMIT = 500;
+let diffs = [];
+const kindOf = (v) => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v);
+const step = (path, key) => (typeof key === 'number' ? `${path}[${key}]` : /^[A-Za-z_$][\w$]*$/.test(key) ? (path ? `${path}.${key}` : key) : `${path}[${JSON.stringify(key)}]`);
+// the same text for equal values, whatever order their keys are in
+const canon = (v, loose) => (Array.isArray(v) ? `[${(loose ? v.map((x) => canon(x, loose)).sort() : v.map((x) => canon(x, loose))).join()}]`
+  : v && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k], loose)}`).join()}}` : JSON.stringify(v));
+
+function walk(a, b, path, loose, out) {
+  const ka = kindOf(a);
+  if (ka !== kindOf(b) || (ka !== 'object' && ka !== 'array')) { if (canon(a, loose) !== canon(b, loose)) out.push(['changed', path || '(top level)', a, b]); return; }
+  if (ka === 'object') {
+    for (const k of Object.keys(a)) if (Object.hasOwn(b, k)) walk(a[k], b[k], step(path, k), loose, out); else out.push(['removed', step(path, k), a[k]]);
+    for (const k of Object.keys(b)) if (!Object.hasOwn(a, k)) out.push(['added', step(path, k), undefined, b[k]]);
+    return;
+  }
+  if (loose) {
+    const left = new Map();
+    b.forEach((v, i) => { const c = canon(v, true); left.set(c, [...(left.get(c) || []), i]); });
+    a.forEach((v, i) => { const l = left.get(canon(v, true)); if (l?.length) l.shift(); else out.push(['removed', step(path, i), v]); });
+    [...left.values()].flat().sort((x, y) => x - y).forEach((i) => out.push(['added', step(path, i), undefined, b[i]]));
+    return;
+  }
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (i >= b.length) out.push(['removed', step(path, i), a[i]]);
+    else if (i >= a.length) out.push(['added', step(path, i), undefined, b[i]]);
+    else walk(a[i], b[i], step(path, i), loose, out);
+  }
+}
+
+const say = (text, cls) => { $('#msg').hidden = !text; $('#msg').className = `msg ${cls}`; $('#msg').textContent = text; };
+const view = (v) => { const s = v === undefined ? '' : JSON.stringify(v, null, 1); return s.length > 400 ? `${s.slice(0, 400)}…` : s; };
+function run() {
+  $('#table').hidden = true; $('#copy').disabled = true; diffs = [];
+  const text = { a: $('#a').value.trim(), b: $('#b').value.trim() }, val = {};
+  if (!text.a || !text.b) return say('', '');
+  for (const [k, side] of [['a', 'original'], ['b', 'changed']]) {
+    try { val[k] = JSON.parse(text[k]); } catch (e) { return say(`The ${side} JSON has a mistake: ${e.message}`, 'bad'); }
+  }
+  walk(val.a, val.b, '', $('#order').checked, diffs);
+  if (!diffs.length) return say('These two are the same.', 'ok');
+  const count = (k) => diffs.filter((d) => d[0] === k).length;
+  say(`${diffs.length} ${diffs.length === 1 ? 'difference' : 'differences'}: ${count('changed')} changed, ${count('added')} added, ${count('removed')} removed.${diffs.length > LIMIT ? ` Showing the first ${LIMIT}; Copy result has them all.` : ''}`, '');
+  $('#rows').replaceChildren(...diffs.slice(0, LIMIT).map(([k, p, x, y]) => h('tr', {}, h('td', { class: 'path' }, p), h('td', {}, h('span', { class: `kind ${k}` }, k[0].toUpperCase() + k.slice(1))), h('td', { class: 'val' }, view(x)), h('td', { class: 'val' }, view(y)))));
+  $('#table').hidden = false; $('#copy').disabled = false;
+}
+const later = debounce(run, 250);
+$$('#a, #b').forEach((el) => el.addEventListener('input', later));
+$('#order').addEventListener('change', run);
+$('#swap').addEventListener('click', () => { [$('#a').value, $('#b').value] = [$('#b').value, $('#a').value]; run(); });
+$('#copy').addEventListener('click', (e) => copy(diffs.map(([k, p, x, y]) => `${k} ${p}: ${k === 'added' ? JSON.stringify(y) : k === 'removed' ? JSON.stringify(x) : `${JSON.stringify(x)} -> ${JSON.stringify(y)}`}`).join('\n'), e.currentTarget));
+let target;
+$$('[data-open]').forEach((b) => b.addEventListener('click', () => { target = b.dataset.open; $('#file').click(); }));
+$('#file').addEventListener('change', async () => { const [f] = $('#file').files; if (f) { $(`#${target}`).value = await f.text(); run(); } $('#file').value = ''; });
+run();
+</script>
+</body>
+</html>

@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
 <title>Video to GIF: turn part of a video into a GIF, free</title>
 <meta name="description" content="Pick a few seconds of a video and save them as an animated GIF. Choose the size and speed. No watermark, and your video is never uploaded.">
 <link rel="canonical" href="https://tools.melvinvarghese.in/tools/video-to-gif/">
@@ -15,9 +23,46 @@
 <style>
   #video { width: 100%; max-height: 420px; background: #000; border-radius: 6px; }
 </style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Video to GIF: turn part of a video into a GIF, free">
+<meta property="og:description" content="Pick a few seconds of a video and save them as an animated GIF. Choose the size and speed. No watermark, and your video is never uploaded.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/video-to-gif/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/video-to-gif/#app","name":"Video to GIF","url":"https://tools.melvinvarghese.in/tools/video-to-gif/","description":"Pick a few seconds of a video and save them as an animated GIF. Choose the size and speed. No watermark, and your video is never uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Audio, video and file tools","item":"https://tools.melvinvarghese.in/audio-video-tools/"},{"@type":"ListItem","position":3,"name":"Video to GIF","item":"https://tools.melvinvarghese.in/tools/video-to-gif/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long can the GIF be?","acceptedAnswer":{"@type":"Answer","text":"Up to 20 seconds of video. Two to six seconds is best, because GIF files grow quickly."}},{"@type":"Question","name":"How do I make the GIF file smaller?","acceptedAnswer":{"@type":"Answer","text":"Choose a smaller width, fewer frames a second or a shorter clip. Halving the width makes the file about four times smaller."}},{"@type":"Question","name":"Why do the colours look different from the video?","acceptedAnswer":{"@type":"Answer","text":"A GIF can hold only 256 colours in each frame, while video has millions. Smooth skies and shadows may show bands of colour."}},{"@type":"Question","name":"Can I make a GIF from photos instead?","acceptedAnswer":{"@type":"Answer","text":"Yes. The GIF maker turns a set of images into an animated GIF."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="video-to-gif">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/audio-video-tools/">Audio, video and file tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Video to GIF</h1>
     <p>Choose a video, pick up to 20 seconds, and make a GIF. Short clips give the best results.</p>
@@ -40,7 +85,51 @@
     <p class="msg bad" id="err" role="alert" hidden></p>
     <div id="done" class="stack" hidden><div class="preview"><img id="gif" alt="Your GIF"></div><div class="row"><span class="grow muted" id="info" role="status"></span><button class="btn btn-primary" id="dl">Download GIF</button></div></div>
   </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to turn a video into a GIF</h2>
+  <ol class="steps">
+    <li>Choose a video from your device.</li>
+    <li>Set the start and end, up to 20 seconds. Use current takes the time from the player.</li>
+    <li>Pick a width, smoothness and speed.</li>
+    <li>Press Make GIF, then Download GIF.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-long-can-the-gif-be">How long can the GIF be?</h3>
+    <p>Up to 20 seconds of video. Two to six seconds is best, because GIF files grow quickly.</p>
+    <h3 id="how-do-i-make-the-gif-file-smaller">How do I make the GIF file smaller?</h3>
+    <p>Choose a smaller width, fewer frames a second or a shorter clip. Halving the width makes the file about four times smaller.</p>
+    <h3 id="why-do-the-colours-look-different-from-the-video">Why do the colours look different from the video?</h3>
+    <p>A GIF can hold only 256 colours in each frame, while video has millions. Smooth skies and shadows may show bands of colour.</p>
+    <h3 id="can-i-make-a-gif-from-photos-instead">Can I make a GIF from photos instead?</h3>
+    <p>Yes. The <a href="/tools/gif-maker/">GIF maker</a> turns a set of images into an animated GIF.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other audio, video and file tools</h2>
+  <ul class="index">
+    <li><a href="/tools/video-to-mp3/"><strong>Video to MP3</strong><span>Save the sound of a video as MP3 or WAV</span></a></li>
+    <li><a href="/tools/audio-trimmer/"><strong>Audio trimmer</strong><span>Cut a song or recording to the part you want</span></a></li>
+    <li><a href="/tools/voice-recorder/"><strong>Voice recorder</strong><span>Record your microphone and save an MP3</span></a></li>
+    <li><a href="/tools/screen-recorder/"><strong>Screen recorder</strong><span>Record your screen, a window or a tab</span></a></li>
+    <li><a href="/tools/zip-files/"><strong>Create and open ZIP files</strong><span>Zip files and folders, or open a ZIP</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, $$, dropZone, download, loadLib, baseName, fmtBytes, toast } from '../../assets/js/site.js';
 

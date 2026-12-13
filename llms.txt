@@ -1,10 +1,10 @@
 # tools. (tools.melvinvarghese.in)
 
-> Free online tools for PDFs, images, text, code, numbers and time. Every tool runs in the browser, so files and text are processed on the user’s own device and never uploaded. No sign-up.
+> Free online tools for PDFs, images, audio, video, text, code, business, numbers and time. Every tool runs in the browser, so files and text are processed on the user’s own device and never uploaded. No sign-up.
 
 Most free online tools upload your file to a server, process it there and send it back. These tools do the work inside your browser instead. Your PDF, photo or text is read on your own device and is never sent to this site or anyone else.
 
-That makes them safe for private documents such as bank statements, ID scans, contracts and payslips. It also makes them fast, because nothing has to upload or download. Popular tools include Merge PDF, Compress image to KB, Passport photo maker, JSON formatter and EMI and loan calculator.
+That makes them safe for private documents such as bank statements, ID scans, contracts and payslips. It also makes them fast, because nothing has to upload or download. Popular tools include Merge PDF, Compress image to KB, Passport photo maker, Invoice generator and EMI and loan calculator.
 
 ## PDF tools
 
@@ -24,6 +24,12 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Resize PDF pages](https://tools.melvinvarghese.in/tools/resize-pdf/): Fit pages to A4, Letter or another size
 - [Black and white PDF](https://tools.melvinvarghese.in/tools/grayscale-pdf/): Turn a colour PDF into grayscale
 - [Edit PDF metadata](https://tools.melvinvarghese.in/tools/pdf-metadata/): Change the title, author and keywords of a PDF
+- [Protect PDF](https://tools.melvinvarghese.in/tools/protect-pdf/): Lock a PDF with a password
+- [Unlock PDF](https://tools.melvinvarghese.in/tools/unlock-pdf/): Remove a password you know from a PDF
+- [Redact PDF](https://tools.melvinvarghese.in/tools/redact-pdf/): Black out text so it cannot be recovered
+- [Add text to PDF](https://tools.melvinvarghese.in/tools/add-text-to-pdf/): Type on a PDF to fill in forms
+- [Extract images from PDF](https://tools.melvinvarghese.in/tools/extract-images-from-pdf/): Save the pictures inside a PDF at full size
+- [Several PDF pages per sheet](https://tools.melvinvarghese.in/tools/pages-per-sheet/): Print 2, 4 or more pages on one sheet
 
 ## Image tools
 
@@ -51,6 +57,18 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Remove photo location data](https://tools.melvinvarghese.in/tools/remove-exif/): Strip EXIF data such as GPS before sharing
 - [Favicon generator](https://tools.melvinvarghese.in/tools/favicon-generator/): Make favicon.ico and app icons from an image
 - [Image to Base64](https://tools.melvinvarghese.in/tools/image-to-base64/): Turn an image into a data URI and back
+- [Signature background remover](https://tools.melvinvarghese.in/tools/signature-background-remover/): Turn a photo of a signature into a clear PNG
+- [Social media image resizer](https://tools.melvinvarghese.in/tools/social-media-image-resizer/): The right size for Instagram, YouTube and more
+- [Add text to a photo](https://tools.melvinvarghese.in/tools/add-text-to-photo/): Write on a photo with your choice of font
+
+## Audio, video and file tools
+
+- [Video to MP3](https://tools.melvinvarghese.in/tools/video-to-mp3/): Save the sound of a video as MP3 or WAV
+- [Audio trimmer](https://tools.melvinvarghese.in/tools/audio-trimmer/): Cut a song or recording to the part you want
+- [Voice recorder](https://tools.melvinvarghese.in/tools/voice-recorder/): Record your microphone and save an MP3
+- [Screen recorder](https://tools.melvinvarghese.in/tools/screen-recorder/): Record your screen, a window or a tab
+- [Video to GIF](https://tools.melvinvarghese.in/tools/video-to-gif/): Turn a few seconds of video into a GIF
+- [Create and open ZIP files](https://tools.melvinvarghese.in/tools/zip-files/): Zip files and folders, or open a ZIP
 
 ## Text tools
 
@@ -105,6 +123,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Subnet calculator](https://tools.melvinvarghese.in/tools/subnet-calculator/): IPv4 network, broadcast and host range
 - [Keycode finder](https://tools.melvinvarghese.in/tools/keycode-finder/): Press a key to see its key, code and keyCode
 - [PX to REM converter](https://tools.melvinvarghese.in/tools/px-to-rem/): Convert pixels to rem and back
+- [JSON compare](https://tools.melvinvarghese.in/tools/json-compare/): See what changed between two JSON files
+- [SVG optimizer](https://tools.melvinvarghese.in/tools/svg-optimizer/): Make SVG files smaller without visible change
 
 ## Generators
 
@@ -143,6 +163,14 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Fraction calculator](https://tools.melvinvarghese.in/tools/fraction-calculator/): Add, subtract, multiply and divide fractions
 - [Aspect ratio calculator](https://tools.melvinvarghese.in/tools/aspect-ratio-calculator/): Width or height for a ratio like 16:9
 - [Calorie calculator](https://tools.melvinvarghese.in/tools/calorie-calculator/): Daily calories to keep, lose or gain weight
+
+## Business tools
+
+- [Invoice generator](https://tools.melvinvarghese.in/tools/invoice-generator/): Make a PDF invoice with GST, VAT or sales tax
+- [Quotation generator](https://tools.melvinvarghese.in/tools/quotation-generator/): Make a price quotation or estimate as a PDF
+- [Receipt generator](https://tools.melvinvarghese.in/tools/receipt-generator/): Make a receipt for a payment you received
+- [Profit margin calculator](https://tools.melvinvarghese.in/tools/profit-margin-calculator/): Margin, markup and the price to charge
+- [Salary calculator](https://tools.melvinvarghese.in/tools/salary-calculator/): Convert hourly, monthly and yearly pay
 
 ## Time tools
 

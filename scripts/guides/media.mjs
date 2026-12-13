@@ -1,0 +1,92 @@
+// How-to steps and questions for the audio, video and ZIP tools. [[slug]] links to another tool.
+// Keep answers short and complete on their own: search engines and AI answers quote them as they are.
+export default {
+  'video-to-mp3': {
+    how: 'convert a video to MP3',
+    steps: [
+      'Pick MP3 or WAV and the quality you want.',
+      'Choose the video, or drop it on the box.',
+      'Listen to the result, then press Download.',
+    ],
+    faq: [
+      ['Which video formats can I convert to MP3?', 'MP4, MOV, WebM and MKV videos work, as long as your browser can read the sound inside them. Audio files such as M4A, OGG and WAV can be converted to MP3 too.'],
+      ['Is there a file size limit?', 'This site sets no limit, because the video is never uploaded. Very large files depend on how much memory your device has, so a computer is better than a phone for long videos.'],
+      ['Which MP3 quality should I choose?', 'Choose 192 kbps for music and most videos. Use 320 kbps for the best MP3 quality, or 96 kbps for speech, where a small file matters more.'],
+      ['Can I convert a YouTube link?', 'No. This tool works with video files on your device, not with links. To keep only part of the sound afterwards, use the [[audio-trimmer]].'],
+    ],
+  },
+  'audio-trimmer': {
+    how: 'cut an audio file',
+    steps: [
+      'Choose an audio file. A video works too: you get its sound.',
+      'Drag the two yellow handles, or type the start and end times.',
+      'Press Play selection to check it, and add a fade if you want one.',
+      'Pick MP3 or WAV and press Download.',
+    ],
+    faq: [
+      ['Which audio files can I trim?', 'MP3, WAV, M4A, AAC, OGG and FLAC work in most browsers. The part you choose is saved as an MP3 or a WAV file.'],
+      ['Does trimming lower the sound quality?', 'Saving as WAV adds no further loss. Saving as MP3 compresses the sound again at 192 kbps, which most people cannot hear.'],
+      ['How do I type an exact time?', 'Type minutes and seconds, such as 1:23.5, or just seconds, such as 83.5. Both boxes accept hundredths of a second.'],
+      ['Can I make a ringtone with this?', 'Yes. Cut about 30 seconds, add a short fade out and save it as MP3. Android phones use MP3 ringtones directly. An iPhone needs its own M4R format, which this tool does not make.'],
+    ],
+  },
+  'voice-recorder': {
+    how: 'record your voice online',
+    steps: [
+      'Press Record and allow the microphone when your browser asks.',
+      'Speak. The green bar moves when the microphone hears you. Pause whenever you like.',
+      'Press Stop, then listen to the recording.',
+      'Save it as MP3 or WAV.',
+    ],
+    faq: [
+      ['Are my recordings uploaded?', 'No. The sound is recorded and saved by your browser on your own device. Recordings are gone when you close the page, so save the ones you want first.'],
+      ['How long can I record?', 'There is no time limit. Recordings are kept in memory until you save them, so for anything over an hour or two, save in parts.'],
+      ['Why does the recorder say the microphone is blocked?', 'The browser was told not to share the microphone. Click the icon beside the web address, allow the microphone, then press Record again.'],
+      ['How do I cut the silence at the start?', 'Save the recording, open it in the [[audio-trimmer]] and drag the first handle to where you begin speaking.'],
+    ],
+  },
+  'screen-recorder': {
+    how: 'record your screen',
+    steps: [
+      'Choose whether to record computer sound and your microphone.',
+      'Press Start recording and pick a screen, a window or a tab.',
+      'Press Stop here, or Stop sharing in the browser’s own bar.',
+      'Watch the video, then press Download.',
+    ],
+    faq: [
+      ['Is there a watermark or time limit?', 'No. Recordings have no watermark and no time limit. The video is kept in memory until you download it, so very long recordings need a computer with enough free memory.'],
+      ['How do I record the sound as well?', 'In Chrome or Edge, share a browser tab and turn on the switch to share its audio. On Windows you can also share sound with the entire screen. Firefox and Safari record the screen without computer sound.'],
+      ['Which file format is the recording?', 'WebM in Chrome, Edge and Firefox, and MP4 in browsers that cannot record WebM. WebM plays in every modern browser and in VLC, and YouTube accepts it.'],
+      ['Can I record my phone’s screen here?', 'No. Phone browsers do not let web pages record the screen. Use the screen recorder built into Android or iPhone instead.'],
+    ],
+  },
+  'video-to-gif': {
+    how: 'turn a video into a GIF',
+    steps: [
+      'Choose a video from your device.',
+      'Set the start and end, up to 20 seconds. Use current takes the time from the player.',
+      'Pick a width, smoothness and speed.',
+      'Press Make GIF, then Download GIF.',
+    ],
+    faq: [
+      ['How long can the GIF be?', 'Up to 20 seconds of video. Two to six seconds is best, because GIF files grow quickly.'],
+      ['How do I make the GIF file smaller?', 'Choose a smaller width, fewer frames a second or a shorter clip. Halving the width makes the file about four times smaller.'],
+      ['Why do the colours look different from the video?', 'A GIF can hold only 256 colours in each frame, while video has millions. Smooth skies and shadows may show bands of colour.'],
+      ['Can I make a GIF from photos instead?', 'Yes. The [[gif-maker]] turns a set of images into an animated GIF.'],
+    ],
+  },
+  'zip-files': {
+    how: 'create or open a ZIP file',
+    steps: [
+      'To make a ZIP, add files or a whole folder, type a name and press Create ZIP.',
+      'Add a password if the files are private.',
+      'To open one, switch to Open a ZIP, choose the file and save what you need from the list.',
+    ],
+    faq: [
+      ['Can I put a password on a ZIP file?', 'Yes. Type a password before you press Create ZIP. The files are protected with AES-256. The names of the files inside can still be seen without the password.'],
+      ['Why can’t Windows open my password-protected ZIP?', 'The ZIP tool built into Windows does not support AES encryption. Open the file with 7-Zip or WinRAR, or on this page under Open a ZIP.'],
+      ['Can it open RAR or 7z files?', 'No, only ZIP files. RAR and 7z are different formats and need an app such as 7-Zip.'],
+      ['Will zipping photos or PDFs make them smaller?', 'Not by much. JPG, MP4 and most PDF files are already compressed. Use [[compress-image]] or [[compress-pdf]] to shrink those.'],
+    ],
+  },
+};

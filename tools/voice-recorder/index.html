@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
 <title>Voice recorder: record your microphone online, free</title>
 <meta name="description" content="Record your voice in the browser and save it as an MP3 or WAV. No app, no sign-up and no time limit, and recordings stay on your device.">
 <link rel="canonical" href="https://tools.melvinvarghese.in/tools/voice-recorder/">
@@ -21,9 +29,46 @@
   .take { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .take audio { flex: 1 1 240px; }
 </style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Voice recorder: record your microphone online, free">
+<meta property="og:description" content="Record your voice in the browser and save it as an MP3 or WAV. No app, no sign-up and no time limit, and recordings stay on your device.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/voice-recorder/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/voice-recorder/#app","name":"Voice recorder","url":"https://tools.melvinvarghese.in/tools/voice-recorder/","description":"Record your voice in the browser and save it as an MP3 or WAV. No app, no sign-up and no time limit, and recordings stay on your device.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-13","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Audio, video and file tools","item":"https://tools.melvinvarghese.in/audio-video-tools/"},{"@type":"ListItem","position":3,"name":"Voice recorder","item":"https://tools.melvinvarghese.in/tools/voice-recorder/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my recordings uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The sound is recorded and saved by your browser on your own device. Recordings are gone when you close the page, so save the ones you want first."}},{"@type":"Question","name":"How long can I record?","acceptedAnswer":{"@type":"Answer","text":"There is no time limit. Recordings are kept in memory until you save them, so for anything over an hour or two, save in parts."}},{"@type":"Question","name":"Why does the recorder say the microphone is blocked?","acceptedAnswer":{"@type":"Answer","text":"The browser was told not to share the microphone. Click the icon beside the web address, allow the microphone, then press Record again."}},{"@type":"Question","name":"How do I cut the silence at the start?","acceptedAnswer":{"@type":"Answer","text":"Save the recording, open it in the Audio trimmer and drag the first handle to where you begin speaking."}}]}]}</script>
+<!-- /build:head -->
 </head>
 <body data-tool="voice-recorder">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
 <main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/audio-video-tools/">Audio, video and file tools</a></nav>
+<!-- /build:crumbs -->
   <header class="tool-head">
     <h1>Voice recorder</h1>
     <p>Press record and allow the microphone when your browser asks. Nothing you say leaves your device.</p>
@@ -39,7 +84,51 @@
     <p class="msg bad" id="err" role="alert" style="margin:16px 0 0" hidden></p>
   </div>
   <div class="panel" id="takes" hidden><h2>Your recordings</h2><div id="list"></div><p class="muted small" style="margin:12px 0 0">Save the ones you want. They are gone when you close this page.</p></div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to record your voice online</h2>
+  <ol class="steps">
+    <li>Press Record and allow the microphone when your browser asks.</li>
+    <li>Speak. The green bar moves when the microphone hears you. Pause whenever you like.</li>
+    <li>Press Stop, then listen to the recording.</li>
+    <li>Save it as MP3 or WAV.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="are-my-recordings-uploaded">Are my recordings uploaded?</h3>
+    <p>No. The sound is recorded and saved by your browser on your own device. Recordings are gone when you close the page, so save the ones you want first.</p>
+    <h3 id="how-long-can-i-record">How long can I record?</h3>
+    <p>There is no time limit. Recordings are kept in memory until you save them, so for anything over an hour or two, save in parts.</p>
+    <h3 id="why-does-the-recorder-say-the-microphone-is-blocked">Why does the recorder say the microphone is blocked?</h3>
+    <p>The browser was told not to share the microphone. Click the icon beside the web address, allow the microphone, then press Record again.</p>
+    <h3 id="how-do-i-cut-the-silence-at-the-start">How do I cut the silence at the start?</h3>
+    <p>Save the recording, open it in the <a href="/tools/audio-trimmer/">Audio trimmer</a> and drag the first handle to where you begin speaking.</p>
+  </div>
+</section>
+<!-- /build:guide -->
 </main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other audio, video and file tools</h2>
+  <ul class="index">
+    <li><a href="/tools/video-to-mp3/"><strong>Video to MP3</strong><span>Save the sound of a video as MP3 or WAV</span></a></li>
+    <li><a href="/tools/audio-trimmer/"><strong>Audio trimmer</strong><span>Cut a song or recording to the part you want</span></a></li>
+    <li><a href="/tools/screen-recorder/"><strong>Screen recorder</strong><span>Record your screen, a window or a tab</span></a></li>
+    <li><a href="/tools/video-to-gif/"><strong>Video to GIF</strong><span>Turn a few seconds of video into a GIF</span></a></li>
+    <li><a href="/tools/zip-files/"><strong>Create and open ZIP files</strong><span>Zip files and folders, or open a ZIP</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
 <script type="module">
 import { $, h, download, busy, toast } from '../../assets/js/site.js';
 import { decodeAudio, encodeAudio, clock } from '../../assets/js/media.js';
