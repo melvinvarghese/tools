@@ -1,5 +1,17 @@
 // How-to steps and questions for the developer tools. [[slug]] links to another tool.
 export default {
+  'excel-to-json': {
+    how: 'convert a worksheet to JSON',
+    steps: [
+      'Choose an XLSX workbook.',
+      'Select a sheet and decide whether to use column names.',
+      'Check the preview, then copy or download the JSON.',
+    ],
+    faq: [
+      ['How are blank and repeated headers handled?', 'Blank keys use the column number. Repeated keys get a numeric suffix so values are preserved. Empty cells become null.'],
+      ['What about formulas and dates?', 'Formulas use their last saved result. Dates are exported as ISO strings. Hidden cells may be included. For delimited text use [[csv-to-json]].'],
+    ],
+  },
   'json-formatter': {
     how: 'format and validate JSON',
     steps: [

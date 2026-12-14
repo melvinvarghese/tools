@@ -1,6 +1,42 @@
 // How-to steps and questions for the audio, video and ZIP tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'video-trimmer': {
+    how: 'trim a video',
+    steps: [
+      'Open a video that plays in your browser.',
+      'Seek to each cut point and set the start and end, or enter seconds.',
+      'Preview the range, choose the output format and save the clip.',
+    ],
+    faq: [
+      ['Why is a format unavailable?', 'Export depends on your browser and device codecs. Try another output format in a current desktop browser. Large videos can exhaust available memory.'],
+      ['Can I keep just the sound?', 'Save the trimmed clip and open it with [[video-to-mp3]].'],
+    ],
+  },
+  'duplicate-file-finder': {
+    how: 'find duplicate files',
+    steps: [
+      'Select several files or a folder.',
+      'Wait while matching sizes are compared on your device.',
+      'Review each group and export a CSV for reference.',
+    ],
+    faq: [
+      ['Can this find similar photos?', 'Only byte-for-byte copies match. Resized images and photos with different metadata may look the same but contain different data.'],
+      ['Will it delete my files?', 'No. It lists copies and their sizes. Check the paths before deciding what to keep. Use [[bulk-file-renamer]] if you want numbered copies.'],
+    ],
+  },
+  'bulk-file-renamer': {
+    how: 'rename files in bulk',
+    steps: [
+      'Choose your files and review their order.',
+      'Set the naming rule, prefix and suffix. Check the proposed names.',
+      'Save the ZIP and extract it into a new folder.',
+    ],
+    faq: [
+      ['Are the originals renamed?', 'No. The browser creates copies with new names inside the archive. File contents stay the same.'],
+      ['What happens if two names match?', 'The preview flags duplicate names, including case differences. Change the rule or use numbering before saving. Open the result with [[zip-files]].'],
+    ],
+  },
   'video-to-mp3': {
     how: 'convert a video to MP3',
     steps: [

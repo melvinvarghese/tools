@@ -1,6 +1,54 @@
 // How-to steps and questions for the PDF tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'compare-pdf': {
+    how: 'compare two PDF files',
+    steps: [
+      'Open the original and the revised PDF.',
+      'Use the page controls to inspect the same page number in both files.',
+      'Adjust the threshold and save a highlighted comparison image.',
+    ],
+    faq: [
+      ['Can I compare scans?', 'Yes. The comparison uses rendered pixels. A shift or rotation can highlight most of a scanned page.'],
+      ['Does it compare the meaning of text?', 'No. It shows visual differences at preview resolution. To compare wording, extract the text with [[pdf-to-text]] and use [[text-diff]].'],
+    ],
+  },
+  'excel-to-pdf': {
+    how: 'convert Excel to PDF',
+    steps: [
+      'Open an XLSX file and select a sheet.',
+      'Choose the page orientation and header option.',
+      'Check the table preview and download the PDF.',
+    ],
+    faq: [
+      ['Does the PDF keep my original workbook layout?', 'This creates a new table from cell values. It omits original styles, charts, embedded images and Excel print settings. Wide tables are split into column groups.'],
+      ['What happens to formulas and hidden data?', 'Only saved formula results are used. Recalculate and save the workbook first. Hidden rows and columns can appear in the export. Review it before sharing. Use [[excel-to-json]] for structured data.'],
+    ],
+  },
+  'document-scanner': {
+    how: 'scan a document',
+    steps: [
+      'Photograph the page against a contrasting surface.',
+      'Drag the four markers clockwise from the top left. Choose a colour mode.',
+      'Check the corrected page and save a PDF or JPG.',
+    ],
+    faq: [
+      ['Can I scan several pages?', 'Save each scan as a JPG and combine the images with [[jpg-to-pdf]].'],
+      ['Can I copy the text?', 'The scan is an image. Use [[image-to-text]] on the corrected JPG for text recognition.'],
+    ],
+  },
+  'aadhaar-masking-tool': {
+    how: 'mask a copy of an Aadhaar card',
+    steps: [
+      'Choose an image or an unlocked PDF.',
+      'Drag over each area to hide, leaving only the last four digits visible. Use Undo to correct a box.',
+      'Review every page, confirm the result and save a new copy.',
+    ],
+    faq: [
+      ['Does masking the printed digits hide the QR code?', 'No. Other fields, repeated numbers and machine-readable codes remain visible unless you cover them separately. Check the downloaded copy before sharing it.'],
+      ['Can I edit the boxes after export?', 'No. The new copy contains pixels with the covered areas painted over. Keep your original separately. For other documents try [[redact-pdf]].'],
+    ],
+  },
   'merge-pdf': {
     how: 'merge PDF files',
     steps: [

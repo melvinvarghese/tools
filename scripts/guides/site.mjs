@@ -30,9 +30,9 @@ export const CATEGORY_PAGES = {
   },
   media: {
     title: 'Free audio and video tools: MP3 converter, recorder and more',
-    description: 'Convert video to MP3 or GIF, trim audio, record your voice or screen, and create or open ZIP files. Runs in your browser, so nothing is uploaded.',
+    description: 'Trim audio and video, record your screen, rename files in bulk, find duplicates and open ZIP archives. Files stay on your device.',
     h1: 'Audio, video and file tools',
-    intro: 'Convert, cut and record sound and video without uploading anything or installing an app. Save a video’s sound with [[video-to-mp3]], cut a song with the [[audio-trimmer]], or record a lesson with the [[screen-recorder]].',
+    intro: 'Convert, cut and record sound and video without uploading anything or installing an app. Save a video’s sound with [[video-to-mp3]], cut a song with the [[audio-trimmer]], or record a lesson with the [[screen-recorder]]. Sort out your files with the [[duplicate-file-finder]] and [[bulk-file-renamer]].',
   },
   text: {
     title: 'Free text tools: word counter, case converter and more',
@@ -59,10 +59,10 @@ export const CATEGORY_PAGES = {
     intro: 'Calculators for money, health, school and everyday maths. Answers update as you type, and loan and investment tools show a full breakdown. Popular ones are the [[emi-calculator]], [[percentage-calculator]] and [[gst-calculator]].',
   },
   business: {
-    title: 'Free business tools: invoice, quotation and receipt generators',
-    description: 'Make PDF invoices, purchase orders, quotations and receipts with your logo and GST, VAT or sales tax, and work out profit margin and pay. No sign-up, no watermark.',
+    title: 'Free business tools for invoices, payslips and delivery notes',
+    description: 'Create invoices, quotations, purchase orders, delivery challans, payslips and business cards. Download printable PDFs without signing up.',
     h1: 'Business tools',
-    intro: 'Paperwork and sums for freelancers and small businesses. Customer details stay in your browser and are never uploaded. Bill a customer with the [[invoice-generator]], send a price with the [[quotation-generator]], or set prices with the [[profit-margin-calculator]].',
+    intro: 'Paperwork and sums for freelancers and small businesses. Customer details stay in your browser and are never uploaded. Bill a customer with the [[invoice-generator]], send a price with the [[quotation-generator]], or set prices with the [[profit-margin-calculator]]. Use the [[delivery-challan-generator]] to list goods for dispatch.',
   },
   time: {
     title: 'Free time tools: stopwatch, timer, time zones and date calculators',

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Payslip generator | Free online, no uploads</title>
+<meta name="description" content="Enter the pay period, employee details, earnings and deductions. Check gross pay and take-home pay before saving a PDF.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/payslip-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/workspace.css">
+<style>
+  .line { display:grid; grid-template-columns:minmax(115px,2fr) minmax(80px,1fr) minmax(75px,1fr) 30px; align-items:end; gap:10px; }
+  .line .icon-btn { margin-bottom:6px; }
+  @media(max-width:620px){ .line { grid-template-columns:1fr 1fr 30px; padding-bottom:10px; border-bottom:1px solid var(--line); } .line label:first-child { grid-column:1/-1; } }
+</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Payslip generator | Free online, no uploads">
+<meta property="og:description" content="Enter the pay period, employee details, earnings and deductions. Check gross pay and take-home pay before saving a PDF.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/payslip-generator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/payslip-generator/#app","name":"Payslip generator","url":"https://tools.melvinvarghese.in/tools/payslip-generator/","description":"Enter the pay period, employee details, earnings and deductions. Check gross pay and take-home pay before saving a PDF.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-14","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Business tools","item":"https://tools.melvinvarghese.in/business-tools/"},{"@type":"ListItem","position":3,"name":"Payslip generator","item":"https://tools.melvinvarghese.in/tools/payslip-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it calculate statutory deductions?","acceptedAnswer":{"@type":"Answer","text":"No. Enter the actual amounts from your payroll records. The tool adds earnings and subtracts the deductions you supply."}},{"@type":"Question","name":"Can I estimate take-home pay?","acceptedAnswer":{"@type":"Answer","text":"Use the Salary calculator for an estimate. Review payroll figures separately before issuing a slip."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="payslip-generator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/business-tools/">Business tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Payslip generator</h1>
+    <p>Enter the pay period, employee details, earnings and deductions. Check gross pay and take-home pay before saving a PDF.</p>
+  </header>
+  <div class="panel stack" id="workspace">
+    <div class="cols">
+      <label>Employer<textarea id="from" rows="3" maxlength="150" placeholder="Name and address"></textarea></label>
+      <label>Employee<textarea id="to" rows="3" maxlength="150" placeholder="Name, employee ID and designation"></textarea></label>
+    </div>
+    <div class="fields">
+      <label>Pay period<input type="text" id="period" maxlength="35"></label>
+      <label>Payment date<input type="date" id="date"></label>
+      <label>Currency<select id="currency"><option>INR</option><option>USD</option><option>AED</option><option>EUR</option><option>GBP</option><option>SAR</option><option>CAD</option></select></label>
+      <label>Reference<input type="text" id="ref" maxlength="30"></label></div>
+    <div class="bar"><strong>Earnings and deductions</strong><button class="btn btn-sm" id="add">Add line</button></div>
+    <div id="lines" class="stack"></div>
+    <label>Notes (optional)<input type="text" id="notes" maxlength="150"></label>
+    <div class="bar"><strong id="total" role="status"></strong><button class="btn btn-primary" id="save">Download PDF</button></div>
+    <div id="pages" class="paper stack"></div>
+    <div class="msg bad" id="problem" role="alert" hidden></div>
+  </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to make a payslip</h2>
+  <ol class="steps">
+    <li>Add the employer, employee and pay period.</li>
+    <li>Enter earnings and deductions as positive amounts. Add lines for allowances or other deductions.</li>
+    <li>Check gross and net pay, then download the PDF.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-calculate-statutory-deductions">Does it calculate statutory deductions?</h3>
+    <p>No. Enter the actual amounts from your payroll records. The tool adds earnings and subtracts the deductions you supply.</p>
+    <h3 id="can-i-estimate-take-home-pay">Can I estimate take-home pay?</h3>
+    <p>Use the <a href="/tools/salary-calculator/">Salary calculator</a> for an estimate. Review payroll figures separately before issuing a slip.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other business tools</h2>
+  <ul class="index">
+    <li><a href="/tools/invoice-generator/"><strong>Invoice generator</strong><span>Make a PDF invoice with GST, VAT or sales tax</span></a></li>
+    <li><a href="/tools/business-card-maker/"><strong>Business card maker</strong><span>Design a contact card and print a full A4 sheet</span></a></li>
+    <li><a href="/tools/delivery-challan-generator/"><strong>Delivery challan generator</strong><span>List goods, quantities and delivery details in a PDF</span></a></li>
+    <li><a href="/tools/purchase-order-generator/"><strong>Purchase order generator</strong><span>Create a PDF purchase order with delivery and payment terms</span></a></li>
+    <li><a href="/tools/quotation-generator/"><strong>Quotation generator</strong><span>Make a price quotation or estimate as a PDF</span></a></li>
+    <li><a href="/tools/receipt-generator/"><strong>Receipt generator</strong><span>Make a receipt for a payment you received</span></a></li>
+    <li><a href="/tools/profit-margin-calculator/"><strong>Profit margin calculator</strong><span>Margin, markup and the price to charge</span></a></li>
+    <li><a href="/tools/salary-calculator/"><strong>Salary calculator</strong><span>Convert hourly, monthly and yearly pay</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module" src="./tool.js"></script>
+</body>
+</html>

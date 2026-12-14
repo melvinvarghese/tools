@@ -17,8 +17,11 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Add page numbers](https://tools.melvinvarghese.in/tools/add-page-numbers/): Number the pages of a PDF
 - [Watermark PDF](https://tools.melvinvarghese.in/tools/watermark-pdf/): Stamp text like “Confidential” on every page
 - [Images to PDF](https://tools.melvinvarghese.in/tools/jpg-to-pdf/): Make a PDF from JPG, PNG or WebP images
+- [Document scanner](https://tools.melvinvarghese.in/tools/document-scanner/): Straighten a photographed page and save a PDF or JPG
 - [PDF to images](https://tools.melvinvarghese.in/tools/pdf-to-jpg/): Save each page as a JPG or PNG
 - [PDF to text](https://tools.melvinvarghese.in/tools/pdf-to-text/): Copy the text out of a PDF
+- [Compare PDF files](https://tools.melvinvarghese.in/tools/compare-pdf/): Highlight visual changes between two PDFs
+- [Excel to PDF](https://tools.melvinvarghese.in/tools/excel-to-pdf/): Turn a worksheet into a printable PDF table
 - [Sign PDF](https://tools.melvinvarghese.in/tools/sign-pdf/): Draw your signature and place it on a page
 - [Crop PDF](https://tools.melvinvarghese.in/tools/crop-pdf/): Trim the margins of PDF pages
 - [Resize PDF pages](https://tools.melvinvarghese.in/tools/resize-pdf/): Fit pages to A4, Letter or another size
@@ -27,6 +30,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Protect PDF](https://tools.melvinvarghese.in/tools/protect-pdf/): Lock a PDF with a password
 - [Unlock PDF](https://tools.melvinvarghese.in/tools/unlock-pdf/): Remove a password you know from a PDF
 - [Redact PDF](https://tools.melvinvarghese.in/tools/redact-pdf/): Black out text so it cannot be recovered
+- [Aadhaar masking tool](https://tools.melvinvarghese.in/tools/aadhaar-masking-tool/): Cover the first eight digits on an image or PDF
 - [Add text to PDF](https://tools.melvinvarghese.in/tools/add-text-to-pdf/): Type on a PDF to fill in forms
 - [Extract images from PDF](https://tools.melvinvarghese.in/tools/extract-images-from-pdf/): Save the pictures inside a PDF at full size
 - [Several PDF pages per sheet](https://tools.melvinvarghese.in/tools/pages-per-sheet/): Print 2, 4 or more pages on one sheet
@@ -53,6 +57,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Watermark image](https://tools.melvinvarghese.in/tools/watermark-image/): Add your name or a logo text to photos
 - [Meme generator](https://tools.melvinvarghese.in/tools/meme-generator/): Add top and bottom text to any image
 - [Combine images](https://tools.melvinvarghese.in/tools/combine-images/): Join images side by side or top to bottom
+- [Photo and signature joiner](https://tools.melvinvarghese.in/tools/photo-signature-joiner/): Place a signature below a photo in one JPG or PNG
 - [Image colour picker](https://tools.melvinvarghese.in/tools/image-color-picker/): Get the colour of any pixel in an image
 - [Remove photo location data](https://tools.melvinvarghese.in/tools/remove-exif/): Strip EXIF data such as GPS before sharing
 - [Favicon generator](https://tools.melvinvarghese.in/tools/favicon-generator/): Make favicon.ico and app icons from an image
@@ -68,7 +73,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Voice recorder](https://tools.melvinvarghese.in/tools/voice-recorder/): Record your microphone and save an MP3
 - [Screen recorder](https://tools.melvinvarghese.in/tools/screen-recorder/): Record your screen, a window or a tab
 - [Video to GIF](https://tools.melvinvarghese.in/tools/video-to-gif/): Turn a few seconds of video into a GIF
+- [Video trimmer](https://tools.melvinvarghese.in/tools/video-trimmer/): Cut and preview a clip from a local video
 - [Create and open ZIP files](https://tools.melvinvarghese.in/tools/zip-files/): Zip files and folders, or open a ZIP
+- [Duplicate file finder](https://tools.melvinvarghese.in/tools/duplicate-file-finder/): Compare file contents and list exact matches
+- [Bulk file renamer](https://tools.melvinvarghese.in/tools/bulk-file-renamer/): Number, prefix or replace names and save a ZIP
 - [Torrent to magnet](https://tools.melvinvarghese.in/tools/torrent-to-magnet/): Turn a .torrent file into a magnet link
 
 ## Text tools
@@ -100,6 +108,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 
 - [JSON formatter](https://tools.melvinvarghese.in/tools/json-formatter/): Format, minify and check JSON
 - [CSV to JSON](https://tools.melvinvarghese.in/tools/csv-to-json/): Convert CSV to JSON and JSON to CSV
+- [Excel to JSON](https://tools.melvinvarghese.in/tools/excel-to-json/): Convert a worksheet into JSON objects or arrays
 - [YAML to JSON](https://tools.melvinvarghese.in/tools/yaml-to-json/): Convert YAML to JSON and JSON to YAML
 - [XML formatter](https://tools.melvinvarghese.in/tools/xml-formatter/): Format, minify and check XML
 - [Base64 encode and decode](https://tools.melvinvarghese.in/tools/base64/): Convert text to Base64 and back
@@ -132,6 +141,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 
 - [Password generator](https://tools.melvinvarghese.in/tools/password-generator/): Strong random passwords
 - [QR code generator](https://tools.melvinvarghese.in/tools/qr-code-generator/): QR codes for links, text, Wi-Fi and email
+- [Wi-Fi QR print card](https://tools.melvinvarghese.in/tools/wifi-qr-print-card/): Make a printable guest Wi-Fi sign with a QR code
 - [UPI QR code generator](https://tools.melvinvarghese.in/tools/upi-qr-code-generator/): Make a printable payment QR for a UPI ID
 - [Barcode generator](https://tools.melvinvarghese.in/tools/barcode-generator/): Code 128, EAN-13, UPC and more
 - [Barcode scanner](https://tools.melvinvarghese.in/tools/barcode-scanner/): Read product labels with your camera or an image
@@ -172,6 +182,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 ## Business tools
 
 - [Invoice generator](https://tools.melvinvarghese.in/tools/invoice-generator/): Make a PDF invoice with GST, VAT or sales tax
+- [Business card maker](https://tools.melvinvarghese.in/tools/business-card-maker/): Design a contact card and print a full A4 sheet
+- [Delivery challan generator](https://tools.melvinvarghese.in/tools/delivery-challan-generator/): List goods, quantities and delivery details in a PDF
+- [Payslip generator](https://tools.melvinvarghese.in/tools/payslip-generator/): Itemise earnings and deductions and save a payslip PDF
 - [Purchase order generator](https://tools.melvinvarghese.in/tools/purchase-order-generator/): Create a PDF purchase order with delivery and payment terms
 - [Quotation generator](https://tools.melvinvarghese.in/tools/quotation-generator/): Make a price quotation or estimate as a PDF
 - [Receipt generator](https://tools.melvinvarghese.in/tools/receipt-generator/): Make a receipt for a payment you received

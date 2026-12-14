@@ -1,0 +1,23 @@
+#workspace { min-width: 0; }
+#workspace :is(.cols,.row) > * { min-width: 0; max-width: 100%; }
+#workspace .cols { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#workspace :is(.stack,.field) { min-width: 0; }
+#workspace .fields { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr)); }
+#workspace label { margin: 0; }
+#workspace label > :is(input:not([type=checkbox]),select,textarea) { display:block; margin-top:5px; font-weight:400; max-width:100%; }
+#workspace textarea { min-height: 80px; }
+#workspace :is(.small,.msg,.stat,.data td) { overflow-wrap:anywhere; }
+#workspace .scroll { max-height: 410px; overflow:auto; }
+#workspace .data th { position:sticky; top:0; background:var(--paper); }
+#workspace :is(video,canvas) { display:block; max-width:100%; height:auto; margin-inline:auto; }
+#workspace .paper { padding:16px; border-radius:6px; background:var(--field); }
+#workspace .paper canvas { background:white; box-shadow:0 0 0 1px var(--line); }
+#workspace .bar { min-height:auto; gap:10px; flex-wrap:wrap; }
+#workspace .bar strong { margin-right:auto; }
+#workspace h2 { font-size:1.05rem; margin:0; }
+#workspace .btn { white-space:normal; }
+@media (max-width:720px) {
+  #workspace .cols { grid-template-columns:minmax(0,1fr); }
+  #workspace { padding:14px; }
+  #workspace input, #workspace select { font-size:1rem; }
+}

@@ -1,5 +1,17 @@
 // How-to steps and questions for the image tools. [[slug]] links to another tool.
 export default {
+  'photo-signature-joiner': {
+    how: 'join a photo and signature',
+    steps: [
+      'Choose the photo and the signature image.',
+      'Set the width, total height and signature area. Check the preview for cropping.',
+      'Choose JPG or PNG and download the combined file.',
+    ],
+    faq: [
+      ['Can I keep the whole photograph?', 'Choose Fit to show the full photo with a white border where needed. Fill crops the photo from the centre. The signature always fits inside its area.'],
+      ['What if my application has a file size limit?', 'Check your form for its requirements. Use [[compress-image-to-kb]] on the output if necessary and recheck the pixel dimensions.'],
+    ],
+  },
   'compress-image': {
     how: 'compress an image',
     steps: [

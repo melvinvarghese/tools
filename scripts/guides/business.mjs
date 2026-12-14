@@ -1,6 +1,42 @@
 // How-to steps and questions for the business tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'business-card-maker': {
+    how: 'design a business card',
+    steps: [
+      'Enter your name, role and contact details.',
+      'Choose a colour and layout, then add a logo if needed.',
+      'Save the PNG or print the PDF at actual size and cut along the guides.',
+    ],
+    faq: [
+      ['How many cards fit on one page?', 'The A4 sheet has two columns and five rows. Each card measures 90 × 50 mm when printed at 100% scale.'],
+      ['Can I include a QR code?', 'Make a link with the [[qr-code-generator]] and use the downloaded PNG in place of the logo. Check a printed sample before making copies.'],
+    ],
+  },
+  'delivery-challan-generator': {
+    how: 'prepare a delivery challan',
+    steps: [
+      'Enter the supplier, recipient, date and challan number.',
+      'List goods, quantities and units. Add the reason for dispatch and vehicle details.',
+      'Review the delivery note and download a copy for acknowledgement.',
+    ],
+    faq: [
+      ['Is this a tax invoice?', 'This is a basic quantity-based dispatch note. Check the fields required for your shipment. For billing use the [[invoice-generator]].'],
+      ['How do I reference an order?', 'Add the order number to the reference field. You can prepare the original request with the [[purchase-order-generator]].'],
+    ],
+  },
+  'payslip-generator': {
+    how: 'make a payslip',
+    steps: [
+      'Add the employer, employee and pay period.',
+      'Enter earnings and deductions as positive amounts. Add lines for allowances or other deductions.',
+      'Check gross and net pay, then download the PDF.',
+    ],
+    faq: [
+      ['Does it calculate statutory deductions?', 'No. Enter the actual amounts from your payroll records. The tool adds earnings and subtracts the deductions you supply.'],
+      ['Can I estimate take-home pay?', 'Use the [[salary-calculator]] for an estimate. Review payroll figures separately before issuing a slip.'],
+    ],
+  },
   'purchase-order-generator': {
     how: 'create a purchase order',
     steps: [

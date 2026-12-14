@@ -1,5 +1,17 @@
 // How-to steps and questions for the generators. [[slug]] links to another tool.
 export default {
+  'wifi-qr-print-card': {
+    how: 'print a Wi-Fi QR card',
+    steps: [
+      'Enter the network name exactly as it appears on your device.',
+      'Choose security and enter the password when required.',
+      'Test with a phone, then print or download your card.',
+    ],
+    faq: [
+      ['Is the password hidden inside the code?', 'Anyone with access to the QR code can read the password, even when the printed password is hidden. Use a guest network and display the sign only where appropriate.'],
+      ['What if the phone does not connect?', 'Check spelling, spaces, security mode and the hidden network setting. Use the [[qr-code-generator]] for other kinds of codes.'],
+    ],
+  },
   'bulk-barcode-generator': {
     how: 'print a batch of labels',
     steps: [
