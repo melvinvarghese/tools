@@ -22,6 +22,7 @@ export default {
       'Add your photos. Each one is saved just under the limit.',
     ],
     faq: [
+      ['How do I compress a signature to 20 KB at a specific pixel size?', 'Crop extra space with [[crop-image]], then use [[resize-image]] for the required width and height. Set Maximum size to 20 here. Check the output dimensions before submitting. If compression alone cannot reach the limit, this tool may reduce the pixel dimensions.'],
       ['How do I reduce a photo to under 50 KB?', 'Type 50 in Maximum size, choose JPG and add the photo. The tool tries lower quality first, and makes the photo smaller in pixels only if quality alone is not enough.'],
       ['What size do government and exam forms usually ask for?', 'Many application forms ask for photos between 20 KB and 50 KB and signatures between 10 KB and 20 KB. Check your form, then type its exact limit here.'],
       ['Why could my image not get small enough?', 'A very small limit with a large, detailed photo can be impossible to reach at a readable quality. Crop the photo first with [[crop-image]] so less needs to fit.'],

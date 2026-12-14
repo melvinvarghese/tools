@@ -10,6 +10,7 @@ export default {
     faq: [
       ['Does the stopwatch keep running in a background tab?', 'Yes. Time is measured from the clock, not counted in steps, so it stays accurate when you switch tabs.'],
       ['How accurate is it?', 'It shows hundredths of a second and is accurate to a few milliseconds, which is plenty for sports and timing tasks.'],
+      ['Can I time my typing?', 'The [[typing-speed-test]] starts on the first character and calculates speed and accuracy for you.'],
       ['What do the lap columns show?', 'Lap time is how long that lap took. Total is the time on the stopwatch when you pressed Lap.'],
     ],
   },

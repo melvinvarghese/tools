@@ -35,6 +35,7 @@ export const LIBS = {
   'sql-formatter': 'https://cdn.jsdelivr.net/npm/sql-formatter@15.6.1/+esm',
   'turndown': 'https://cdn.jsdelivr.net/npm/turndown@7.2.0/+esm',
   'bcryptjs': 'https://cdn.jsdelivr.net/npm/bcryptjs@3.0.2/+esm',
+  'zxing': 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js',
   'jsqr': 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/+esm',
   'gifenc': 'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm',
   'qpdf': 'https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.1/+esm',

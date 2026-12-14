@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Bulk barcode generator for sequential and CSV labels</title>
+<meta name="description" content="Create a numbered run, paste a list or import a CSV. Print labels at actual size or save them as a PDF or a ZIP of PNG files.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/bulk-barcode-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 20px; align-items: start; }
+  .group { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap: 12px; }
+  .group input { min-width:0; }
+  .seg { align-self: flex-start; flex-wrap:wrap; }
+  .seg button { padding: 8px 10px; }
+  #list { min-height: 100px; }
+  #file { width:100%; }
+  #layout > * { min-width:0; }
+  #settings { padding:0; margin:0; border:0; min-width:0; }
+  #settings h2 { font-size: 1rem; margin: 0; border-top: 1px solid var(--line); padding-top:16px; }
+  #summary, #error { margin:0; }
+  #preview { padding:12px; border-radius:6px; background:var(--field); }
+  #preview .row { align-items:center; justify-content:space-between; }
+  .page { position:relative; width:100%; background:white; }
+  #sheet { max-height: 570px; overflow:auto; }
+  #sheet .page { margin:auto; }
+  .page img { position:absolute; display:block; }
+  #sheet img { outline:1px dashed #c9cdd3; cursor:pointer; }
+  #sheet img:hover, #sheet img:focus-visible { outline:2px solid var(--mark); z-index:1; }
+  #printout { display:none; }
+  @media(max-width:790px) { #layout { grid-template-columns:minmax(0,1fr); } }
+  @media print {
+    body { display:block; }
+    body > :not(#printout) { display:none !important; }
+    #printout { display:block; }
+    .page { break-inside:avoid; }
+    .page + .page { break-before:page; }
+  }
+</style>
+<style id="paperRule"></style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Bulk barcode generator for sequential and CSV labels">
+<meta property="og:description" content="Create a numbered run, paste a list or import a CSV. Print labels at actual size or save them as a PDF or a ZIP of PNG files.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/bulk-barcode-generator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/bulk-barcode-generator/#app","name":"Bulk barcode generator","url":"https://tools.melvinvarghese.in/tools/bulk-barcode-generator/","description":"Create a numbered run, paste a list or import a CSV. Print labels at actual size or save them as a PDF or a ZIP of PNG files.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-14","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"Bulk barcode generator","item":"https://tools.melvinvarghese.in/tools/bulk-barcode-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I print ITEM-00001 through ITEM-00100?","acceptedAnswer":{"@type":"Answer","text":"Choose Sequence and Code 128. Set Start to 1, End to 100, Min. digits to 5 and Prefix to ITEM-. Leave the suffix empty and set copies to 1. Check the first and last page before printing."}},{"@type":"Question","name":"Why are the zeros missing from my CSV labels?","acceptedAnswer":{"@type":"Answer","text":"Open the CSV in a text editor. If 00123 has become 123, the spreadsheet removed the zeros before export. Format the column as text, restore the original values and export again. Clear Skip header row if the file starts with a barcode."}},{"@type":"Question","name":"How do I print on a 50 × 25 mm thermal roll?","acceptedAnswer":{"@type":"Answer","text":"Choose Thermal roll and enter 50 for width and 25 for height. Select the same stock in your printer settings, turn off margins and print one page at 100%. Measure it before printing the rest."}},{"@type":"Question","name":"How many labels can I make?","acceptedAnswer":{"@type":"Answer","text":"Up to 1,000 per batch, including copies, with a total area of up to three square metres. Test a sample with the Barcode scanner."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="bulk-barcode-generator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/generators/">Generators</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Bulk barcode generator</h1>
+    <p>Create a numbered run, paste a list or import a CSV. Print labels at actual size or save them as a PDF or a ZIP of PNG files.</p>
+  </header>
+  <div id="layout" class="panel">
+    <fieldset class="stack" id="settings" aria-label="Label settings">
+      <div class="seg" role="group" aria-label="Source">
+        <button data-mode="series" aria-pressed="true">Sequence</button>
+        <button data-mode="manual" aria-pressed="false">List</button>
+        <button data-mode="csv" aria-pressed="false">Import CSV</button>
+      </div>
+      <div id="series" class="stack">
+        <div class="group">
+          <div class="field"><label for="start">Start</label><input type="number" id="start" min="0" value="1" required></div>
+          <div class="field"><label for="end">End</label><input type="number" id="end" min="0" value="24" required></div>
+          <div class="field"><label for="digits">Min. digits</label><input type="number" id="digits" min="1" max="30" value="5" required></div>
+        </div>
+        <div class="group">
+          <div class="field"><label for="prefix">Prefix</label><input type="text" id="prefix" value="ITEM-" maxlength="24"></div>
+          <div class="field"><label for="suffix">Suffix</label><input type="text" id="suffix" maxlength="24"></div>
+        </div>
+      </div>
+      <div class="field" id="manual" hidden><label for="list">One barcode per line</label><textarea id="list" rows="4" placeholder="A001&#10;A002"></textarea></div>
+      <div class="stack" id="csv" hidden>
+        <div class="field"><label for="file">CSV columns in order — value, product, price</label><input type="file" accept=".csv,text/csv" id="file"></div>
+        <label class="check"><input type="checkbox" id="header" checked> Skip header row</label>
+        <span class="small muted">Only the first column is required. Use commas between columns.</span>
+      </div>
+      <div class="group">
+        <div class="field"><label for="format">Barcode type</label><select id="format">
+          <option value="CODE128">Code 128</option><option value="CODE39">Code 39</option><option value="EAN13">EAN-13</option>
+          <option value="EAN8">EAN-8</option><option value="UPC">UPC-A</option><option value="ITF14">ITF-14</option>
+        </select></div>
+        <div class="field"><label for="copies">Copies per value</label><input type="number" id="copies" value="1" min="1" max="1000" required></div>
+      </div>
+      <div class="group">
+        <div class="field"><label for="product">Product (optional)</label><input type="text" id="product" maxlength="64"></div>
+        <div class="field"><label for="price">Price (optional)</label><input type="text" id="price" placeholder="₹100" maxlength="24"></div>
+      </div>
+      <h2>Print layout</h2>
+      <div class="group">
+        <div class="field"><label for="paper">Paper</label><select id="paper"><option value="a4">A4 sheet</option><option value="roll">Thermal roll</option></select></div>
+        <div class="field"><label for="width">Width (mm)</label><input type="number" id="width" min="20" max="210" value="50" step=".1" required></div>
+        <div class="field"><label for="height">Height (mm)</label><input type="number" id="height" min="12" max="297" value="25" step=".1" required></div>
+      </div>
+      <div id="grid" class="group">
+        <div class="field"><label for="margin">Margin (mm)</label><input type="number" id="margin" min="0" max="90" value="5" step=".1" required></div>
+        <div class="field"><label for="gap">Gap (mm)</label><input type="number" id="gap" min="0" max="50" value="0" step=".1" required></div>
+        <div class="field"><label for="columns">Columns</label><input type="number" id="columns" min="1" placeholder="Auto"></div>
+        <div class="field"><label for="rows">Rows</label><input type="number" id="rows" min="1" placeholder="Auto"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="show" checked> Show value below bars</label>
+    </fieldset>
+    <div class="stack">
+      <div id="preview" class="stack">
+        <div class="row"><strong>Print preview</strong><span id="page" class="small muted"></span></div>
+        <div id="sheet"></div>
+        <div id="nav" class="row" hidden><button class="btn btn-sm" id="prev">Previous</button><button class="btn btn-sm" id="next">Next</button></div>
+        <p class="small muted" id="summary" role="status"></p>
+      </div>
+      <p id="error" class="msg bad" role="alert" hidden></p>
+      <div class="btn-group" id="exports">
+        <button class="btn btn-primary" id="pdf" disabled>Download PDF</button>
+        <button class="btn" id="print" disabled>Print</button>
+        <button class="btn" id="zip" disabled>PNG ZIP</button>
+      </div>
+      <div class="small muted">Select a label to save its PNG. Print at actual size with browser margins and headers off. Test one label before printing the batch.</div>
+    </div>
+  </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to print a batch of labels</h2>
+  <ol class="steps">
+    <li>Enter a sequence, paste one code per line or load a comma-separated CSV.</li>
+    <li>Choose the format and label dimensions. For EAN and UPC, remove the prefix and supply the correct number of digits.</li>
+    <li>Review the grid and print a sample at 100% scale.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-do-i-print-item-00001-through-item-00100">How do I print ITEM-00001 through ITEM-00100?</h3>
+    <p>Choose Sequence and Code 128. Set Start to 1, End to 100, Min. digits to 5 and Prefix to ITEM-. Leave the suffix empty and set copies to 1. Check the first and last page before printing.</p>
+    <h3 id="why-are-the-zeros-missing-from-my-csv-labels">Why are the zeros missing from my CSV labels?</h3>
+    <p>Open the CSV in a text editor. If 00123 has become 123, the spreadsheet removed the zeros before export. Format the column as text, restore the original values and export again. Clear Skip header row if the file starts with a barcode.</p>
+    <h3 id="how-do-i-print-on-a-50-25-mm-thermal-roll">How do I print on a 50 × 25 mm thermal roll?</h3>
+    <p>Choose Thermal roll and enter 50 for width and 25 for height. Select the same stock in your printer settings, turn off margins and print one page at 100%. Measure it before printing the rest.</p>
+    <h3 id="how-many-labels-can-i-make">How many labels can I make?</h3>
+    <p>Up to 1,000 per batch, including copies, with a total area of up to three square metres. Test a sample with the <a href="/tools/barcode-scanner/">Barcode scanner</a>.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other generators</h2>
+  <ul class="index">
+    <li><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li><a href="/tools/upi-qr-code-generator/"><strong>UPI QR code generator</strong><span>Make a printable payment QR for a UPI ID</span></a></li>
+    <li><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li><a href="/tools/barcode-scanner/"><strong>Barcode scanner</strong><span>Read product labels with your camera or an image</span></a></li>
+    <li><a href="/tools/random-number/"><strong>Random number generator</strong><span>Pick random numbers in a range, or roll dice</span></a></li>
+    <li><a href="/tools/random-picker/"><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
+    <li><a href="/tools/signature-maker/"><strong>Signature maker</strong><span>Draw your signature and save it as a PNG</span></a></li>
+    <li><a href="/tools/color-converter/"><strong>Colour converter</strong><span>HEX, RGB, HSL and CMYK, with contrast check</span></a></li>
+    <li><a href="/tools/color-palette/"><strong>Colour palette generator</strong><span>Matching colour schemes from one colour</span></a></li>
+    <li><a href="/tools/gradient-generator/"><strong>CSS gradient generator</strong><span>Make a gradient and copy the CSS</span></a></li>
+    <li><a href="/tools/box-shadow-generator/"><strong>CSS box shadow generator</strong><span>Design a shadow and copy the CSS</span></a></li>
+    <li><a href="/tools/spin-wheel/"><strong>Spin the wheel</strong><span>A wheel of names or choices to spin</span></a></li>
+    <li><a href="/tools/coin-flip/"><strong>Flip a coin</strong><span>Heads or tails</span></a></li>
+    <li><a href="/tools/placeholder-image/"><strong>Placeholder image generator</strong><span>Blank images in any size, with a label</span></a></li>
+    <li><a href="/tools/qr-code-scanner/"><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module" src="./tool.js"></script>
+</body>
+</html>

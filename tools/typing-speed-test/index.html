@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Typing speed test in English | 15, 30, 60 or 120 seconds</title>
+<meta name="description" content="Practise with random words, a paragraph or your own text. Choose 15, 30, 60 or 120 seconds and track your best speed on this device.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/typing-speed-test/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+#prompt { font: 1.25rem/1.8 var(--mono); overflow:auto; height: 9em; overflow-wrap:anywhere; white-space:pre-wrap; color:var(--muted); }
+#prompt .right { color:var(--ok); }
+#prompt .wrong { color:var(--bad); background:var(--del); text-decoration:underline; }
+#prompt mark { border-bottom:3px solid var(--ink); }
+#input, #custom { min-height:0; }
+#scores { overflow:auto; }
+#stats { grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); }
+</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Typing speed test in English | 15, 30, 60 or 120 seconds">
+<meta property="og:description" content="Practise with random words, a paragraph or your own text. Choose 15, 30, 60 or 120 seconds and track your best speed on this device.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/typing-speed-test/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/typing-speed-test/#app","name":"Typing speed test","url":"https://tools.melvinvarghese.in/tools/typing-speed-test/","description":"Practise with random words, a paragraph or your own text. Choose 15, 30, 60 or 120 seconds and track your best speed on this device.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-14","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Text tools","item":"https://tools.melvinvarghese.in/text-tools/"},{"@type":"ListItem","position":3,"name":"Typing speed test","item":"https://tools.melvinvarghese.in/tools/typing-speed-test/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I compare two typing tests fairly?","acceptedAnswer":{"@type":"Answer","text":"Use the same duration, mode and difficulty. Restart repeats the prompt. New test in Words mode changes the sequence. The personal best covers all modes, so check the recent results for a matching test."}},{"@type":"Question","name":"Can I practise a short paragraph for 60 seconds?","acceptedAnswer":{"@type":"Answer","text":"Choose Custom, set Seconds to 60 and paste the paragraph into Practice text. Type in the lower box to start. The paragraph repeats if you reach the end before time runs out."}},{"@type":"Question","name":"How is WPM calculated?","acceptedAnswer":{"@type":"Answer","text":"Five correct characters count as one word, including spaces. CPM counts correct characters per minute. Accuracy compares the remaining typed characters with the prompt, so correcting an error restores accuracy. Only scores and test settings are saved locally."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="typing-speed-test">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/text-tools/">Text tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Typing speed test</h1>
+    <p>Practise with random words, a paragraph or your own text. Choose 15, 30, 60 or 120 seconds and track your best speed on this device.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row" id="options">
+      <div class="field"><label for="mode">Practice</label><select id="mode"><option>Words</option><option>Paragraph</option><option>Custom</option></select></div>
+      <div class="field" id="level"><label for="difficulty">Difficulty</label><select id="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+      <div class="field"><label for="seconds">Seconds</label><select id="seconds"><option>15</option><option>30</option><option selected>60</option><option>120</option></select></div>
+    </div>
+    <div class="field" id="source" hidden><label for="custom">Practice text (repeats until time runs out)</label><textarea id="custom" rows="3" maxlength="3000"></textarea></div>
+    <div class="stats" id="stats">
+      <div class="stat"><b id="time"></b><span>Seconds left</span></div>
+      <div class="stat"><b id="wpm">0</b><span>WPM</span></div>
+      <div class="stat"><b id="cpm">0</b><span>CPM</span></div>
+      <div class="stat"><b id="accuracy">100%</b><span>Accuracy</span></div>
+    </div>
+    <div id="prompt"></div>
+    <div class="field"><label for="input" id="instruction">Start typing to begin</label>
+      <textarea id="input" rows="2" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="prompt"></textarea>
+    </div>
+    <strong role="status" id="result"></strong>
+    <div class="row"><button class="btn btn-primary" id="retry">Restart (Esc)</button><button class="btn" id="new">New test</button><button class="btn" id="save" hidden>Save result image</button></div>
+  </div>
+  <div class="panel stack" id="past" hidden>
+    <div class="row"><strong class="grow" id="best"></strong><button class="btn btn-sm" id="clear">Clear history</button></div>
+    <div id="scores"><table class="data"><thead><tr><th>Recent tests</th><th>Mode</th><th>WPM</th><th>Accuracy</th></tr></thead><tbody></tbody></table></div>
+  </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to test your typing speed</h2>
+  <ol class="steps">
+    <li>Choose a duration and a practice mode.</li>
+    <li>Type the highlighted character to start. Correct mistakes with Backspace.</li>
+    <li>Review your score and press Escape to try again.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-can-i-compare-two-typing-tests-fairly">How can I compare two typing tests fairly?</h3>
+    <p>Use the same duration, mode and difficulty. Restart repeats the prompt. New test in Words mode changes the sequence. The personal best covers all modes, so check the recent results for a matching test.</p>
+    <h3 id="can-i-practise-a-short-paragraph-for-60-seconds">Can I practise a short paragraph for 60 seconds?</h3>
+    <p>Choose Custom, set Seconds to 60 and paste the paragraph into Practice text. Type in the lower box to start. The paragraph repeats if you reach the end before time runs out.</p>
+    <h3 id="how-is-wpm-calculated">How is WPM calculated?</h3>
+    <p>Five correct characters count as one word, including spaces. CPM counts correct characters per minute. Accuracy compares the remaining typed characters with the prompt, so correcting an error restores accuracy. Only scores and test settings are saved locally.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other text tools</h2>
+  <ul class="index">
+    <li><a href="/tools/word-counter/"><strong>Word counter</strong><span>Words, characters, sentences and reading time</span></a></li>
+    <li><a href="/tools/case-converter/"><strong>Case converter</strong><span>UPPER, lower, Title, camelCase, snake_case</span></a></li>
+    <li><a href="/tools/find-and-replace/"><strong>Find and replace</strong><span>Replace words or phrases across a text</span></a></li>
+    <li><a href="/tools/remove-line-breaks/"><strong>Remove line breaks</strong><span>Join lines and clean up extra spaces</span></a></li>
+    <li><a href="/tools/sort-lines/"><strong>Sort and dedupe lines</strong><span>Sort lines and remove duplicates or blanks</span></a></li>
+    <li><a href="/tools/text-diff/"><strong>Text diff</strong><span>Compare two texts line by line</span></a></li>
+    <li><a href="/tools/fancy-text/"><strong>Fancy text</strong><span>Bold, italic and script letters for bios and posts</span></a></li>
+    <li><a href="/tools/text-to-speech/"><strong>Text to speech</strong><span>Have your text read aloud</span></a></li>
+    <li><a href="/tools/markdown-editor/"><strong>Markdown editor</strong><span>Write Markdown and see it rendered, or export HTML</span></a></li>
+    <li><a href="/tools/slug-generator/"><strong>Slug generator</strong><span>Turn a title into a clean URL slug</span></a></li>
+    <li><a href="/tools/email-extractor/"><strong>Email and link extractor</strong><span>Pull every email address or URL out of text</span></a></li>
+    <li><a href="/tools/text-to-binary/"><strong>Text to binary</strong><span>Convert text to binary and back</span></a></li>
+    <li><a href="/tools/morse-code/"><strong>Morse code translator</strong><span>Text to Morse code and back, with sound</span></a></li>
+    <li><a href="/tools/text-repeater/"><strong>Text repeater</strong><span>Repeat a word or message many times</span></a></li>
+    <li><a href="/tools/upside-down-text/"><strong>Upside down text</strong><span>Flip, mirror or reverse text</span></a></li>
+    <li><a href="/tools/invisible-character/"><strong>Invisible character</strong><span>Copy a blank character for empty names and messages</span></a></li>
+    <li><a href="/tools/text-to-handwriting/"><strong>Text to handwriting</strong><span>Turn typed text into handwriting on ruled paper</span></a></li>
+    <li><a href="/tools/word-frequency/"><strong>Word frequency counter</strong><span>See which words appear most in a text</span></a></li>
+    <li><a href="/tools/caesar-cipher/"><strong>Caesar cipher and ROT13</strong><span>Shift letters to encode or decode a message</span></a></li>
+    <li><a href="/tools/nato-alphabet/"><strong>NATO phonetic alphabet</strong><span>Spell text as Alfa, Bravo, Charlie</span></a></li>
+    <li><a href="/tools/lorem-ipsum/"><strong>Lorem ipsum</strong><span>Placeholder paragraphs, sentences or words</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module" src="./tool.js"></script>
+</body>
+</html>

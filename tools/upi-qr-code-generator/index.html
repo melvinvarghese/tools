@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>UPI QR code generator with optional amount and note</title>
+<meta name="description" content="Create a payment QR with your UPI ID and name. Set an amount or let the payer enter it. Save a PNG or SVG or print a counter sign.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/upi-qr-code-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #payment > * { min-width: 0; }
+  #stand { display: grid; justify-items: center; align-content: center; text-align: center; overflow-wrap: anywhere; background: white; color: #1b1e23; border: 1px solid var(--line); border-radius: 8px; padding: 22px; grid-template-columns: minmax(0,1fr); }
+  #stand h2 { letter-spacing: -.02em; margin: 0; }
+  #stand b { font-size: 1.35rem; }
+  #qr, #empty { width: min(100%, 290px); height: auto; aspect-ratio: 1; }
+  #empty { display: grid; place-content: center; margin: 16px 0; padding: 20px; border: 2px dashed #c9cdd3; border-radius: 6px; color: #5f6570; }
+  #feedback { margin: 0; }
+  @media print {
+    body > :not(main), main > :not(.panel), .panel > :not(#payment), #payment > :not(#stand) { display: none; }
+    .panel { border: 0; }
+    #payment { display:block; }
+    #stand { width: 110mm; margin: 0 auto; padding: 10mm; border: 1px solid #222; }
+    #qr { width: 85mm; }
+  }
+</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="UPI QR code generator with optional amount and note">
+<meta property="og:description" content="Create a payment QR with your UPI ID and name. Set an amount or let the payer enter it. Save a PNG or SVG or print a counter sign.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/upi-qr-code-generator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/upi-qr-code-generator/#app","name":"UPI QR code generator","url":"https://tools.melvinvarghese.in/tools/upi-qr-code-generator/","description":"Create a payment QR with your UPI ID and name. Set an amount or let the payer enter it. Save a PNG or SVG or print a counter sign.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-14","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"UPI QR code generator","item":"https://tools.melvinvarghese.in/tools/upi-qr-code-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I let the customer enter the amount?","acceptedAnswer":{"@type":"Answer","text":"Leave Amount empty to make a reusable counter sign. To request a particular amount, enter it in rupees and check the amount shown by the payment app when you scan."}},{"@type":"Question","name":"Which file should I use for printing?","acceptedAnswer":{"@type":"Answer","text":"Choose SVG for a layout that you plan to resize, or Print sign to include the payee name and UPI ID. Keep the white border around the code and test the printed copy."}},{"@type":"Question","name":"Does the code track payments?","acceptedAnswer":{"@type":"Answer","text":"No. Check your payment app for confirmation. For a QR code containing a web address, use the QR code generator."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="upi-qr-code-generator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/generators/">Generators</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>UPI QR code generator</h1>
+    <p>Create a payment QR with your UPI ID and name. Set an amount or let the payer enter it. Save a PNG or SVG or print a counter sign.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols" id="payment">
+      <div class="stack">
+        <div class="field"><label for="vpa">UPI ID</label><input type="text" id="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="name@bank"></div>
+        <div class="field"><label for="payee">Payee name</label><input type="text" id="payee" autocomplete="off" maxlength="80" placeholder="Your name or shop name"></div>
+        <div class="field"><label for="amount">Amount in ₹ (optional)</label><input type="text" inputmode="decimal" id="amount" placeholder="Payer enters the amount" maxlength="13"></div>
+        <div class="field"><label for="note">Payment note (optional)</label><input type="text" id="note" maxlength="80" placeholder="Invoice number or purpose"></div>
+        <div class="row">
+          <div class="field"><label for="ink">QR colour</label><input type="color" id="ink" value="#1b1e23"></div>
+          <button class="btn btn-sm" id="reset">Reset colour</button>
+        </div>
+        <p id="feedback" role="status" class="msg bad" hidden></p>
+      </div>
+      <div id="stand">
+        <h2>Scan to pay with UPI</h2>
+        <div id="empty">Enter a UPI ID and payee name to preview the code.</div>
+        <canvas id="qr" hidden aria-label="UPI payment QR code"></canvas>
+        <b id="merchant"></b><span id="address"></span><b id="sum"></b><span id="memo"></span>
+      </div>
+    </div>
+    <div class="btn-group" id="actions">
+      <button class="btn btn-primary" id="png" disabled>Download PNG</button>
+      <button class="btn" id="svg" disabled>Download SVG</button>
+      <button class="btn" id="link" disabled>Copy payment link</button>
+      <button class="btn" id="print" disabled>Print sign</button>
+    </div>
+    <div class="small muted">Check the ID and scan the code with a UPI app before sharing it. This page cannot verify the account or confirm a payment.</div>
+  </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to make a UPI payment code</h2>
+  <ol class="steps">
+    <li>Enter the UPI ID and payee name.</li>
+    <li>Optionally add an amount and a short note.</li>
+    <li>Scan to check the payee and amount in your app before printing or sharing.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-do-i-let-the-customer-enter-the-amount">How do I let the customer enter the amount?</h3>
+    <p>Leave Amount empty to make a reusable counter sign. To request a particular amount, enter it in rupees and check the amount shown by the payment app when you scan.</p>
+    <h3 id="which-file-should-i-use-for-printing">Which file should I use for printing?</h3>
+    <p>Choose SVG for a layout that you plan to resize, or Print sign to include the payee name and UPI ID. Keep the white border around the code and test the printed copy.</p>
+    <h3 id="does-the-code-track-payments">Does the code track payments?</h3>
+    <p>No. Check your payment app for confirmation. For a QR code containing a web address, use the <a href="/tools/qr-code-generator/">QR code generator</a>.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other generators</h2>
+  <ul class="index">
+    <li><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li><a href="/tools/barcode-scanner/"><strong>Barcode scanner</strong><span>Read product labels with your camera or an image</span></a></li>
+    <li><a href="/tools/bulk-barcode-generator/"><strong>Bulk barcode generator</strong><span>Print sequential or imported barcodes on sheets and rolls</span></a></li>
+    <li><a href="/tools/random-number/"><strong>Random number generator</strong><span>Pick random numbers in a range, or roll dice</span></a></li>
+    <li><a href="/tools/random-picker/"><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
+    <li><a href="/tools/signature-maker/"><strong>Signature maker</strong><span>Draw your signature and save it as a PNG</span></a></li>
+    <li><a href="/tools/color-converter/"><strong>Colour converter</strong><span>HEX, RGB, HSL and CMYK, with contrast check</span></a></li>
+    <li><a href="/tools/color-palette/"><strong>Colour palette generator</strong><span>Matching colour schemes from one colour</span></a></li>
+    <li><a href="/tools/gradient-generator/"><strong>CSS gradient generator</strong><span>Make a gradient and copy the CSS</span></a></li>
+    <li><a href="/tools/box-shadow-generator/"><strong>CSS box shadow generator</strong><span>Design a shadow and copy the CSS</span></a></li>
+    <li><a href="/tools/spin-wheel/"><strong>Spin the wheel</strong><span>A wheel of names or choices to spin</span></a></li>
+    <li><a href="/tools/coin-flip/"><strong>Flip a coin</strong><span>Heads or tails</span></a></li>
+    <li><a href="/tools/placeholder-image/"><strong>Placeholder image generator</strong><span>Blank images in any size, with a label</span></a></li>
+    <li><a href="/tools/qr-code-scanner/"><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module" src="./tool.js"></script>
+</body>
+</html>

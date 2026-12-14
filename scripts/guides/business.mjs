@@ -1,6 +1,19 @@
 // How-to steps and questions for the business tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'purchase-order-generator': {
+    how: 'create a purchase order',
+    steps: [
+      'Enter the buyer, supplier and delivery address.',
+      'Choose a currency and tax, then add quantities and rates.',
+      'Review the total and print or download the PDF.',
+    ],
+    faq: [
+      ['How does a purchase order differ from a quotation?', 'A supplier uses a [[quotation-generator]] to propose prices. The buyer prepares a purchase order to specify the quantities, agreed rates and delivery details. Include the quotation reference in Notes so both sides can match the documents.'],
+      ['How do I show a separate delivery address?', 'Keep your business address under Buyer and enter the receiving location under Ship to. Add a contact person and receiving hours in Delivery instructions. Check both addresses in the preview.'],
+      ['Can I sign the order?', 'Add an image from the [[signature-maker]] or sign the printed copy. The signature is not saved with your business details.'],
+    ],
+  },
   'invoice-generator': {
     how: 'make an invoice',
     steps: [
@@ -10,6 +23,7 @@ export default {
       'Check the preview, then press Download PDF.',
     ],
     faq: [
+      ['Can I make a payment code for an invoice?', 'Use the [[upi-qr-code-generator]] to create a separate QR with the amount due and the invoice number as a note.'],
       ['Is the invoice generator free?', 'Yes. Make as many invoices as you like, with no sign-up and no watermark on the PDF.'],
       ['Can I make a GST invoice?', 'Yes. Choose CGST and SGST for a sale in your own state, or IGST for another state. The title becomes Tax invoice, and you can add GSTINs, HSN or SAC codes and the place of supply. Check with your accountant that it has everything your business needs.'],
       ['Are my customer’s details stored anywhere?', 'No. The invoice is made in your browser and nothing is uploaded. If you tick Remember my business details, only your own details, settings and last number are saved, on your device.'],

@@ -1,5 +1,45 @@
 // How-to steps and questions for the generators. [[slug]] links to another tool.
 export default {
+  'bulk-barcode-generator': {
+    how: 'print a batch of labels',
+    steps: [
+      'Enter a sequence, paste one code per line or load a comma-separated CSV.',
+      'Choose the format and label dimensions. For EAN and UPC, remove the prefix and supply the correct number of digits.',
+      'Review the grid and print a sample at 100% scale.',
+    ],
+    faq: [
+      ['How do I print ITEM-00001 through ITEM-00100?', 'Choose Sequence and Code 128. Set Start to 1, End to 100, Min. digits to 5 and Prefix to ITEM-. Leave the suffix empty and set copies to 1. Check the first and last page before printing.'],
+      ['Why are the zeros missing from my CSV labels?', 'Open the CSV in a text editor. If 00123 has become 123, the spreadsheet removed the zeros before export. Format the column as text, restore the original values and export again. Clear Skip header row if the file starts with a barcode.'],
+      ['How do I print on a 50 × 25 mm thermal roll?', 'Choose Thermal roll and enter 50 for width and 25 for height. Select the same stock in your printer settings, turn off margins and print one page at 100%. Measure it before printing the rest.'],
+      ['How many labels can I make?', 'Up to 1,000 per batch, including copies, with a total area of up to three square metres. Test a sample with the [[barcode-scanner]].'],
+    ],
+  },
+  'barcode-scanner': {
+    how: 'scan product barcodes',
+    steps: [
+      'Start the camera or choose an image.',
+      'Line up the bars with the yellow line. Enable continuous scanning for several products.',
+      'Copy a result or export the session as CSV.',
+    ],
+    faq: [
+      ['Why does the camera miss a barcode?', 'Keep both white edges in view and move back until the bars are sharp. Tilt glossy packaging away from reflections. If the camera cannot focus, try uploading a close-up photo.'],
+      ['Can I count multiple items with the same barcode?', 'Turn on continuous scanning and clear Skip duplicates. Move the first label out of view for two seconds before showing the next one. Check the scan count and export the CSV before leaving the page.'],
+      ['Which codes work?', 'Try EAN, UPC, Code 128, Code 39, Code 93, ITF or Codabar. For square QR codes use the [[qr-code-scanner]]. Continuous mode keeps the camera active until you stop it or leave the tab.'],
+    ],
+  },
+  'upi-qr-code-generator': {
+    how: 'make a UPI payment code',
+    steps: [
+      'Enter the UPI ID and payee name.',
+      'Optionally add an amount and a short note.',
+      'Scan to check the payee and amount in your app before printing or sharing.',
+    ],
+    faq: [
+      ['How do I let the customer enter the amount?', 'Leave Amount empty to make a reusable counter sign. To request a particular amount, enter it in rupees and check the amount shown by the payment app when you scan.'],
+      ['Which file should I use for printing?', 'Choose SVG for a layout that you plan to resize, or Print sign to include the payee name and UPI ID. Keep the white border around the code and test the printed copy.'],
+      ['Does the code track payments?', 'No. Check your payment app for confirmation. For a QR code containing a web address, use the [[qr-code-generator]].'],
+    ],
+  },
   'password-generator': {
     how: 'generate a strong password',
     steps: [
@@ -21,6 +61,7 @@ export default {
       'Press Download PNG or Download SVG.',
     ],
     faq: [
+      ['Can I make a QR code for a UPI payment?', 'Use the [[upi-qr-code-generator]] to include a payee name, UPI ID and optional amount. Scan a sample and check the recipient before sharing it.'],
       ['Do these QR codes expire?', 'No. The link or text is stored in the code itself, with no redirect service, so the code works for as long as the link does.'],
       ['How do I make a QR code for Wi-Fi?', 'Choose Wi-Fi, type the network name and password, and pick the security type. Scanning the code joins the network without typing the password.'],
       ['PNG or SVG: which should I download?', 'PNG works everywhere, including documents and social posts. SVG stays sharp at any size, which is best for printed posters and packaging.'],
@@ -35,6 +76,7 @@ export default {
       'Set the height and bar width, then download a PNG or SVG.',
     ],
     faq: [
+      ['How do I print numbered stock labels?', 'Use the [[bulk-barcode-generator]] for a sequence or a CSV of product codes. Start with one printed label and read it back with the [[barcode-scanner]] to check the value.'],
       ['Which barcode type should I use?', 'Use EAN-13 or UPC-A for products sold in shops, and Code 128 for shipping labels, inventory and anything with letters.'],
       ['Do I need to type the check digit?', 'No. For EAN and UPC, type the digits without the last one and the check digit is added for you.'],
       ['Can I sell products with these barcodes?', 'Retailers need EAN or UPC numbers registered with GS1. Generate the barcode here once you have your official number.'],

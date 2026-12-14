@@ -1,5 +1,18 @@
 // How-to steps and questions for the text tools. [[slug]] links to another tool.
 export default {
+  'typing-speed-test': {
+    how: 'test your typing speed',
+    steps: [
+      'Choose a duration and a practice mode.',
+      'Type the highlighted character to start. Correct mistakes with Backspace.',
+      'Review your score and press Escape to try again.',
+    ],
+    faq: [
+      ['How can I compare two typing tests fairly?', 'Use the same duration, mode and difficulty. Restart repeats the prompt. New test in Words mode changes the sequence. The personal best covers all modes, so check the recent results for a matching test.'],
+      ['Can I practise a short paragraph for 60 seconds?', 'Choose Custom, set Seconds to 60 and paste the paragraph into Practice text. Type in the lower box to start. The paragraph repeats if you reach the end before time runs out.'],
+      ['How is WPM calculated?', 'Five correct characters count as one word, including spaces. CPM counts correct characters per minute. Accuracy compares the remaining typed characters with the prompt, so correcting an error restores accuracy. Only scores and test settings are saved locally.'],
+    ],
+  },
   'word-counter': {
     how: 'count words',
     steps: [
@@ -8,6 +21,7 @@ export default {
       'Check the reading and speaking time for talks and articles.',
     ],
     faq: [
+      ['How can I measure how fast I type a passage?', 'Copy the passage into Custom mode in the [[typing-speed-test]]. It measures correct characters in groups of five, so the WPM score can differ from the number of whole words in the passage.'],
       ['How is reading time worked out?', 'Reading time assumes 238 words a minute, the average adult silent reading speed. Speaking time assumes 150 words a minute, a comfortable pace for a talk.'],
       ['Does it count characters with and without spaces?', 'Yes. It shows both, because some forms and essay limits count spaces and others do not.'],
       ['Does the word counter work for Hindi and other languages?', 'Yes, for languages that put spaces between words, such as Hindi, Malayalam, Tamil and Arabic. Chinese and Japanese do not use spaces, so use the character count for those.'],

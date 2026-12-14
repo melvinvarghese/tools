@@ -74,6 +74,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 ## Text tools
 
 - [Word counter](https://tools.melvinvarghese.in/tools/word-counter/): Words, characters, sentences and reading time
+- [Typing speed test](https://tools.melvinvarghese.in/tools/typing-speed-test/): Measure words per minute and accuracy as you type
 - [Case converter](https://tools.melvinvarghese.in/tools/case-converter/): UPPER, lower, Title, camelCase, snake_case
 - [Find and replace](https://tools.melvinvarghese.in/tools/find-and-replace/): Replace words or phrases across a text
 - [Remove line breaks](https://tools.melvinvarghese.in/tools/remove-line-breaks/): Join lines and clean up extra spaces
@@ -131,7 +132,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 
 - [Password generator](https://tools.melvinvarghese.in/tools/password-generator/): Strong random passwords
 - [QR code generator](https://tools.melvinvarghese.in/tools/qr-code-generator/): QR codes for links, text, Wi-Fi and email
+- [UPI QR code generator](https://tools.melvinvarghese.in/tools/upi-qr-code-generator/): Make a printable payment QR for a UPI ID
 - [Barcode generator](https://tools.melvinvarghese.in/tools/barcode-generator/): Code 128, EAN-13, UPC and more
+- [Barcode scanner](https://tools.melvinvarghese.in/tools/barcode-scanner/): Read product labels with your camera or an image
+- [Bulk barcode generator](https://tools.melvinvarghese.in/tools/bulk-barcode-generator/): Print sequential or imported barcodes on sheets and rolls
 - [Random number generator](https://tools.melvinvarghese.in/tools/random-number/): Pick random numbers in a range, or roll dice
 - [Random name picker](https://tools.melvinvarghese.in/tools/random-picker/): Pick a winner or shuffle a list of names
 - [Signature maker](https://tools.melvinvarghese.in/tools/signature-maker/): Draw your signature and save it as a PNG
@@ -168,6 +172,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 ## Business tools
 
 - [Invoice generator](https://tools.melvinvarghese.in/tools/invoice-generator/): Make a PDF invoice with GST, VAT or sales tax
+- [Purchase order generator](https://tools.melvinvarghese.in/tools/purchase-order-generator/): Create a PDF purchase order with delivery and payment terms
 - [Quotation generator](https://tools.melvinvarghese.in/tools/quotation-generator/): Make a price quotation or estimate as a PDF
 - [Receipt generator](https://tools.melvinvarghese.in/tools/receipt-generator/): Make a receipt for a payment you received
 - [Profit margin calculator](https://tools.melvinvarghese.in/tools/profit-margin-calculator/): Margin, markup and the price to charge

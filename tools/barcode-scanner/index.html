@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Barcode scanner online | Read EAN, UPC and Code 128</title>
+<meta name="description" content="Read EAN, UPC, Code 128 and other barcodes with your camera or from a picture. Copy a value or export your scans to CSV.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/barcode-scanner/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  #viewer { position: relative; display: grid; place-items: center; background: #101113; overflow: hidden; border-radius: 8px; }
+  #viewer::after { content: ""; width: 78%; height: 2px; background: var(--mark); position: absolute; }
+  #camera { display: block; max-height: 45vh; width: 100%; object-fit: contain; }
+  #status { margin: 0; }
+  #result { overflow-wrap: anywhere; font: 600 1.4rem var(--mono); }
+  #history { overflow: auto; max-height: 340px; }
+  #history td:nth-child(2) { overflow-wrap: anywhere; }
+  .panel .row { align-items: center; }
+</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Barcode scanner online | Read EAN, UPC and Code 128">
+<meta property="og:description" content="Read EAN, UPC, Code 128 and other barcodes with your camera or from a picture. Copy a value or export your scans to CSV.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/barcode-scanner/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/barcode-scanner/#app","name":"Barcode scanner","url":"https://tools.melvinvarghese.in/tools/barcode-scanner/","description":"Read EAN, UPC, Code 128 and other barcodes with your camera or from a picture. Copy a value or export your scans to CSV.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-14","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"Barcode scanner","item":"https://tools.melvinvarghese.in/tools/barcode-scanner/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does the camera miss a barcode?","acceptedAnswer":{"@type":"Answer","text":"Keep both white edges in view and move back until the bars are sharp. Tilt glossy packaging away from reflections. If the camera cannot focus, try uploading a close-up photo."}},{"@type":"Question","name":"Can I count multiple items with the same barcode?","acceptedAnswer":{"@type":"Answer","text":"Turn on continuous scanning and clear Skip duplicates. Move the first label out of view for two seconds before showing the next one. Check the scan count and export the CSV before leaving the page."}},{"@type":"Question","name":"Which codes work?","acceptedAnswer":{"@type":"Answer","text":"Try EAN, UPC, Code 128, Code 39, Code 93, ITF or Codabar. For square QR codes use the QR code scanner. Continuous mode keeps the camera active until you stop it or leave the tab."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="barcode-scanner">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/generators/">Generators</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Barcode scanner</h1>
+    <p>Read EAN, UPC, Code 128 and other barcodes with your camera or from a picture. Copy a value or export your scans to CSV.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <button class="btn btn-primary" id="start">Start camera</button>
+      <button class="btn" id="stop" hidden>Stop camera</button>
+      <div class="field"><label class="visually-hidden" for="facing">Camera</label>
+        <select id="facing"><option value="environment">Rear camera</option><option value="user">Front camera</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="continuous"> Continuous scanning</label>
+      <label class="check"><input type="checkbox" id="unique" checked> Skip duplicates</label>
+    </div>
+    <div id="viewer" hidden><video id="camera" autoplay muted playsinline></video></div>
+    <div id="upload"></div>
+    <p class="muted small" id="status" role="status">Use a clear image with space on both sides of the bars. Camera access starts only when you press Start camera.</p>
+    <div class="row" id="latest" hidden>
+      <div class="grow"><div id="format" class="small muted"></div><div id="result"></div></div>
+      <button id="copy" class="btn">Copy</button><button id="next" class="btn">Scan next</button>
+    </div>
+  </div>
+  <div class="panel stack" id="log" hidden>
+    <div class="row">
+      <strong id="count" class="grow"></strong>
+      <button class="btn btn-sm" id="csv">Export CSV</button><button class="btn btn-sm" id="clear">Clear history</button>
+    </div>
+    <div id="history"><table class="data"><thead><tr><th>Time</th><th>Value</th><th>Format</th></tr></thead><tbody></tbody></table></div>
+  </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to scan product barcodes</h2>
+  <ol class="steps">
+    <li>Start the camera or choose an image.</li>
+    <li>Line up the bars with the yellow line. Enable continuous scanning for several products.</li>
+    <li>Copy a result or export the session as CSV.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="why-does-the-camera-miss-a-barcode">Why does the camera miss a barcode?</h3>
+    <p>Keep both white edges in view and move back until the bars are sharp. Tilt glossy packaging away from reflections. If the camera cannot focus, try uploading a close-up photo.</p>
+    <h3 id="can-i-count-multiple-items-with-the-same-barcode">Can I count multiple items with the same barcode?</h3>
+    <p>Turn on continuous scanning and clear Skip duplicates. Move the first label out of view for two seconds before showing the next one. Check the scan count and export the CSV before leaving the page.</p>
+    <h3 id="which-codes-work">Which codes work?</h3>
+    <p>Try EAN, UPC, Code 128, Code 39, Code 93, ITF or Codabar. For square QR codes use the <a href="/tools/qr-code-scanner/">QR code scanner</a>. Continuous mode keeps the camera active until you stop it or leave the tab.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other generators</h2>
+  <ul class="index">
+    <li><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li><a href="/tools/upi-qr-code-generator/"><strong>UPI QR code generator</strong><span>Make a printable payment QR for a UPI ID</span></a></li>
+    <li><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li><a href="/tools/bulk-barcode-generator/"><strong>Bulk barcode generator</strong><span>Print sequential or imported barcodes on sheets and rolls</span></a></li>
+    <li><a href="/tools/random-number/"><strong>Random number generator</strong><span>Pick random numbers in a range, or roll dice</span></a></li>
+    <li><a href="/tools/random-picker/"><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
+    <li><a href="/tools/signature-maker/"><strong>Signature maker</strong><span>Draw your signature and save it as a PNG</span></a></li>
+    <li><a href="/tools/color-converter/"><strong>Colour converter</strong><span>HEX, RGB, HSL and CMYK, with contrast check</span></a></li>
+    <li><a href="/tools/color-palette/"><strong>Colour palette generator</strong><span>Matching colour schemes from one colour</span></a></li>
+    <li><a href="/tools/gradient-generator/"><strong>CSS gradient generator</strong><span>Make a gradient and copy the CSS</span></a></li>
+    <li><a href="/tools/box-shadow-generator/"><strong>CSS box shadow generator</strong><span>Design a shadow and copy the CSS</span></a></li>
+    <li><a href="/tools/spin-wheel/"><strong>Spin the wheel</strong><span>A wheel of names or choices to spin</span></a></li>
+    <li><a href="/tools/coin-flip/"><strong>Flip a coin</strong><span>Heads or tails</span></a></li>
+    <li><a href="/tools/placeholder-image/"><strong>Placeholder image generator</strong><span>Blank images in any size, with a label</span></a></li>
+    <li><a href="/tools/qr-code-scanner/"><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module" src="./tool.js"></script>
+</body>
+</html>

@@ -60,7 +60,7 @@ export const CATEGORY_PAGES = {
   },
   business: {
     title: 'Free business tools: invoice, quotation and receipt generators',
-    description: 'Make PDF invoices, quotations and receipts with your logo and GST, VAT or sales tax, and work out profit margin and pay. No sign-up, no watermark.',
+    description: 'Make PDF invoices, purchase orders, quotations and receipts with your logo and GST, VAT or sales tax, and work out profit margin and pay. No sign-up, no watermark.',
     h1: 'Business tools',
     intro: 'Paperwork and sums for freelancers and small businesses. Customer details stay in your browser and are never uploaded. Bill a customer with the [[invoice-generator]], send a price with the [[quotation-generator]], or set prices with the [[profit-margin-calculator]].',
   },

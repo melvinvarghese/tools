@@ -9,6 +9,7 @@ export default {
       'Press Merge PDFs to download one combined PDF.',
     ],
     faq: [
+      ['How do I put a photo between two PDF pages?', 'Turn the photo into a PDF with [[jpg-to-pdf]], then merge it with the document. Open the result in [[organize-pdf]] and move the photo page to the right position.'],
       ['Are my PDFs uploaded when I merge them?', 'No. The files are joined by your browser on your own device and are never sent to a server. That makes it safe for contracts, bank statements and ID documents.'],
       ['Can I merge PDFs with different page sizes?', 'Yes. Every page keeps its original size and orientation, so an A4 letter and a US Letter form can sit in the same file. To make all pages one size afterwards, use [[resize-pdf]].'],
       ['How do I change the page order after merging?', 'Open the merged file in [[organize-pdf]] to move pages around, or in [[delete-pdf-pages]] to remove pages you do not need.'],

@@ -1,0 +1,47 @@
+// Run with node scripts/check-seo.mjs after building the static pages.
+import { readFileSync, existsSync } from 'node:fs';
+import { SITE } from '../assets/js/config.js';
+import { TOOLS, CATEGORIES } from '../assets/js/tools.js';
+
+const root = new URL('../', import.meta.url);
+const read = file => readFileSync(new URL(file, root), 'utf8');
+const sitemap = read('sitemap.xml');
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+const home = read('index.html');
+const problems = [];
+const seen = new Map();
+const paths = ['/', '/privacy/', ...CATEGORIES.map(c => '/' + c.path + '/'), ...TOOLS.map(t => '/tools/' + t.slug + '/')];
+
+for (const path of paths) {
+  const fail = reason => problems.push(path + ' ' + reason);
+  const url = SITE.url + path;
+  if (urls.filter(x => x === url).length !== 1) fail('missing or duplicate sitemap entry');
+  const page = read(path.slice(1) + 'index.html');
+  if (!page.includes('<link rel="canonical" href="' + url + '">')) fail('wrong canonical URL');
+  const markup = page.replace(/<(script|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  if ((markup.match(/<h1\b/gi) || []).length !== 1) fail('expected one H1');
+  if (/<meta[^>]*name="(?:robots|googlebot)"[^>]*noindex/i.test(markup)) fail('noindex');
+  for (const [name,re] of [['title', /<title>([^<]+)<\/title>/], ['description', /<meta name="description" content="([^"]+)"/]]) {
+    const value = page.match(re)?.[1]?.trim();
+    if (!value) fail('missing ' + name);
+    else if (seen.has(name + value)) fail('duplicate ' + name + ' with ' + seen.get(name + value));
+    else seen.set(name + value, path);
+  }
+  for (const [,href] of markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    const dest = new URL(href, url);
+    if (dest.origin !== SITE.url) continue;
+    const file = dest.pathname.slice(1) + (dest.pathname.endsWith('/') ? 'index.html' : '');
+    if (!existsSync(new URL(file, root))) fail('broken link ' + href);
+  }
+  if (!path.startsWith('/tools/')) continue;
+  if (!home.includes('href="' + path + '"')) fail('missing from home');
+  const tool = TOOLS.find(t => path === '/tools/' + t.slug + '/');
+  const category = CATEGORIES.find(c => c.id === tool.cat);
+  if (!read(category.path + '/index.html').includes('href="' + path + '"')) fail('missing from category');
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1] || '{}')['@graph'] || [];
+  if (!graph.some(x => x['@type'] === 'WebApplication' && x.url === url)) fail('missing application data');
+  if (!graph.some(x => x['@type'] === 'FAQPage' && x.mainEntity.length)) fail('missing FAQ data');
+}
+if (urls.length !== paths.length) problems.push('Unexpected sitemap length');
+console.log('Checked ' + paths.length + ' pages including ' + TOOLS.length + ' tools. Found ' + problems.length + ' issues.');
+if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; }

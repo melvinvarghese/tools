@@ -74,6 +74,7 @@ export const TOOLS = [
   { slug: 'torrent-to-magnet', cat: 'media', name: 'Torrent to magnet', desc: 'Turn a .torrent file into a magnet link', keywords: 'torrent magnet link converter info hash infohash trackers bittorrent' },
 
   { slug: 'word-counter', cat: 'text', name: 'Word counter', desc: 'Words, characters, sentences and reading time', keywords: 'character count length' },
+  { slug: 'typing-speed-test', cat: 'text', name: 'Typing speed test', desc: 'Measure words per minute and accuracy as you type', keywords: 'wpm cpm words per minute keyboard typing practice timer' },
   { slug: 'case-converter', cat: 'text', name: 'Case converter', desc: 'UPPER, lower, Title, camelCase, snake_case', keywords: 'uppercase lowercase title camel snake kebab' },
   { slug: 'find-and-replace', cat: 'text', name: 'Find and replace', desc: 'Replace words or phrases across a text', keywords: 'search substitute' },
   { slug: 'remove-line-breaks', cat: 'text', name: 'Remove line breaks', desc: 'Join lines and clean up extra spaces', keywords: 'newlines extra spaces whitespace join pdf text' },
@@ -127,7 +128,10 @@ export const TOOLS = [
 
   { slug: 'password-generator', cat: 'generators', name: 'Password generator', desc: 'Strong random passwords', keywords: 'secure random strong' },
   { slug: 'qr-code-generator', cat: 'generators', name: 'QR code generator', desc: 'QR codes for links, text, Wi-Fi and email', keywords: 'qr wifi link barcode' },
+  { slug: 'upi-qr-code-generator', cat: 'generators', name: 'UPI QR code generator', desc: 'Make a printable payment QR for a UPI ID', keywords: 'india upi pay payment vpa rupees merchant standee' },
   { slug: 'barcode-generator', cat: 'generators', name: 'Barcode generator', desc: 'Code 128, EAN-13, UPC and more', keywords: 'ean upc code128 product label' },
+  { slug: 'barcode-scanner', cat: 'generators', name: 'Barcode scanner', desc: 'Read product labels with your camera or an image', keywords: 'ean upc itf code 128 39 reader scan inventory' },
+  { slug: 'bulk-barcode-generator', cat: 'generators', name: 'Bulk barcode generator', desc: 'Print sequential or imported barcodes on sheets and rolls', keywords: 'continuous series numbers thermal labels csv batch inventory barcode maker' },
   { slug: 'random-number', cat: 'generators', name: 'Random number generator', desc: 'Pick random numbers in a range, or roll dice', keywords: 'rng dice lottery' },
   { slug: 'random-picker', cat: 'generators', name: 'Random name picker', desc: 'Pick a winner or shuffle a list of names', keywords: 'raffle draw choose wheel giveaway team' },
   { slug: 'signature-maker', cat: 'generators', name: 'Signature maker', desc: 'Draw your signature and save it as a PNG', keywords: 'sign draw e-signature transparent' },
@@ -160,6 +164,7 @@ export const TOOLS = [
   { slug: 'calorie-calculator', cat: 'calculators', name: 'Calorie calculator', desc: 'Daily calories to keep, lose or gain weight', keywords: 'bmr tdee diet' },
 
   { slug: 'invoice-generator', cat: 'business', name: 'Invoice generator', desc: 'Make a PDF invoice with GST, VAT or sales tax', keywords: 'bill gst invoice maker tax billing' },
+  { slug: 'purchase-order-generator', cat: 'business', name: 'Purchase order generator', desc: 'Create a PDF purchase order with delivery and payment terms', keywords: 'po supplier vendor buyer order gst purchase' },
   { slug: 'quotation-generator', cat: 'business', name: 'Quotation generator', desc: 'Make a price quotation or estimate as a PDF', keywords: 'quote estimate proforma price' },
   { slug: 'receipt-generator', cat: 'business', name: 'Receipt generator', desc: 'Make a receipt for a payment you received', keywords: 'rent receipt payment cash bill' },
   { slug: 'profit-margin-calculator', cat: 'business', name: 'Profit margin calculator', desc: 'Margin, markup and the price to charge', keywords: 'markup profit selling price cost' },
