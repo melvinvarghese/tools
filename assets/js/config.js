@@ -20,6 +20,7 @@ export const SITE = {
 export const LIBS = {
   'pdf-lib': 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm',
   'jszip': 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm',
+  'csso': 'https://cdn.jsdelivr.net/npm/csso@5.0.5/+esm',
   'qrcode': 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm',
   'pdfjs': 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs',
   'pdfjs-worker': 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs',
@@ -37,6 +38,7 @@ export const LIBS = {
   'bcryptjs': 'https://cdn.jsdelivr.net/npm/bcryptjs@3.0.2/+esm',
   'zxing': 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js',
   'exceljs': 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',
+  'exifr': 'https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.esm.mjs',
   'jsqr': 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/+esm',
   'gifenc': 'https://cdn.jsdelivr.net/npm/gifenc@1.0.3/+esm',
   'qpdf': 'https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.1/+esm',

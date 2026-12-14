@@ -16,6 +16,24 @@ export const HOME = {
 };
 
 export const CATEGORY_PAGES = {
+  design: {
+    title: 'CSS generators and layout calculators',
+    h1: 'Design tools',
+    description: 'Design buttons, shadows and patterned backgrounds. Preview responsive typography, calculate proportions and copy reusable CSS.',
+    intro: 'Design buttons, shadows and patterned backgrounds. Preview responsive typography, calculate proportions and copy reusable CSS.',
+  },
+  data: {
+    title: 'CSV tools and SQL converters',
+    h1: 'Data tools',
+    description: 'Clean CSV files, fix missing cells, combine columns and turn CSV or JSON into SQL statements. Review changes in your browser before saving.',
+    intro: 'Clean CSV files, fix missing cells, combine columns and turn CSV or JSON into SQL statements. Review changes in your browser before saving.',
+  },
+  devices: {
+    title: 'Device tests for keyboard, mouse, screen, camera and audio',
+    h1: 'Device tools',
+    description: 'Check keys, mouse buttons, touch input, pixels, camera and sound in your browser. No installation required.',
+    intro: 'Check a keyboard with the [[keyboard-tester]], inspect the display with the [[dead-pixel-tester]] or try the [[microphone-tester]]. Camera and microphone access starts only when you request it.',
+  },
   pdf: {
     title: 'Free PDF tools: merge, split, compress and sign PDFs online',
     description: 'Merge, split, compress, sign, protect, redact and convert PDF files in your browser. Your PDFs are never uploaded. Free, with no sign-up.',

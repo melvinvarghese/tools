@@ -3,6 +3,8 @@ import { $, $$, h, download, debounce, loadLib, loadImage, openPdf, renderPdfPag
 import { pdfText } from './pdf-extra.js';
 
 const KINDS = {
+  proforma: { title: 'Proforma invoice', prefix: 'PI-', to: 'Prepared for', second: 'Valid until', days: 30, total: 'Proposed total', pay: 'Terms', payHint: 'Delivery and payment terms' },
+  credit: { title: 'Credit note', prefix: 'CN-', to: 'Credit to', total: 'Amount credited', pay: 'Original invoice and reason', payHint: 'Invoice number, date and reason for credit' },
   invoice: { title: 'Invoice', gstTitle: 'Tax invoice', prefix: 'INV-', to: 'Bill to', second: 'Due date', days: 14, total: 'Total due', pay: 'Payment details', payHint: 'Bank account, UPI ID or payment link' },
   quotation: { title: 'Quotation', prefix: 'QUO-', to: 'Prepared for', second: 'Valid until', days: 30, total: 'Total', pay: 'Terms', payHint: 'For example: 50% in advance, balance on delivery' },
   purchase: { title: 'Purchase order', prefix: 'PO-', to: 'Supplier', second: 'Delivery date', total: 'Order total', pay: 'Payment terms', payHint: 'For example, within 30 days of delivery' },

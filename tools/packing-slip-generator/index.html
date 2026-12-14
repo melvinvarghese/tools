@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Packing slip generator | Free online business tools</title>
+<meta name="description" content="Prepare a packing list with quantities and a shipping reference. Enter sender, destination and order number. Add product quantities and download the PDF.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/packing-slip-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/workspace.css">
+<link rel="stylesheet" href="../../assets/css/instruments.css">
+
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tools.">
+<meta property="og:title" content="Packing slip generator | Free online business tools">
+<meta property="og:description" content="Prepare a packing list with quantities and a shipping reference. Enter sender, destination and order number. Add product quantities and download the PDF.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/packing-slip-generator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/packing-slip-generator/#app","name":"Packing slip generator","url":"https://tools.melvinvarghese.in/tools/packing-slip-generator/","description":"Prepare a packing list with quantities and a shipping reference. Enter sender, destination and order number. Add product quantities and download the PDF.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-14","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Business tools","item":"https://tools.melvinvarghese.in/business-tools/"},{"@type":"ListItem","position":3,"name":"Packing slip generator","item":"https://tools.melvinvarghese.in/tools/packing-slip-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are prices printed?","acceptedAnswer":{"@type":"Answer","text":"The packing slip lists item descriptions, units and quantities without disclosing prices."}}]}]}</script>
+<!-- /build:head -->
+<style>
+  .line { display:grid; grid-template-columns:minmax(115px,2fr) minmax(80px,1fr) minmax(75px,1fr) 30px; align-items:end; gap:10px; }
+  .line .icon-btn { margin-bottom:6px; }
+  @media(max-width:620px){ .line { grid-template-columns:1fr 1fr 30px; padding-bottom:10px; border-bottom:1px solid var(--line); } .line label:first-child { grid-column:1/-1; } }
+</style>
+</head>
+<body data-tool="packing-slip-generator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/business-tools/">Business tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Packing slip generator</h1>
+    <p>Prepare a packing list with quantities and a shipping reference.</p>
+  </header>
+  <div class="panel stack" id="workspace">
+    <div class="cols">
+      <label>Sender<textarea id="from" rows="3" maxlength="150" placeholder="Name and address"></textarea></label>
+      <label>Deliver to<textarea id="to" rows="3" maxlength="150" placeholder="Recipient and delivery address"></textarea></label>
+    </div>
+    <div class="fields">
+      <label>Packing slip number<input type="text" id="ref" maxlength="30" value="PS-001"></label>
+      <label>Dispatch date<input type="date" id="date"></label>
+      <label>Order reference<input type="text" id="order" maxlength="35"></label>
+      <label>Vehicle / transport<input type="text" id="vehicle" maxlength="35"></label>
+      <label>Reason for dispatch<input type="text" id="reason" maxlength="50"></label></div>
+    <div class="bar"><strong>Goods and quantities</strong><button class="btn btn-sm" id="add">Add line</button></div>
+    <div id="lines" class="stack"></div>
+    <label>Notes (optional)<input type="text" id="notes" maxlength="150"></label>
+    <div class="bar"><strong id="total" role="status"></strong><button class="btn btn-primary" id="save">Download PDF</button></div>
+    <div id="pages" class="paper stack"></div>
+    <div class="msg bad" id="problem" role="alert" hidden></div>
+  </div>
+<!-- build:guide -->
+<section class="guide">
+  <h2 id="how-to">How to use the Packing slip generator</h2>
+  <ol class="steps">
+    <li>Enter sender, destination and order number.</li>
+    <li>Add product quantities and download the PDF.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="are-prices-printed">Are prices printed?</h3>
+    <p>The packing slip lists item descriptions, units and quantities without disclosing prices.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <h2>Other business tools</h2>
+  <ul class="index">
+    <li><a href="/tools/invoice-generator/"><strong>Invoice generator</strong><span>Make a PDF invoice with GST, VAT or sales tax</span></a></li>
+    <li><a href="/tools/business-card-maker/"><strong>Business card maker</strong><span>Design a contact card and print a full A4 sheet</span></a></li>
+    <li><a href="/tools/delivery-challan-generator/"><strong>Delivery challan generator</strong><span>List goods, quantities and delivery details in a PDF</span></a></li>
+    <li><a href="/tools/payslip-generator/"><strong>Payslip generator</strong><span>Itemise earnings and deductions and save a payslip PDF</span></a></li>
+    <li><a href="/tools/purchase-order-generator/"><strong>Purchase order generator</strong><span>Create a PDF purchase order with delivery and payment terms</span></a></li>
+    <li><a href="/tools/quotation-generator/"><strong>Quotation generator</strong><span>Make a price quotation or estimate as a PDF</span></a></li>
+    <li><a href="/tools/receipt-generator/"><strong>Receipt generator</strong><span>Make a receipt for a payment you received</span></a></li>
+    <li><a href="/tools/profit-margin-calculator/"><strong>Profit margin calculator</strong><span>Margin, markup and the price to charge</span></a></li>
+    <li><a href="/tools/salary-calculator/"><strong>Salary calculator</strong><span>Convert hourly, monthly and yearly pay</span></a></li>
+    <li><a href="/tools/product-price-label-maker/"><strong>Product price label maker</strong><span>Print product names, prices and Code 128 labels</span></a></li>
+    <li><a href="/tools/shelf-label-generator/"><strong>Shelf label generator</strong><span>Make shelf tags with a unit price and product code</span></a></li>
+    <li><a href="/tools/discount-sticker-generator/"><strong>Discount sticker generator</strong><span>Turn a percentage discount into printable price stickers</span></a></li>
+    <li><a href="/tools/shipping-label-generator/"><strong>Shipping label generator</strong><span>Arrange sender, recipient and parcel reference on a label</span></a></li>
+    <li><a href="/tools/bulk-address-label-generator/"><strong>Bulk address label generator</strong><span>Import a CSV and print mailing labels on A4</span></a></li>
+    <li><a href="/tools/barcode-inventory-counter/"><strong>Barcode inventory counter</strong><span>Count units by scanning or typing product codes</span></a></li>
+    <li><a href="/tools/barcode-to-excel/"><strong>Barcode to Excel scanner</strong><span>Collect scans with timestamps and export an XLSX sheet</span></a></li>
+    <li><a href="/tools/stock-verification/"><strong>Stock verification tool</strong><span>Compare counted stock with expected quantities from CSV</span></a></li>
+    <li><a href="/tools/product-expiry-tracker/"><strong>Product expiry date tracker</strong><span>Track batches, quantities and upcoming expiry dates</span></a></li>
+    <li><a href="/tools/daily-sales-register/"><strong>Daily sales register</strong><span>Record daily sales by quantity, price and payment method</span></a></li>
+    <li><a href="/tools/id-card-generator/"><strong>ID card generator</strong><span>Design printable staff or event badges with a portrait</span></a></li>
+    <li><a href="/tools/proforma-invoice-generator/"><strong>Proforma invoice generator</strong><span>Prepare a preliminary invoice with prices, tax and terms</span></a></li>
+    <li><a href="/tools/credit-note-generator/"><strong>Credit note generator</strong><span>Prepare a PDF credit note with returned items and tax</span></a></li>
+    <li><a href="/tools/break-even-calculator/"><strong>Break-even calculator</strong><span>Estimate units and revenue needed to cover fixed costs</span></a></li>
+    <li><a href="/tools/roi-calculator/"><strong>ROI calculator</strong><span>Calculate net gain and return on investment</span></a></li>
+    <li><a href="/tools/roas-calculator/"><strong>ROAS Calculator</strong><span>Compare attributed revenue with advertising spend</span></a></li>
+    <li><a href="/tools/revenue-calculator/"><strong>Revenue Calculator</strong><span>Calculate net sales from price and quantity</span></a></li>
+    <li><a href="/tools/commission-calculator/"><strong>Commission Calculator</strong><span>Estimate commission and total pay</span></a></li>
+    <li><a href="/tools/freelance-hourly-rate-calculator/"><strong>Freelance Hourly Rate Calculator</strong><span>Estimate a billable rate from income and expenses</span></a></li>
+    <li><a href="/tools/unit-price-comparison/"><strong>Unit Price Comparison</strong><span>Compare two packs by price per unit</span></a></li>
+    <li><a href="/tools/savings-goal-calculator/"><strong>Savings Goal Calculator</strong><span>Find the monthly deposit needed to reach a target</span></a></li>
+    <li><a href="/tools/inflation-calculator/"><strong>Inflation Calculator</strong><span>Estimate price changes at a constant annual rate</span></a></li>
+    <li><a href="/tools/cagr-calculator/"><strong>CAGR Calculator</strong><span>Measure compound annual growth between two values</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module">
+import { documentForm } from '../../assets/js/business-document.js';
+documentForm('packing-slip');
+</script>
+</body>
+</html>

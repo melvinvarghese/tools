@@ -1,6 +1,81 @@
 // How-to steps and questions for the PDF tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'pdf-presentation': {
+    how: "use the PDF presentation mode",
+    steps: ["Open a PDF and enter full screen.","Use the arrow keys or page controls."],
+    faq: [["How do I leave full screen?","Press Escape or use the full screen toggle again."]],
+  },
+  'text-to-pdf': {
+    how: "use the Text to PDF",
+    steps: ["Paste text or choose a text file.","Set the type size and download the document."],
+    faq: [["Will long lines wrap?","Lines wrap at the available width and continue onto a new page when necessary."]],
+  },
+  'pdf-margin-editor': {
+    how: "use the PDF margin editor",
+    steps: ["Enter the margins on each side.","Save a new document with larger pages."],
+    faq: [["Does this shrink the content?","The page grows around the rendered content. The output is flattened."]],
+  },
+  'pdf-interleave': {
+    how: "use the PDF interleave",
+    steps: ["Choose both files.","Reverse the second stack if the backs were scanned in reverse."],
+    faq: [["What happens to unmatched pages?","Any pages left over are appended in their selected order."]],
+  },
+  'pdf-word-counter': {
+    how: "use the PDF word counter",
+    steps: ["Open a PDF containing text.","Review the totals and individual pages."],
+    faq: [["Why is a scan counted as zero?","A photograph of text needs OCR. Use [[image-to-text]] for scanned pages."]],
+  },
+  'pdf-bates-numbering': {
+    how: "use the PDF Bates numbering",
+    steps: ["Choose a PDF.","Set a prefix, start number and minimum digits."],
+    faq: [["Can numbering continue across files?","Enter the next start value when you open the following document."]],
+  },
+  'pdf-header-footer': {
+    how: "use the PDF header and footer",
+    steps: ["Choose a document.","Enter the text and select its alignment."],
+    faq: [["Can I include page numbers?","Use {page} for the current page and {total} for the page count."]],
+  },
+  'pdf-page-extractor': {
+    how: "use the PDF page extractor by range",
+    steps: ["Enter page numbers or ranges such as 1-3, 6, 9.","Check the page numbers, then download the result."],
+    faq: [["What order is used?","Pages are included once in original order. Use [[organize-pdf]] to rearrange them afterwards."]],
+  },
+  'pdf-to-long-image': {
+    how: "use the PDF to long image",
+    steps: ["Choose the pages and target width.","Check the page numbers, then download the result."],
+    faq: [["Why is there a size limit?","The browser holds the entire image in memory. Use smaller page ranges or a narrower image for long documents."]],
+  },
+  'pdf-contact-sheet': {
+    how: "use the PDF contact sheet generator",
+    steps: ["Choose how many rows and columns to show.","Check the page numbers, then download the result."],
+    faq: [["Can I use this for a quick proof?","Yes. The small numbered previews help check order and layout. Use the original for reading fine print."]],
+  },
+  'pdf-page-size-checker': {
+    how: "use the PDF page size checker",
+    steps: ["Open the file to list the visible dimensions and orientation.","Check the page numbers, then download the result."],
+    faq: [["Why do dimensions differ between pages?","PDFs can mix sizes, crop boxes and rotations. This tool reports the rendered page dimensions."]],
+  },
+  'reverse-pdf-pages': {
+    how: "use the Reverse PDF page order",
+    steps: ["Select a PDF and review the proposed order.","Check the page numbers, then download the result."],
+    faq: [["Will the original change?","No. A new file is created. Document bookmarks, forms or digital signatures may not carry over."]],
+  },
+  'pdf-page-duplicator': {
+    how: "use the PDF page duplicator",
+    steps: ["Choose page numbers and the number of extra copies.","Check the page numbers, then download the result."],
+    faq: [["What does a value of two mean?","Each chosen page will appear three times including the original."]],
+  },
+  'pdf-blank-page-remover': {
+    how: "use the PDF blank page remover",
+    steps: ["Scan a file, review the selected pages and uncheck any you want to keep.","Check the page numbers, then download the result."],
+    faq: [["Can faint marks be missed?","Yes. Detection uses a reduced preview. Inspect the originals for faint stamps, signatures and page numbers."]],
+  },
+  'pdf-booklet-maker': {
+    how: "use the PDF booklet maker",
+    steps: ["Choose a PDF and inspect the imposed sheet order.","Check the page numbers, then download the result."],
+    faq: [["How should I print it?","For left-bound booklets use landscape paper, duplex and short-edge flipping. Blank positions pad the count to a multiple of four. Fold a test copy first."]],
+  },
   'compare-pdf': {
     how: 'compare two PDF files',
     steps: [

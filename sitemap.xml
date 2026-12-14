@@ -8,9 +8,12 @@
   <url><loc>https://tools.melvinvarghese.in/text-tools/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/developer-tools/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/generators/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/calculators/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/calculators/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/business-tools/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/time-tools/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/time-tools/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/device-tools/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/data-tools/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/design-tools/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/merge-pdf/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/split-pdf/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/compress-pdf/</loc><lastmod>2026-12-14</lastmod></url>
@@ -37,6 +40,21 @@
   <url><loc>https://tools.melvinvarghese.in/tools/add-text-to-pdf/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/extract-images-from-pdf/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/pages-per-sheet/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-booklet-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-blank-page-remover/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-page-duplicator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/reverse-pdf-pages/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-page-size-checker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-contact-sheet/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-to-long-image/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-page-extractor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-header-footer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-bates-numbering/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-word-counter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-interleave/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-margin-editor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/text-to-pdf/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pdf-presentation/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/compress-image/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/compress-image-to-kb/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/passport-photo/</loc><lastmod>2026-12-14</lastmod></url>
@@ -65,6 +83,28 @@
   <url><loc>https://tools.melvinvarghese.in/tools/signature-background-remover/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/social-media-image-resizer/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/add-text-to-photo/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/kerala-psc-photo-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/signature-resize-to-kb/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/image-collage-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/image-metadata-viewer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/image-comparison-slider/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/image-to-ascii/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pixel-art-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/photo-negative/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/rounded-image-corners/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/polaroid-photo-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/youtube-thumbnail-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/instagram-grid-splitter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/a4-photo-sheet-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/browser-window-mockup/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/windows-screenshot-frame/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/macos-screenshot-frame/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/duotone-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/sharpen-image/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/gamma-correction/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/film-grain/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/remove-white-background/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/image-to-ico/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/video-to-mp3/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/audio-trimmer/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/voice-recorder/</loc><lastmod>2026-12-14</lastmod></url>
@@ -75,6 +115,17 @@
   <url><loc>https://tools.melvinvarghese.in/tools/duplicate-file-finder/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/bulk-file-renamer/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/torrent-to-magnet/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/audio-volume-booster/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/reverse-audio/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/audio-speed-changer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/stereo-to-mono/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/video-frame-extractor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/video-thumbnail-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/video-metadata-viewer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/online-metronome/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/file-inspector/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/file-size-analyzer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/file-list-to-excel/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/word-counter/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/typing-speed-test/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/case-converter/</loc><lastmod>2026-12-14</lastmod></url>
@@ -97,6 +148,20 @@
   <url><loc>https://tools.melvinvarghese.in/tools/caesar-cipher/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/nato-alphabet/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/lorem-ipsum/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/malayalam-typing-test/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/malayalam-unicode-converter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/social-media-character-counter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/thread-splitter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/hashtag-formatter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/phone-number-extractor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/number-extractor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/duplicate-word-finder/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/markdown-toc-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/markdown-link-extractor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/html-tag-remover/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/smart-quotes-converter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/fancy-text-to-plain-text/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/line-number-generator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-formatter/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-to-json/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/excel-to-json/</loc><lastmod>2026-12-14</lastmod></url>
@@ -127,6 +192,24 @@
   <url><loc>https://tools.melvinvarghese.in/tools/px-to-rem/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-compare/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/svg-optimizer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/mime-type-lookup/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/http-status-code-reference/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/url-parser/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/url-tracking-parameter-remover/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/query-string-builder/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/query-string-parser/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/git-command-reference/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/gitignore-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/conventional-commit-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/semantic-version-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/html-minifier/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-minifier/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/yaml-formatter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/unicode-character-inspector/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/ascii-table/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/sql-in-clause-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/regex-match-extractor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/whitespace-visualizer/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/password-generator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/qr-code-generator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/wifi-qr-print-card/</loc><lastmod>2026-12-14</lastmod></url>
@@ -145,24 +228,38 @@
   <url><loc>https://tools.melvinvarghese.in/tools/coin-flip/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/placeholder-image/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/qr-code-scanner/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/unit-converter/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/percentage-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/emi-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/sip-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/compound-interest/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/gst-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/bmi-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/number-to-words/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/roman-numerals/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/scientific-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/discount-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/tip-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/fd-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/cgpa-to-percentage/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/statistics-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/fraction-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/aspect-ratio-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/calorie-calculator/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/signature-sheet-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/certificate-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/vcard-qr-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/random-team-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/unit-converter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/percentage-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/emi-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/sip-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/compound-interest/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/gst-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/bmi-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/number-to-words/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/roman-numerals/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/scientific-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/discount-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/tip-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/fd-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/cgpa-to-percentage/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/statistics-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/fraction-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/aspect-ratio-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/calorie-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/indian-currency-counter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/cheque-writing-assistant/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/land-area-converter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/gold-price-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/rd-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/ppf-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/loan-prepayment-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/fuel-cost-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/indian-fiscal-year/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/electricity-bill-estimator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/invoice-generator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/business-card-maker/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/delivery-challan-generator/</loc><lastmod>2026-12-14</lastmod></url>
@@ -172,13 +269,67 @@
   <url><loc>https://tools.melvinvarghese.in/tools/receipt-generator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/profit-margin-calculator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/salary-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/product-price-label-maker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/shelf-label-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/discount-sticker-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/shipping-label-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/bulk-address-label-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/barcode-inventory-counter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/barcode-to-excel/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/stock-verification/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/product-expiry-tracker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/daily-sales-register/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/id-card-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/proforma-invoice-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/credit-note-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/packing-slip-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/break-even-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/roi-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/roas-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/revenue-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/commission-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/freelance-hourly-rate-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/unit-price-comparison/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/savings-goal-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/inflation-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/cagr-calculator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/stopwatch/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/countdown-timer/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/time-zone-converter/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/days-between-dates/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/hours-calculator/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/pomodoro-timer/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/alarm-clock/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/week-number/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/age-calculator/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/countdown-timer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/time-zone-converter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/days-between-dates/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/hours-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pomodoro-timer/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/alarm-clock/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/week-number/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/age-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/online-scoreboard/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/keyboard-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/mouse-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/double-click-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/dead-pixel-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/screen-resolution-checker/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/webcam-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/microphone-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/speaker-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/gamepad-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/touchscreen-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/screen-refresh-rate-tester/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/browser-information/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/reaction-time-test/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-cleaner/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-duplicate-remover/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-missing-values/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-column-splitter/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-column-merger/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-to-sql/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/json-to-sql/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-border-radius-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-text-shadow-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-button-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/glassmorphism-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/neumorphism-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-pattern-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-clamp-generator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/responsive-font-size-calculator/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/golden-ratio-calculator/</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

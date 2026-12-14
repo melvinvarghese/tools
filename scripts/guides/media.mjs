@@ -1,6 +1,61 @@
 // How-to steps and questions for the audio, video and ZIP tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'file-list-to-excel': {
+    how: "use the File list to Excel",
+    steps: ["Choose files or a folder.","Review the rows and download the workbook."],
+    faq: [["Will it show absolute paths?","Browsers provide relative folder paths when available. Full local paths are not requested."]],
+  },
+  'file-size-analyzer': {
+    how: "use the File size analyzer",
+    steps: ["Choose files together.","Check the largest items and export the report."],
+    faq: [["Does it read the contents?","The report uses names and file sizes. It leaves the files unchanged."]],
+  },
+  'file-inspector': {
+    how: "use the File inspector",
+    steps: ["Choose a file.","Compare its reported type with its opening bytes."],
+    faq: [["Does this prove the file is safe?","No. It displays properties and raw bytes without executing the file."]],
+  },
+  'online-metronome': {
+    how: "use the Online metronome",
+    steps: ["Set beats per minute and beats per bar.","Start the metronome and adjust the tempo."],
+    faq: [["Can I change tempo while it plays?","Yes. The next bar restarts with the new timing. Keep this tab active for best results."]],
+  },
+  'video-metadata-viewer': {
+    how: "use the Video metadata viewer",
+    steps: ["Choose a local video.","Review the container and track information."],
+    faq: [["Why are some fields missing?","Some formats do not store a duration or named codec that the reader recognises."]],
+  },
+  'video-thumbnail-generator': {
+    how: "use the Video thumbnail generator",
+    steps: ["Select a frame and enter a caption.","Check the crop before saving."],
+    faq: [["What size is the thumbnail?","The result is 1280 × 720 pixels. The source is cropped around the centre."]],
+  },
+  'video-frame-extractor': {
+    how: "use the Video frame extractor",
+    steps: ["Choose a video and seek to the desired frame.","Capture and save the image."],
+    faq: [["Can I choose a precise time?","Use seconds with decimals. The browser displays the closest decodable frame."]],
+  },
+  'stereo-to-mono': {
+    how: "use the Stereo to mono converter",
+    steps: ["Choose the mix or one channel.","Preview the resulting WAV."],
+    faq: [["Why does the mix sound quieter?","Averaging channels can cancel signals that are out of phase. Try a single channel."]],
+  },
+  'audio-speed-changer': {
+    how: "use the Audio speed changer",
+    steps: ["Set a playback multiplier.","Preview and download the converted audio."],
+    faq: [["Will pitch change?","Yes. This resamples the recording, changing speed and pitch together."]],
+  },
+  'reverse-audio': {
+    how: "use the Reverse audio",
+    steps: ["Open an audio file.","Process the audio and listen before saving."],
+    faq: [["Does it reverse each channel?","Each channel is reversed in time without swapping the left and right sides."]],
+  },
+  'audio-volume-booster': {
+    how: "use the Audio volume booster",
+    steps: ["Choose a recording.","Set the gain and process a preview."],
+    faq: [["What causes distortion?","Boosting peaks past full scale clips the signal. Lower the gain if the preview shows clipped samples."]],
+  },
   'video-trimmer': {
     how: 'trim a video',
     steps: [

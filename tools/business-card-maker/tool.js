@@ -1,4 +1,4 @@
-import { $, canvasToBlob } from '../../assets/js/site.js';
+import { $, canvasToBlob, loadLib } from '../../assets/js/site.js';
 import { action, imageFile, value, fit, saveImage, newPdf, savePdf, problem } from '../../assets/js/workspace.js';
 
 const card=$('#card'),g=card.getContext('2d');
@@ -31,11 +31,12 @@ $('#remove').onclick=()=>{logo=null;$('#logo').value='';$('#remove').hidden=true
 action('#png',()=>saveImage(card,'business-card'));
 action('#pdf',async()=>{
   const data=await canvasToBlob(card), doc=await newPdf(),mm=72/25.4;
+  const {rgb}=await loadLib('pdf-lib');
   const page=doc.addPage([210*mm,297*mm]),img=await doc.embedPng(await data.arrayBuffer());
   for(let i=0;i<10;i++){
     const box={x:(15+(i%2)*90)*mm,y:(23.5+Math.floor(i/2)*50)*mm,width:90*mm,height:50*mm};
     page.drawImage(img,box);
-    page.drawRectangle({...box,borderWidth:.35,borderOpacity:.45});
+    page.drawRectangle({...box,borderColor:rgb(.65,.65,.65),borderWidth:.35});
   }
   await savePdf(doc,'business-cards');
 });

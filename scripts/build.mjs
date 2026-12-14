@@ -135,7 +135,7 @@ function save(rel, render) {
 }
 
 /* ---------- tool pages ---------- */
-const APP_CATEGORY = { pdf: 'BusinessApplication', image: 'MultimediaApplication', media: 'MultimediaApplication', business: 'BusinessApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
+const APP_CATEGORY = { design: 'UtilitiesApplication', data: 'UtilitiesApplication', devices: 'UtilitiesApplication', pdf: 'BusinessApplication', image: 'MultimediaApplication', media: 'MultimediaApplication', business: 'BusinessApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
 const problems = [];
 
 for (const t of TOOLS) {
@@ -251,7 +251,7 @@ ${footer}
   <ul class="index">
     ${TOOLS.filter((t) => t.cat === c.id).map((t) => toolRow(t, { search: true })).join('\n    ')}
   </ul>
-</section>`).join('\n'), after(/<div class="wrap catalog" id="catalog">/));
+</section>`).join('\n'), after(/<div class="(?:wrap )?catalog" id="catalog">/));
     doc = put(doc, 'about', `<section class="wrap home-about">
   <div class="guide">
   <h2 id="about">${esc(HOME.aboutTitle)}</h2>

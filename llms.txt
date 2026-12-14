@@ -34,6 +34,21 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Add text to PDF](https://tools.melvinvarghese.in/tools/add-text-to-pdf/): Type on a PDF to fill in forms
 - [Extract images from PDF](https://tools.melvinvarghese.in/tools/extract-images-from-pdf/): Save the pictures inside a PDF at full size
 - [Several PDF pages per sheet](https://tools.melvinvarghese.in/tools/pages-per-sheet/): Print 2, 4 or more pages on one sheet
+- [PDF booklet maker](https://tools.melvinvarghese.in/tools/pdf-booklet-maker/): Arrange pages two-up for folding and duplex printing
+- [PDF blank page remover](https://tools.melvinvarghese.in/tools/pdf-blank-page-remover/): Find likely blank pages and review before removing
+- [PDF page duplicator](https://tools.melvinvarghese.in/tools/pdf-page-duplicator/): Add extra copies immediately after selected pages
+- [Reverse PDF page order](https://tools.melvinvarghese.in/tools/reverse-pdf-pages/): Save the last page first without rotating pages
+- [PDF page size checker](https://tools.melvinvarghese.in/tools/pdf-page-size-checker/): Measure each visible page in mm, inches and points
+- [PDF contact sheet generator](https://tools.melvinvarghese.in/tools/pdf-contact-sheet/): Print numbered page thumbnails in an A4 grid
+- [PDF to long image](https://tools.melvinvarghese.in/tools/pdf-to-long-image/): Stack a page range into a single PNG or JPG
+- [PDF page extractor by range](https://tools.melvinvarghese.in/tools/pdf-page-extractor/): Save selected pages as a single new PDF
+- [PDF header and footer](https://tools.melvinvarghese.in/tools/pdf-header-footer/): Add a running header and footer to PDF pages
+- [PDF Bates numbering](https://tools.melvinvarghese.in/tools/pdf-bates-numbering/): Stamp a numbered reference on every page
+- [PDF word counter](https://tools.melvinvarghese.in/tools/pdf-word-counter/): Count extracted words and characters by page
+- [PDF interleave](https://tools.melvinvarghese.in/tools/pdf-interleave/): Alternate front and back pages from two PDFs
+- [PDF margin editor](https://tools.melvinvarghese.in/tools/pdf-margin-editor/): Add blank space around PDF pages in millimetres
+- [Text to PDF](https://tools.melvinvarghese.in/tools/text-to-pdf/): Turn plain text into a paginated A4 PDF
+- [PDF presentation mode](https://tools.melvinvarghese.in/tools/pdf-presentation/): Show a PDF as a full-screen slideshow
 
 ## Image tools
 
@@ -65,6 +80,28 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Signature background remover](https://tools.melvinvarghese.in/tools/signature-background-remover/): Turn a photo of a signature into a clear PNG
 - [Social media image resizer](https://tools.melvinvarghese.in/tools/social-media-image-resizer/): The right size for Instagram, YouTube and more
 - [Add text to a photo](https://tools.melvinvarghese.in/tools/add-text-to-photo/): Write on a photo with your choice of font
+- [Kerala PSC photo maker](https://tools.melvinvarghese.in/tools/kerala-psc-photo-maker/): Crop a 150 × 200 JPG with a name and photograph date
+- [Signature resize to KB](https://tools.melvinvarghese.in/tools/signature-resize-to-kb/): Fit a signature to pixel dimensions and a JPG size limit
+- [Image collage maker](https://tools.melvinvarghese.in/tools/image-collage-maker/): Arrange photos in a grid with adjustable gaps and colour
+- [Image metadata viewer](https://tools.melvinvarghese.in/tools/image-metadata-viewer/): Inspect image dimensions, file size and embedded EXIF fields
+- [Image comparison slider](https://tools.melvinvarghese.in/tools/image-comparison-slider/): Slide between two images to review edits
+- [Image to ASCII art](https://tools.melvinvarghese.in/tools/image-to-ascii/): Convert brightness into monospaced text characters
+- [Pixel art generator](https://tools.melvinvarghese.in/tools/pixel-art-generator/): Pixelate a photo and reduce its colour levels
+- [Photo negative converter](https://tools.melvinvarghese.in/tools/photo-negative/): Invert colour channels or make a greyscale negative
+- [Image rounded corners](https://tools.melvinvarghese.in/tools/rounded-image-corners/): Round photo corners and save a transparent PNG
+- [Polaroid photo maker](https://tools.melvinvarghese.in/tools/polaroid-photo-maker/): Add an instant-photo border and caption to a square crop
+- [YouTube thumbnail maker](https://tools.melvinvarghese.in/tools/youtube-thumbnail-maker/): Make a 1280 × 720 cover with a title and accent colour
+- [Instagram grid splitter](https://tools.melvinvarghese.in/tools/instagram-grid-splitter/): Cut a centred photo into three-column square tiles
+- [A4 photo sheet maker](https://tools.melvinvarghese.in/tools/a4-photo-sheet-maker/): Print multiple copies of a photo at a chosen size in mm
+- [Browser window mockup](https://tools.melvinvarghese.in/tools/browser-window-mockup/): Place a screenshot inside a browser frame with a custom address
+- [Windows screenshot frame](https://tools.melvinvarghese.in/tools/windows-screenshot-frame/): Add a desktop title bar with window controls
+- [macOS screenshot frame](https://tools.melvinvarghese.in/tools/macos-screenshot-frame/): Give a screenshot a rounded desktop frame and three coloured controls
+- [Duotone image generator](https://tools.melvinvarghese.in/tools/duotone-generator/): Map image shadows and highlights to two colours
+- [Sharpen image](https://tools.melvinvarghese.in/tools/sharpen-image/): Enhance edges and fine detail with adjustable sharpening
+- [Image gamma correction](https://tools.melvinvarghese.in/tools/gamma-correction/): Adjust midtone brightness without shifting black and white endpoints
+- [Film grain generator](https://tools.melvinvarghese.in/tools/film-grain/): Add fine monochrome noise to a photo
+- [White background remover](https://tools.melvinvarghese.in/tools/remove-white-background/): Replace white and near-white pixels with transparency
+- [Image to ICO converter](https://tools.melvinvarghese.in/tools/image-to-ico/): Create a multi-resolution Windows icon
 
 ## Audio, video and file tools
 
@@ -78,6 +115,17 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Duplicate file finder](https://tools.melvinvarghese.in/tools/duplicate-file-finder/): Compare file contents and list exact matches
 - [Bulk file renamer](https://tools.melvinvarghese.in/tools/bulk-file-renamer/): Number, prefix or replace names and save a ZIP
 - [Torrent to magnet](https://tools.melvinvarghese.in/tools/torrent-to-magnet/): Turn a .torrent file into a magnet link
+- [Audio volume booster](https://tools.melvinvarghese.in/tools/audio-volume-booster/): Adjust recording volume and check the resulting peak
+- [Reverse audio](https://tools.melvinvarghese.in/tools/reverse-audio/): Play a recording backwards and save a WAV
+- [Audio speed changer](https://tools.melvinvarghese.in/tools/audio-speed-changer/): Speed up or slow down a recording
+- [Stereo to mono converter](https://tools.melvinvarghese.in/tools/stereo-to-mono/): Mix a stereo recording into a single channel
+- [Video frame extractor](https://tools.melvinvarghese.in/tools/video-frame-extractor/): Save a frame from a video as a full-resolution PNG
+- [Video thumbnail generator](https://tools.melvinvarghese.in/tools/video-thumbnail-generator/): Capture a still and add a title for a 16:9 video cover
+- [Video metadata viewer](https://tools.melvinvarghese.in/tools/video-metadata-viewer/): Check playback duration, dimensions and video track details
+- [Online metronome](https://tools.melvinvarghese.in/tools/online-metronome/): Keep a steady beat with a first-beat accent
+- [File inspector](https://tools.melvinvarghese.in/tools/file-inspector/): Inspect the name, size, modification date and first bytes of a file
+- [File size analyzer](https://tools.melvinvarghese.in/tools/file-size-analyzer/): Rank files by size and compare their share of the total
+- [File list to Excel](https://tools.melvinvarghese.in/tools/file-list-to-excel/): Export filenames, paths and sizes as an XLSX workbook
 
 ## Text tools
 
@@ -103,6 +151,20 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Caesar cipher and ROT13](https://tools.melvinvarghese.in/tools/caesar-cipher/): Shift letters to encode or decode a message
 - [NATO phonetic alphabet](https://tools.melvinvarghese.in/tools/nato-alphabet/): Spell text as Alfa, Bravo, Charlie
 - [Lorem ipsum](https://tools.melvinvarghese.in/tools/lorem-ipsum/): Placeholder paragraphs, sentences or words
+- [Malayalam typing speed test](https://tools.melvinvarghese.in/tools/malayalam-typing-test/): Practise മലയാളം typing with a timer and accuracy score
+- [Malayalam Unicode converter](https://tools.melvinvarghese.in/tools/malayalam-unicode-converter/): Convert legacy Malayalam text and normalise Unicode chillus
+- [Social Media Character Counter](https://tools.melvinvarghese.in/tools/social-media-character-counter/): Measure post length against a custom limit
+- [Thread Splitter](https://tools.melvinvarghese.in/tools/thread-splitter/): Divide a long post into numbered parts
+- [Hashtag Formatter](https://tools.melvinvarghese.in/tools/hashtag-formatter/): Turn keywords into hashtags and remove repeats
+- [Phone Number Extractor](https://tools.melvinvarghese.in/tools/phone-number-extractor/): Find potential phone numbers in text
+- [Number Extractor](https://tools.melvinvarghese.in/tools/number-extractor/): Extract signed numbers and decimals from text
+- [Duplicate Word Finder](https://tools.melvinvarghese.in/tools/duplicate-word-finder/): Count repeated words and rank them by frequency
+- [Markdown TOC Generator](https://tools.melvinvarghese.in/tools/markdown-toc-generator/): Generate a nested contents list from Markdown headings
+- [Markdown Link Extractor](https://tools.melvinvarghese.in/tools/markdown-link-extractor/): List destinations from Markdown links
+- [HTML Tag Remover](https://tools.melvinvarghese.in/tools/html-tag-remover/): Extract readable plain text from HTML
+- [Smart Quotes Converter](https://tools.melvinvarghese.in/tools/smart-quotes-converter/): Convert straight quotes to curly quotes or reverse them
+- [Fancy Text to Plain Text](https://tools.melvinvarghese.in/tools/fancy-text-to-plain-text/): Normalize decorative Unicode lettering to standard characters
+- [Line Number Generator](https://tools.melvinvarghese.in/tools/line-number-generator/): Prefix each line with a sequence number
 
 ## Developer tools
 
@@ -136,6 +198,24 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [PX to REM converter](https://tools.melvinvarghese.in/tools/px-to-rem/): Convert pixels to rem and back
 - [JSON compare](https://tools.melvinvarghese.in/tools/json-compare/): See what changed between two JSON files
 - [SVG optimizer](https://tools.melvinvarghese.in/tools/svg-optimizer/): Make SVG files smaller without visible change
+- [MIME type lookup](https://tools.melvinvarghese.in/tools/mime-type-lookup/): Search common media types by filename, extension or type
+- [HTTP Status Code Reference](https://tools.melvinvarghese.in/tools/http-status-code-reference/): Look up common HTTP responses by code or meaning
+- [URL Parser](https://tools.melvinvarghese.in/tools/url-parser/): Inspect the parts of a web address
+- [URL Tracking Parameter Remover](https://tools.melvinvarghese.in/tools/url-tracking-parameter-remover/): Remove common campaign and click identifiers from links
+- [Query String Builder](https://tools.melvinvarghese.in/tools/query-string-builder/): Build an encoded query from key and value pairs
+- [Query String Parser](https://tools.melvinvarghese.in/tools/query-string-parser/): Decode query parameters into a table
+- [Git Command Reference](https://tools.melvinvarghese.in/tools/git-command-reference/): Search common Git commands by task
+- [Gitignore Generator](https://tools.melvinvarghese.in/tools/gitignore-generator/): Combine ignore rules for common project types
+- [Conventional Commit Generator](https://tools.melvinvarghese.in/tools/conventional-commit-generator/): Compose a commit message with type and scope
+- [Semantic Version Calculator](https://tools.melvinvarghese.in/tools/semantic-version-calculator/): Calculate the next major, minor and patch versions
+- [HTML Minifier](https://tools.melvinvarghese.in/tools/html-minifier/): Reduce HTML comments and indentation
+- [CSS Minifier](https://tools.melvinvarghese.in/tools/css-minifier/): Compact CSS for a smaller stylesheet
+- [YAML Formatter](https://tools.melvinvarghese.in/tools/yaml-formatter/): Reformat a YAML document with consistent indentation
+- [Unicode Character Inspector](https://tools.melvinvarghese.in/tools/unicode-character-inspector/): View code points and UTF-8 bytes for pasted characters
+- [ASCII Table](https://tools.melvinvarghese.in/tools/ascii-table/): Explore the 128 ASCII codes in decimal, hex and binary
+- [SQL IN Clause Generator](https://tools.melvinvarghese.in/tools/sql-in-clause-generator/): Convert lines of values into an SQL IN list
+- [Regex Match Extractor](https://tools.melvinvarghese.in/tools/regex-match-extractor/): Collect matches or captured groups from text
+- [Whitespace Visualizer](https://tools.melvinvarghese.in/tools/whitespace-visualizer/): Reveal spaces, tabs and newlines in text
 
 ## Generators
 
@@ -157,6 +237,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Flip a coin](https://tools.melvinvarghese.in/tools/coin-flip/): Heads or tails
 - [Placeholder image generator](https://tools.melvinvarghese.in/tools/placeholder-image/): Blank images in any size, with a label
 - [QR code scanner](https://tools.melvinvarghese.in/tools/qr-code-scanner/): Read a QR code from an image or your camera
+- [Handwritten signature sheet maker](https://tools.melvinvarghese.in/tools/signature-sheet-maker/): Print ruled spaces or repeat your own signature image
+- [Certificate generator](https://tools.melvinvarghese.in/tools/certificate-generator/): Create certificates for one person or a CSV list of recipients
+- [vCard QR Generator](https://tools.melvinvarghese.in/tools/vcard-qr-generator/): Turn contact details into a scannable QR code
+- [Random Team Generator](https://tools.melvinvarghese.in/tools/random-team-generator/): Shuffle names into balanced teams
 
 ## Calculators
 
@@ -178,6 +262,16 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Fraction calculator](https://tools.melvinvarghese.in/tools/fraction-calculator/): Add, subtract, multiply and divide fractions
 - [Aspect ratio calculator](https://tools.melvinvarghese.in/tools/aspect-ratio-calculator/): Width or height for a ratio like 16:9
 - [Calorie calculator](https://tools.melvinvarghese.in/tools/calorie-calculator/): Daily calories to keep, lose or gain weight
+- [Indian currency note counter](https://tools.melvinvarghese.in/tools/indian-currency-counter/): Count rupee notes and coins by denomination
+- [Cheque writing assistant](https://tools.melvinvarghese.in/tools/cheque-writing-assistant/): Write rupees and paise in words with lakh and crore
+- [Land area converter](https://tools.melvinvarghese.in/tools/land-area-converter/): Convert cent, acre, are, hectare, square feet and square metres
+- [Gold price and making charge calculator](https://tools.melvinvarghese.in/tools/gold-price-calculator/): Estimate jewellery cost from weight, rate and extra charges
+- [Recurring deposit calculator](https://tools.melvinvarghese.in/tools/rd-calculator/): Estimate maturity and interest on monthly deposits
+- [PPF calculator](https://tools.melvinvarghese.in/tools/ppf-calculator/): Project contributions and annual interest over a chosen term
+- [Loan prepayment calculator](https://tools.melvinvarghese.in/tools/loan-prepayment-calculator/): Compare interest and remaining term after an extra payment
+- [Fuel cost and mileage calculator](https://tools.melvinvarghese.in/tools/fuel-cost-calculator/): Calculate trip fuel costs and mileage from measured litres
+- [Indian fiscal year calculator](https://tools.melvinvarghese.in/tools/indian-fiscal-year/): Find the April to March year, quarter and following year
+- [Electricity bill estimator](https://tools.melvinvarghese.in/tools/electricity-bill-estimator/): Estimate a bill with editable slab rates and fixed charges
 
 ## Business tools
 
@@ -190,6 +284,30 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Receipt generator](https://tools.melvinvarghese.in/tools/receipt-generator/): Make a receipt for a payment you received
 - [Profit margin calculator](https://tools.melvinvarghese.in/tools/profit-margin-calculator/): Margin, markup and the price to charge
 - [Salary calculator](https://tools.melvinvarghese.in/tools/salary-calculator/): Convert hourly, monthly and yearly pay
+- [Product price label maker](https://tools.melvinvarghese.in/tools/product-price-label-maker/): Print product names, prices and Code 128 labels
+- [Shelf label generator](https://tools.melvinvarghese.in/tools/shelf-label-generator/): Make shelf tags with a unit price and product code
+- [Discount sticker generator](https://tools.melvinvarghese.in/tools/discount-sticker-generator/): Turn a percentage discount into printable price stickers
+- [Shipping label generator](https://tools.melvinvarghese.in/tools/shipping-label-generator/): Arrange sender, recipient and parcel reference on a label
+- [Bulk address label generator](https://tools.melvinvarghese.in/tools/bulk-address-label-generator/): Import a CSV and print mailing labels on A4
+- [Barcode inventory counter](https://tools.melvinvarghese.in/tools/barcode-inventory-counter/): Count units by scanning or typing product codes
+- [Barcode to Excel scanner](https://tools.melvinvarghese.in/tools/barcode-to-excel/): Collect scans with timestamps and export an XLSX sheet
+- [Stock verification tool](https://tools.melvinvarghese.in/tools/stock-verification/): Compare counted stock with expected quantities from CSV
+- [Product expiry date tracker](https://tools.melvinvarghese.in/tools/product-expiry-tracker/): Track batches, quantities and upcoming expiry dates
+- [Daily sales register](https://tools.melvinvarghese.in/tools/daily-sales-register/): Record daily sales by quantity, price and payment method
+- [ID card generator](https://tools.melvinvarghese.in/tools/id-card-generator/): Design printable staff or event badges with a portrait
+- [Proforma invoice generator](https://tools.melvinvarghese.in/tools/proforma-invoice-generator/): Prepare a preliminary invoice with prices, tax and terms
+- [Credit note generator](https://tools.melvinvarghese.in/tools/credit-note-generator/): Prepare a PDF credit note with returned items and tax
+- [Packing slip generator](https://tools.melvinvarghese.in/tools/packing-slip-generator/): Prepare a packing list with quantities and a shipping reference
+- [Break-even calculator](https://tools.melvinvarghese.in/tools/break-even-calculator/): Estimate units and revenue needed to cover fixed costs
+- [ROI calculator](https://tools.melvinvarghese.in/tools/roi-calculator/): Calculate net gain and return on investment
+- [ROAS Calculator](https://tools.melvinvarghese.in/tools/roas-calculator/): Compare attributed revenue with advertising spend
+- [Revenue Calculator](https://tools.melvinvarghese.in/tools/revenue-calculator/): Calculate net sales from price and quantity
+- [Commission Calculator](https://tools.melvinvarghese.in/tools/commission-calculator/): Estimate commission and total pay
+- [Freelance Hourly Rate Calculator](https://tools.melvinvarghese.in/tools/freelance-hourly-rate-calculator/): Estimate a billable rate from income and expenses
+- [Unit Price Comparison](https://tools.melvinvarghese.in/tools/unit-price-comparison/): Compare two packs by price per unit
+- [Savings Goal Calculator](https://tools.melvinvarghese.in/tools/savings-goal-calculator/): Find the monthly deposit needed to reach a target
+- [Inflation Calculator](https://tools.melvinvarghese.in/tools/inflation-calculator/): Estimate price changes at a constant annual rate
+- [CAGR Calculator](https://tools.melvinvarghese.in/tools/cagr-calculator/): Measure compound annual growth between two values
 
 ## Time tools
 
@@ -202,6 +320,45 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Alarm clock](https://tools.melvinvarghese.in/tools/alarm-clock/): Set an alarm in your browser
 - [Week number](https://tools.melvinvarghese.in/tools/week-number/): Which week of the year a date falls in
 - [Age calculator](https://tools.melvinvarghese.in/tools/age-calculator/): Exact age in years, months and days
+- [Online scoreboard](https://tools.melvinvarghese.in/tools/online-scoreboard/): Track two teams, undo scores and run a match clock
+
+## Device tools
+
+- [Keyboard tester](https://tools.melvinvarghese.in/tools/keyboard-tester/): See pressed and released keys and key combinations
+- [Mouse tester](https://tools.melvinvarghese.in/tools/mouse-tester/): Test mouse buttons, wheel direction and pointer movement
+- [Double-click tester](https://tools.melvinvarghese.in/tools/double-click-tester/): Measure the interval between consecutive mouse presses
+- [Dead pixel tester](https://tools.melvinvarghese.in/tools/dead-pixel-tester/): Inspect your display with solid full-screen colours
+- [Screen resolution checker](https://tools.melvinvarghese.in/tools/screen-resolution-checker/): Read screen size, viewport and device pixel ratio
+- [Webcam tester](https://tools.melvinvarghese.in/tools/webcam-tester/): Preview a camera and inspect its active resolution
+- [Microphone tester](https://tools.melvinvarghese.in/tools/microphone-tester/): Watch a live input meter and play back a short recording
+- [Stereo speaker tester](https://tools.melvinvarghese.in/tools/speaker-tester/): Play a quiet test tone through the left or right channel
+- [Gamepad tester](https://tools.melvinvarghese.in/tools/gamepad-tester/): View controller button pressure and joystick axes
+- [Touchscreen tester](https://tools.melvinvarghese.in/tools/touchscreen-tester/): Check simultaneous touches and mark screen coverage
+- [Screen refresh rate tester](https://tools.melvinvarghese.in/tools/screen-refresh-rate-tester/): Estimate display refresh rate from browser frame timing
+- [Browser information](https://tools.melvinvarghese.in/tools/browser-information/): Inspect local browser features, language and platform
+- [Reaction time test](https://tools.melvinvarghese.in/tools/reaction-time-test/): Measure your response to a visual cue over multiple trials
+
+## Data tools
+
+- [CSV cleaner](https://tools.melvinvarghese.in/tools/csv-cleaner/): Trim fields, standardise case and remove empty rows
+- [CSV duplicate remover](https://tools.melvinvarghese.in/tools/csv-duplicate-remover/): Keep the first occurrence of each row or key
+- [CSV missing value finder](https://tools.melvinvarghese.in/tools/csv-missing-values/): Count empty fields and fill or discard incomplete rows
+- [CSV column splitter](https://tools.melvinvarghese.in/tools/csv-column-splitter/): Split a column into separate fields using a delimiter
+- [CSV column merger](https://tools.melvinvarghese.in/tools/csv-column-merger/): Join selected fields using a custom separator
+- [CSV to SQL](https://tools.melvinvarghese.in/tools/csv-to-sql/): Generate SQL INSERT statements from header-based CSV
+- [JSON to SQL](https://tools.melvinvarghese.in/tools/json-to-sql/): Convert an array of JSON objects into SQL inserts
+
+## Design tools
+
+- [CSS Border Radius Generator](https://tools.melvinvarghese.in/tools/css-border-radius-generator/): Adjust each corner of a rounded box
+- [CSS Text Shadow Generator](https://tools.melvinvarghese.in/tools/css-text-shadow-generator/): Preview offset, blur and colour on sample text
+- [CSS Button Generator](https://tools.melvinvarghese.in/tools/css-button-generator/): Style a button with custom colours and spacing
+- [Glassmorphism Generator](https://tools.melvinvarghese.in/tools/glassmorphism-generator/): Preview a translucent panel over a gradient
+- [Neumorphism Generator](https://tools.melvinvarghese.in/tools/neumorphism-generator/): Create soft opposing shadows on a raised surface
+- [CSS Pattern Generator](https://tools.melvinvarghese.in/tools/css-pattern-generator/): Build repeating dots, stripes or checks in CSS
+- [CSS Clamp Generator](https://tools.melvinvarghese.in/tools/css-clamp-generator/): Create a fluid CSS length between two viewport widths
+- [Responsive Font Size Calculator](https://tools.melvinvarghese.in/tools/responsive-font-size-calculator/): Estimate fluid font sizes across screen widths
+- [Golden Ratio Calculator](https://tools.melvinvarghese.in/tools/golden-ratio-calculator/): Split a length into golden ratio proportions
 
 ## About
 

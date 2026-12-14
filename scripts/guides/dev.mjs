@@ -1,5 +1,95 @@
 // How-to steps and questions for the developer tools. [[slug]] links to another tool.
 export default {
+  'whitespace-visualizer': {
+    how: "use the Whitespace Visualizer",
+    steps: ["Reveal spaces, tabs and newlines in text.","Paste text and inspect the visible markers."],
+    faq: [["What does the dot mean?","A middle dot marks each ordinary space."]],
+  },
+  'regex-match-extractor': {
+    how: "use the Regex Match Extractor",
+    steps: ["Collect matches or captured groups from text.","Enter a JavaScript pattern without delimiters and run it."],
+    faq: [["Why did the matching stop?","A time limit and a match count limit protect the browser."]],
+  },
+  'sql-in-clause-generator': {
+    how: "use the SQL IN Clause Generator",
+    steps: ["Convert lines of values into an SQL IN list.","Choose text or numeric literals and review the output."],
+    faq: [["How are quotes handled?","Text literals double single quotes using standard SQL syntax."]],
+  },
+  'ascii-table': {
+    how: "use the ASCII Table",
+    steps: ["Explore the 128 ASCII codes in decimal, hex and binary.","Search for a character or control name."],
+    faq: [["Where are accented letters?","ASCII only includes codes zero through 127."]],
+  },
+  'unicode-character-inspector': {
+    how: "use the Unicode Character Inspector",
+    steps: ["View code points and UTF-8 bytes for pasted characters.","Compare individual components of emoji."],
+    faq: [["Why does one emoji take several rows?","Combined emoji may contain several code points."]],
+  },
+  'yaml-formatter': {
+    how: "use the YAML Formatter",
+    steps: ["Reformat a YAML document with consistent indentation.","Choose the spacing and format a copy."],
+    faq: [["Will comments survive?","Parsing and serializing removes comments and can change quoting."]],
+  },
+  'css-minifier': {
+    how: "use the CSS Minifier",
+    steps: ["Compact CSS for a smaller stylesheet.","Paste a stylesheet and run the minifier."],
+    faq: [["Does it reorder rules?","Structural restructuring is disabled."]],
+  },
+  'html-minifier': {
+    how: "use the HTML Minifier",
+    steps: ["Reduce HTML comments and indentation.","Review whitespace before publishing the output."],
+    faq: [["Are embedded scripts changed?","Script, style, pre and textarea contents are kept intact."]],
+  },
+  'semantic-version-calculator': {
+    how: "use the Semantic Version Calculator",
+    steps: ["Calculate the next major, minor and patch versions.","Enter three numeric components."],
+    faq: [["What happens to prerelease suffixes?","Use a stable version as input."]],
+  },
+  'conventional-commit-generator': {
+    how: "use the Conventional Commit Generator",
+    steps: ["Compose a commit message with type and scope.","Add a summary and optional body."],
+    faq: [["How are breaking changes marked?","The checkbox adds an exclamation mark before the colon."]],
+  },
+  'gitignore-generator': {
+    how: "use the Gitignore Generator",
+    steps: ["Combine ignore rules for common project types.","Select the relevant platforms and download the file."],
+    faq: [["Will tracked files be ignored?","Existing tracked files remain tracked."]],
+  },
+  'git-command-reference': {
+    how: "use the Git Command Reference",
+    steps: ["Search common Git commands by task.","Review each command before using it in a terminal."],
+    faq: [["Does this run Git?","It only displays command examples."]],
+  },
+  'query-string-parser': {
+    how: "use the Query String Parser",
+    steps: ["Decode query parameters into a table.","Paste a query string or full web address."],
+    faq: [["What does a plus sign mean?","An unescaped plus decodes as a space."]],
+  },
+  'query-string-builder': {
+    how: "use the Query String Builder",
+    steps: ["Build an encoded query from key and value pairs.","Enter one pair per line separated by an equals sign."],
+    faq: [["Can keys repeat?","Each line adds another parameter in order."]],
+  },
+  'url-tracking-parameter-remover': {
+    how: "use the URL Tracking Parameter Remover",
+    steps: ["Remove common campaign and click identifiers from links.","Review the cleaned URL before sharing."],
+    faq: [["Will signed links still work?","Modifying a signed query can invalidate the link."]],
+  },
+  'url-parser': {
+    how: "use the URL Parser",
+    steps: ["Inspect the parts of a web address.","Paste an absolute HTTP or HTTPS URL."],
+    faq: [["Does this visit the address?","The browser parses the text locally."]],
+  },
+  'http-status-code-reference': {
+    how: "use the HTTP Status Code Reference",
+    steps: ["Look up common HTTP responses by code or meaning.","Narrow the list with a keyword."],
+    faq: [["What does the first digit indicate?","It identifies the response class from information through server error."]],
+  },
+  'mime-type-lookup': {
+    how: "use the MIME type lookup",
+    steps: ["Enter an extension such as .xlsx or a type like image/png.","Copy the result."],
+    faq: [["Is this a complete registry?","The local list covers common web and office formats. File extensions alone cannot verify content."]],
+  },
   'excel-to-json': {
     how: 'convert a worksheet to JSON',
     steps: [

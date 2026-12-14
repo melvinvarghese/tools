@@ -2,7 +2,7 @@ import { $, $$, h, toast } from './site.js';
 import { action, canvas, value, check, newPdf, addPage, savePdf } from './workspace.js';
 
 export function documentForm(kind){
-  const pay=kind==='payslip', title=pay?'Payslip':'Delivery challan';
+  const pay=kind==='payslip', title=pay?'Payslip':kind==='packing-slip'?'Packing slip':'Delivery challan';
   const now=new Date();
   $('#date').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   if(pay) $('#period').value=now.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
@@ -90,7 +90,7 @@ export function documentForm(kind){
   $('#workspace').oninput=()=>{ $('#problem').hidden=true; render(); };
   action('#save',async()=>{
     const {rows,net}=render();
-    check(value('from') && value('to') && value('date') && value(pay?'period':'ref'),'Enter both names, the date and '+(pay?'pay period.':'challan number.'));
+    check(value('from') && value('to') && value('date') && value(pay?'period':'ref'),'Enter both names, the date and '+(pay?'pay period.':'document number.'));
     check(['from','to'].every(id=>value(id).split('\n').length<=4),'Use at most four lines for each address block.');
     check(rows.length && rows.every(r=>r.valid && r.name && r.type && r.amount!==''),'Complete all lines or remove unused ones. Use positive quantities and non-negative amounts.');
     if(pay) check(net>=0 && rows.some(r=>r.type==='Earning'),'Add earnings and check that deductions do not exceed gross pay.');

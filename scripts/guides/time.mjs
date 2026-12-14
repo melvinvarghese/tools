@@ -1,5 +1,10 @@
 // How-to steps and questions for the time tools. [[slug]] links to another tool.
 export default {
+  'online-scoreboard': {
+    how: "use the Online scoreboard",
+    steps: ["Name both teams, set a time and use the scoring buttons."],
+    faq: [["Can I project the score?","Use full screen on a connected display. This scoreboard is local to this tab and does not sync between devices."]],
+  },
   'stopwatch': {
     how: 'use the online stopwatch',
     steps: [

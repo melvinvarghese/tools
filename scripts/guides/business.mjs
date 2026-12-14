@@ -1,6 +1,126 @@
 // How-to steps and questions for the business tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'cagr-calculator': {
+    how: "use the CAGR Calculator",
+    steps: ["Measure compound annual growth between two values.","Enter the elapsed years."],
+    faq: [["Are deposits accounted for?","This calculation assumes no intervening cash flows."]],
+  },
+  'inflation-calculator': {
+    how: "use the Inflation Calculator",
+    steps: ["Estimate price changes at a constant annual rate.","Choose an amount and number of years."],
+    faq: [["Is this based on historical data?","It uses only your assumed annual rate."]],
+  },
+  'savings-goal-calculator': {
+    how: "use the Savings Goal Calculator",
+    steps: ["Find the monthly deposit needed to reach a target.","Enter the current balance and months left."],
+    faq: [["Does this assume interest?","No, it divides the remaining gap evenly."]],
+  },
+  'unit-price-comparison': {
+    how: "use the Unit Price Comparison",
+    steps: ["Compare two packs by price per unit.","Use the same unit for both quantities."],
+    faq: [["Can I compare weights?","Yes, convert both weights to grams or both to kilograms."]],
+  },
+  'freelance-hourly-rate-calculator': {
+    how: "use the Freelance Hourly Rate Calculator",
+    steps: ["Estimate a billable rate from income and expenses.","Adjust paid hours and working weeks."],
+    faq: [["Which hours count?","Include only hours billed to customers."]],
+  },
+  'commission-calculator': {
+    how: "use the Commission Calculator",
+    steps: ["Estimate commission and total pay.","Enter eligible sales, rate and base pay."],
+    faq: [["Can I calculate tiered rates?","Calculate each tier separately and add base pay once."]],
+  },
+  'revenue-calculator': {
+    how: "use the Revenue Calculator",
+    steps: ["Calculate net sales from price and quantity.","Include discounts and returns as amounts."],
+    faq: [["Are taxes included?","Use pre-tax prices to measure revenue excluding sales tax."]],
+  },
+  'roas-calculator': {
+    how: "use the ROAS Calculator",
+    steps: ["Compare attributed revenue with advertising spend.","Enter both amounts for the same period."],
+    faq: [["Is ROAS profit?","It measures revenue per unit of ad spend before other costs."]],
+  },
+  'roi-calculator': {
+    how: "use the ROI calculator",
+    steps: ["Enter the original investment and final proceeds.","Include additional expenses once."],
+    faq: [["Is this annualised?","This is the total return over the period. Use CAGR to compare annual growth over several years."]],
+  },
+  'break-even-calculator': {
+    how: "use the Break-even calculator",
+    steps: ["Enter fixed costs, selling price and cost per unit.","Review the minimum whole units."],
+    faq: [["Why is there no break-even point?","If a sale contributes nothing towards fixed costs, selling more cannot cover them."]],
+  },
+  'packing-slip-generator': {
+    how: "use the Packing slip generator",
+    steps: ["Enter sender, destination and order number.","Add product quantities and download the PDF."],
+    faq: [["Are prices printed?","The packing slip lists item descriptions, units and quantities without disclosing prices."]],
+  },
+  'credit-note-generator': {
+    how: "use the Credit note generator",
+    steps: ["Reference the original invoice and enter the reason.","Add credits as positive amounts and review the total."],
+    faq: [["How do I show the original invoice?","Use the reference field to record the invoice number, date and reason for credit."]],
+  },
+  'proforma-invoice-generator': {
+    how: "use the Proforma invoice generator",
+    steps: ["Enter both parties and a validity date.","Add the items and check the PDF preview."],
+    faq: [["Is this a final invoice?","This document is labelled Proforma invoice. Use the [[invoice-generator]] for final billing."]],
+  },
+  'id-card-generator': {
+    how: "use the ID card generator",
+    steps: ["Enter the organisation, name, role and badge number.","Add a portrait if needed.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["Can I use this as official identification?","This template is for internal staff and event badges only."]],
+  },
+  'daily-sales-register': {
+    how: "use the Daily sales register",
+    steps: ["Enter the sale date, item, units and unit price.","Add each transaction.","Check the entries, then export the list before closing this tab."],
+    faq: [["Can I review one day?","Use the date filter to see the total and export the visible transactions. Keep a copy before leaving the page."]],
+  },
+  'product-expiry-tracker': {
+    how: "use the Product expiry date tracker",
+    steps: ["Enter the batch and expiry date.","Set the warning period in days.","Check the entries, then export the list before closing this tab."],
+    faq: [["Will I receive notifications?","The list shows status when open. Download the CSV before closing and reimport it when you return."]],
+  },
+  'stock-verification': {
+    how: "use the Stock verification tool",
+    steps: ["Import expected stock with code and quantity columns, then count each item.","Check the entries, then export the list before closing this tab."],
+    faq: [["What does the difference mean?","Counted units minus expected units. Negative numbers show a shortage. Positive numbers show extra stock."]],
+  },
+  'barcode-to-excel': {
+    how: "use the Barcode to Excel scanner",
+    steps: ["Scan each code or enter it manually.","Review the rows in order.","Check the entries, then export the list before closing this tab."],
+    faq: [["Are leading zeros preserved?","Codes are written as text in the spreadsheet. Repeated scans remain separate rows."]],
+  },
+  'barcode-inventory-counter': {
+    how: "use the Barcode inventory counter",
+    steps: ["Scan or enter a barcode and choose the quantity to add.","Check the entries, then export the list before closing this tab."],
+    faq: [["What happens on a repeat scan?","Every confirmed entry adds units to the same product. Adjust the total in the table if you scanned an item twice."]],
+  },
+  'bulk-address-label-generator': {
+    how: "use the Bulk address label generator",
+    steps: ["Import a CSV with name and address columns or paste rows.","Set the header option.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["Can I include commas in addresses?","Wrap the full address in double quotes. Additional columns such as city and postcode appear on separate lines."]],
+  },
+  'shipping-label-generator': {
+    how: "use the Shipping label generator",
+    steps: ["Enter both addresses on separate lines and add a parcel reference.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["Is postage included?","This is an address label. It does not buy postage or register a shipment with a carrier."]],
+  },
+  'discount-sticker-generator': {
+    how: "use the Discount sticker generator",
+    steps: ["Enter the original amount and the percentage off.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["How is the sale price calculated?","The original price is multiplied by the remaining percentage and rounded to two decimal places."]],
+  },
+  'shelf-label-generator': {
+    how: "use the Shelf label generator",
+    steps: ["Fill in the product name, unit, price and shelf reference.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["What is the unit field for?","Use a selling unit such as per kg or per pack. Check the price against your till before printing."]],
+  },
+  'product-price-label-maker': {
+    how: "use the Product price label maker",
+    steps: ["Enter the product, price and stock code.","Set the number of copies.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["How do I check a label?","Print at actual size. Read a sample with the [[barcode-scanner]] before printing a batch."]],
+  },
   'business-card-maker': {
     how: 'design a business card',
     steps: [

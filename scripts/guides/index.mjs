@@ -1,3 +1,6 @@
+import data from './data.mjs';
+import design from './design.mjs';
+import devices from './devices.mjs';
 import pdf from './pdf.mjs';
 import image from './image.mjs';
 import media from './media.mjs';
@@ -9,4 +12,4 @@ import business from './business.mjs';
 import time from './time.mjs';
 
 export { HOME, CATEGORY_PAGES } from './site.mjs';
-export const GUIDES = { ...pdf, ...image, ...media, ...text, ...dev, ...generators, ...calculators, ...business, ...time };
+export const GUIDES = { ...design, ...data, ...devices, ...pdf, ...image, ...media, ...text, ...dev, ...generators, ...calculators, ...business, ...time };

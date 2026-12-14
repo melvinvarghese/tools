@@ -1,5 +1,25 @@
 // How-to steps and questions for the generators. [[slug]] links to another tool.
 export default {
+  'random-team-generator': {
+    how: "use the Random Team Generator",
+    steps: ["Shuffle names into balanced teams.","Enter one participant per line and choose a team count."],
+    faq: [["How are extra players assigned?","Earlier teams receive one extra participant when the total is uneven."]],
+  },
+  'vcard-qr-generator': {
+    how: "use the vCard QR Generator",
+    steps: ["Turn contact details into a scannable QR code.","Enter a name and contact details then generate and test the code."],
+    faq: [["Can I save the contact separately?","Download the VCF file to import the contact directly."]],
+  },
+  'certificate-generator': {
+    how: "use the Certificate generator",
+    steps: ["Enter the award details and upload a list of names or type one per line.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["How are certificates saved?","Each recipient gets one landscape A4 page in a single PDF. Check long names in the preview."]],
+  },
+  'signature-sheet-maker': {
+    how: "use the Handwritten signature sheet maker",
+    steps: ["Choose the line count and optionally add a signature image you own.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["Can I make an empty practice sheet?","Yes. Leave the image empty to print blank signature lines."]],
+  },
   'wifi-qr-print-card': {
     how: 'print a Wi-Fi QR card',
     steps: [

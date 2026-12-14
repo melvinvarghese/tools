@@ -1,5 +1,75 @@
 // How-to steps and questions for the text tools. [[slug]] links to another tool.
 export default {
+  'line-number-generator': {
+    how: "use the Line Number Generator",
+    steps: ["Prefix each line with a sequence number.","Set the first number, padding and separator."],
+    faq: [["Are blank lines counted?","Yes, numbering follows physical lines including empty ones."]],
+  },
+  'fancy-text-to-plain-text': {
+    how: "use the Fancy Text to Plain Text",
+    steps: ["Normalize decorative Unicode lettering to standard characters.","Paste styled text and inspect the plain version."],
+    faq: [["Does every symbol convert?","Only characters with Unicode compatibility mappings change."]],
+  },
+  'smart-quotes-converter': {
+    how: "use the Smart Quotes Converter",
+    steps: ["Convert straight quotes to curly quotes or reverse them.","Choose the direction and review punctuation."],
+    faq: [["How are apostrophes treated?","Quotes within words become right single quotes in smart mode."]],
+  },
+  'html-tag-remover': {
+    how: "use the HTML Tag Remover",
+    steps: ["Extract readable plain text from HTML.","Paste markup to remove tags and decode common entities."],
+    faq: [["Are embedded scripts run?","The tool parses markup as data and omits script and style contents."]],
+  },
+  'markdown-link-extractor': {
+    how: "use the Markdown Link Extractor",
+    steps: ["List destinations from Markdown links.","Include images if you need asset paths."],
+    faq: [["Can it extract reference links?","It scans inline links and angle-bracket web addresses outside code blocks."]],
+  },
+  'markdown-toc-generator': {
+    how: "use the Markdown TOC Generator",
+    steps: ["Generate a nested contents list from Markdown headings.","Paste Markdown and copy the anchor links."],
+    faq: [["Which headings are included?","Hash-prefixed headings outside fenced code blocks are included."]],
+  },
+  'duplicate-word-finder': {
+    how: "use the Duplicate Word Finder",
+    steps: ["Count repeated words and rank them by frequency.","Toggle case sensitivity to compare spelling variants."],
+    faq: [["Do punctuation marks count?","Punctuation generally separates words while internal apostrophes are kept."]],
+  },
+  'number-extractor': {
+    how: "use the Number Extractor",
+    steps: ["Extract signed numbers and decimals from text.","Paste the source and review the list."],
+    faq: [["Which decimal separator is supported?","A period separates fractions and commas can group thousands."]],
+  },
+  'phone-number-extractor': {
+    how: "use the Phone Number Extractor",
+    steps: ["Find potential phone numbers in text.","Review matches before copying them."],
+    faq: [["Are the numbers verified?","The tool looks for plausible digit patterns and cannot verify ownership or service."]],
+  },
+  'hashtag-formatter': {
+    how: "use the Hashtag Formatter",
+    steps: ["Turn keywords into hashtags and remove repeats.","Separate phrases with commas or new lines."],
+    faq: [["Can I keep non-English letters?","Unicode letters and combining marks are supported."]],
+  },
+  'thread-splitter': {
+    how: "use the Thread Splitter",
+    steps: ["Divide a long post into numbered parts.","Set a limit that includes numbering."],
+    faq: [["What happens to long words?","Words that exceed the available space are split."]],
+  },
+  'social-media-character-counter': {
+    how: "use the Social Media Character Counter",
+    steps: ["Measure post length against a custom limit.","Paste text and adjust the character budget."],
+    faq: [["Do platforms count links differently?","Yes, the estimate counts Unicode code points without platform-specific weighting."]],
+  },
+  'malayalam-unicode-converter': {
+    how: "use the Malayalam Unicode converter",
+    steps: ["Choose the input encoding and paste your Malayalam text."],
+    faq: [["Why might some symbols look different?","Legacy encodings vary by font. Check conjuncts and punctuation with the original and use a matching font map when possible."]],
+  },
+  'malayalam-typing-test': {
+    how: "use the Malayalam typing speed test",
+    steps: ["Enable a Malayalam keyboard and type the sample passage."],
+    faq: [["How are letters counted?","The test counts visible character clusters, including spaces. Five correct clusters count as one word for the speed estimate."]],
+  },
   'typing-speed-test': {
     how: 'test your typing speed',
     steps: [

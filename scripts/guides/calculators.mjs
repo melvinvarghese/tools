@@ -1,5 +1,55 @@
 // How-to steps and questions for the calculators. [[slug]] links to another tool.
 export default {
+  'electricity-bill-estimator': {
+    how: "use the Electricity bill estimator",
+    steps: ["Enter the meter readings and your tariff thresholds, rates and fixed costs.","Review the results and change the inputs to compare another scenario."],
+    faq: [["Does this include my local tariff?","No. Replace the example rates with your bill details. Each rate applies only to units within its band. Subsidies and special tariffs are excluded."]],
+  },
+  'indian-fiscal-year': {
+    how: "use the Indian fiscal year calculator",
+    steps: ["Choose any calendar date.","Review the results and change the inputs to compare another scenario."],
+    faq: [["What happens on 1 April?","The calculator starts a new financial year on 1 April. January through March belong to the fourth quarter."]],
+  },
+  'fuel-cost-calculator': {
+    how: "use the Fuel cost and mileage calculator",
+    steps: ["Choose a trip estimate or calculate mileage using fuel consumed.","Review the results and change the inputs to compare another scenario."],
+    faq: [["How do I estimate a return trip?","Enter the total distance for both directions and include any detours."]],
+  },
+  'loan-prepayment-calculator': {
+    how: "use the Loan prepayment calculator",
+    steps: ["Enter the outstanding balance, rate, remaining months and one-time prepayment.","Review the results and change the inputs to compare another scenario."],
+    faq: [["What stays fixed?","The monthly payment stays fixed after the immediate prepayment. Fees, rate changes and lender rounding are excluded."]],
+  },
+  'ppf-calculator': {
+    how: "use the PPF calculator",
+    steps: ["Enter a yearly deposit, assumed interest rate and number of full financial years.","Review the results and change the inputs to compare another scenario."],
+    faq: [["Does this predict my actual maturity date?","This is a projection for full years with a deposit at the beginning of each year. It excludes any partial opening year, withdrawals and future rate changes."]],
+  },
+  'rd-calculator': {
+    how: "use the Recurring deposit calculator",
+    steps: ["Enter the instalment, annual rate and number of months.","Review the results and change the inputs to compare another scenario."],
+    faq: [["When are deposits made?","The estimate assumes a deposit at the start of each month and a fixed nominal rate compounded quarterly. Bank schedules and rounding may vary."]],
+  },
+  'gold-price-calculator': {
+    how: "use the Gold price and making charge calculator",
+    steps: ["Use the price per gram for the selected jewellery purity.","Enter weight and charges.","Review the results and change the inputs to compare another scenario."],
+    faq: [["Does this fetch live gold prices?","No. Enter a rate from your jeweller and the applicable charges. The estimate excludes any unlisted costs."]],
+  },
+  'land-area-converter': {
+    how: "use the Land area converter",
+    steps: ["Choose a unit and enter the area.","Review the results and change the inputs to compare another scenario."],
+    faq: [["How many cents make an acre?","One acre contains 100 cents. Use the unrounded input for further calculations."]],
+  },
+  'cheque-writing-assistant': {
+    how: "use the Cheque writing assistant",
+    steps: ["Enter the payee and a rupee amount with up to two decimal places.","Review the results and change the inputs to compare another scenario."],
+    faq: [["What should I copy?","Compare the numeric amount with the amount in words. Copy the words only after checking both."]],
+  },
+  'indian-currency-counter': {
+    how: "use the Indian currency note counter",
+    steps: ["Enter the number of pieces beside each denomination.","Review the results and change the inputs to compare another scenario."],
+    faq: [["How can I verify the total?","Check each line amount and the total number of pieces against the physical count."]],
+  },
   'unit-converter': {
     how: 'convert units',
     steps: [

@@ -1,0 +1,47 @@
+export default {
+  'golden-ratio-calculator': {
+    how: "use the Golden Ratio Calculator",
+    steps: ["Split a length into golden ratio proportions.","Enter the full length and review both parts."],
+    faq: [["Can I use any unit?","All results use the same unit as the input."]],
+  },
+  'responsive-font-size-calculator': {
+    how: "use the Responsive Font Size Calculator",
+    steps: ["Estimate fluid font sizes across screen widths.","Enter font sizes and viewport bounds and inspect the table."],
+    faq: [["How are intermediate sizes derived?","The calculator interpolates linearly between the two widths."]],
+  },
+  'css-clamp-generator': {
+    how: "use the CSS Clamp Generator",
+    steps: ["Create a fluid CSS length between two viewport widths.","Choose minimum and maximum sizes in pixels."],
+    faq: [["How are values outside the range handled?","The clamp function limits the result to the two endpoints."]],
+  },
+  'css-pattern-generator': {
+    how: "use the CSS Pattern Generator",
+    steps: ["Build repeating dots, stripes or checks in CSS.","Set tile size and pick two colours."],
+    faq: [["Do these patterns need images?","They use CSS gradients."]],
+  },
+  'neumorphism-generator': {
+    how: "use the Neumorphism Generator",
+    steps: ["Create soft opposing shadows on a raised surface.","Match the background to the surface colour."],
+    faq: [["How do I invert the shadows?","Enable inset shadows for a pressed appearance."]],
+  },
+  'glassmorphism-generator': {
+    how: "use the Glassmorphism Generator",
+    steps: ["Preview a translucent panel over a gradient.","Change opacity and backdrop blur."],
+    faq: [["Why is the background important?","A textured background makes the blur visible."]],
+  },
+  'css-button-generator': {
+    how: "use the CSS Button Generator",
+    steps: ["Style a button with custom colours and spacing.","Preview its label before copying CSS."],
+    faq: [["Does this create a click action?","Add the styles to your own functional button."]],
+  },
+  'css-text-shadow-generator': {
+    how: "use the CSS Text Shadow Generator",
+    steps: ["Preview offset, blur and colour on sample text.","Adjust the values and copy the declaration."],
+    faq: [["Can I move the shadow left?","Use a negative horizontal offset."]],
+  },
+  'css-border-radius-generator': {
+    how: "use the CSS Border Radius Generator",
+    steps: ["Adjust each corner of a rounded box.","Set four radii and copy the CSS."],
+    faq: [["Which corner comes first?","The first value is the top left corner."]],
+  },
+};

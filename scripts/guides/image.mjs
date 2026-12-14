@@ -1,5 +1,115 @@
 // How-to steps and questions for the image tools. [[slug]] links to another tool.
 export default {
+  'image-to-ico': {
+    how: "use the Image to ICO converter",
+    steps: ["Choose a square image or logo.","Download the ICO file."],
+    faq: [["Which sizes are included?","The icon contains 16, 32, 48, 64, 128 and 256 pixel versions with transparent padding."]],
+  },
+  'remove-white-background': {
+    how: "use the White background remover",
+    steps: ["Select an image with a light background.","Adjust tolerance and download a PNG."],
+    faq: [["Does this detect the subject?","No. All matching white pixels become transparent, including white details inside a subject."]],
+  },
+  'film-grain': {
+    how: "use the Film grain generator",
+    steps: ["Choose an intensity.","Check the texture and save a PNG."],
+    faq: [["Will each version look identical?","The tool draws fresh random grain when you change the intensity. The downloaded version matches the current preview."]],
+  },
+  'gamma-correction': {
+    how: "use the Image gamma correction",
+    steps: ["Choose an image.","Use a value above one to brighten midtones."],
+    faq: [["How do I return to the original brightness?","Set gamma to one to leave the colour channels unchanged."]],
+  },
+  'sharpen-image': {
+    how: "use the Sharpen image",
+    steps: ["Choose a picture.","Adjust the strength while checking the preview."],
+    faq: [["Can sharpening restore lost details?","It emphasises existing edges. High settings can introduce halos."]],
+  },
+  'duotone-generator': {
+    how: "use the Duotone image generator",
+    steps: ["Choose a photo.","Set the dark and light colours."],
+    faq: [["What determines the colours?","Each pixel is mapped between the two colours according to its brightness."]],
+  },
+  'macos-screenshot-frame': {
+    how: "use the macOS screenshot frame",
+    steps: ["Open a screenshot.","Set the title and padding, then save the PNG."],
+    faq: [["How is the screenshot sized?","The tool preserves the aspect ratio and limits the longer side to 3,200 pixels."]],
+  },
+  'windows-screenshot-frame': {
+    how: "use the Windows screenshot frame",
+    steps: ["Choose an image.","Set the title and background colour."],
+    faq: [["Can I remove the background space?","Set outer padding to zero to keep just the framed screenshot."]],
+  },
+  'browser-window-mockup': {
+    how: "use the Browser window mockup",
+    steps: ["Choose a screenshot.","Enter the displayed address and save the PNG."],
+    faq: [["Will it fetch a website?","The address is only a label. Supply your own screenshot."]],
+  },
+  'a4-photo-sheet-maker': {
+    how: "use the A4 photo sheet maker",
+    steps: ["Choose a photo, physical dimensions and number of copies.","Check the preview and download the PDF. Print at 100% scale on the specified paper."],
+    faq: [["How can I preserve the dimensions?","Print the PDF on A4 at 100% with fit-to-page turned off. Measure one sample before printing more."]],
+  },
+  'instagram-grid-splitter': {
+    how: "use the Instagram grid splitter",
+    steps: ["Choose the number of rows and inspect the crop.","Review the result and save a copy."],
+    faq: [["How are the files ordered?","The ZIP contains numbered tiles from the top left across each row. Review the sequence before posting."]],
+  },
+  'youtube-thumbnail-maker': {
+    how: "use the YouTube thumbnail maker",
+    steps: ["Choose a background photo, type a headline and choose the text position.","Review the result and save a copy."],
+    faq: [["How can I keep the text readable?","Use a short title, check it at a small preview size and keep important details away from the edges."]],
+  },
+  'polaroid-photo-maker': {
+    how: "use the Polaroid photo maker",
+    steps: ["Choose a picture, caption and border colour.","Review the result and save a copy."],
+    faq: [["Can I leave the caption empty?","Yes. Clear the text to leave a plain lower border."]],
+  },
+  'rounded-image-corners': {
+    how: "use the Image rounded corners",
+    steps: ["Set the corner radius and review the transparent edges.","Review the result and save a copy."],
+    faq: [["Will the corners stay clear?","Yes. The saved PNG has an alpha channel. A white page may hide the transparent areas."]],
+  },
+  'photo-negative': {
+    how: "use the Photo negative converter",
+    steps: ["Choose a photo and set the inversion mode.","Review the result and save a copy."],
+    faq: [["Can I reverse the effect?","Inverting a full-colour negative again restores the channel values when the image is saved losslessly."]],
+  },
+  'pixel-art-generator': {
+    how: "use the Pixel art generator",
+    steps: ["Choose a source image and adjust the pixel grid and palette.","Review the result and save a copy."],
+    faq: [["Can I save a sharp image?","Yes. The PNG uses hard pixel edges without smoothing."]],
+  },
+  'image-to-ascii': {
+    how: "use the Image to ASCII art",
+    steps: ["Choose an image, character width and light or dark palette.","Review the result and save a copy."],
+    faq: [["Why does the output look stretched?","Use a monospaced font and preserve line breaks. The output accounts for typical character proportions."]],
+  },
+  'image-comparison-slider': {
+    how: "use the Image comparison slider",
+    steps: ["Choose two versions of a photo and move the divider.","Review the result and save a copy."],
+    faq: [["How are different image sizes handled?","Both images fit the first image’s frame. Use matching aspect ratios for a closer comparison."]],
+  },
+  'image-metadata-viewer': {
+    how: "use the Image metadata viewer",
+    steps: ["Choose a photograph to inspect locally.","Review the result and save a copy."],
+    faq: [["What if there is no EXIF information?","Screenshots and edited files often have no EXIF tags. Use [[remove-exif]] to strip embedded metadata from a copy."]],
+  },
+  'image-collage-maker': {
+    how: "use the Image collage maker",
+    steps: ["Choose several images, then set the column count and spacing.","Review the result and save a copy."],
+    faq: [["How can I change the layout?","Change the column count or reorder the images. The centred crop fills each square."]],
+  },
+  'signature-resize-to-kb': {
+    how: "use the Signature resize to KB",
+    steps: ["Set the required width, height and maximum KB.","Review the result and save a copy."],
+    faq: [["Will the signature stretch?","The image keeps its aspect ratio and is centred on white. Crop excess space first for a larger signature."]],
+  },
+  'kerala-psc-photo-maker': {
+    how: "use the Kerala PSC photo maker",
+    steps: ["Choose a photo and position the face.","Enter the name and actual photo date.","Review the result and save a copy."],
+    faq: [["Does every application use the same rules?","Check the specific notification before applying. This preset makes a JPG up to 30 KB and adds a white caption strip."]],
+  },
   'photo-signature-joiner': {
     how: 'join a photo and signature',
     steps: [
