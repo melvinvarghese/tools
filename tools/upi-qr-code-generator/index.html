@@ -25,15 +25,17 @@
   #stand { display: grid; justify-items: center; align-content: center; text-align: center; overflow-wrap: anywhere; background: white; color: #1b1e23; border: 1px solid var(--line); border-radius: 8px; padding: 22px; grid-template-columns: minmax(0,1fr); }
   #stand h2 { letter-spacing: -.02em; margin: 0; }
   #stand b { font-size: 1.35rem; }
-  #qr, #empty { width: min(100%, 290px); height: auto; aspect-ratio: 1; }
+  /* Override inline display dimensions set by the QR renderer. Keep the full PNG resolution. */
+  #qr { width: min(100%, 145px) !important; height: auto !important; aspect-ratio: 1; }
+  #empty { width: min(100%, 290px); height: auto; aspect-ratio: 1; }
   #empty { display: grid; place-content: center; margin: 16px 0; padding: 20px; border: 2px dashed #c9cdd3; border-radius: 6px; color: #5f6570; }
   #feedback { margin: 0; }
   @media print {
     body > :not(main), main > :not(.panel), .panel > :not(#payment), #payment > :not(#stand) { display: none; }
-    .panel { border: 0; }
+    body, main.tool, .panel { display: block; min-height: 0; width: auto; margin: 0; padding: 0; border: 0; }
     #payment { display:block; }
-    #stand { width: 110mm; margin: 0 auto; padding: 10mm; border: 1px solid #222; }
-    #qr { width: 85mm; }
+    #stand { width: min(100%, 85mm); break-inside: avoid; margin: 0 auto; padding: 7mm; border: 1px solid #222; }
+    #qr { width: 42.5mm !important; }
   }
 </style>
 <!-- build:head -->
