@@ -157,7 +157,14 @@ for (const t of TOOLS) {
   }
   const src = readFileSync(new URL(rel, ROOT), 'utf8');
   const info = pageInfo(src, rel);
-  const related = TOOLS.filter((x) => x.cat === t.cat && x.slug !== t.slug);
+  const stopWords = new Set(['calculator', 'generator', 'tool', 'online', 'free', 'the', 'and', 'for', 'with']);
+  const terms = (value) => new Set(value.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length > 2 && !stopWords.has(word)));
+  const ownTerms = terms(`${t.name} ${t.desc} ${t.keywords}`);
+  const related = TOOLS.filter((x) => x.cat === t.cat && x.slug !== t.slug)
+    .map((x, index) => ({ x, index, score: [...terms(`${x.name} ${x.desc} ${x.keywords}`)].filter((word) => ownTerms.has(word)).length }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, 10)
+    .map(({ x }) => x);
 
   save(rel, (date) => {
     let doc = addAnalytics(src);
@@ -184,6 +191,7 @@ for (const t of TOOLS) {
   <ol class="steps">
 ${g.steps.map((s) => `    <li>${html(s)}</li>`).join('\n')}
   </ol>
+${(g.sections || []).map((section) => `  <h2>${esc(section.heading)}</h2>\n${section.paragraphs.map((paragraph) => `  <p>${html(paragraph)}</p>`).join('\n')}`).join('\n')}
   <h2 id="questions">Questions</h2>
   <div class="faq">
 ${faqHtml(g.faq)}

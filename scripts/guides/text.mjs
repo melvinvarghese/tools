@@ -1,5 +1,7 @@
 // How-to steps and questions for the text tools. [[slug]] links to another tool.
 export default {
+  'character-frequency-counter': { how: 'count character frequency', steps: ['Paste text into the editor.', 'Review character counts and shares; change the case or whitespace options as needed.'], faq: [['Are emoji counted as one character?', 'Modern browsers count visible grapheme clusters when Intl.Segmenter is available; older browsers use Unicode code points.'], ['Is my text uploaded?', 'No. Counting runs locally in the current page.']] },
+  'line-counter': { how: 'count lines in text', steps: ['Paste text into the editor.', 'Review total, non-empty and blank line counts.'], faq: [['Does a trailing line break count as a blank line?', 'Yes. A final line break creates a final empty line in the count.'], ['Is my text uploaded?', 'No. The count is calculated in your browser.']] },
   'online-notepad': {
     how: "use the Online notepad",
     steps: ["Type a note and find a phrase.","Save as a UTF-8 text file."],

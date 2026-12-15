@@ -1,4 +1,5 @@
 export default {
+  'hearing-frequency-sweep': { how: 'play a frequency sweep safely', steps: ['Set a low volume before starting the sweep.', 'Play or stop the tone and adjust the range if needed.'], faq: [['Can this diagnose hearing loss?', 'No. It is a simple tone playback tool, not a hearing test or medical assessment.'], ['Why can I not hear every frequency?', 'Device speakers, headphones, volume and individual hearing vary. Stop if the sound is uncomfortable.']] },
   'online-ruler': {
     how: "use the Online ruler",
     steps: ["Match the reference line to a physical ruler.","Align the item at zero."],

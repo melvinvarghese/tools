@@ -125,6 +125,20 @@ if(tool==='speed-distance-time-calculator'){
   });
   $('#solve').addEventListener('change',refresh);
 }
+if(tool==='speed-distance-time-calculator'){
+  const ids=['run-distance','run-unit','run-hours','run-minutes','run-seconds'];
+  const output=$('#run-result');
+  const clock=seconds=>{let s=Math.round(seconds);const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`;};
+  const draw=()=>{
+    const distance=Number($('#run-distance').value), unit=$('#run-unit').value, hours=Number($('#run-hours').value), minutes=Number($('#run-minutes').value), seconds=Number($('#run-seconds').value), total=hours*3600+minutes*60+seconds;
+    output.replaceChildren();
+    if(!Number.isFinite(distance)||distance<=0||!Number.isFinite(total)||total<=0||minutes<0||minutes>59||seconds<0||seconds>59){output.append(el('p',{class:'msg bad'},'Enter a positive distance and a valid finish time.'));return;}
+    const km=distance*(unit==='mi'?1.609344:1), paceKm=total/km, paceMi=total/(km/1.609344), speed=km/(total/3600), races=[['5K',5],['10K',10],['Half marathon',21.0975],['Marathon',42.195]];
+    const metric=(label,value)=>el('div',{class:'stat'},el('b',{},value),el('span',{},label));
+    output.append(metric('Pace per kilometre',`${clock(paceKm)} /km`),metric('Pace per mile',`${clock(paceMi)} /mi`),metric('Average speed',`${speed.toFixed(2)} km/h`),...races.map(([name,kmDistance])=>metric(`${name} estimate`,clock(paceKm*kmDistance))));
+  };
+  ids.forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+}
 if(tool==='weighted-average-calculator'){
   controls.append(fields(
     area('values','Values (comma or space separated)','80, 90, 70'),

@@ -30,7 +30,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/days-between-dates/#app","name":"Days between dates","url":"https://tools.melvinvarghese.in/tools/days-between-dates/","description":"Count the days, weeks and working days between two dates, or add and subtract days from a date to find a deadline.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Time tools","item":"https://tools.melvinvarghese.in/time-tools/"},{"@type":"ListItem","position":3,"name":"Days between dates","item":"https://tools.melvinvarghese.in/tools/days-between-dates/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many working days are between two dates?","acceptedAnswer":{"@type":"Answer","text":"The tool counts Monday to Friday and shows the number of working days. Public holidays are not taken out."}},{"@type":"Question","name":"Should I count the end date?","acceptedAnswer":{"@type":"Answer","text":"For durations such as a hotel stay, leave it unticked. For counting days such as leave from Monday to Friday, tick it so both ends count."}},{"@type":"Question","name":"How do I find the date 90 days from today?","acceptedAnswer":{"@type":"Answer","text":"In the second panel, keep today as the start date, choose Add, type 90 and pick Days."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/days-between-dates/#app","name":"Days between dates","url":"https://tools.melvinvarghese.in/tools/days-between-dates/","description":"Count the days, weeks and working days between two dates, or add and subtract days from a date to find a deadline.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Time tools","item":"https://tools.melvinvarghese.in/time-tools/"},{"@type":"ListItem","position":3,"name":"Days between dates","item":"https://tools.melvinvarghese.in/tools/days-between-dates/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many business days are between two dates?","acceptedAnswer":{"@type":"Answer","text":"The tool counts Monday to Friday. You can optionally enter holidays to exclude; the tool does not supply a country holiday calendar."}},{"@type":"Question","name":"Should I count the end date?","acceptedAnswer":{"@type":"Answer","text":"For durations such as a hotel stay, leave it unticked. For counting days such as leave from Monday to Friday, tick it so both ends count."}},{"@type":"Question","name":"How do I find the date 90 days from today?","acceptedAnswer":{"@type":"Answer","text":"In the second panel, keep today as the start date, choose Add, type 90 and pick Days."}}]}]}</script>
 <!-- /build:head -->
 </head>
 <body data-tool="days-between-dates">
@@ -76,6 +76,10 @@
       <div class="field"><label for="b">To</label><input type="date" id="b"></div>
       <label class="check"><input type="checkbox" id="incl"> Count the end date too</label>
     </div>
+    <label class="field" for="holidays">Optional holidays to exclude (one YYYY-MM-DD date per line)
+      <textarea id="holidays" rows="3" placeholder="2026-12-25&#10;2027-01-01"></textarea>
+    </label>
+    <p class="msg bad" id="holiday-error" role="alert" hidden></p>
     <div class="stats" id="diff"></div>
   </div>
   <div class="panel stack">
@@ -98,14 +102,15 @@
 <section class="guide">
   <h2 id="how-to">How to count the days between two dates</h2>
   <ol class="steps">
-    <li>Pick the start and end dates.</li>
+    <li>Pick the start and end dates. Optionally list holidays as YYYY-MM-DD dates, one per line, to exclude them from the business-day count.</li>
     <li>Tick Count the end date too if both days should count.</li>
     <li>Or use the second panel to add or subtract days, working days, weeks, months or years.</li>
   </ol>
+
   <h2 id="questions">Questions</h2>
   <div class="faq">
-    <h3 id="how-many-working-days-are-between-two-dates">How many working days are between two dates?</h3>
-    <p>The tool counts Monday to Friday and shows the number of working days. Public holidays are not taken out.</p>
+    <h3 id="how-many-business-days-are-between-two-dates">How many business days are between two dates?</h3>
+    <p>The tool counts Monday to Friday. You can optionally enter holidays to exclude; the tool does not supply a country holiday calendar.</p>
     <h3 id="should-i-count-the-end-date">Should I count the end date?</h3>
     <p>For durations such as a hotel stay, leave it unticked. For counting days such as leave from Monday to Friday, tick it so both ends count.</p>
     <h3 id="how-do-i-find-the-date-90-days-from-today">How do I find the date 90 days from today?</h3>
@@ -125,21 +130,16 @@
 </div>
   <h2>Other time tools</h2>
   <ul class="index">
+    <li><a href="/tools/age-calculator/"><strong>Age calculator</strong><span>Exact age in years, months and days</span></a></li>
+    <li><a href="/tools/birthday-countdown/"><strong>Birthday and event countdown</strong><span>Count the days until your next birthday or a custom event date</span></a></li>
+    <li><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
+    <li><a href="/tools/week-number/"><strong>Week number</strong><span>Which week of the year a date falls in</span></a></li>
+    <li><a href="/tools/event-calendar-file-generator/"><strong>Event calendar file generator</strong><span>Create an ICS download for a one-off event with a location and optional description</span></a></li>
+    <li><a href="/tools/time-duration-adder/"><strong>Time duration adder</strong><span>Paste a list of video or task durations in HH:MM:SS or MM:SS and total them without a 24-hour rollover</span></a></li>
+    <li><a href="/tools/printable-calendar/"><strong>Printable calendar generator</strong><span>Make monthly and yearly calendars with personal events</span></a></li>
     <li><a href="/tools/stopwatch/"><strong>Stopwatch</strong><span>Time anything, with laps</span></a></li>
     <li><a href="/tools/countdown-timer/"><strong>Countdown timer</strong><span>Set a timer with an alarm</span></a></li>
     <li><a href="/tools/time-zone-converter/"><strong>Time zone converter</strong><span>See a time in other cities</span></a></li>
-    <li><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
-    <li><a href="/tools/pomodoro-timer/"><strong>Pomodoro timer</strong><span>Work and break intervals</span></a></li>
-    <li><a href="/tools/alarm-clock/"><strong>Alarm clock</strong><span>Set an alarm in your browser</span></a></li>
-    <li><a href="/tools/week-number/"><strong>Week number</strong><span>Which week of the year a date falls in</span></a></li>
-    <li><a href="/tools/age-calculator/"><strong>Age calculator</strong><span>Exact age in years, months and days</span></a></li>
-    <li><a href="/tools/online-scoreboard/"><strong>Online scoreboard</strong><span>Track two teams, undo scores and run a match clock</span></a></li>
-    <li><a href="/tools/time-duration-adder/"><strong>Time duration adder</strong><span>Paste a list of video or task durations in HH:MM:SS or MM:SS and total them without a 24-hour rollover</span></a></li>
-    <li><a href="/tools/shift-roster-maker/"><strong>Shift roster maker</strong><span>Assign named staff to shifts, highlight clashes and export a weekly schedule</span></a></li>
-    <li><a href="/tools/event-calendar-file-generator/"><strong>Event calendar file generator</strong><span>Create an ICS download for a one-off event with a location and optional description</span></a></li>
-    <li><a href="/tools/online-clock/"><strong>Online clock</strong><span>Display a full-screen digital clock using device time</span></a></li>
-    <li><a href="/tools/printable-calendar/"><strong>Printable calendar generator</strong><span>Make monthly and yearly calendars with personal events</span></a></li>
-    <li><a href="/tools/habit-tracker-generator/"><strong>Habit tracker generator</strong><span>Create a printable monthly grid for daily habits</span></a></li>
   </ul>
 </aside>
 <footer class="site-footer">
@@ -160,23 +160,30 @@ const parse = (v) => { const [y, m, d] = v.split('-').map(Number); return new Da
 const iso = (d) => d.toISOString().slice(0, 10);
 const long = (d) => d.toLocaleDateString(undefined, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const weekday = (d) => d.getUTCDay() % 6 !== 0;
+const holidayInput = $('#holidays'), holidayError = $('#holiday-error');
+const validDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && iso(parse(s)) === s;
 
 function diff() {
   if (!$('#a').value || !$('#b').value) return;
+  const entered = holidayInput.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const invalid = entered.filter(s => !validDate(s));
+  if (invalid.length) { holidayError.hidden = false; holidayError.textContent = `Check holiday date${invalid.length > 1 ? 's' : ''}: ${invalid.slice(0, 3).join(', ')}.`; return; }
+  holidayError.hidden = true;
+  const holidays = new Set(entered);
   let a = parse($('#a').value), b = parse($('#b').value);
   const sign = b < a ? -1 : 1;
   if (sign < 0) [a, b] = [b, a];
   const end = new Date(b.getTime() + ($('#incl').checked ? DAY : 0));
   const days = Math.round((end - a) / DAY);
   let work = 0;
-  for (let t = a.getTime(); t < end.getTime(); t += DAY) if (weekday(new Date(t))) work++;
+  for (let t = a.getTime(); t < end.getTime(); t += DAY) if (weekday(new Date(t)) && !holidays.has(iso(new Date(t)))) work++;
   let months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth();
   if (b.getUTCDate() < a.getUTCDate()) months--;
   const am = a.getUTCMonth() + months, lastDay = new Date(Date.UTC(a.getUTCFullYear(), am + 1, 0)).getUTCDate();
   const anchor = new Date(Date.UTC(a.getUTCFullYear(), am, Math.min(a.getUTCDate(), lastDay)));
   const rest = Math.round((end - anchor) / DAY);
   const ym = [Math.floor(months / 12) && `${Math.floor(months / 12)} y`, months % 12 && `${months % 12} m`, `${rest} d`].filter(Boolean).join(' ');
-  $('#diff').replaceChildren(...[[(sign * days).toLocaleString(), 'days'], [`${Math.floor(days / 7)} w ${days % 7} d`, 'weeks and days'], [ym, 'years, months, days'], [work.toLocaleString(), 'working days (Mon–Fri)']]
+  $('#diff').replaceChildren(...[[(sign * days).toLocaleString(), 'days'], [`${Math.floor(days / 7)} w ${days % 7} d`, 'weeks and days'], [ym, 'years, months, days'], [(sign * work).toLocaleString(), 'business days (Mon–Fri, excluding entered dates)']]
     .map(([v, l]) => h('div', { class: 'stat' }, h('b', {}, v), h('span', {}, l))));
 }
 
@@ -197,7 +204,7 @@ function add() {
 const today = new Date(), todayIso = iso(new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())));
 $('#a').value = $('#start').value = todayIso;
 $('#b').value = `${today.getFullYear()}-12-31`;
-$$('#a, #b, #incl').forEach((el) => el.addEventListener('input', diff));
+$$('#a, #b, #incl, #holidays').forEach((el) => el.addEventListener('input', diff));
 $$('#start, #op, #n, #unit').forEach((el) => el.addEventListener('input', add));
 diff(); add();
 </script>

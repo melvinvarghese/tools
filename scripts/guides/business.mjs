@@ -1,6 +1,10 @@
 // How-to steps and questions for the business tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'ctr-calculator': { how: 'calculate click-through rate', steps: ['Enter clicks and impressions.', 'Calculate CTR as clicks divided by impressions, multiplied by 100.'], faq: [['What does CTR mean?', 'Click-through rate is the share of impressions that resulted in a click.'], ['Does this estimate campaign performance?', 'No. It calculates a rate from the numbers you enter.']] },
+  'cpc-calculator': { how: 'calculate cost per click', steps: ['Enter advertising spend and clicks.', 'Calculate average cost per click from spend divided by clicks.'], faq: [['Does this include fees or taxes?', 'Only include costs in the spend value if you want them reflected in the result.'], ['Does it connect to an ad account?', 'No. Entered values stay in this browser page.']] },
+  'cpm-calculator': { how: 'calculate cost per thousand impressions', steps: ['Enter advertising spend and impressions.', 'Calculate CPM by dividing spend by impressions and multiplying by 1,000.'], faq: [['What does CPM mean?', 'CPM is the cost for one thousand ad impressions.'], ['Does this include platform fees?', 'The result includes only amounts entered as advertising spend.']] },
+  'average-order-value-calculator': { how: 'calculate average order value', steps: ['Enter total revenue and completed orders for the same period.', 'Calculate average order value by dividing revenue by orders.'], faq: [['What period should I use?', 'Use revenue and order counts from the same reporting period.'], ['Does this include refunds or taxes?', 'Include or exclude them consistently in the revenue you enter.']] },
   'monthly-budget-planner': {
     how: "use the Monthly budget planner",
     steps: ["Enter amounts by category.","Review the balance and download the workbook."],

@@ -205,6 +205,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [WhatsApp product list formatter](https://tools.melvinvarghese.in/tools/whatsapp-product-list-formatter/): Turn items and prices into a neat WhatsApp-formatted price menu
 - [Password strength & entropy checker](https://tools.melvinvarghese.in/tools/password-strength-checker/): Check password bit entropy and brute-force resistance offline
 - [Zero-width text steganography](https://tools.melvinvarghese.in/tools/zero-width-steganography/): Hide and reveal secret messages inside plain text using invisible characters
+- [Character frequency counter](https://tools.melvinvarghese.in/tools/character-frequency-counter/): Count how often each character appears in text, including Unicode characters
+- [Line counter](https://tools.melvinvarghese.in/tools/line-counter/): Count total, non-empty and blank lines in pasted text
 
 ## Developer tools
 
@@ -278,6 +280,17 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [JSONPath query tester](https://tools.melvinvarghese.in/tools/json-path-tester/): Filter and extract nested fields from JSON using path expressions
 - [CSP header generator](https://tools.melvinvarghese.in/tools/csp-header-generator/): Build Content-Security-Policy HTTP headers and meta tags visually
 - [XML validator](https://tools.melvinvarghese.in/tools/xml-validator/): Check pasted XML for syntax errors locally in your browser
+- [HAR file analyzer and sanitizer](https://tools.melvinvarghese.in/tools/har-file-analyzer/): Inspect a browser network capture and remove common secrets before sharing
+- [SVG to React JSX converter](https://tools.melvinvarghese.in/tools/svg-to-react-jsx/): Convert SVG markup into JSX for a React component
+- [File checksum verifier](https://tools.melvinvarghese.in/tools/file-checksum-verifier/): Calculate SHA-256, SHA-384 or SHA-512 and compare a file hash
+- [JSON to Pydantic model generator](https://tools.melvinvarghese.in/tools/json-to-pydantic/): Generate Python Pydantic models from a JSON example
+- [Dockerfile generator](https://tools.melvinvarghese.in/tools/dockerfile-generator/): Create a starter Dockerfile for common Node, Python or Go projects
+- [Nginx server block generator](https://tools.melvinvarghese.in/tools/nginx-config-generator/): Create a starter Nginx reverse proxy or static site configuration
+- [SAML and OAuth token debugger](https://tools.melvinvarghese.in/tools/saml-oauth-debugger/): Decode common SAML messages and JWT claims locally without verifying signatures
+- [OpenAPI JSON viewer](https://tools.melvinvarghese.in/tools/openapi-viewer/): Inspect paths, methods and operations in a pasted OpenAPI JSON document
+- [Google search snippet preview](https://tools.melvinvarghese.in/tools/google-serp-preview/): Preview how a page title, URL and meta description may appear in search results
+- [HTML heading outline checker](https://tools.melvinvarghese.in/tools/html-heading-outline-checker/): Inspect heading order in pasted HTML and find empty or skipped heading levels
+- [Uptime and SLA calculator](https://tools.melvinvarghese.in/tools/uptime-sla-calculator/): Calculate allowed downtime from an uptime target or availability from an outage
 
 ## Generators
 
@@ -314,6 +327,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Cricket score sheet generator](https://tools.melvinvarghese.in/tools/cricket-score-sheet/): Print a blank cricket scorecard with batting and bowling tables
 - [Printable to-do list](https://tools.melvinvarghese.in/tools/printable-to-do-list/): Make a personalised checklist with space for notes
 - [Word cloud generator](https://tools.melvinvarghese.in/tools/word-cloud-generator/): Create and download a word cloud from text in your browser
+- [PWA icon pack generator](https://tools.melvinvarghese.in/tools/pwa-icon-pack-generator/): Create common app icon sizes, a manifest and install snippets from an image
+- [Random letter picker](https://tools.melvinvarghese.in/tools/random-letter-picker/): Pick a random letter from a chosen alphabet range or custom list
 
 ## Calculators
 
@@ -332,7 +347,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [FD calculator](https://tools.melvinvarghese.in/tools/fd-calculator/): Fixed deposit maturity amount and interest
 - [CGPA to percentage](https://tools.melvinvarghese.in/tools/cgpa-to-percentage/): Convert CGPA to percentage and back
 - [Mean, median and mode](https://tools.melvinvarghese.in/tools/statistics-calculator/): Average, median, mode, range and standard deviation
-- [Speed, distance and time calculator](https://tools.melvinvarghese.in/tools/speed-distance-time-calculator/): Calculate average speed, distance or travel time from the other two values
+- [Speed, distance and time calculator](https://tools.melvinvarghese.in/tools/speed-distance-time-calculator/): Calculate average speed, distance, travel time or running pace and race finish estimates
 - [Weighted average calculator](https://tools.melvinvarghese.in/tools/weighted-average-calculator/): Calculate an average when values have different weights
 - [Cricket batting average calculator](https://tools.melvinvarghese.in/tools/batting-average-calculator/): Calculate batting average from runs, innings and not-outs
 - [Playback speed calculator](https://tools.melvinvarghese.in/tools/playback-speed-calculator/): Estimate playback time at a different speed
@@ -388,6 +403,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Shoe size converter](https://tools.melvinvarghese.in/tools/shoe-size-converter/): Compare approximate adult shoe sizes across common sizing systems
 - [Dividend income calculator](https://tools.melvinvarghese.in/tools/dividend-calculator/): Estimate dividend income from shares, payments and dividend yield
 - [Body fat calculator](https://tools.melvinvarghese.in/tools/body-fat-calculator/): Estimate body fat percentage using the US Navy circumference method
+- [Percentage and fraction converter](https://tools.melvinvarghese.in/tools/percentage-fraction-converter/): Convert a percentage to a simplified fraction or a fraction to a percentage
 
 ## Business tools
 
@@ -451,13 +467,17 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Payment gateway fee calculator](https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/): Calculate net settlement and reverse price after Razorpay or Stripe fees
 - [3D print cost calculator](https://tools.melvinvarghese.in/tools/3d-print-cost-calculator/): Estimate print material, electricity and labour cost from slicer details
 - [Pallet load calculator](https://tools.melvinvarghese.in/tools/pallet-load-calculator/): Estimate cartons per layer, pallet layers and total shipment weight
+- [CTR calculator](https://tools.melvinvarghese.in/tools/ctr-calculator/): Calculate click-through rate from clicks and impressions
+- [CPC calculator](https://tools.melvinvarghese.in/tools/cpc-calculator/): Calculate average cost per click from ad spend and clicks
+- [CPM calculator](https://tools.melvinvarghese.in/tools/cpm-calculator/): Calculate cost per thousand ad impressions from spend and impressions
+- [Average order value calculator](https://tools.melvinvarghese.in/tools/average-order-value-calculator/): Calculate average order value from revenue and completed orders
 
 ## Time tools
 
 - [Stopwatch](https://tools.melvinvarghese.in/tools/stopwatch/): Time anything, with laps
 - [Countdown timer](https://tools.melvinvarghese.in/tools/countdown-timer/): Set a timer with an alarm
 - [Time zone converter](https://tools.melvinvarghese.in/tools/time-zone-converter/): See a time in other cities
-- [Days between dates](https://tools.melvinvarghese.in/tools/days-between-dates/): Count days, or add days to a date
+- [Days between dates](https://tools.melvinvarghese.in/tools/days-between-dates/): Count calendar and business days between dates, excluding optional holidays, or add days to a date
 - [Hours calculator](https://tools.melvinvarghese.in/tools/hours-calculator/): Hours worked between two times, with breaks
 - [Pomodoro timer](https://tools.melvinvarghese.in/tools/pomodoro-timer/): Work and break intervals
 - [Alarm clock](https://tools.melvinvarghese.in/tools/alarm-clock/): Set an alarm in your browser
@@ -470,6 +490,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Online clock](https://tools.melvinvarghese.in/tools/online-clock/): Display a full-screen digital clock using device time
 - [Printable calendar generator](https://tools.melvinvarghese.in/tools/printable-calendar/): Make monthly and yearly calendars with personal events
 - [Habit tracker generator](https://tools.melvinvarghese.in/tools/habit-tracker-generator/): Create a printable monthly grid for daily habits
+- [Birthday and event countdown](https://tools.melvinvarghese.in/tools/birthday-countdown/): Count the days until your next birthday or a custom event date
 
 ## Device tools
 
@@ -490,6 +511,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Spacebar counter](https://tools.melvinvarghese.in/tools/spacebar-counter/): Count spacebar presses in timed or unlimited rounds
 - [Online ruler](https://tools.melvinvarghese.in/tools/online-ruler/): Measure in centimetres and inches after calibrating the screen
 - [TV size and viewing distance calculator](https://tools.melvinvarghese.in/tools/tv-size-calculator/): Calculate screen dimensions and compare viewing distance ranges
+- [Hearing frequency sweep](https://tools.melvinvarghese.in/tools/hearing-frequency-sweep/): Play a low-volume tone sweep across an adjustable frequency range
 
 ## Data tools
 
@@ -508,6 +530,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSV to Markdown table](https://tools.melvinvarghese.in/tools/csv-to-markdown-table/): Convert spreadsheet rows to a Markdown table with column alignment controls
 - [Excel worksheet comparison](https://tools.melvinvarghese.in/tools/excel-worksheet-comparison/): Select a key column in each workbook and export added, removed and changed rows
 - [CSV lookup and join](https://tools.melvinvarghese.in/tools/csv-lookup-and-join/): Match two CSV files by key and add selected columns to the primary table
+- [JSONL and NDJSON viewer](https://tools.melvinvarghese.in/tools/jsonl-viewer/): Validate, search and inspect one JSON value per line
 
 ## Design tools
 
@@ -524,11 +547,13 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSS flexbox playground](https://tools.melvinvarghese.in/tools/css-flexbox-playground/): Arrange sample items with direction, wrapping, alignment and gap
 - [Online whiteboard](https://tools.melvinvarghese.in/tools/online-whiteboard/): Draw on a personal whiteboard and download a PNG
 - [Pie chart maker](https://tools.melvinvarghese.in/tools/pie-chart-maker/): Turn labels and numbers into a downloadable pie chart
-- [Bar chart maker](https://tools.melvinvarghese.in/tools/bar-chart-maker/): Create horizontal or vertical bar charts from pasted data
+- [Bar chart maker](https://tools.melvinvarghese.in/tools/bar-chart-maker/): Create and download bar charts from pasted data, CSV or Excel workbooks
 - [CSS Grid generator](https://tools.melvinvarghese.in/tools/css-grid-generator/): Design responsive CSS Grid layouts visually and copy the CSS
 - [Colour-blindness simulator](https://tools.melvinvarghese.in/tools/color-blindness-simulator/): Preview images under Protanopia, Deuteranopia and Tritanopia
 - [SVG text / monogram favicon maker](https://tools.melvinvarghese.in/tools/svg-favicon-maker/): Create an inline SVG and PNG favicon from letters or a symbol
 - [CSS sprite sheet maker](https://tools.melvinvarghese.in/tools/sprite-sheet-maker/): Pack PNG icons into a single sprite sheet with CSS coordinates
+- [WCAG contrast checker](https://tools.melvinvarghese.in/tools/wcag-contrast-checker/): Check text and background contrast against WCAG accessibility thresholds
+- [CSS keyframe animation generator](https://tools.melvinvarghese.in/tools/css-keyframe-generator/): Adjust a simple animation preview and copy its CSS keyframes
 
 ## Education tools
 

@@ -1,5 +1,6 @@
 // How-to steps and questions for the time tools. [[slug]] links to another tool.
 export default {
+  'birthday-countdown': { how: 'count down to a birthday or event', steps: ['Choose Birthday or Custom event date.', 'Enter a date and review the days remaining; for a February 29 birthday, choose how to handle non-leap years.'], faq: [['Can I count down to a one-time event?', 'Yes. Choose Custom event date and enter a future date.'], ['How is a February 29 birthday handled?', 'Choose February 28 or March 1 for years that do not include February 29.'], ['Is my date stored online?', 'No. The calculation runs locally in your browser.']] },
   'habit-tracker-generator': {
     how: "use the Habit tracker generator",
     steps: ["Choose a month and enter one habit per line.","Save the tracker."],
@@ -78,12 +79,12 @@ export default {
   'days-between-dates': {
     how: 'count the days between two dates',
     steps: [
-      'Pick the start and end dates.',
+      'Pick the start and end dates. Optionally list holidays as YYYY-MM-DD dates, one per line, to exclude them from the business-day count.',
       'Tick Count the end date too if both days should count.',
       'Or use the second panel to add or subtract days, working days, weeks, months or years.',
     ],
     faq: [
-      ['How many working days are between two dates?', 'The tool counts Monday to Friday and shows the number of working days. Public holidays are not taken out.'],
+      ['How many business days are between two dates?', 'The tool counts Monday to Friday. You can optionally enter holidays to exclude; the tool does not supply a country holiday calendar.'],
       ['Should I count the end date?', 'For durations such as a hotel stay, leave it unticked. For counting days such as leave from Monday to Friday, tick it so both ends count.'],
       ['How do I find the date 90 days from today?', 'In the second panel, keep today as the start date, choose Add, type 90 and pick Days.'],
     ],

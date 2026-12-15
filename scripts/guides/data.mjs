@@ -1,4 +1,5 @@
 export default {
+  'jsonl-viewer': { how: 'inspect JSONL or NDJSON', steps: ['Paste or open a file with one JSON value per line.', 'Review parse errors, search the records and inspect matching lines.'], faq: [['What does one record per line mean?', 'Each non-empty line must contain one complete JSON value.'], ['Does this support arbitrarily large files?', 'No. The browser loads the input into memory, so very large files may be slow.']] },
   'csv-lookup-and-join': {
     how: "use CSV lookup and join",
     steps: ["Choose the primary and lookup CSV files and identify the common key column.","Select Run.","Choose columns to bring across and review the output row count."],

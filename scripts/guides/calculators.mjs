@@ -339,11 +339,20 @@ export default {
   },
   'speed-distance-time-calculator': {
     how: 'calculate speed, distance or travel time',
-    steps: ['Choose the value to calculate.', 'Enter the other two values in kilometres, hours and kilometres per hour.', 'Read the calculated result.'],
+    steps: ['Choose the value to calculate and enter the other two values in kilometres, hours and kilometres per hour.', 'For running, enter a race distance and finish time in the estimator below.', 'Read the pace per kilometre and mile, average speed and same-pace race estimates.'],
     faq: [
       ['What is the average speed formula?', 'Average speed is distance divided by time. Enter kilometres and hours to get kilometres per hour.'],
       ['How do I calculate travel time?', 'Divide distance in kilometres by speed in kilometres per hour to get time in hours.'],
       ['Does the estimate include stops?', 'No. It uses the values entered and does not account for breaks, traffic or route changes.'],
+      ['How is running pace calculated?', 'The estimator divides your finish time by distance and shows minutes per kilometre and mile. Race times are simple same-pace estimates.'],
+    ],
+  },
+  'percentage-fraction-converter': {
+    how: 'convert percentages and fractions',
+    steps: ['Choose Percentage to fraction or Fraction to percentage.', 'Enter a number such as 12.5% or a fraction such as 3/8.', 'Select Convert to see the simplified fraction or percentage.'],
+    faq: [
+      ['Are fractions reduced?', 'Yes. Percentage-to-fraction results are reduced to lowest terms.'],
+      ['How are repeating percentage decimals shown?', 'Fraction-to-percentage results are rounded to at most 8 decimal places.'],
     ],
   },
   'weighted-average-calculator': {

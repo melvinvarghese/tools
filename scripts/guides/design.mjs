@@ -1,7 +1,9 @@
 export default {
+  'wcag-contrast-checker': { how: 'check WCAG text contrast', steps: ['Choose foreground and background colours.', 'Review the contrast ratio and WCAG AA/AAA results for normal and large text.'], faq: [['Does this check APCA?', 'No. It reports WCAG contrast ratios and does not calculate APCA.'], ['Does passing guarantee accessible design?', 'No. Check focus, colour meaning, text size and other accessibility needs too.']] },
+  'css-keyframe-generator': { how: 'build a CSS keyframe animation', steps: ['Set the animation name, duration and motion values.', 'Preview the animation, then copy the CSS into your stylesheet.'], faq: [['Does the animation run in this page?', 'Yes. The preview uses the generated settings; the copied CSS is separate from the page.'], ['Should I support reduced motion?', 'Yes. Consider a prefers-reduced-motion rule for users who request less animation.']] },
   'bar-chart-maker': {
     how: "use the Bar chart maker",
-    steps: ["Paste labels and values.","Choose a direction and export PNG."],
+    steps: ["Paste labels and values, or import a CSV/XLSX workbook with labels in column A and numbers in column B.","Choose a direction, review the preview and export PNG."],
     faq: [["Can I paste from a spreadsheet?","Paste two tab-separated columns or use commas."]],
   },
   'pie-chart-maker': {

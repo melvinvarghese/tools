@@ -1,5 +1,7 @@
 // How-to steps and questions for the generators. [[slug]] links to another tool.
 export default {
+  'random-letter-picker': { how: 'pick a random letter', steps: ['Choose uppercase, lowercase, mixed-case or a custom list.', 'Select Pick a letter to draw one choice.'], faq: [['Is the result generated randomly?', 'The browser uses its cryptographic random number generator when available.'], ['Can I use custom choices?', 'Yes. Enter one choice per line in the custom list.']] },
+  'pwa-icon-pack-generator': { how: 'create a PWA icon pack', steps: ['Choose a square image and select a background colour.', 'Download the icon files, manifest and HTML snippet.'], faq: [['Which sizes are included?', 'The pack includes common 192 and 512 pixel icons for web app manifests.'], ['Does it publish my app?', 'No. It creates local files that you add to your own site.']] },
   'printable-to-do-list': {
     how: "use the Printable to-do list",
     steps: ["Add one task per line.","Choose extra blank rows and save the PDF."],

@@ -1,11 +1,14 @@
 import {$,tool,controls,result,h,bar,button,note,fields,field,number,area,select,toggle,metrics,table,check,live,val,num,saveImage} from './kit.js';
 
-import {rows} from './suite.js';
+import {rows,book} from './suite.js';
 import {canvas} from './kit.js';
+import {problem} from './workspace.js';
 const pie=tool==='pie-chart-maker';
 controls.append(field('title','Chart title','Monthly expenses',{maxlength:48}),area('values','Label, value and optional HEX colour','Rent,12000\nFood,6500,#cb7044\nTravel,3500,#517ca3\nOther,2000',6),
  fields(field('base','Palette base colour','#246253',{type:'color'}),...(pie?[]:[select('direction','Bars',['Horizontal','Vertical'])])));
-live(()=>{
+const importFile=h('input',{type:'file',accept:'.csv,.xlsx'});
+controls.append(h('label',{class:'field'},'Import CSV or Excel workbook (.csv, .xlsx)',importFile));
+const update=live(()=>{
  const raw=val('values');check(raw,'Enter at least one row.');
  const palette=val('base').slice(1).match(/../g).map(v=>parseInt(v,16));
  const data=raw.split('\n').filter(x=>x.trim()).map((line,i)=>{
@@ -40,4 +43,15 @@ live(()=>{
  });
  c.style.cssText='display:block;width:100%;height:auto';
  result.append(c,bar(button('Download PNG',()=>saveImage(c,tool),true)),table(['Label','Value','Share'],data.map(([k,v])=>[k,v,(100*v/total).toFixed(2)+'%'])));
+});
+importFile.addEventListener('change',async()=>{
+ const f=importFile.files?.[0];if(!f)return;problem();
+ try{
+  const data=/\.csv$/i.test(f.name)?rows(await f.text()):await book(f,1);
+  const mapped=data.map(r=>[String(r[0]??'').trim(),Number(String(r[1]??'').trim())]).filter(([label,value])=>label&&Number.isFinite(value));
+  if(mapped.length>16)throw Error('Use a file with at most 16 chart rows.');
+  if(!mapped.length)throw Error('The first two columns must contain a label and a numeric value.');
+  $('#values').value=mapped.map(([label,value])=>`"${label.replaceAll('"','""')}",${value}`).join('\n');
+  update();
+ }catch(e){problem(e);}
 });
