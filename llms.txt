@@ -273,6 +273,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Marriage biodata maker](https://tools.melvinvarghese.in/tools/marriage-biodata-maker/): Prepare a one-page marriage profile with an optional portrait
 - [Couple name hashtag generator](https://tools.melvinvarghese.in/tools/couple-name-hashtag-generator/): Make wedding hashtags from two names and an optional year
 - [Tally counter](https://tools.melvinvarghese.in/tools/tally-counter/): Count items with plus, minus and undo controls
+- [Tournament bracket generator](https://tools.melvinvarghese.in/tools/tournament-bracket-generator/): Make a printable knockout draw for up to 16 teams
+- [Cricket score sheet generator](https://tools.melvinvarghese.in/tools/cricket-score-sheet/): Print a blank cricket scorecard with batting and bowling tables
+- [Printable to-do list](https://tools.melvinvarghese.in/tools/printable-to-do-list/): Make a personalised checklist with space for notes
 
 ## Calculators
 
@@ -313,6 +316,14 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Prime number checker](https://tools.melvinvarghese.in/tools/prime-number-checker/): Test integers for primality and see a factor for composite numbers
 - [Quadratic equation solver](https://tools.melvinvarghese.in/tools/quadratic-equation-solver/): Find real and complex roots with discriminant steps
 - [Final grade calculator](https://tools.melvinvarghese.in/tools/final-grade-calculator/): Estimate the exam marks needed to reach your target grade
+- [Cricket run rate calculator](https://tools.melvinvarghese.in/tools/cricket-run-rate-calculator/): Calculate current and required runs per over in a chase
+- [Height comparison](https://tools.melvinvarghese.in/tools/height-comparison/): Compare heights side by side on a common scale
+- [Area calculator](https://tools.melvinvarghese.in/tools/area-calculator/): Measure rectangles, circles, triangles and trapeziums
+- [Volume calculator](https://tools.melvinvarghese.in/tools/volume-calculator/): Calculate volume of boxes, cubes, cylinders, cones and spheres
+- [Cubic feet calculator](https://tools.melvinvarghese.in/tools/cubic-feet-calculator/): Estimate CFT for timber, parcels and rectangular objects
+- [Matrix calculator](https://tools.melvinvarghese.in/tools/matrix-calculator/): Add, multiply and transpose matrices or calculate a determinant
+- [Square root calculator](https://tools.melvinvarghese.in/tools/square-root-calculator/): Find square roots, cube roots and simplified radicals
+- [Dog age calculator](https://tools.melvinvarghese.in/tools/dog-age-calculator/): Estimate dog years in human years by adult size
 
 ## Business tools
 
@@ -370,6 +381,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Envelope address printer](https://tools.melvinvarghese.in/tools/envelope-address-printer/): Place sender and recipient text directly on a selected envelope size with offsets
 - [Stamp maker](https://tools.melvinvarghese.in/tools/stamp-maker/): Design a round or rectangular business stamp with a transparent background
 - [Resume maker](https://tools.melvinvarghese.in/tools/resume-maker/): Create a one-page fresher résumé with education and project details
+- [Monthly budget planner](https://tools.melvinvarghese.in/tools/monthly-budget-planner/): List income and expenses and export a savings summary to Excel
 
 ## Time tools
 
@@ -387,6 +399,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Shift roster maker](https://tools.melvinvarghese.in/tools/shift-roster-maker/): Assign named staff to shifts, highlight clashes and export a weekly schedule
 - [Event calendar file generator](https://tools.melvinvarghese.in/tools/event-calendar-file-generator/): Create an ICS download for a one-off event with a location and optional description
 - [Online clock](https://tools.melvinvarghese.in/tools/online-clock/): Display a full-screen digital clock using device time
+- [Printable calendar generator](https://tools.melvinvarghese.in/tools/printable-calendar/): Make monthly and yearly calendars with personal events
+- [Habit tracker generator](https://tools.melvinvarghese.in/tools/habit-tracker-generator/): Create a printable monthly grid for daily habits
 
 ## Device tools
 
@@ -439,6 +453,38 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSS clip-path generator](https://tools.melvinvarghese.in/tools/css-clip-path-generator/): Drag or type polygon points, preview the clipped shape and copy percentage-based CSS
 - [CSS flexbox playground](https://tools.melvinvarghese.in/tools/css-flexbox-playground/): Arrange sample items with direction, wrapping, alignment and gap
 - [Online whiteboard](https://tools.melvinvarghese.in/tools/online-whiteboard/): Draw on a personal whiteboard and download a PNG
+- [Pie chart maker](https://tools.melvinvarghese.in/tools/pie-chart-maker/): Turn labels and numbers into a downloadable pie chart
+- [Bar chart maker](https://tools.melvinvarghese.in/tools/bar-chart-maker/): Create horizontal or vertical bar charts from pasted data
+
+## Education tools
+
+- [Multiplication table generator](https://tools.melvinvarghese.in/tools/multiplication-table-generator/): Print times tables with answers or blank spaces for practice
+- [Graph paper generator](https://tools.melvinvarghese.in/tools/graph-paper-generator/): Create printable A4 graph paper with custom spacing and colour
+- [OMR sheet generator](https://tools.melvinvarghese.in/tools/omr-sheet-generator/): Print a practice answer sheet with 25 to 200 multiple-choice questions
+- [School timetable maker](https://tools.melvinvarghese.in/tools/school-timetable-maker/): Plan periods and breaks across the school week
+- [Marks percentage calculator](https://tools.melvinvarghese.in/tools/marks-percentage-calculator/): Calculate subject percentages and combined exam marks
+- [Easy grade calculator](https://tools.melvinvarghese.in/tools/easy-grade-calculator/): Convert wrong answers into a score and custom letter grade
+- [Negative marking calculator](https://tools.melvinvarghese.in/tools/negative-marking-calculator/): Estimate exam marks after wrong-answer deductions
+- [Long division calculator](https://tools.melvinvarghese.in/tools/long-division-calculator/): See each division step with the quotient and remainder
+- [Flashcard maker](https://tools.melvinvarghese.in/tools/flashcard-maker/): Make printable question and answer cards from your notes
+- [Handwriting practice sheet](https://tools.melvinvarghese.in/tools/handwriting-practice-sheet/): Make dotted tracing worksheets for letters and words
+- [Lined paper generator](https://tools.melvinvarghese.in/tools/lined-paper-generator/): Print ruled, dotted or double-lined notebook paper
+
+## Construction tools
+
+- [Tile calculator](https://tools.melvinvarghese.in/tools/tile-calculator/): Estimate tiles, full boxes and floor cost
+- [Paint calculator](https://tools.melvinvarghese.in/tools/paint-calculator/): Estimate paint litres and cost for a room
+- [Brick calculator](https://tools.melvinvarghese.in/tools/brick-calculator/): Estimate bricks for a wall with mortar joints and openings
+- [Concrete calculator](https://tools.melvinvarghese.in/tools/concrete-calculator/): Calculate concrete volume for slabs, footings and columns
+- [Water tank capacity calculator](https://tools.melvinvarghese.in/tools/water-tank-capacity-calculator/): Calculate rectangular or cylindrical tank capacity in litres
+- [Construction cost calculator](https://tools.melvinvarghese.in/tools/construction-cost-calculator/): Estimate building cost from floor area and local rates
+- [Flooring cost calculator](https://tools.melvinvarghese.in/tools/flooring-cost-calculator/): Estimate floor material and installation charges
+- [Wallpaper calculator](https://tools.melvinvarghese.in/tools/wallpaper-calculator/): Find wallpaper strips and complete rolls for a wall
+- [Plywood sheet calculator](https://tools.melvinvarghese.in/tools/plywood-sheet-calculator/): Estimate sheet quantities for repeated rectangular panels
+- [Curtain fabric calculator](https://tools.melvinvarghese.in/tools/curtain-fabric-calculator/): Estimate fabric lengths for gathered curtains
+- [Garden soil calculator](https://tools.melvinvarghese.in/tools/garden-soil-calculator/): Calculate soil litres and bag counts for beds or round pots
+- [Gravel and sand calculator](https://tools.melvinvarghese.in/tools/gravel-and-sand-calculator/): Estimate aggregate volume, weight and cost
+- [Carpet calculator](https://tools.melvinvarghese.in/tools/carpet-calculator/): Plan carpet rolls, strips and installation cost
 
 ## About
 

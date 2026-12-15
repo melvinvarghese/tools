@@ -1,4 +1,14 @@
 export default {
+  'bar-chart-maker': {
+    how: "use the Bar chart maker",
+    steps: ["Paste labels and values.","Choose a direction and export PNG."],
+    faq: [["Can I paste from a spreadsheet?","Paste two tab-separated columns or use commas."]],
+  },
+  'pie-chart-maker': {
+    how: "use the Pie chart maker",
+    steps: ["Enter one label and value per line.","Edit colours and save PNG."],
+    faq: [["Can I enter negative numbers?","Pie slices require nonnegative values and a positive total."]],
+  },
   'online-whiteboard': {
     how: "use the Online whiteboard",
     steps: ["Choose a pen or eraser.","Draw with a pointer or touch."],

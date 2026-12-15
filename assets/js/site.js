@@ -301,3 +301,15 @@ if (SITE.adsenseClient) {
     src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(SITE.adsenseClient)}`,
   }));
 }
+// Module scripts run after parsing. Queue each manual unit once, even
+// when the shared asynchronous AdSense loader is still downloading.
+if (SITE.adsenseClient && SITE.displayAdSlot) {
+  for (const unit of document.querySelectorAll('.display-ad > ins.adsbygoogle')) {
+    if (unit.hasAttribute('data-adsbygoogle-status')) continue;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (error) {
+      console.warn('AdSense display unit unavailable', error);
+    }
+  }
+}

@@ -1,5 +1,45 @@
 // How-to steps and questions for the calculators. [[slug]] links to another tool.
 export default {
+  'dog-age-calculator': {
+    how: "use the Dog age calculator",
+    steps: ["Select a size and completed age.","Compare age estimates across size groups."],
+    faq: [["Is the result exact?","This is a rough comparison based on a size chart. Individual dogs age differently."]],
+  },
+  'square-root-calculator': {
+    how: "use the Square root calculator",
+    steps: ["Enter a number.","Review decimal values and exact factors for integers."],
+    faq: [["What about negative values?","The square root uses imaginary notation and the cube root is real."]],
+  },
+  'matrix-calculator': {
+    how: "use the Matrix calculator",
+    steps: ["Paste rows of numbers.","Choose an operation to view the result."],
+    faq: [["What sizes can I use?","Use up to six rows and columns. A determinant needs a square matrix."]],
+  },
+  'cubic-feet-calculator': {
+    how: "use the Cubic feet calculator",
+    steps: ["Enter three dimensions and quantity.","Check the total cubic feet."],
+    faq: [["May I mix units?","Choose units independently for each dimension."]],
+  },
+  'volume-calculator': {
+    how: "use the Volume calculator",
+    steps: ["Select the solid and enter measurements.","Compare cubic units and litres."],
+    faq: [["Is diameter the same as radius?","Enter the full diameter. The calculator halves it for the radius."]],
+  },
+  'area-calculator': {
+    how: "use the Area calculator",
+    steps: ["Select a shape and enter dimensions.","Review area in metric and imperial units."],
+    faq: [["What height should I enter?","For triangles and trapeziums use the perpendicular distance from the base."]],
+  },
+  'height-comparison': {
+    how: "use the Height comparison",
+    steps: ["Enter names and heights.","Choose centimetres or feet and inches."],
+    faq: [["How are the figures scaled?","All figures share a baseline and use the same height scale."]],
+  },
+  'cricket-run-rate-calculator': {
+    how: "use the Cricket run rate calculator",
+    steps: ["Enter runs, overs and the target to win.","Review the remaining balls."],
+    faq: [["What does 12.3 overs mean?","It means twelve completed six-ball overs and three additional legal balls."]],
+  },
   'final-grade-calculator': {
     how: "use the Final grade calculator",
     steps: ["Enter your coursework score and exam weight.","Set your desired overall grade."],

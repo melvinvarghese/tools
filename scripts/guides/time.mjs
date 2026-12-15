@@ -1,5 +1,15 @@
 // How-to steps and questions for the time tools. [[slug]] links to another tool.
 export default {
+  'habit-tracker-generator': {
+    how: "use the Habit tracker generator",
+    steps: ["Choose a month and enter one habit per line.","Save the tracker."],
+    faq: [["Does February include leap days?","The grid follows the number of days in your selected month."]],
+  },
+  'printable-calendar': {
+    how: "use the Printable calendar generator",
+    steps: ["Select a month or year.","Enter events by date and export to PDF."],
+    faq: [["How does a full year print?","Each month gets a separate landscape A4 page."]],
+  },
   'online-clock': {
     how: "use the Online clock",
     steps: ["Choose a theme and hour format.","Toggle seconds and full screen."],

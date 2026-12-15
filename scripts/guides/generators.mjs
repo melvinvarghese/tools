@@ -1,5 +1,20 @@
 // How-to steps and questions for the generators. [[slug]] links to another tool.
 export default {
+  'printable-to-do-list': {
+    how: "use the Printable to-do list",
+    steps: ["Add one task per line.","Choose extra blank rows and save the PDF."],
+    faq: [["What if my list is long?","Additional tasks continue on new pages."]],
+  },
+  'cricket-score-sheet': {
+    how: "use the Cricket score sheet generator",
+    steps: ["Enter team names and match details.","Download the innings sheets."],
+    faq: [["Can I print both innings?","Choose two innings for one sheet per batting team."]],
+  },
+  'tournament-bracket-generator': {
+    how: "use the Tournament bracket generator",
+    steps: ["Enter team names in seed order.","Choose winners to advance them."],
+    faq: [["What if the team count is uneven?","The first seeds receive byes to fill the next power of two."]],
+  },
   'tally-counter': {
     how: "use the Tally counter",
     steps: ["Choose a target if needed.","Tap the buttons or use arrow keys."],

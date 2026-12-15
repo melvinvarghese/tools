@@ -294,3 +294,10 @@ table.data th { color: var(--muted); font-weight: 600; font-size: .85rem; }
 .toast { background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 6px; font-size: .925rem; transition: opacity .3s; }
 .toast.error { background: var(--bad); color: #fff; }
 .toast.out { opacity: 0; }
+
+/* Manual display slots stay separate from controls and print layouts. */
+.display-ad { width: min(100%, 1100px); min-width: 0; margin: 40px auto; }
+.display-ad:has(> ins[data-ad-status="unfilled"]) { display: none; }
+@media print {
+  .display-ad, .google-auto-placed, ins.adsbygoogle { display: none !important; }
+}

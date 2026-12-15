@@ -1,6 +1,11 @@
 // How-to steps and questions for the business tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'monthly-budget-planner': {
+    how: "use the Monthly budget planner",
+    steps: ["Enter amounts by category.","Review the balance and download the workbook."],
+    faq: [["Are transactions stored online?","Entries remain in the current page. Save your workbook before leaving."]],
+  },
   'resume-maker': {
     how: "use the Resume maker",
     steps: ["Add your contact line and experience.","Check the preview before saving."],

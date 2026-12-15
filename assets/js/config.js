@@ -14,6 +14,8 @@ export const SITE = {
   // Google AdSense publisher ID, e.g. 'ca-pub-1234567890123456'.
   // Leave empty until AdSense approves the site; when set, Auto ads load on every page.
   adsenseClient: 'ca-pub-9405350258891799',
+  // Clear to disable manual placements while retaining Auto ads.
+  displayAdSlot: '1423339757',
 };
 
 // Third-party libraries, loaded on demand only by the tools that need them.

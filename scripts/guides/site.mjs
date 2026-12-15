@@ -16,6 +16,18 @@ export const HOME = {
 };
 
 export const CATEGORY_PAGES = {
+  construction: {
+    title: 'Construction and home improvement calculators',
+    h1: 'Construction tools',
+    description: 'Estimate materials for walls, flooring, gardens and interiors. Use your own measurements and local prices, then save a printable PDF breakdown.',
+    intro: 'Estimate materials for walls, flooring, gardens and interiors. Use your own measurements and local prices, then save a printable PDF breakdown.',
+  },
+  education: {
+    title: 'Free education tools and printable worksheets',
+    h1: 'Education tools',
+    description: 'Create practice sheets, build a class timetable, print graph paper and calculate exam results. Work in your browser and save your worksheets as PDFs.',
+    intro: 'Create practice sheets, build a class timetable, print graph paper and calculate exam results. Work in your browser and save your worksheets as PDFs.',
+  },
   design: {
     title: 'CSS generators and layout calculators',
     h1: 'Design tools',

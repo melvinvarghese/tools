@@ -82,6 +82,16 @@ function shareTags({ title, description, url }) {
   ].join('\n');
 }
 
+function displayAd(position) {
+  if (!SITE.adsenseClient || !SITE.displayAdSlot) return '';
+  return `<div class="display-ad" data-placement="${position}">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="${esc(SITE.adsenseClient)}"
+    data-ad-slot="${esc(SITE.displayAdSlot)}"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>`;
+}
+
 const analytics = SITE.gtmId ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${SITE.gtmId}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -135,7 +145,7 @@ function save(rel, render) {
 }
 
 /* ---------- tool pages ---------- */
-const APP_CATEGORY = { design: 'UtilitiesApplication', data: 'UtilitiesApplication', devices: 'UtilitiesApplication', pdf: 'BusinessApplication', image: 'MultimediaApplication', media: 'MultimediaApplication', business: 'BusinessApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
+const APP_CATEGORY = { construction: 'UtilitiesApplication', education: 'EducationalApplication', design: 'UtilitiesApplication', data: 'UtilitiesApplication', devices: 'UtilitiesApplication', pdf: 'BusinessApplication', image: 'MultimediaApplication', media: 'MultimediaApplication', business: 'BusinessApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
 const problems = [];
 
 for (const t of TOOLS) {
@@ -168,7 +178,8 @@ for (const t of TOOLS) {
     ])}`, before('</head>'));
     doc = put(doc, 'header', header(), after(/<body[^>]*>/));
     doc = put(doc, 'crumbs', `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="${catPath(cat)}">${esc(catLabel(cat))}</a></nav>`, after(/<main class="tool">/));
-    doc = put(doc, 'guide', `<section class="guide">
+    doc = put(doc, 'guide', `${displayAd('below-workspace')}
+<section class="guide">
   <h2 id="how-to">How to ${esc(g.how)}</h2>
   <ol class="steps">
 ${g.steps.map((s) => `    <li>${html(s)}</li>`).join('\n')}
@@ -180,6 +191,7 @@ ${faqHtml(g.faq)}
 </section>`, before('</main>'));
     doc = put(doc, 'after', `<aside class="tool-after">
   <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, ${kofi('buy me a coffee on Ko-fi')}.</p>
+  ${displayAd('before-related')}
   <h2>Other ${esc(catLabel(cat).replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()))}</h2>
   <ul class="index">
     ${related.map((x) => toolRow(x)).join('\n    ')}
@@ -246,13 +258,15 @@ ${footer}
       faqLd(HOME.faq),
     ])}`, before('</head>'));
     doc = put(doc, 'header', header({ search: false }), after(/<body[^>]*>/));
+    doc = put(doc, 'search-ad', displayAd('below-search'), before('<div class="wrap catalog-shell">'));
     doc = put(doc, 'catalog', CATEGORIES.map((c) => `<section id="${c.id}">
   <h2><a href="${catPath(c)}">${esc(c.name)}</a></h2>
   <ul class="index">
     ${TOOLS.filter((t) => t.cat === c.id).map((t) => toolRow(t, { search: true })).join('\n    ')}
   </ul>
 </section>`).join('\n'), after(/<div class="(?:wrap )?catalog" id="catalog">/));
-    doc = put(doc, 'about', `<section class="wrap home-about">
+    doc = put(doc, 'about', `${displayAd('after-catalog')}
+<section class="wrap home-about">
   <div class="guide">
   <h2 id="about">${esc(HOME.aboutTitle)}</h2>
 ${HOME.about.map((p) => `  <p>${html(p)}</p>`).join('\n')}
