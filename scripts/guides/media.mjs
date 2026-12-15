@@ -225,4 +225,19 @@ export default {
       ['Does it support BitTorrent v2?', 'Yes. Version 1, version 2 and hybrid torrents all work. A hybrid torrent gets both hashes in its link.'],
     ],
   },
+  'youtube-chapter-generator': {
+    how: 'generate YouTube chapter timestamps',
+    steps: ['Enter each segment’s duration and title (e.g. 1:30 Setup).', 'Copy the cumulative 00:00 chapter list for your video description.'],
+    faq: [['Why must the first chapter start at 00:00?', 'YouTube requires the first timestamp to be 00:00 for chapters to activate on the player bar.']],
+  },
+  'white-noise-generator': {
+    how: 'play white, pink or brown noise',
+    steps: ['Choose White, Pink or Brown noise and adjust volume.', 'Press Play to synthesize continuous audio in your browser.'],
+    faq: [['Does it stream audio from a server?', 'No. Web Audio API generates the noise locally with zero network bandwidth.']],
+  },
+  'tone-generator': {
+    how: 'generate a test audio tone',
+    steps: ['Enter a frequency from 20 Hz to 20,000 Hz and pick a waveform.', 'Press Play tone to hear it through your speakers or headphones.'],
+    faq: [['Which waveform is purest?', 'Sine produces a single fundamental frequency with no harmonics.']],
+  },
 };

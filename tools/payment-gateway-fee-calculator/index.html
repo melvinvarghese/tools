@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Payment gateway &amp; marketplace fee calculator: Razorpay, Stripe &amp; GST, free online</title>
+<meta name="description" content="Calculate net settlement after payment gateway fees and 18% GST on fees, or reverse-calculate the selling price to pass fees on. Runs in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Payment gateway &amp; marketplace fee calculator: Razorpay, Stripe &amp; GST, free online">
+<meta property="og:description" content="Calculate net settlement after payment gateway fees and 18% GST on fees, or reverse-calculate the selling price to pass fees on. Runs in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/#app","name":"Payment gateway fee calculator","url":"https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/","description":"Calculate net settlement after payment gateway fees and 18% GST on fees, or reverse-calculate the selling price to pass fees on. Runs in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Business tools","item":"https://tools.melvinvarghese.in/business-tools/"},{"@type":"ListItem","position":3,"name":"Payment gateway fee calculator","item":"https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it include GST on the gateway fee?","acceptedAnswer":{"@type":"Answer","text":"Yes. Indian payment gateways charge 18% GST on their fee, which is included by default."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="payment-gateway-fee-calculator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/business-tools/">Business tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Payment gateway &amp; marketplace fee calculator</h1>
+    <p>Find out how much you receive after gateway or marketplace fees (plus GST on the fee), or calculate what price to charge.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field">
+        <label for="preset">Preset</label>
+        <select id="preset">
+          <option value="2:0:18">Razorpay Domestic (2% + 18% GST on fee)</option>
+          <option value="2.9:30:0">Stripe Standard (2.9% + 30¢)</option>
+          <option value="3:0:18">International Cards (3% + 18% GST on fee)</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      <div class="field"><label for="amt">Order / target amount</label><input type="number" id="amt" min="0" value="1000"></div>
+      <div class="field"><label for="pct">Gateway fee (%)</label><input type="number" id="pct" min="0" max="50" step="0.1" value="2"></div>
+      <div class="field"><label for="fixed">Fixed fee (flat)</label><input type="number" id="fixed" min="0" step="0.5" value="0"></div>
+      <div class="field"><label for="gst">Tax / GST on fee (%)</label><input type="number" id="gst" min="0" max="50" step="1" value="18"></div>
+    </div>
+    <div class="cols">
+      <div class="panel" style="margin-bottom:0;background:var(--field)">
+        <span class="muted small">You receive (if charging <span id="lblAmt">1000</span>)</span>
+        <div id="net" style="font-size:2rem;font-weight:800;color:var(--ok)">0</div>
+        <p class="muted small" id="feeNote" style="margin:6px 0 0"></p>
+      </div>
+      <div class="panel" style="margin-bottom:0;background:var(--field)">
+        <span class="muted small">Charge this to net <span id="lblAmt2">1000</span></span>
+        <div id="gross" style="font-size:2rem;font-weight:800">0</div>
+        <p class="muted small" style="margin:6px 0 0">Reverse-calculated gross price</p>
+      </div>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to calculate payment gateway fees</h2>
+  <ol class="steps">
+    <li>Pick a preset such as Razorpay or Stripe, or enter a custom fee and tax rate.</li>
+    <li>Review both net settlement and the reverse-calculated gross price.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-include-gst-on-the-gateway-fee">Does it include GST on the gateway fee?</h3>
+    <p>Yes. Indian payment gateways charge 18% GST on their fee, which is included by default.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other business tools</h2>
+  <ul class="index">
+    <li><a href="/tools/invoice-generator/"><strong>Invoice generator</strong><span>Make a PDF invoice with GST, VAT or sales tax</span></a></li>
+    <li><a href="/tools/business-card-maker/"><strong>Business card maker</strong><span>Design a contact card and print a full A4 sheet</span></a></li>
+    <li><a href="/tools/delivery-challan-generator/"><strong>Delivery challan generator</strong><span>List goods, quantities and delivery details in a PDF</span></a></li>
+    <li><a href="/tools/payslip-generator/"><strong>Payslip generator</strong><span>Itemise earnings and deductions and save a payslip PDF</span></a></li>
+    <li><a href="/tools/purchase-order-generator/"><strong>Purchase order generator</strong><span>Create a PDF purchase order with delivery and payment terms</span></a></li>
+    <li><a href="/tools/quotation-generator/"><strong>Quotation generator</strong><span>Make a price quotation or estimate as a PDF</span></a></li>
+    <li><a href="/tools/receipt-generator/"><strong>Receipt generator</strong><span>Make a receipt for a payment you received</span></a></li>
+    <li><a href="/tools/profit-margin-calculator/"><strong>Profit margin calculator</strong><span>Margin, markup and the price to charge</span></a></li>
+    <li><a href="/tools/salary-calculator/"><strong>Salary calculator</strong><span>Convert hourly, monthly and yearly pay</span></a></li>
+    <li><a href="/tools/product-price-label-maker/"><strong>Product price label maker</strong><span>Print product names, prices and Code 128 labels</span></a></li>
+    <li><a href="/tools/shelf-label-generator/"><strong>Shelf label generator</strong><span>Make shelf tags with a unit price and product code</span></a></li>
+    <li><a href="/tools/discount-sticker-generator/"><strong>Discount sticker generator</strong><span>Turn a percentage discount into printable price stickers</span></a></li>
+    <li><a href="/tools/shipping-label-generator/"><strong>Shipping label generator</strong><span>Arrange sender, recipient and parcel reference on a label</span></a></li>
+    <li><a href="/tools/bulk-address-label-generator/"><strong>Bulk address label generator</strong><span>Import a CSV and print mailing labels on A4</span></a></li>
+    <li><a href="/tools/barcode-inventory-counter/"><strong>Barcode inventory counter</strong><span>Count units by scanning or typing product codes</span></a></li>
+    <li><a href="/tools/barcode-to-excel/"><strong>Barcode to Excel scanner</strong><span>Collect scans with timestamps and export an XLSX sheet</span></a></li>
+    <li><a href="/tools/stock-verification/"><strong>Stock verification tool</strong><span>Compare counted stock with expected quantities from CSV</span></a></li>
+    <li><a href="/tools/product-expiry-tracker/"><strong>Product expiry date tracker</strong><span>Track batches, quantities and upcoming expiry dates</span></a></li>
+    <li><a href="/tools/daily-sales-register/"><strong>Daily sales register</strong><span>Record daily sales by quantity, price and payment method</span></a></li>
+    <li><a href="/tools/id-card-generator/"><strong>ID card generator</strong><span>Design printable staff or event badges with a portrait</span></a></li>
+    <li><a href="/tools/proforma-invoice-generator/"><strong>Proforma invoice generator</strong><span>Prepare a preliminary invoice with prices, tax and terms</span></a></li>
+    <li><a href="/tools/credit-note-generator/"><strong>Credit note generator</strong><span>Prepare a PDF credit note with returned items and tax</span></a></li>
+    <li><a href="/tools/packing-slip-generator/"><strong>Packing slip generator</strong><span>Prepare a packing list with quantities and a shipping reference</span></a></li>
+    <li><a href="/tools/break-even-calculator/"><strong>Break-even calculator</strong><span>Estimate units and revenue needed to cover fixed costs</span></a></li>
+    <li><a href="/tools/roi-calculator/"><strong>ROI calculator</strong><span>Calculate net gain and return on investment</span></a></li>
+    <li><a href="/tools/roas-calculator/"><strong>ROAS Calculator</strong><span>Compare attributed revenue with advertising spend</span></a></li>
+    <li><a href="/tools/revenue-calculator/"><strong>Revenue Calculator</strong><span>Calculate net sales from price and quantity</span></a></li>
+    <li><a href="/tools/commission-calculator/"><strong>Commission Calculator</strong><span>Estimate commission and total pay</span></a></li>
+    <li><a href="/tools/freelance-hourly-rate-calculator/"><strong>Freelance Hourly Rate Calculator</strong><span>Estimate a billable rate from income and expenses</span></a></li>
+    <li><a href="/tools/unit-price-comparison/"><strong>Unit Price Comparison</strong><span>Compare two packs by price per unit</span></a></li>
+    <li><a href="/tools/savings-goal-calculator/"><strong>Savings Goal Calculator</strong><span>Find the monthly deposit needed to reach a target</span></a></li>
+    <li><a href="/tools/inflation-calculator/"><strong>Inflation Calculator</strong><span>Estimate price changes at a constant annual rate</span></a></li>
+    <li><a href="/tools/cagr-calculator/"><strong>CAGR Calculator</strong><span>Measure compound annual growth between two values</span></a></li>
+    <li><a href="/tools/sku-generator/"><strong>SKU generator</strong><span>Combine product, size, colour and a padded sequence into a CSV of unique stock codes</span></a></li>
+    <li><a href="/tools/reorder-point-calculator/"><strong>Reorder point calculator</strong><span>Estimate a stock trigger from daily usage, delivery lead time and a user-entered reserve</span></a></li>
+    <li><a href="/tools/selling-price-after-fees/"><strong>Selling price after fees</strong><span>Find the minimum sale price for a target cash profit after fixed and percentage fees</span></a></li>
+    <li><a href="/tools/volumetric-weight-calculator/"><strong>Volumetric weight calculator</strong><span>Use package dimensions, actual weight and a user-supplied shipping divisor to compare actual and volumetric weight</span></a></li>
+    <li><a href="/tools/meeting-cost-calculator/"><strong>Meeting cost calculator</strong><span>Enter participant groups, hourly costs and duration to estimate one meeting or a recurring series</span></a></li>
+    <li><a href="/tools/cash-drawer-reconciliation/"><strong>Cash drawer reconciliation</strong><span>Compare counted cash with opening float plus cash sales less refunds and payouts</span></a></li>
+    <li><a href="/tools/payment-reconciliation/"><strong>Payment reconciliation</strong><span>Match two CSV exports by reference and amount</span></a></li>
+    <li><a href="/tools/invoice-due-date-tracker/"><strong>Invoice due date tracker</strong><span>Import invoice dates, terms, amounts and payments</span></a></li>
+    <li><a href="/tools/customer-statement-generator/"><strong>Customer statement generator</strong><span>Turn opening balance, charges and payments into a running statement and PDF</span></a></li>
+    <li><a href="/tools/petty-cash-book/"><strong>Petty cash book</strong><span>Record cash received and spent with categories, running balance and CSV export</span></a></li>
+    <li><a href="/tools/stock-movement-register/"><strong>Stock movement register</strong><span>Combine opening quantities, receipts, sales and returns by SKU to calculate closing stock</span></a></li>
+    <li><a href="/tools/inventory-valuation/"><strong>Inventory valuation</strong><span>Multiply counted quantities by supplied unit costs and group totals by category</span></a></li>
+    <li><a href="/tools/purchase-comparison-sheet/"><strong>Purchase comparison sheet</strong><span>Compare supplier quotes by pack size, quantity, discounts and delivery charges</span></a></li>
+    <li><a href="/tools/job-card-generator/"><strong>Job card generator</strong><span>Create a printable service or repair intake form with reported issue, accessories and estimate</span></a></li>
+    <li><a href="/tools/rental-return-tracker/"><strong>Rental return tracker</strong><span>Track borrowed items, due dates and partial returns in a local CSV-backed session</span></a></li>
+    <li><a href="/tools/price-list-maker/"><strong>Price list maker</strong><span>Turn product CSV rows into a grouped PDF catalogue with optional SKU and unit columns</span></a></li>
+    <li><a href="/tools/thermal-receipt-layout-maker/"><strong>Thermal receipt layout maker</strong><span>Prepare a narrow point-of-sale receipt PDF for 58 mm or 80 mm rolls with itemized totals</span></a></li>
+    <li><a href="/tools/attendance-register/"><strong>Attendance register</strong><span>Create a monthly attendance grid with daily marks, totals and Excel export</span></a></li>
+    <li><a href="/tools/envelope-address-printer/"><strong>Envelope address printer</strong><span>Place sender and recipient text directly on a selected envelope size with offsets</span></a></li>
+    <li><a href="/tools/stamp-maker/"><strong>Stamp maker</strong><span>Design a round or rectangular business stamp with a transparent background</span></a></li>
+    <li><a href="/tools/resume-maker/"><strong>Resume maker</strong><span>Create a one-page fresher résumé with education and project details</span></a></li>
+    <li><a href="/tools/monthly-budget-planner/"><strong>Monthly budget planner</strong><span>List income and expenses and export a savings summary to Excel</span></a></li>
+    <li><a href="/tools/rent-receipt-generator/"><strong>Rent receipt generator (HRA)</strong><span>Create monthly or quarterly HRA rent receipts as printable PDF</span></a></li>
+    <li><a href="/tools/qr-address-label-sheet/"><strong>QR &amp; address label sheet</strong><span>Print A4 parcel label sheets with QR code and address</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $ } from '../../assets/js/site.js';
+
+$('#preset').addEventListener('change', () => {
+  const v = $('#preset').value;
+  if (v !== 'custom') {
+    const [p, f, g] = v.split(':').map(Number);
+    $('#pct').value = p;
+    $('#fixed').value = f;
+    $('#gst').value = g;
+  }
+  calc();
+});
+
+function calc() {
+  const amt = parseFloat($('#amt').value) || 0;
+  const pct = (parseFloat($('#pct').value) || 0) / 100;
+  const fixed = parseFloat($('#fixed').value) || 0;
+  const gst = (parseFloat($('#gst').value) || 0) / 100;
+
+  const effPct = pct * (1 + gst);
+  const effFixed = fixed * (1 + gst);
+  const totalFee = amt * effPct + effFixed;
+  const net = Math.max(0, amt - totalFee);
+  const gross = effPct < 1 ? (amt + effFixed) / (1 - effPct) : 0;
+
+  $('#lblAmt').textContent = amt.toFixed(0);
+  $('#lblAmt2').textContent = amt.toFixed(0);
+  $('#net').textContent = net.toFixed(2);
+  $('#feeNote').textContent = `Total fee + tax: ${totalFee.toFixed(2)}`;
+  $('#gross').textContent = gross.toFixed(2);
+}
+
+for (const id of ['amt', 'pct', 'fixed', 'gst']) $(`#${id}`).addEventListener('input', calc);
+calc();
+</script>
+</body>
+</html>

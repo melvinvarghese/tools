@@ -290,6 +290,19 @@ export default {
       ['What size should a photo be for a website?', 'A width of 1200 to 1600 pixels looks sharp on most screens. To also shrink the file size, use [[compress-image]] afterwards.'],
     ],
   },
+  'bulk-image-resizer': {
+    how: 'resize a batch of images',
+    steps: [
+      'Choose up to 20 JPG, PNG, WebP or AVIF files. The combined input limit is 50 MB.',
+      'Set a maximum width in pixels and choose the output format. Original proportions are preserved.',
+      'Select Resize and download ZIP, then check the included files.',
+    ],
+    faq: [
+      ['Are my images uploaded?', 'No. Images are decoded and resized in your browser. The ZIP is created on your device.'],
+      ['Why did an image fail?', 'Some browsers cannot decode every image variant. Remove unsupported, damaged or unusually large images and try again.'],
+      ['Does it keep the original proportions?', 'Yes. Each image is scaled to the selected maximum width, and its height is calculated from the original proportions. Images already narrower than the selected width stay their original size.'],
+    ],
+  },
   'convert-image': {
     how: 'convert an image to JPG, PNG or WebP',
     steps: [
@@ -505,5 +518,32 @@ export default {
       ['Is there a watermark on the picture?', 'No. Only your own text is added.'],
       ['How is this different from the meme generator?', 'Here you can place any number of texts anywhere and choose the font. The [[meme-generator]] is quicker for the classic top and bottom caption.'],
     ],
+  },
+  'screenshot-annotator': {
+    how: 'annotate a screenshot',
+    steps: [
+      'Choose or drop a screenshot or image.',
+      'Pick Arrow, Box, Step # or Blur and draw directly on the image.',
+      'Press Download PNG to save the annotated copy.',
+    ],
+    faq: [
+      ['Can I hide sensitive text or numbers?', 'Yes. Choose Blur and drag a rectangle over any part you want pixelated.'],
+      ['Does it upload my screenshot?', 'No. All drawing and exporting happen locally on an HTML canvas in your browser.'],
+    ],
+  },
+  'id-card-masking-tool': {
+    how: 'mask sensitive details on an ID card',
+    steps: ['Choose an ID card image.', 'Pick Solid blackout or Pixelate blur and drag boxes over sensitive areas, then download PNG.'],
+    faq: [['Is my ID card uploaded to any server?', 'No. Everything is drawn on an HTML canvas on your own device.']],
+  },
+  'exam-photo-signature-maker': {
+    how: 'resize a photo or signature for an exam portal',
+    steps: ['Select the UPSC, SSC, GATE, NEET or IBPS preset.', 'Drop your photo or signature and download the compressed JPG.'],
+    faq: [['Does it meet the KB limit automatically?', 'Yes. It reduces JPEG quality step by step until the file fits under the preset KB limit.']],
+  },
+  'carousel-image-splitter': {
+    how: 'split a panorama into carousel slides',
+    steps: ['Choose a wide image or panorama.', 'Pick 2 to 10 slides and press Download slides (ZIP).'],
+    faq: [['Are the slices seamless?', 'Yes. The image is divided into equal-width vertical strips with zero gap.']],
   },
 };

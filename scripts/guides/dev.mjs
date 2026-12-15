@@ -492,4 +492,129 @@ export default {
       ['Which tool does the work?', 'SVGO, a widely used open-source optimizer, running inside your browser. To turn an SVG into a picture file, use [[svg-to-png]].'],
     ],
   },
+  'curl-converter': {
+    how: 'convert a cURL command',
+    steps: [
+      'Choose JavaScript Fetch, Axios or Python Requests.',
+      'Paste your cURL command to generate the equivalent code.',
+    ],
+    faq: [
+      ['Are API keys or tokens sent anywhere?', 'No. Parsing runs entirely in your browser.'],
+    ],
+  },
+  'json-schema-generator': {
+    how: 'generate a JSON Schema',
+    steps: [
+      'Paste a sample JSON object or array.',
+      'Copy the inferred JSON Schema on the right.',
+    ],
+    faq: [
+      ['Which JSON Schema draft does it target?', 'Draft 2020-12, inferring string formats such as email, uri, date and date-time.'],
+    ],
+  },
+  'json-to-zod': {
+    how: 'generate a Zod schema from JSON',
+    steps: [
+      'Paste sample JSON and set your schema name.',
+      'Copy the TypeScript Zod schema and inferred type.',
+    ],
+    faq: [
+      ['Can I make all fields optional?', 'Tick Make fields optional before copying the generated code.'],
+    ],
+  },
+  'robots-txt-generator': {
+    how: 'create a robots.txt file',
+    steps: [
+      'Pick a user-agent and list allow or disallow paths.',
+      'Add your sitemap URL if you have one, then copy or download robots.txt.',
+    ],
+    faq: [
+      ['Where should I upload robots.txt?', 'Place it at the root of your website, such as https://example.com/robots.txt.'],
+    ],
+  },
+  'sitemap-generator': {
+    how: 'generate an XML sitemap',
+    steps: [
+      'Paste your page URLs, one per line.',
+      'Choose optional changefreq and priority defaults, then download sitemap.xml.',
+    ],
+    faq: [
+      ['What is the maximum number of URLs per sitemap?', 'The standard sitemap protocol allows up to 50,000 URLs per file.'],
+    ],
+  },
+  'svg-to-data-uri': {
+    how: 'encode an SVG as a Data URI',
+    steps: [
+      'Drop an SVG file or paste SVG markup.',
+      'Copy the compact URL-encoded Data URI, CSS rule or Base64 URI.',
+    ],
+    faq: [
+      ['Should I use URL-encoded or Base64 for CSS?', 'URL-encoded SVGs are usually smaller and compress better than Base64.'],
+    ],
+  },
+  'env-converter': {
+    how: 'convert a .env file',
+    steps: ['Choose JSON, YAML or docker run -e flags.', 'Paste your .env key-value pairs and copy the output.'],
+    faq: [['Are comments ignored?', 'Yes. Lines starting with # and blank lines are skipped.']],
+  },
+  'json-to-go-struct': {
+    how: 'generate Go structs from JSON',
+    steps: ['Paste sample JSON and set a root struct name.', 'Copy the generated Go struct definitions.'],
+    faq: [['Are json tags included?', 'Yes. Every struct field includes a matching `json:"..."` tag.']],
+  },
+  'cron-builder': {
+    how: 'build a cron expression',
+    steps: ['Pick a preset or edit each of the five cron fields.', 'Copy the generated 5-field crontab schedule.'],
+    faq: [['Which platforms use 5-field cron?', 'Linux crontab, GitHub Actions, Cloudflare Workers and most cloud schedulers.']],
+  },
+  'ini-to-json': {
+    how: 'convert INI to JSON',
+    steps: ['Choose INI → JSON or JSON → INI.', 'Paste your config and copy the converted result.'],
+    faq: [['Are INI sections preserved?', 'Yes. [section] headers map to nested JSON objects.']],
+  },
+  'jwt-signer': {
+    how: 'sign or verify a test JWT',
+    steps: ['Choose HS256 or HS512, enter your secret and JSON payload.', 'Press Sign JWT or Verify token.'],
+    faq: [['Is my secret sent anywhere?', 'No. Signing and verification use the browser Web Crypto API locally.']],
+  },
+  'redirect-rules-generator': {
+    how: 'generate redirect rules',
+    steps: ['Choose Cloudflare Pages, Apache .htaccess or Nginx.', 'Paste old and new paths (one per line) and copy the rules.'],
+    faq: [['What separator should I use between paths?', 'A space, comma or -> arrow between the old and new path.']],
+  },
+  'aes-text-encryptor': {
+    how: 'encrypt or decrypt text with AES-256-GCM',
+    steps: ['Enter a passphrase and your plaintext or encrypted Base64 payload.', 'Press Encrypt or Decrypt.'],
+    faq: [['Can anyone decrypt without the passphrase?', 'No. A random 16-byte salt and 12-byte IV are generated per encryption with PBKDF2-SHA256.']],
+  },
+  'rsa-key-generator': {
+    how: 'generate an RSA or ECDSA keypair',
+    steps: ['Select RSA-2048, RSA-4096 or ECDSA P-256.', 'Press Generate keypair and copy the public or private PEM key.'],
+    faq: [['Are keys generated locally?', 'Yes. crypto.subtle.generateKey runs entirely inside your browser.']],
+  },
+  'hmac-generator': {
+    how: 'compute an HMAC signature',
+    steps: ['Pick HMAC-SHA256, SHA512 or SHA1 and enter your secret key.', 'Type your message to copy the hex or Base64 signature.'],
+    faq: [['Is my secret key uploaded?', 'No. Web Crypto computes the HMAC locally in your tab.']],
+  },
+  'xml-to-json': {
+    how: 'convert XML to JSON',
+    steps: ['Choose XML → JSON or JSON → XML.', 'Paste your document and copy the converted output.'],
+    faq: [['Are XML attributes preserved?', 'Yes. Attributes are stored under @attributes in the JSON output.']],
+  },
+  'toml-to-json': {
+    how: 'convert TOML to JSON',
+    steps: ['Choose TOML → JSON or JSON → TOML.', 'Paste your Cargo.toml, pyproject.toml or wrangler.toml content.'],
+    faq: [['Are TOML tables supported?', 'Yes. Both [section] tables and array-of-tables are parsed.']],
+  },
+  'json-path-tester': {
+    how: 'query JSON with path expressions',
+    steps: ['Paste JSON data and enter an expression like $.users[*].email.', 'Review and copy the matched values on the right.'],
+    faq: [['Are wildcards supported?', 'Yes. Use [*] or .* to match all array items or object values.']],
+  },
+  'csp-header-generator': {
+    how: 'build a Content-Security-Policy header',
+    steps: ['Edit the directives such as default-src, script-src and img-src.', 'Copy the HTTP header or HTML meta tag.'],
+    faq: [['Which directive prevents clickjacking?', 'Set frame-ancestors to \'none\' or \'self\'.']],
+  },
 };

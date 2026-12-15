@@ -354,4 +354,19 @@ export default {
       ['What if I have unpaid weeks off?', 'Lower the paid weeks a year. With two unpaid weeks, use 50 instead of 52.'],
     ],
   },
+  'rent-receipt-generator': {
+    how: 'generate HRA rent receipts',
+    steps: ['Enter tenant, landlord, monthly rent and property address.', 'Pick the start month and count, then press Download PDF receipts.'],
+    faq: [['When is landlord PAN required?', 'In India, landlord PAN is required if total annual rent exceeds ₹1,00,000.']],
+  },
+  'qr-address-label-sheet': {
+    how: 'print QR address labels',
+    steps: ['Enter the QR URL or text and up to 4 address lines.', 'Press Download A4 Label PDF to get a 12-up sheet.'],
+    faq: [['Are the labels ready for A4 sticker sheets?', 'Yes. Labels are arranged in a 2×6 grid on A4 paper.']],
+  },
+  'payment-gateway-fee-calculator': {
+    how: 'calculate payment gateway fees',
+    steps: ['Pick a preset such as Razorpay or Stripe, or enter a custom fee and tax rate.', 'Review both net settlement and the reverse-calculated gross price.'],
+    faq: [['Does it include GST on the gateway fee?', 'Yes. Indian payment gateways charge 18% GST on their fee, which is included by default.']],
+  },
 };

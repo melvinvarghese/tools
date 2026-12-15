@@ -369,4 +369,49 @@ export default {
       ['Is it safe to eat very few calories?', 'No. The tool warns you when a target falls below a safe level. Very low-calorie diets need a doctor’s supervision.'],
     ],
   },
+  'hra-calculator': {
+    how: 'calculate HRA exemption',
+    steps: ['Enter annual basic salary, DA, HRA received and rent paid.', 'Tick metro city if you live in Delhi, Mumbai, Kolkata or Chennai.'],
+    faq: [['Which rule determines exempt HRA?', 'The lowest of actual HRA received, rent minus 10% of salary, or 50% (metro) / 40% (non-metro) of salary.']],
+  },
+  'gratuity-calculator': {
+    how: 'estimate gratuity payout',
+    steps: ['Enter your last drawn monthly Basic + DA and completed years of service.', 'Review the estimated payout immediately.'],
+    faq: [['How are partial years counted?', 'Under the Payment of Gratuity Act, 6 months or more above a completed year is rounded up.']],
+  },
+  'tds-calculator': {
+    how: 'calculate TDS deduction',
+    steps: ['Pick the Indian TDS section or enter a custom rate.', 'Enter the gross invoice amount to see TDS and net payable.'],
+    faq: [['Which section covers freelance/professional fees?', 'Section 194J covers professional and technical fees, typically at 10% or 2%.']],
+  },
+  'income-tax-regime-comparator': {
+    how: 'compare Old and New tax regimes',
+    steps: ['Enter your gross annual income and Old Regime deductions (80C, 80D, HRA).', 'Compare both tax totals including 4% health and education cess.'],
+    faq: [['Are standard deductions included?', 'Yes. ₹75,000 for the New Regime and ₹50,000 for the Old Regime are applied automatically.']],
+  },
+  'epf-calculator': {
+    how: 'project your EPF corpus',
+    steps: ['Enter monthly Basic + DA, current EPF balance and contribution rates.', 'Adjust annual salary hike and years to retirement.'],
+    faq: [['Why is employer EPF 3.67%?', 'Out of the employer’s 12% contribution, 8.33% goes to EPS (capped) and 3.67% goes into EPF.']],
+  },
+  'step-up-sip-calculator': {
+    how: 'calculate a Step-Up SIP',
+    steps: ['Enter starting monthly SIP, annual step-up percentage, return rate and years.', 'Review total invested and projected final corpus.'],
+    faq: [['Why does Step-Up SIP grow faster?', 'Increasing your SIP by even 10% yearly compounds larger contributions in later years.']],
+  },
+  'swp-calculator': {
+    how: 'calculate a Systematic Withdrawal Plan',
+    steps: ['Enter your initial corpus, monthly withdrawal, expected return and years.', 'See your remaining balance or when the corpus runs out.'],
+    faq: [['What happens if return exceeds withdrawal?', 'The corpus continues to grow even while paying monthly withdrawals.']],
+  },
+  'lumpsum-calculator': {
+    how: 'calculate lumpsum investment returns',
+    steps: ['Enter your one-time investment amount, expected annual return and years.', 'Review the estimated maturity value and wealth gain.'],
+    faq: [['Does it use annual compounding?', 'Yes. Future value is computed as P × (1 + r)^t.']],
+  },
+  'xirr-calculator': {
+    how: 'calculate XIRR',
+    steps: ['Enter YYYY-MM-DD, amount rows (negative for investments, positive for returns).', 'View the annualized XIRR percentage immediately.'],
+    faq: [['What sign should investments have?', 'Enter outflows (investments) as negative numbers and inflows or current value as positive.']],
+  },
 };

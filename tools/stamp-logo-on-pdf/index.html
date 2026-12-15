@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Stamp logo on PDF: add a PNG logo or seal to PDF pages, free online</title>
+<meta name="description" content="Stamp a PNG or JPG company logo, seal or watermark onto every page of a PDF locally in your browser. Zero uploads.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/stamp-logo-on-pdf/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Stamp logo on PDF: add a PNG logo or seal to PDF pages, free online">
+<meta property="og:description" content="Stamp a PNG or JPG company logo, seal or watermark onto every page of a PDF locally in your browser. Zero uploads.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/stamp-logo-on-pdf/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/stamp-logo-on-pdf/#app","name":"Stamp logo on PDF","url":"https://tools.melvinvarghese.in/tools/stamp-logo-on-pdf/","description":"Stamp a PNG or JPG company logo, seal or watermark onto every page of a PDF locally in your browser. Zero uploads.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://tools.melvinvarghese.in/pdf-tools/"},{"@type":"ListItem","position":3,"name":"Stamp logo on PDF","item":"https://tools.melvinvarghese.in/tools/stamp-logo-on-pdf/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are all pages stamped?","acceptedAnswer":{"@type":"Answer","text":"Yes. The logo is placed consistently on every page of the PDF."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="stamp-logo-on-pdf">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/pdf-tools/">PDF tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Stamp logo on PDF</h1>
+    <p>Place a PNG or JPG logo, seal or stamp on every page of a PDF with custom corner, size and opacity.</p>
+  </header>
+  <div class="cols">
+    <div id="dropPdf"></div>
+    <div id="dropImg"></div>
+  </div>
+  <div class="panel stack" id="work" style="margin-top:16px">
+    <p class="muted small" id="status">Select both a PDF and a logo image above.</p>
+    <div class="cols">
+      <div class="field">
+        <label for="pos">Position</label>
+        <select id="pos">
+          <option value="tr">Top right</option>
+          <option value="tl">Top left</option>
+          <option value="br">Bottom right</option>
+          <option value="bl">Bottom left</option>
+          <option value="center">Center</option>
+        </select>
+      </div>
+      <div class="field"><label for="width">Logo width (pt)</label><input type="number" id="width" min="20" max="400" value="90"></div>
+      <div class="field"><label for="opacity">Opacity (0.1–1.0)</label><input type="number" id="opacity" min="0.1" max="1" step="0.1" value="0.9"></div>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="saveBtn" type="button" disabled>Stamp &amp; download PDF</button></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to stamp a logo onto PDF pages</h2>
+  <ol class="steps">
+    <li>Select a PDF and a PNG or JPG logo.</li>
+    <li>Choose corner, width and opacity, then press Stamp &amp; download PDF.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="are-all-pages-stamped">Are all pages stamped?</h3>
+    <p>Yes. The logo is placed consistently on every page of the PDF.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other PDF tools</h2>
+  <ul class="index">
+    <li><a href="/tools/merge-pdf/"><strong>Merge PDF</strong><span>Combine several PDFs into one</span></a></li>
+    <li><a href="/tools/split-pdf/"><strong>Split PDF</strong><span>Pull out pages, or save each page as a file</span></a></li>
+    <li><a href="/tools/compress-pdf/"><strong>Compress PDF</strong><span>Make a scanned or image-heavy PDF smaller</span></a></li>
+    <li><a href="/tools/rotate-pdf/"><strong>Rotate PDF</strong><span>Turn all pages or only the ones you pick</span></a></li>
+    <li><a href="/tools/delete-pdf-pages/"><strong>Delete PDF pages</strong><span>Remove the pages you do not need</span></a></li>
+    <li><a href="/tools/organize-pdf/"><strong>Reorder PDF pages</strong><span>Change the order of pages in a PDF</span></a></li>
+    <li><a href="/tools/add-page-numbers/"><strong>Add page numbers</strong><span>Number the pages of a PDF</span></a></li>
+    <li><a href="/tools/watermark-pdf/"><strong>Watermark PDF</strong><span>Stamp text like “Confidential” on every page</span></a></li>
+    <li><a href="/tools/jpg-to-pdf/"><strong>Images to PDF</strong><span>Make a PDF from JPG, PNG or WebP images</span></a></li>
+    <li><a href="/tools/document-scanner/"><strong>Document scanner</strong><span>Straighten a photographed page and save a PDF or JPG</span></a></li>
+    <li><a href="/tools/pdf-to-jpg/"><strong>PDF to images</strong><span>Save each page as a JPG or PNG</span></a></li>
+    <li><a href="/tools/pdf-to-text/"><strong>PDF to text</strong><span>Copy the text out of a PDF</span></a></li>
+    <li><a href="/tools/compare-pdf/"><strong>Compare PDF files</strong><span>Highlight visual changes between two PDFs</span></a></li>
+    <li><a href="/tools/excel-to-pdf/"><strong>Excel to PDF</strong><span>Turn a worksheet into a printable PDF table</span></a></li>
+    <li><a href="/tools/sign-pdf/"><strong>Sign PDF</strong><span>Draw your signature and place it on a page</span></a></li>
+    <li><a href="/tools/crop-pdf/"><strong>Crop PDF</strong><span>Trim the margins of PDF pages</span></a></li>
+    <li><a href="/tools/resize-pdf/"><strong>Resize PDF pages</strong><span>Fit pages to A4, Letter or another size</span></a></li>
+    <li><a href="/tools/grayscale-pdf/"><strong>Black and white PDF</strong><span>Turn a colour PDF into grayscale</span></a></li>
+    <li><a href="/tools/pdf-metadata/"><strong>Edit PDF metadata</strong><span>Change the title, author and keywords of a PDF</span></a></li>
+    <li><a href="/tools/protect-pdf/"><strong>Protect PDF</strong><span>Lock a PDF with a password</span></a></li>
+    <li><a href="/tools/unlock-pdf/"><strong>Unlock PDF</strong><span>Remove a password you know from a PDF</span></a></li>
+    <li><a href="/tools/redact-pdf/"><strong>Redact PDF</strong><span>Black out text so it cannot be recovered</span></a></li>
+    <li><a href="/tools/aadhaar-masking-tool/"><strong>Aadhaar masking tool</strong><span>Cover the first eight digits on an image or PDF</span></a></li>
+    <li><a href="/tools/add-text-to-pdf/"><strong>Add text to PDF</strong><span>Type on a PDF to fill in forms</span></a></li>
+    <li><a href="/tools/extract-images-from-pdf/"><strong>Extract images from PDF</strong><span>Save the pictures inside a PDF at full size</span></a></li>
+    <li><a href="/tools/pages-per-sheet/"><strong>Several PDF pages per sheet</strong><span>Print 2, 4 or more pages on one sheet</span></a></li>
+    <li><a href="/tools/pdf-booklet-maker/"><strong>PDF booklet maker</strong><span>Arrange pages two-up for folding and duplex printing</span></a></li>
+    <li><a href="/tools/pdf-blank-page-remover/"><strong>PDF blank page remover</strong><span>Find likely blank pages and review before removing</span></a></li>
+    <li><a href="/tools/pdf-page-duplicator/"><strong>PDF page duplicator</strong><span>Add extra copies immediately after selected pages</span></a></li>
+    <li><a href="/tools/reverse-pdf-pages/"><strong>Reverse PDF page order</strong><span>Save the last page first without rotating pages</span></a></li>
+    <li><a href="/tools/pdf-page-size-checker/"><strong>PDF page size checker</strong><span>Measure each visible page in mm, inches and points</span></a></li>
+    <li><a href="/tools/pdf-contact-sheet/"><strong>PDF contact sheet generator</strong><span>Print numbered page thumbnails in an A4 grid</span></a></li>
+    <li><a href="/tools/pdf-to-long-image/"><strong>PDF to long image</strong><span>Stack a page range into a single PNG or JPG</span></a></li>
+    <li><a href="/tools/pdf-page-extractor/"><strong>PDF page extractor by range</strong><span>Save selected pages as a single new PDF</span></a></li>
+    <li><a href="/tools/pdf-header-footer/"><strong>PDF header and footer</strong><span>Add a running header and footer to PDF pages</span></a></li>
+    <li><a href="/tools/pdf-bates-numbering/"><strong>PDF Bates numbering</strong><span>Stamp a numbered reference on every page</span></a></li>
+    <li><a href="/tools/pdf-word-counter/"><strong>PDF word counter</strong><span>Count extracted words and characters by page</span></a></li>
+    <li><a href="/tools/pdf-interleave/"><strong>PDF interleave</strong><span>Alternate front and back pages from two PDFs</span></a></li>
+    <li><a href="/tools/pdf-margin-editor/"><strong>PDF margin editor</strong><span>Add blank space around PDF pages in millimetres</span></a></li>
+    <li><a href="/tools/text-to-pdf/"><strong>Text to PDF</strong><span>Turn plain text into a paginated A4 PDF</span></a></li>
+    <li><a href="/tools/pdf-presentation/"><strong>PDF presentation mode</strong><span>Show a PDF as a full-screen slideshow</span></a></li>
+    <li><a href="/tools/scanned-pdf-to-text/"><strong>Scanned PDF to text</strong><span>Select pages and run OCR locally with a chosen language, including Malayalam</span></a></li>
+    <li><a href="/tools/pdf-form-filler/"><strong>PDF form filler</strong><span>Fill existing standard PDF form fields and save a copy</span></a></li>
+    <li><a href="/tools/pdf-bookmark-editor/"><strong>PDF bookmark editor</strong><span>Add, rename and reorder simple page bookmarks in a PDF copy</span></a></li>
+    <li><a href="/tools/pdf-attachment-extractor/"><strong>PDF attachment extractor</strong><span>List embedded attachments and save selected files without opening them</span></a></li>
+    <li><a href="/tools/split-pdf-by-bookmarks/"><strong>Split PDF by bookmarks</strong><span>Export one PDF per top-level chapter in a ZIP and include any front matter</span></a></li>
+    <li><a href="/tools/remove-duplicate-pdf-pages/"><strong>Remove duplicate PDF pages</strong><span>Group visually identical page renders and let the user select removals before export</span></a></li>
+    <li><a href="/tools/search-across-pdfs/"><strong>Search across PDFs</strong><span>Search selectable text in multiple local PDFs and export filenames, pages and excerpts</span></a></li>
+    <li><a href="/tools/pdf-table-extractor/"><strong>PDF table extractor</strong><span>Let users select one rectangular table in a text PDF, adjust column boundaries and export CSV</span></a></li>
+    <li><a href="/tools/pdf-mail-merge/"><strong>PDF mail merge</strong><span>Place CSV fields at chosen coordinates on a one-page PDF template and export personalized copies</span></a></li>
+    <li><a href="/tools/pdf-to-base64/"><strong>PDF to Base64</strong><span>Encode a PDF file as a Base64 string or data URI</span></a></li>
+    <li><a href="/tools/base64-to-pdf/"><strong>Base64 to PDF</strong><span>Decode a Base64 string or data URI back into a PDF file</span></a></li>
+    <li><a href="/tools/markdown-to-pdf/"><strong>Markdown to PDF</strong><span>Convert Markdown headings, lists and code blocks into a paginated A4 PDF</span></a></li>
+    <li><a href="/tools/csv-to-pdf/"><strong>CSV to PDF table</strong><span>Turn a CSV file or pasted rows into a formatted A4 PDF table</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, dropZone, loadLib, download, baseName, busy } from '../../assets/js/site.js';
+
+let pdfFile = null;
+let imgFile = null;
+
+function refresh() {
+  $('#saveBtn').disabled = !(pdfFile && imgFile);
+  $('#status').textContent = `PDF: ${pdfFile ? pdfFile.name : 'none'} · Logo: ${imgFile ? imgFile.name : 'none'}`;
+}
+
+dropZone($('#dropPdf'), { accept: '.pdf,application/pdf', label: '1. Choose PDF', onFiles: ([f]) => { pdfFile = f; refresh(); } });
+dropZone($('#dropImg'), { accept: 'image/png,image/jpeg', label: '2. Choose PNG/JPG logo', onFiles: ([f]) => { imgFile = f; refresh(); } });
+
+$('#saveBtn').addEventListener('click', async () => {
+  const btn = $('#saveBtn');
+  busy(btn, true, 'Stamping…');
+  try {
+    const { PDFDocument } = await loadLib('pdf-lib');
+    const doc = await PDFDocument.load(await pdfFile.arrayBuffer());
+    const imgBytes = await imgFile.arrayBuffer();
+    const embedded = imgFile.type === 'image/png' ? await doc.embedPng(imgBytes) : await doc.embedJpg(imgBytes);
+    const targetW = Math.max(20, parseFloat($('#width').value || '90'));
+    const targetH = (embedded.height / embedded.width) * targetW;
+    const opacity = Math.max(0.1, Math.min(1, parseFloat($('#opacity').value || '0.9')));
+    const pos = $('#pos').value;
+    const pad = 28;
+
+    for (const page of doc.getPages()) {
+      const { width: pw, height: ph } = page.getSize();
+      let x = pw - targetW - pad;
+      let y = ph - targetH - pad;
+      if (pos === 'tl') { x = pad; y = ph - targetH - pad; }
+      else if (pos === 'br') { x = pw - targetW - pad; y = pad; }
+      else if (pos === 'bl') { x = pad; y = pad; }
+      else if (pos === 'center') { x = (pw - targetW) / 2; y = (ph - targetH) / 2; }
+      page.drawImage(embedded, { x, y, width: targetW, height: targetH, opacity });
+    }
+    const out = await doc.save();
+    download(new Blob([out], { type: 'application/pdf' }), `${baseName(pdfFile.name)}-stamped.pdf`);
+  } finally {
+    busy(btn, false);
+  }
+});
+</script>
+</body>
+</html>

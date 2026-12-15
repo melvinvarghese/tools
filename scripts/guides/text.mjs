@@ -378,4 +378,24 @@ export default {
       ['Can I use lorem ipsum on a live website?', 'Replace it before publishing. Search engines see it as low-value content, and visitors find it confusing.'],
     ],
   },
+  'bulk-slug-generator': {
+    how: 'clean titles into URL slugs in bulk',
+    steps: ['Paste titles or filenames, one per line.', 'Choose hyphen or underscore and copy the clean slugs.'],
+    faq: [['Are accented characters handled?', 'Yes. Accents are normalised to plain ASCII letters before slugifying.']],
+  },
+  'whatsapp-product-list-formatter': {
+    how: 'format a product price list for WhatsApp',
+    steps: ['Enter a menu title, currency symbol and "Item, Price" lines.', 'Copy the formatted WhatsApp message.'],
+    faq: [['Why are product names wrapped in asterisks?', 'WhatsApp uses *text* to render bold headings and item names.']],
+  },
+  'password-strength-checker': {
+    how: 'check password strength',
+    steps: ['Type or paste a password into the field.', 'Review the bit entropy and estimated brute-force resistance.'],
+    faq: [['Is my password sent anywhere?', 'No. All calculations run offline in your browser.']],
+  },
+  'zero-width-steganography': {
+    how: 'hide secret text inside normal text',
+    steps: ['Enter visible cover text and a hidden secret message.', 'Copy the encoded text or paste encoded text below to reveal its secret.'],
+    faq: [['How does it stay invisible?', 'It encodes bits as zero-width Unicode characters between visible letters.']],
+  },
 };

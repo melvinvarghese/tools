@@ -69,4 +69,24 @@ export default {
     steps: ["Adjust each corner of a rounded box.","Set four radii and copy the CSS."],
     faq: [["Which corner comes first?","The first value is the top left corner."]],
   },
+  'css-grid-generator': {
+    how: 'build a CSS Grid layout',
+    steps: ['Set columns, rows and gap in pixels.', 'Preview the grid live and copy the generated CSS.'],
+    faq: [['Are columns responsive?', 'The generated tracks use minmax(0, 1fr) to prevent grid blowout.']],
+  },
+  'color-blindness-simulator': {
+    how: 'simulate colour blindness on an image',
+    steps: ['Drop an image or UI screenshot.', 'Switch between Protanopia, Deuteranopia, Tritanopia and Monochrome.'],
+    faq: [['Does it upload my screenshot?', 'No. All pixel transformations run locally on an HTML canvas.']],
+  },
+  'svg-favicon-maker': {
+    how: 'make an SVG text favicon',
+    steps: ['Type 1–2 letters or a symbol and pick shape and colours.', 'Download favicon.svg or a 64×64 PNG.'],
+    faq: [['Do modern browsers support SVG favicons?', 'Yes. Chrome, Firefox, Edge and Safari support SVG favicons.']],
+  },
+  'sprite-sheet-maker': {
+    how: 'create a CSS sprite sheet',
+    steps: ['Drop 2 or more PNG icons.', 'Download sprite.png and copy the generated CSS classes.'],
+    faq: [['Why use a sprite sheet?', 'Packing small icons into one image reduces HTTP requests.']],
+  },
 };

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>JSONPath query tester: filter and extract JSON paths, free online</title>
+<meta name="description" content="Query and filter nested JSON objects and arrays using dot, bracket and wildcard paths locally in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/json-path-tester/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="JSONPath query tester: filter and extract JSON paths, free online">
+<meta property="og:description" content="Query and filter nested JSON objects and arrays using dot, bracket and wildcard paths locally in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/json-path-tester/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/json-path-tester/#app","name":"JSONPath query tester","url":"https://tools.melvinvarghese.in/tools/json-path-tester/","description":"Query and filter nested JSON objects and arrays using dot, bracket and wildcard paths locally in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"JSONPath query tester","item":"https://tools.melvinvarghese.in/tools/json-path-tester/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are wildcards supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use [*] or .* to match all array items or object values."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="json-path-tester">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>JSONPath query tester</h1>
+    <p>Query nested JSON objects and arrays with expressions like $.users[*].email or $.items[0].price.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow"><label for="path">Path expression</label><input type="text" id="path" class="code" value="$.users[*].email"></div>
+      <button class="btn btn-sm" id="sample" type="button">Load example</button>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="in">JSON data</label><textarea id="in" class="code"></textarea></div>
+      <div class="field">
+        <div class="row"><label class="grow" for="out">Matched result</label><button class="btn btn-sm" id="copyBtn" type="button">Copy</button></div>
+        <textarea id="out" class="code" readonly></textarea>
+      </div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to query JSON with path expressions</h2>
+  <ol class="steps">
+    <li>Paste JSON data and enter an expression like $.users[*].email.</li>
+    <li>Review and copy the matched values on the right.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="are-wildcards-supported">Are wildcards supported?</h3>
+    <p>Yes. Use [*] or .* to match all array items or object values.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/json-formatter/"><strong>JSON formatter</strong><span>Format, minify and check JSON</span></a></li>
+    <li><a href="/tools/csv-to-json/"><strong>CSV to JSON</strong><span>Convert CSV to JSON and JSON to CSV</span></a></li>
+    <li><a href="/tools/excel-to-json/"><strong>Excel to JSON</strong><span>Convert a worksheet into JSON objects or arrays</span></a></li>
+    <li><a href="/tools/yaml-to-json/"><strong>YAML to JSON</strong><span>Convert YAML to JSON and JSON to YAML</span></a></li>
+    <li><a href="/tools/xml-formatter/"><strong>XML formatter</strong><span>Format, minify and check XML</span></a></li>
+    <li><a href="/tools/base64/"><strong>Base64 encode and decode</strong><span>Convert text to Base64 and back</span></a></li>
+    <li><a href="/tools/url-encoder/"><strong>URL encode and decode</strong><span>Encode, decode and read query strings</span></a></li>
+    <li><a href="/tools/html-entities/"><strong>HTML entities</strong><span>Escape and unescape HTML characters</span></a></li>
+    <li><a href="/tools/hash-generator/"><strong>Hash generator</strong><span>MD5, SHA-1, SHA-256 and SHA-512</span></a></li>
+    <li><a href="/tools/uuid-generator/"><strong>UUID generator</strong><span>Version 4 and 7 UUIDs, in bulk</span></a></li>
+    <li><a href="/tools/jwt-decoder/"><strong>JWT decoder</strong><span>Read the header and payload of a token</span></a></li>
+    <li><a href="/tools/regex-tester/"><strong>Regex tester</strong><span>Try a regular expression on your text</span></a></li>
+    <li><a href="/tools/cron-parser/"><strong>Cron expression explainer</strong><span>Read a cron schedule in plain English</span></a></li>
+    <li><a href="/tools/number-base-converter/"><strong>Number base converter</strong><span>Binary, octal, decimal and hex</span></a></li>
+    <li><a href="/tools/timestamp-converter/"><strong>Timestamp converter</strong><span>Unix time to a date, and back</span></a></li>
+    <li><a href="/tools/meta-tag-generator/"><strong>Meta tag generator</strong><span>SEO, Open Graph and Twitter tags for a page</span></a></li>
+    <li><a href="/tools/utm-builder/"><strong>UTM link builder</strong><span>Add campaign tracking to a link</span></a></li>
+    <li><a href="/tools/html-formatter/"><strong>HTML formatter</strong><span>Beautify or minify HTML</span></a></li>
+    <li><a href="/tools/css-formatter/"><strong>CSS formatter</strong><span>Beautify or minify CSS</span></a></li>
+    <li><a href="/tools/js-formatter/"><strong>JavaScript formatter</strong><span>Beautify or minify JavaScript</span></a></li>
+    <li><a href="/tools/sql-formatter/"><strong>SQL formatter</strong><span>Format SQL for MySQL, PostgreSQL and more</span></a></li>
+    <li><a href="/tools/json-to-typescript/"><strong>JSON to TypeScript</strong><span>Generate TypeScript interfaces from JSON</span></a></li>
+    <li><a href="/tools/html-to-markdown/"><strong>HTML to Markdown</strong><span>Convert HTML to clean Markdown</span></a></li>
+    <li><a href="/tools/chmod-calculator/"><strong>Chmod calculator</strong><span>Linux file permissions in numbers and letters</span></a></li>
+    <li><a href="/tools/bcrypt-generator/"><strong>Bcrypt generator</strong><span>Hash a password with bcrypt, or check one</span></a></li>
+    <li><a href="/tools/subnet-calculator/"><strong>Subnet calculator</strong><span>IPv4 network, broadcast and host range</span></a></li>
+    <li><a href="/tools/keycode-finder/"><strong>Keycode finder</strong><span>Press a key to see its key, code and keyCode</span></a></li>
+    <li><a href="/tools/px-to-rem/"><strong>PX to REM converter</strong><span>Convert pixels to rem and back</span></a></li>
+    <li><a href="/tools/json-compare/"><strong>JSON compare</strong><span>See what changed between two JSON files</span></a></li>
+    <li><a href="/tools/svg-optimizer/"><strong>SVG optimizer</strong><span>Make SVG files smaller without visible change</span></a></li>
+    <li><a href="/tools/mime-type-lookup/"><strong>MIME type lookup</strong><span>Search common media types by filename, extension or type</span></a></li>
+    <li><a href="/tools/http-status-code-reference/"><strong>HTTP Status Code Reference</strong><span>Look up common HTTP responses by code or meaning</span></a></li>
+    <li><a href="/tools/url-parser/"><strong>URL Parser</strong><span>Inspect the parts of a web address</span></a></li>
+    <li><a href="/tools/url-tracking-parameter-remover/"><strong>URL Tracking Parameter Remover</strong><span>Remove common campaign and click identifiers from links</span></a></li>
+    <li><a href="/tools/query-string-builder/"><strong>Query String Builder</strong><span>Build an encoded query from key and value pairs</span></a></li>
+    <li><a href="/tools/query-string-parser/"><strong>Query String Parser</strong><span>Decode query parameters into a table</span></a></li>
+    <li><a href="/tools/git-command-reference/"><strong>Git Command Reference</strong><span>Search common Git commands by task</span></a></li>
+    <li><a href="/tools/gitignore-generator/"><strong>Gitignore Generator</strong><span>Combine ignore rules for common project types</span></a></li>
+    <li><a href="/tools/conventional-commit-generator/"><strong>Conventional Commit Generator</strong><span>Compose a commit message with type and scope</span></a></li>
+    <li><a href="/tools/semantic-version-calculator/"><strong>Semantic Version Calculator</strong><span>Calculate the next major, minor and patch versions</span></a></li>
+    <li><a href="/tools/html-minifier/"><strong>HTML Minifier</strong><span>Reduce HTML comments and indentation</span></a></li>
+    <li><a href="/tools/css-minifier/"><strong>CSS Minifier</strong><span>Compact CSS for a smaller stylesheet</span></a></li>
+    <li><a href="/tools/yaml-formatter/"><strong>YAML Formatter</strong><span>Reformat a YAML document with consistent indentation</span></a></li>
+    <li><a href="/tools/unicode-character-inspector/"><strong>Unicode Character Inspector</strong><span>View code points and UTF-8 bytes for pasted characters</span></a></li>
+    <li><a href="/tools/ascii-table/"><strong>ASCII Table</strong><span>Explore the 128 ASCII codes in decimal, hex and binary</span></a></li>
+    <li><a href="/tools/sql-in-clause-generator/"><strong>SQL IN Clause Generator</strong><span>Convert lines of values into an SQL IN list</span></a></li>
+    <li><a href="/tools/regex-match-extractor/"><strong>Regex Match Extractor</strong><span>Collect matches or captured groups from text</span></a></li>
+    <li><a href="/tools/whitespace-visualizer/"><strong>Whitespace Visualizer</strong><span>Reveal spaces, tabs and newlines in text</span></a></li>
+    <li><a href="/tools/list-to-dropdown-options/"><strong>List to dropdown options</strong><span>Convert a list or value-label pairs into HTML select options</span></a></li>
+    <li><a href="/tools/json-field-extractor/"><strong>JSON field extractor</strong><span>Choose a nested field in an array of records and copy or download the values</span></a></li>
+    <li><a href="/tools/curl-converter/"><strong>cURL converter</strong><span>Convert cURL commands into JavaScript Fetch, Axios or Python Requests</span></a></li>
+    <li><a href="/tools/json-schema-generator/"><strong>JSON Schema generator</strong><span>Infer a JSON Schema from any sample JSON object or array</span></a></li>
+    <li><a href="/tools/json-to-zod/"><strong>JSON to Zod</strong><span>Generate TypeScript Zod validation schemas from sample JSON</span></a></li>
+    <li><a href="/tools/robots-txt-generator/"><strong>robots.txt generator</strong><span>Build and download a robots.txt file for search crawlers</span></a></li>
+    <li><a href="/tools/sitemap-generator/"><strong>XML sitemap generator</strong><span>Generate a valid sitemap.xml file from a list of URLs</span></a></li>
+    <li><a href="/tools/svg-to-data-uri/"><strong>SVG to Data URI</strong><span>Encode inline SVG for CSS background-image and HTML</span></a></li>
+    <li><a href="/tools/env-converter/"><strong>.env converter</strong><span>Convert .env files into JSON, YAML or docker run -e flags</span></a></li>
+    <li><a href="/tools/json-to-go-struct/"><strong>JSON to Go struct</strong><span>Generate typed Go structs with json tags from sample JSON</span></a></li>
+    <li><a href="/tools/cron-builder/"><strong>Cron expression builder</strong><span>Build 5-field crontab schedules visually for Linux and CI</span></a></li>
+    <li><a href="/tools/ini-to-json/"><strong>INI to JSON converter</strong><span>Convert .ini or .cfg configuration files to JSON and back</span></a></li>
+    <li><a href="/tools/jwt-signer/"><strong>HS256 JWT signer &amp; verifier</strong><span>Create and verify signed HS256 or HS512 JWTs locally via Web Crypto</span></a></li>
+    <li><a href="/tools/redirect-rules-generator/"><strong>Redirect rules generator</strong><span>Generate Cloudflare _redirects, Apache .htaccess or Nginx rewrite rules</span></a></li>
+    <li><a href="/tools/aes-text-encryptor/"><strong>AES text encryptor &amp; decryptor</strong><span>Encrypt and decrypt sensitive text locally with AES-256-GCM</span></a></li>
+    <li><a href="/tools/rsa-key-generator/"><strong>RSA / ECDSA keypair generator</strong><span>Generate RSA or ECDSA public and private PEM keys in your browser</span></a></li>
+    <li><a href="/tools/hmac-generator/"><strong>HMAC signature generator</strong><span>Compute HMAC-SHA256 and SHA512 signatures in hex or Base64</span></a></li>
+    <li><a href="/tools/xml-to-json/"><strong>XML to JSON converter</strong><span>Convert XML documents with attributes to JSON and back</span></a></li>
+    <li><a href="/tools/toml-to-json/"><strong>TOML to JSON converter</strong><span>Convert Cargo.toml, pyproject.toml or wrangler.toml to JSON and back</span></a></li>
+    <li><a href="/tools/csp-header-generator/"><strong>CSP header generator</strong><span>Build Content-Security-Policy HTTP headers and meta tags visually</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, copy } from '../../assets/js/site.js';
+
+function queryPath(data, expr) {
+  const clean = expr.trim().replace(/^\$\.?/, '');
+  if (!clean) return data;
+  const parts = clean.replace(/\[(\*|\d+)\]/g, '.$1').split('.').filter(Boolean);
+  let cur = [data];
+  for (const p of parts) {
+    const next = [];
+    for (const item of cur) {
+      if (item == null) continue;
+      if (p === '*') {
+        if (Array.isArray(item)) next.push(...item);
+        else if (typeof item === 'object') next.push(...Object.values(item));
+      } else if (typeof item === 'object' && p in item) {
+        next.push(item[p]);
+      }
+    }
+    cur = next;
+  }
+  return cur.length === 1 ? cur[0] : cur;
+}
+
+function run() {
+  $('#err').hidden = true;
+  if (!$('#in').value.trim()) { $('#out').value = ''; return; }
+  try {
+    const data = JSON.parse($('#in').value);
+    $('#out').value = JSON.stringify(queryPath(data, $('#path').value), null, 2);
+  } catch (e) {
+    $('#err').textContent = e.message;
+    $('#err').hidden = false;
+  }
+}
+
+$('#in').addEventListener('input', run);
+$('#path').addEventListener('input', run);
+$('#copyBtn').addEventListener('click', () => copy($('#out').value, $('#copyBtn')));
+$('#sample').addEventListener('click', () => {
+  $('#in').value = JSON.stringify({
+    users: [
+      { id: 1, name: 'Asha', email: 'asha@example.com' },
+      { id: 2, name: 'Ravi', email: 'ravi@example.com' },
+    ],
+  }, null, 2);
+  run();
+});
+$('#sample').click();
+</script>
+</body>
+</html>

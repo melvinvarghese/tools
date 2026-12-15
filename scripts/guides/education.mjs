@@ -54,4 +54,24 @@ export default {
     steps: ["Choose a number and range.","Hide answers to practise."],
     faq: [["Can I check my answers?","Switch back to the completed table to see each product."]],
   },
+  'gpa-calculator': {
+    how: "use the GPA & SGPA calculator",
+    steps: ["Choose a 4.0 or 10.0 grade scale.","Enter each course’s credits and grade to see your GPA update live."],
+    faq: [["How is GPA calculated?","Each course’s credit hours are multiplied by its grade points, summed, and divided by total credits."]],
+  },
+  'music-staff-paper-generator': {
+    how: 'print music staff or guitar TAB paper',
+    steps: ['Choose 5-line Music Staff or 6-line Guitar TAB.', 'Select staves per page and press Download A4 PDF.'],
+    faq: [['What paper size is used?', 'Standard A4 portrait (595 × 842 pt).']],
+  },
+  'isometric-grid-paper-generator': {
+    how: 'print isometric or dot grid paper',
+    steps: ['Choose Bullet-journal Dot Grid or Isometric Triangle Grid.', 'Pick spacing in millimetres and download the A4 PDF.'],
+    faq: [['What spacing is best for bullet journaling?', '5 mm is the standard spacing used in most dot-grid notebooks.']],
+  },
+  'math-worksheet-generator': {
+    how: 'create a printable math worksheet',
+    steps: ['Choose the arithmetic operation, max number and problem count.', 'Press Download PDF + Answer Key.'],
+    faq: [['Does the PDF include answers?', 'Yes. Page 1 has the problems and Page 2 has the matching answer key.']],
+  },
 };

@@ -466,4 +466,40 @@ export default {
       ['How much paper does this save?', 'Four pages on each sheet uses a quarter of the paper. Printing on both sides as well uses an eighth.'],
     ],
   },
+  'pdf-to-base64': {
+    how: 'convert a PDF to Base64',
+    steps: [
+      'Choose or drop a PDF file.',
+      'Copy the plain Base64 string or the full data URI, or download it as a text file.',
+    ],
+    faq: [
+      ['Is my PDF uploaded anywhere?', 'No. Your browser reads the file locally with FileReader and nothing leaves your device.'],
+      ['What is the difference between Base64 and a data URI?', 'A data URI starts with data:application/pdf;base64, so it can be embedded directly in HTML or JSON payloads.'],
+    ],
+  },
+  'base64-to-pdf': {
+    how: 'convert Base64 back to a PDF',
+    steps: [
+      'Paste the Base64 string or data URI into the box.',
+      'Set an output filename and press Decode & download PDF.',
+    ],
+    faq: [
+      ['Can I paste a full data URI?', 'Yes. The tool strips the data:application/pdf;base64, prefix automatically before decoding.'],
+    ],
+  },
+  'markdown-to-pdf': {
+    how: 'convert Markdown to PDF',
+    steps: ['Paste Markdown headings, lists and code blocks.', 'Press Download A4 PDF to save the formatted document.'],
+    faq: [['Does it support multi-page documents?', 'Yes. Long documents automatically paginate across A4 pages.']],
+  },
+  'csv-to-pdf': {
+    how: 'convert CSV to a PDF table',
+    steps: ['Drop a CSV file or paste CSV rows.', 'Press Download PDF table to export a paginated A4 table.'],
+    faq: [['Is the header row styled?', 'Yes. The first row is shaded and bolded automatically.']],
+  },
+  'stamp-logo-on-pdf': {
+    how: 'stamp a logo onto PDF pages',
+    steps: ['Select a PDF and a PNG or JPG logo.', 'Choose corner, width and opacity, then press Stamp & download PDF.'],
+    faq: [['Are all pages stamped?', 'Yes. The logo is placed consistently on every page of the PDF.']],
+  },
 };

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>CSS sprite sheet maker: pack PNG icons into one sprite + CSS, free online</title>
+<meta name="description" content="Combine multiple PNG icons or game frames into a single sprite sheet PNG and copy the matching CSS background-position classes.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/sprite-sheet-maker/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="CSS sprite sheet maker: pack PNG icons into one sprite + CSS, free online">
+<meta property="og:description" content="Combine multiple PNG icons or game frames into a single sprite sheet PNG and copy the matching CSS background-position classes.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/sprite-sheet-maker/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/sprite-sheet-maker/#app","name":"CSS sprite sheet maker","url":"https://tools.melvinvarghese.in/tools/sprite-sheet-maker/","description":"Combine multiple PNG icons or game frames into a single sprite sheet PNG and copy the matching CSS background-position classes.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Design tools","item":"https://tools.melvinvarghese.in/design-tools/"},{"@type":"ListItem","position":3,"name":"CSS sprite sheet maker","item":"https://tools.melvinvarghese.in/tools/sprite-sheet-maker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why use a sprite sheet?","acceptedAnswer":{"@type":"Answer","text":"Packing small icons into one image reduces HTTP requests."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="sprite-sheet-maker">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/design-tools/">Design tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>CSS sprite sheet maker</h1>
+    <p>Drop multiple PNG icons or frames to pack them into a single sprite sheet PNG with ready-to-copy CSS classes.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field" style="width:140px"><label for="gap">Gap (px)</label><input type="number" id="gap" min="0" max="64" value="4"></div>
+      <button class="btn btn-primary" id="dlBtn" type="button">Download sprite.png</button>
+    </div>
+    <div class="preview" style="overflow:auto"><canvas id="cv"></canvas></div>
+    <div class="field">
+      <div class="row"><label class="grow" for="cssOut">Generated CSS</label><button class="btn btn-sm" id="copyBtn" type="button">Copy</button></div>
+      <textarea id="cssOut" class="code" readonly></textarea>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to create a CSS sprite sheet</h2>
+  <ol class="steps">
+    <li>Drop 2 or more PNG icons.</li>
+    <li>Download sprite.png and copy the generated CSS classes.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="why-use-a-sprite-sheet">Why use a sprite sheet?</h3>
+    <p>Packing small icons into one image reduces HTTP requests.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other design tools</h2>
+  <ul class="index">
+    <li><a href="/tools/css-border-radius-generator/"><strong>CSS Border Radius Generator</strong><span>Adjust each corner of a rounded box</span></a></li>
+    <li><a href="/tools/css-text-shadow-generator/"><strong>CSS Text Shadow Generator</strong><span>Preview offset, blur and colour on sample text</span></a></li>
+    <li><a href="/tools/css-button-generator/"><strong>CSS Button Generator</strong><span>Style a button with custom colours and spacing</span></a></li>
+    <li><a href="/tools/glassmorphism-generator/"><strong>Glassmorphism Generator</strong><span>Preview a translucent panel over a gradient</span></a></li>
+    <li><a href="/tools/neumorphism-generator/"><strong>Neumorphism Generator</strong><span>Create soft opposing shadows on a raised surface</span></a></li>
+    <li><a href="/tools/css-pattern-generator/"><strong>CSS Pattern Generator</strong><span>Build repeating dots, stripes or checks in CSS</span></a></li>
+    <li><a href="/tools/css-clamp-generator/"><strong>CSS Clamp Generator</strong><span>Create a fluid CSS length between two viewport widths</span></a></li>
+    <li><a href="/tools/responsive-font-size-calculator/"><strong>Responsive Font Size Calculator</strong><span>Estimate fluid font sizes across screen widths</span></a></li>
+    <li><a href="/tools/golden-ratio-calculator/"><strong>Golden Ratio Calculator</strong><span>Split a length into golden ratio proportions</span></a></li>
+    <li><a href="/tools/css-clip-path-generator/"><strong>CSS clip-path generator</strong><span>Drag or type polygon points, preview the clipped shape and copy percentage-based CSS</span></a></li>
+    <li><a href="/tools/css-flexbox-playground/"><strong>CSS flexbox playground</strong><span>Arrange sample items with direction, wrapping, alignment and gap</span></a></li>
+    <li><a href="/tools/online-whiteboard/"><strong>Online whiteboard</strong><span>Draw on a personal whiteboard and download a PNG</span></a></li>
+    <li><a href="/tools/pie-chart-maker/"><strong>Pie chart maker</strong><span>Turn labels and numbers into a downloadable pie chart</span></a></li>
+    <li><a href="/tools/bar-chart-maker/"><strong>Bar chart maker</strong><span>Create horizontal or vertical bar charts from pasted data</span></a></li>
+    <li><a href="/tools/css-grid-generator/"><strong>CSS Grid generator</strong><span>Design responsive CSS Grid layouts visually and copy the CSS</span></a></li>
+    <li><a href="/tools/color-blindness-simulator/"><strong>Colour-blindness simulator</strong><span>Preview images under Protanopia, Deuteranopia and Tritanopia</span></a></li>
+    <li><a href="/tools/svg-favicon-maker/"><strong>SVG text / monogram favicon maker</strong><span>Create an inline SVG and PNG favicon from letters or a symbol</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, dropZone, loadImage, canvasToBlob, download, copy, baseName } from '../../assets/js/site.js';
+
+let loaded = [];
+
+function render() {
+  if (!loaded.length) return;
+  const gap = Math.max(0, parseInt($('#gap').value || '4', 10));
+  const totalW = loaded.reduce((s, x) => s + x.img.naturalWidth, 0) + gap * (loaded.length - 1);
+  const maxH = Math.max(...loaded.map((x) => x.img.naturalHeight));
+  const cv = $('#cv');
+  cv.width = totalW;
+  cv.height = maxH;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, totalW, maxH);
+
+  let x = 0;
+  const css = [`.sprite { background-image: url("sprite.png"); background-repeat: no-repeat; display: inline-block; }`];
+  for (const item of loaded) {
+    const w = item.img.naturalWidth;
+    const h = item.img.naturalHeight;
+    ctx.drawImage(item.img, x, 0);
+    const cls = baseName(item.name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    css.push(`.sprite-${cls} { width: ${w}px; height: ${h}px; background-position: -${x}px 0; }`);
+    x += w + gap;
+  }
+  $('#cssOut').value = css.join('\n');
+}
+
+$('#gap').addEventListener('input', render);
+$('#copyBtn').addEventListener('click', () => copy($('#cssOut').value, $('#copyBtn')));
+$('#dlBtn').addEventListener('click', async () => download(await canvasToBlob($('#cv'), 'image/png'), 'sprite.png'));
+
+dropZone($('#drop'), {
+  accept: 'image/png,image/webp,image/jpeg',
+  multiple: true,
+  label: 'Choose 2 or more icon images',
+  onFiles: async (files) => {
+    loaded = await Promise.all(files.map(async (f) => ({ name: f.name, img: await loadImage(f) })));
+    $('#work').hidden = false;
+    render();
+  },
+});
+</script>
+</body>
+</html>

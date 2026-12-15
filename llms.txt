@@ -58,6 +58,11 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Search across PDFs](https://tools.melvinvarghese.in/tools/search-across-pdfs/): Search selectable text in multiple local PDFs and export filenames, pages and excerpts
 - [PDF table extractor](https://tools.melvinvarghese.in/tools/pdf-table-extractor/): Let users select one rectangular table in a text PDF, adjust column boundaries and export CSV
 - [PDF mail merge](https://tools.melvinvarghese.in/tools/pdf-mail-merge/): Place CSV fields at chosen coordinates on a one-page PDF template and export personalized copies
+- [PDF to Base64](https://tools.melvinvarghese.in/tools/pdf-to-base64/): Encode a PDF file as a Base64 string or data URI
+- [Base64 to PDF](https://tools.melvinvarghese.in/tools/base64-to-pdf/): Decode a Base64 string or data URI back into a PDF file
+- [Markdown to PDF](https://tools.melvinvarghese.in/tools/markdown-to-pdf/): Convert Markdown headings, lists and code blocks into a paginated A4 PDF
+- [CSV to PDF table](https://tools.melvinvarghese.in/tools/csv-to-pdf/): Turn a CSV file or pasted rows into a formatted A4 PDF table
+- [Stamp logo on PDF](https://tools.melvinvarghese.in/tools/stamp-logo-on-pdf/): Add a PNG or JPG logo or seal onto every page of a PDF
 
 ## Image tools
 
@@ -72,6 +77,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Change image DPI](https://tools.melvinvarghese.in/tools/change-dpi/): Set 300 DPI for printing without changing pixels
 - [GIF maker](https://tools.melvinvarghese.in/tools/gif-maker/): Turn images into an animated GIF
 - [Resize image](https://tools.melvinvarghese.in/tools/resize-image/): Change width and height in pixels or percent
+- [Bulk image resizer](https://tools.melvinvarghese.in/tools/bulk-image-resizer/): Resize multiple JPG, PNG, WebP or AVIF images to one width and download them in a ZIP
 - [Convert image](https://tools.melvinvarghese.in/tools/convert-image/): Switch between PNG, JPG and WebP
 - [Crop image](https://tools.melvinvarghese.in/tools/crop-image/): Cut an image to a selection or a set ratio
 - [Rotate and flip image](https://tools.melvinvarghese.in/tools/rotate-flip-image/): Turn or mirror a photo
@@ -115,6 +121,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Screenshot stitcher](https://tools.melvinvarghese.in/tools/screenshot-stitcher/): Combine scrolling screenshots into a single image with overlap controls for each seam
 - [Colour replacement tool](https://tools.melvinvarghese.in/tools/colour-replacement-tool/): Pick a source colour, adjust tolerance and replace matching pixels while preserving opacity
 - [Photo contact sheet](https://tools.melvinvarghese.in/tools/photo-contact-sheet/): Make a printable index from a folder of photos with filenames and optional dates
+- [Screenshot annotator](https://tools.melvinvarghese.in/tools/screenshot-annotator/): Draw arrows, boxes, numbered callouts and blur regions on images
+- [ID card masking tool](https://tools.melvinvarghese.in/tools/id-card-masking-tool/): Black out or blur sensitive numbers on PAN, Voter ID and Driving License photos
+- [Exam photo & signature maker](https://tools.melvinvarghese.in/tools/exam-photo-signature-maker/): Resize and compress photos or signatures for UPSC, SSC, GATE and IBPS
+- [Carousel panorama splitter](https://tools.melvinvarghese.in/tools/carousel-image-splitter/): Slice a wide panorama into swipeable carousel slides as a ZIP
 
 ## Audio, video and file tools
 
@@ -145,6 +155,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Subtitle editor and converter](https://tools.melvinvarghese.in/tools/subtitle-editor-and-converter/): Read SRT and WebVTT, shift timestamps, edit cues and save either format
 - [Video contact sheet](https://tools.melvinvarghese.in/tools/video-contact-sheet/): Sample evenly spaced frames with timestamps and export an image index
 - [Tap tempo](https://tools.melvinvarghese.in/tools/tap-tempo/): Measure beats per minute by tapping along to music
+- [YouTube & podcast chapter generator](https://tools.melvinvarghese.in/tools/youtube-chapter-generator/): Convert segment durations into 00:00 YouTube chapter timestamps
+- [White / pink / brown noise generator](https://tools.melvinvarghese.in/tools/white-noise-generator/): Synthesize continuous focus and sleep noise in real time via Web Audio
+- [Tone & frequency generator](https://tools.melvinvarghese.in/tools/tone-generator/): Play 20 Hz to 20 kHz sine, square, triangle or sawtooth tones
 
 ## Text tools
 
@@ -188,6 +201,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Teleprompter](https://tools.melvinvarghese.in/tools/teleprompter/): Paste a speech, set a comfortable size and scroll speed, then pause or mirror the text
 - [English to Malayalam typing](https://tools.melvinvarghese.in/tools/english-to-malayalam-typing/): Type Manglish and copy Malayalam text
 - [Online notepad](https://tools.melvinvarghese.in/tools/online-notepad/): Write and search notes with optional local autosave
+- [Bulk URL slug generator](https://tools.melvinvarghese.in/tools/bulk-slug-generator/): Clean hundreds of titles or filenames into lowercase URL slugs at once
+- [WhatsApp product list formatter](https://tools.melvinvarghese.in/tools/whatsapp-product-list-formatter/): Turn items and prices into a neat WhatsApp-formatted price menu
+- [Password strength & entropy checker](https://tools.melvinvarghese.in/tools/password-strength-checker/): Check password bit entropy and brute-force resistance offline
+- [Zero-width text steganography](https://tools.melvinvarghese.in/tools/zero-width-steganography/): Hide and reveal secret messages inside plain text using invisible characters
 
 ## Developer tools
 
@@ -241,6 +258,25 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Whitespace Visualizer](https://tools.melvinvarghese.in/tools/whitespace-visualizer/): Reveal spaces, tabs and newlines in text
 - [List to dropdown options](https://tools.melvinvarghese.in/tools/list-to-dropdown-options/): Convert a list or value-label pairs into HTML select options
 - [JSON field extractor](https://tools.melvinvarghese.in/tools/json-field-extractor/): Choose a nested field in an array of records and copy or download the values
+- [cURL converter](https://tools.melvinvarghese.in/tools/curl-converter/): Convert cURL commands into JavaScript Fetch, Axios or Python Requests
+- [JSON Schema generator](https://tools.melvinvarghese.in/tools/json-schema-generator/): Infer a JSON Schema from any sample JSON object or array
+- [JSON to Zod](https://tools.melvinvarghese.in/tools/json-to-zod/): Generate TypeScript Zod validation schemas from sample JSON
+- [robots.txt generator](https://tools.melvinvarghese.in/tools/robots-txt-generator/): Build and download a robots.txt file for search crawlers
+- [XML sitemap generator](https://tools.melvinvarghese.in/tools/sitemap-generator/): Generate a valid sitemap.xml file from a list of URLs
+- [SVG to Data URI](https://tools.melvinvarghese.in/tools/svg-to-data-uri/): Encode inline SVG for CSS background-image and HTML
+- [.env converter](https://tools.melvinvarghese.in/tools/env-converter/): Convert .env files into JSON, YAML or docker run -e flags
+- [JSON to Go struct](https://tools.melvinvarghese.in/tools/json-to-go-struct/): Generate typed Go structs with json tags from sample JSON
+- [Cron expression builder](https://tools.melvinvarghese.in/tools/cron-builder/): Build 5-field crontab schedules visually for Linux and CI
+- [INI to JSON converter](https://tools.melvinvarghese.in/tools/ini-to-json/): Convert .ini or .cfg configuration files to JSON and back
+- [HS256 JWT signer & verifier](https://tools.melvinvarghese.in/tools/jwt-signer/): Create and verify signed HS256 or HS512 JWTs locally via Web Crypto
+- [Redirect rules generator](https://tools.melvinvarghese.in/tools/redirect-rules-generator/): Generate Cloudflare _redirects, Apache .htaccess or Nginx rewrite rules
+- [AES text encryptor & decryptor](https://tools.melvinvarghese.in/tools/aes-text-encryptor/): Encrypt and decrypt sensitive text locally with AES-256-GCM
+- [RSA / ECDSA keypair generator](https://tools.melvinvarghese.in/tools/rsa-key-generator/): Generate RSA or ECDSA public and private PEM keys in your browser
+- [HMAC signature generator](https://tools.melvinvarghese.in/tools/hmac-generator/): Compute HMAC-SHA256 and SHA512 signatures in hex or Base64
+- [XML to JSON converter](https://tools.melvinvarghese.in/tools/xml-to-json/): Convert XML documents with attributes to JSON and back
+- [TOML to JSON converter](https://tools.melvinvarghese.in/tools/toml-to-json/): Convert Cargo.toml, pyproject.toml or wrangler.toml to JSON and back
+- [JSONPath query tester](https://tools.melvinvarghese.in/tools/json-path-tester/): Filter and extract nested fields from JSON using path expressions
+- [CSP header generator](https://tools.melvinvarghese.in/tools/csp-header-generator/): Build Content-Security-Policy HTTP headers and meta tags visually
 
 ## Generators
 
@@ -324,6 +360,15 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Matrix calculator](https://tools.melvinvarghese.in/tools/matrix-calculator/): Add, multiply and transpose matrices or calculate a determinant
 - [Square root calculator](https://tools.melvinvarghese.in/tools/square-root-calculator/): Find square roots, cube roots and simplified radicals
 - [Dog age calculator](https://tools.melvinvarghese.in/tools/dog-age-calculator/): Estimate dog years in human years by adult size
+- [HRA exemption calculator](https://tools.melvinvarghese.in/tools/hra-calculator/): Calculate exempt and taxable House Rent Allowance under Indian tax rules
+- [Gratuity calculator](https://tools.melvinvarghese.in/tools/gratuity-calculator/): Estimate Indian gratuity payout from basic + DA and years of service
+- [TDS deduction calculator](https://tools.melvinvarghese.in/tools/tds-calculator/): Calculate TDS deducted and net payable for Indian TDS sections
+- [Old vs New tax regime comparator](https://tools.melvinvarghese.in/tools/income-tax-regime-comparator/): Compare Indian income tax liability under Old and New regimes
+- [EPF & VPF corpus calculator](https://tools.melvinvarghese.in/tools/epf-calculator/): Project Employee Provident Fund maturity balance at retirement
+- [Step-Up SIP calculator](https://tools.melvinvarghese.in/tools/step-up-sip-calculator/): Project mutual fund SIP growth with annual percentage top-ups
+- [SWP calculator](https://tools.melvinvarghese.in/tools/swp-calculator/): Estimate monthly retirement withdrawals and remaining corpus
+- [Lumpsum investment calculator](https://tools.melvinvarghese.in/tools/lumpsum-calculator/): Calculate compound growth on a one-time lumpsum investment
+- [XIRR calculator](https://tools.melvinvarghese.in/tools/xirr-calculator/): Calculate exact annualized XIRR from irregular dates and cashflows
 
 ## Business tools
 
@@ -382,6 +427,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Stamp maker](https://tools.melvinvarghese.in/tools/stamp-maker/): Design a round or rectangular business stamp with a transparent background
 - [Resume maker](https://tools.melvinvarghese.in/tools/resume-maker/): Create a one-page fresher résumé with education and project details
 - [Monthly budget planner](https://tools.melvinvarghese.in/tools/monthly-budget-planner/): List income and expenses and export a savings summary to Excel
+- [Rent receipt generator (HRA)](https://tools.melvinvarghese.in/tools/rent-receipt-generator/): Create monthly or quarterly HRA rent receipts as printable PDF
+- [QR & address label sheet](https://tools.melvinvarghese.in/tools/qr-address-label-sheet/): Print A4 parcel label sheets with QR code and address
+- [Payment gateway fee calculator](https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/): Calculate net settlement and reverse price after Razorpay or Stripe fees
 
 ## Time tools
 
@@ -455,6 +503,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Online whiteboard](https://tools.melvinvarghese.in/tools/online-whiteboard/): Draw on a personal whiteboard and download a PNG
 - [Pie chart maker](https://tools.melvinvarghese.in/tools/pie-chart-maker/): Turn labels and numbers into a downloadable pie chart
 - [Bar chart maker](https://tools.melvinvarghese.in/tools/bar-chart-maker/): Create horizontal or vertical bar charts from pasted data
+- [CSS Grid generator](https://tools.melvinvarghese.in/tools/css-grid-generator/): Design responsive CSS Grid layouts visually and copy the CSS
+- [Colour-blindness simulator](https://tools.melvinvarghese.in/tools/color-blindness-simulator/): Preview images under Protanopia, Deuteranopia and Tritanopia
+- [SVG text / monogram favicon maker](https://tools.melvinvarghese.in/tools/svg-favicon-maker/): Create an inline SVG and PNG favicon from letters or a symbol
+- [CSS sprite sheet maker](https://tools.melvinvarghese.in/tools/sprite-sheet-maker/): Pack PNG icons into a single sprite sheet with CSS coordinates
 
 ## Education tools
 
@@ -469,6 +521,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Flashcard maker](https://tools.melvinvarghese.in/tools/flashcard-maker/): Make printable question and answer cards from your notes
 - [Handwriting practice sheet](https://tools.melvinvarghese.in/tools/handwriting-practice-sheet/): Make dotted tracing worksheets for letters and words
 - [Lined paper generator](https://tools.melvinvarghese.in/tools/lined-paper-generator/): Print ruled, dotted or double-lined notebook paper
+- [GPA & SGPA calculator](https://tools.melvinvarghese.in/tools/gpa-calculator/): Calculate semester GPA on a 4.0 or 10.0 grade scale
+- [Music staff & guitar TAB paper](https://tools.melvinvarghese.in/tools/music-staff-paper-generator/): Download printable A4 5-line manuscript or 6-line guitar TAB PDF
+- [Isometric & dot grid paper](https://tools.melvinvarghese.in/tools/isometric-grid-paper-generator/): Download printable A4 isometric triangle or dot grid PDF
+- [Math worksheet generator](https://tools.melvinvarghese.in/tools/math-worksheet-generator/): Generate randomised arithmetic drill sheets with an answer key PDF
 
 ## Construction tools
 

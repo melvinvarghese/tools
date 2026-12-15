@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Screenshot annotator: draw arrows, boxes, steps and blur, free online</title>
+<meta name="description" content="Annotate screenshots with arrows, rectangles, numbered callouts and blur boxes directly in your browser. Download as PNG with zero uploads.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/screenshot-annotator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Screenshot annotator: draw arrows, boxes, steps and blur, free online">
+<meta property="og:description" content="Annotate screenshots with arrows, rectangles, numbered callouts and blur boxes directly in your browser. Download as PNG with zero uploads.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/screenshot-annotator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/screenshot-annotator/#app","name":"Screenshot annotator","url":"https://tools.melvinvarghese.in/tools/screenshot-annotator/","description":"Annotate screenshots with arrows, rectangles, numbered callouts and blur boxes directly in your browser. Download as PNG with zero uploads.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://tools.melvinvarghese.in/image-tools/"},{"@type":"ListItem","position":3,"name":"Screenshot annotator","item":"https://tools.melvinvarghese.in/tools/screenshot-annotator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I hide sensitive text or numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Blur and drag a rectangle over any part you want pixelated."}},{"@type":"Question","name":"Does it upload my screenshot?","acceptedAnswer":{"@type":"Answer","text":"No. All drawing and exporting happen locally on an HTML canvas in your browser."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="screenshot-annotator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/image-tools/">Image tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Screenshot annotator</h1>
+    <p>Add arrows, boxes, numbered callouts and pixelate blur regions to any image or screenshot. Runs 100% locally.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Annotation tool">
+        <button type="button" data-mode="arrow" aria-pressed="true">Arrow</button>
+        <button type="button" data-mode="rect" aria-pressed="false">Box</button>
+        <button type="button" data-mode="step" aria-pressed="false">Step #</button>
+        <button type="button" data-mode="blur" aria-pressed="false">Blur</button>
+      </div>
+      <div class="field">
+        <label for="color">Colour</label>
+        <input type="color" id="color" value="#e11d48">
+      </div>
+      <div class="field" style="width:120px">
+        <label for="size">Size</label>
+        <input type="range" id="size" min="2" max="12" value="4">
+      </div>
+      <button class="btn" id="undo" type="button">Undo</button>
+      <button class="btn" id="clear" type="button">Clear</button>
+      <button class="btn btn-primary" id="save" type="button">Download PNG</button>
+    </div>
+    <div class="preview" style="overflow:auto">
+      <canvas id="cv" style="max-width:100%;height:auto;cursor:crosshair;display:block"></canvas>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to annotate a screenshot</h2>
+  <ol class="steps">
+    <li>Choose or drop a screenshot or image.</li>
+    <li>Pick Arrow, Box, Step # or Blur and draw directly on the image.</li>
+    <li>Press Download PNG to save the annotated copy.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="can-i-hide-sensitive-text-or-numbers">Can I hide sensitive text or numbers?</h3>
+    <p>Yes. Choose Blur and drag a rectangle over any part you want pixelated.</p>
+    <h3 id="does-it-upload-my-screenshot">Does it upload my screenshot?</h3>
+    <p>No. All drawing and exporting happen locally on an HTML canvas in your browser.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other image tools</h2>
+  <ul class="index">
+    <li><a href="/tools/compress-image/"><strong>Compress image</strong><span>Make JPG, PNG and WebP files smaller</span></a></li>
+    <li><a href="/tools/compress-image-to-kb/"><strong>Compress image to KB</strong><span>Shrink a photo to 20 KB, 50 KB or any size</span></a></li>
+    <li><a href="/tools/passport-photo/"><strong>Passport photo maker</strong><span>Crop to passport size and print 4 × 6 sheets</span></a></li>
+    <li><a href="/tools/circle-crop/"><strong>Circle crop</strong><span>Crop an image into a circle for profile pictures</span></a></li>
+    <li><a href="/tools/image-border/"><strong>Add border to image</strong><span>Borders, padding and rounded corners</span></a></li>
+    <li><a href="/tools/blur-image/"><strong>Blur or pixelate image</strong><span>Hide faces, names or numbers in a photo</span></a></li>
+    <li><a href="/tools/svg-to-png/"><strong>SVG to PNG</strong><span>Convert SVG files to PNG at any size</span></a></li>
+    <li><a href="/tools/split-image/"><strong>Split image into grid</strong><span>Cut an image into tiles for Instagram grids</span></a></li>
+    <li><a href="/tools/change-dpi/"><strong>Change image DPI</strong><span>Set 300 DPI for printing without changing pixels</span></a></li>
+    <li><a href="/tools/gif-maker/"><strong>GIF maker</strong><span>Turn images into an animated GIF</span></a></li>
+    <li><a href="/tools/resize-image/"><strong>Resize image</strong><span>Change width and height in pixels or percent</span></a></li>
+    <li><a href="/tools/bulk-image-resizer/"><strong>Bulk image resizer</strong><span>Resize multiple JPG, PNG, WebP or AVIF images to one width and download them in a ZIP</span></a></li>
+    <li><a href="/tools/convert-image/"><strong>Convert image</strong><span>Switch between PNG, JPG and WebP</span></a></li>
+    <li><a href="/tools/crop-image/"><strong>Crop image</strong><span>Cut an image to a selection or a set ratio</span></a></li>
+    <li><a href="/tools/rotate-flip-image/"><strong>Rotate and flip image</strong><span>Turn or mirror a photo</span></a></li>
+    <li><a href="/tools/heic-to-jpg/"><strong>HEIC to JPG</strong><span>Open iPhone photos anywhere</span></a></li>
+    <li><a href="/tools/image-to-text/"><strong>Image to text (OCR)</strong><span>Copy the text out of a photo or screenshot</span></a></li>
+    <li><a href="/tools/photo-filters/"><strong>Photo filters</strong><span>Brightness, contrast, grayscale, blur and more</span></a></li>
+    <li><a href="/tools/watermark-image/"><strong>Watermark image</strong><span>Add your name or a logo text to photos</span></a></li>
+    <li><a href="/tools/meme-generator/"><strong>Meme generator</strong><span>Add top and bottom text to any image</span></a></li>
+    <li><a href="/tools/combine-images/"><strong>Combine images</strong><span>Join images side by side or top to bottom</span></a></li>
+    <li><a href="/tools/photo-signature-joiner/"><strong>Photo and signature joiner</strong><span>Place a signature below a photo in one JPG or PNG</span></a></li>
+    <li><a href="/tools/image-color-picker/"><strong>Image colour picker</strong><span>Get the colour of any pixel in an image</span></a></li>
+    <li><a href="/tools/remove-exif/"><strong>Remove photo location data</strong><span>Strip EXIF data such as GPS before sharing</span></a></li>
+    <li><a href="/tools/favicon-generator/"><strong>Favicon generator</strong><span>Make favicon.ico and app icons from an image</span></a></li>
+    <li><a href="/tools/image-to-base64/"><strong>Image to Base64</strong><span>Turn an image into a data URI and back</span></a></li>
+    <li><a href="/tools/signature-background-remover/"><strong>Signature background remover</strong><span>Turn a photo of a signature into a clear PNG</span></a></li>
+    <li><a href="/tools/social-media-image-resizer/"><strong>Social media image resizer</strong><span>The right size for Instagram, YouTube and more</span></a></li>
+    <li><a href="/tools/add-text-to-photo/"><strong>Add text to a photo</strong><span>Write on a photo with your choice of font</span></a></li>
+    <li><a href="/tools/kerala-psc-photo-maker/"><strong>Kerala PSC photo maker</strong><span>Crop a 150 × 200 JPG with a name and photograph date</span></a></li>
+    <li><a href="/tools/signature-resize-to-kb/"><strong>Signature resize to KB</strong><span>Fit a signature to pixel dimensions and a JPG size limit</span></a></li>
+    <li><a href="/tools/image-collage-maker/"><strong>Image collage maker</strong><span>Arrange photos in a grid with adjustable gaps and colour</span></a></li>
+    <li><a href="/tools/image-metadata-viewer/"><strong>Image metadata viewer</strong><span>Inspect image dimensions, file size and embedded EXIF fields</span></a></li>
+    <li><a href="/tools/image-comparison-slider/"><strong>Image comparison slider</strong><span>Slide between two images to review edits</span></a></li>
+    <li><a href="/tools/image-to-ascii/"><strong>Image to ASCII art</strong><span>Convert brightness into monospaced text characters</span></a></li>
+    <li><a href="/tools/pixel-art-generator/"><strong>Pixel art generator</strong><span>Pixelate a photo and reduce its colour levels</span></a></li>
+    <li><a href="/tools/photo-negative/"><strong>Photo negative converter</strong><span>Invert colour channels or make a greyscale negative</span></a></li>
+    <li><a href="/tools/rounded-image-corners/"><strong>Image rounded corners</strong><span>Round photo corners and save a transparent PNG</span></a></li>
+    <li><a href="/tools/polaroid-photo-maker/"><strong>Polaroid photo maker</strong><span>Add an instant-photo border and caption to a square crop</span></a></li>
+    <li><a href="/tools/youtube-thumbnail-maker/"><strong>YouTube thumbnail maker</strong><span>Make a 1280 × 720 cover with a title and accent colour</span></a></li>
+    <li><a href="/tools/instagram-grid-splitter/"><strong>Instagram grid splitter</strong><span>Cut a centred photo into three-column square tiles</span></a></li>
+    <li><a href="/tools/a4-photo-sheet-maker/"><strong>A4 photo sheet maker</strong><span>Print multiple copies of a photo at a chosen size in mm</span></a></li>
+    <li><a href="/tools/browser-window-mockup/"><strong>Browser window mockup</strong><span>Place a screenshot inside a browser frame with a custom address</span></a></li>
+    <li><a href="/tools/windows-screenshot-frame/"><strong>Windows screenshot frame</strong><span>Add a desktop title bar with window controls</span></a></li>
+    <li><a href="/tools/macos-screenshot-frame/"><strong>macOS screenshot frame</strong><span>Give a screenshot a rounded desktop frame and three coloured controls</span></a></li>
+    <li><a href="/tools/duotone-generator/"><strong>Duotone image generator</strong><span>Map image shadows and highlights to two colours</span></a></li>
+    <li><a href="/tools/sharpen-image/"><strong>Sharpen image</strong><span>Enhance edges and fine detail with adjustable sharpening</span></a></li>
+    <li><a href="/tools/gamma-correction/"><strong>Image gamma correction</strong><span>Adjust midtone brightness without shifting black and white endpoints</span></a></li>
+    <li><a href="/tools/film-grain/"><strong>Film grain generator</strong><span>Add fine monochrome noise to a photo</span></a></li>
+    <li><a href="/tools/remove-white-background/"><strong>White background remover</strong><span>Replace white and near-white pixels with transparency</span></a></li>
+    <li><a href="/tools/image-to-ico/"><strong>Image to ICO converter</strong><span>Create a multi-resolution Windows icon</span></a></li>
+    <li><a href="/tools/printable-poster-tiler/"><strong>Printable poster tiler</strong><span>Split one large image into printable A4 pages with overlap and alignment marks</span></a></li>
+    <li><a href="/tools/screenshot-stitcher/"><strong>Screenshot stitcher</strong><span>Combine scrolling screenshots into a single image with overlap controls for each seam</span></a></li>
+    <li><a href="/tools/colour-replacement-tool/"><strong>Colour replacement tool</strong><span>Pick a source colour, adjust tolerance and replace matching pixels while preserving opacity</span></a></li>
+    <li><a href="/tools/photo-contact-sheet/"><strong>Photo contact sheet</strong><span>Make a printable index from a folder of photos with filenames and optional dates</span></a></li>
+    <li><a href="/tools/id-card-masking-tool/"><strong>ID card masking tool</strong><span>Black out or blur sensitive numbers on PAN, Voter ID and Driving License photos</span></a></li>
+    <li><a href="/tools/exam-photo-signature-maker/"><strong>Exam photo &amp; signature maker</strong><span>Resize and compress photos or signatures for UPSC, SSC, GATE and IBPS</span></a></li>
+    <li><a href="/tools/carousel-image-splitter/"><strong>Carousel panorama splitter</strong><span>Slice a wide panorama into swipeable carousel slides as a ZIP</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, $$, dropZone, loadImage, canvasToBlob, download, baseName } from '../../assets/js/site.js';
+
+const cv = $('#cv');
+const ctx = cv.getContext('2d');
+let img = null;
+let fileName = 'annotated';
+let mode = 'arrow';
+let items = [];
+let draft = null;
+
+for (const btn of $$('[data-mode]')) {
+  btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    for (const b of $$('[data-mode]')) b.setAttribute('aria-pressed', String(b === btn));
+  });
+}
+
+function drawArrow(c, x1, y1, x2, y2, color, lw) {
+  const head = Math.max(14, lw * 4);
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  c.save();
+  c.strokeStyle = color;
+  c.fillStyle = color;
+  c.lineWidth = lw;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(x1, y1);
+  c.lineTo(x2, y2);
+  c.stroke();
+  c.beginPath();
+  c.moveTo(x2, y2);
+  c.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+  c.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+  c.closePath();
+  c.fill();
+  c.restore();
+}
+
+function drawBlur(c, x, y, w, h) {
+  const rx = Math.min(x, x + w);
+  const ry = Math.min(y, y + h);
+  const rw = Math.abs(w);
+  const rh = Math.abs(h);
+  if (rw < 4 || rh < 4) return;
+  const block = 14;
+  const tmp = document.createElement('canvas');
+  tmp.width = Math.max(1, Math.floor(rw / block));
+  tmp.height = Math.max(1, Math.floor(rh / block));
+  const tc = tmp.getContext('2d');
+  tc.drawImage(img, rx, ry, rw, rh, 0, 0, tmp.width, tmp.height);
+  c.save();
+  c.imageSmoothingEnabled = false;
+  c.drawImage(tmp, 0, 0, tmp.width, tmp.height, rx, ry, rw, rh);
+  c.restore();
+}
+
+function render(extra = null) {
+  if (!img) return;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(img, 0, 0);
+  let stepNum = 0;
+  const all = extra ? [...items, extra] : items;
+  for (const it of all) {
+    if (it.mode === 'arrow') {
+      drawArrow(ctx, it.x1, it.y1, it.x2, it.y2, it.color, it.size);
+    } else if (it.mode === 'rect') {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = it.size;
+      ctx.strokeRect(it.x1, it.y1, it.x2 - it.x1, it.y2 - it.y1);
+      ctx.restore();
+    } else if (it.mode === 'blur') {
+      drawBlur(ctx, it.x1, it.y1, it.x2 - it.x1, it.y2 - it.y1);
+    } else if (it.mode === 'step') {
+      stepNum += 1;
+      const r = Math.max(16, it.size * 4);
+      ctx.save();
+      ctx.fillStyle = it.color;
+      ctx.beginPath();
+      ctx.arc(it.x1, it.y1, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 ${Math.round(r * 1.1)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(stepNum), it.x1, it.y1 + 1);
+      ctx.restore();
+    }
+  }
+}
+
+function pos(e) {
+  const rect = cv.getBoundingClientRect();
+  return {
+    x: ((e.clientX - rect.left) * cv.width) / rect.width,
+    y: ((e.clientY - rect.top) * cv.height) / rect.height,
+  };
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  if (!img) return;
+  const p = pos(e);
+  if (mode === 'step') {
+    items.push({ mode: 'step', x1: p.x, y1: p.y, color: $('#color').value, size: Number($('#size').value) });
+    render();
+    return;
+  }
+  cv.setPointerCapture(e.pointerId);
+  draft = { mode, x1: p.x, y1: p.y, x2: p.x, y2: p.y, color: $('#color').value, size: Number($('#size').value) };
+});
+
+cv.addEventListener('pointermove', (e) => {
+  if (!draft) return;
+  const p = pos(e);
+  draft.x2 = p.x;
+  draft.y2 = p.y;
+  render(draft);
+});
+
+cv.addEventListener('pointerup', () => {
+  if (!draft) return;
+  if (Math.hypot(draft.x2 - draft.x1, draft.y2 - draft.y1) > 4) items.push(draft);
+  draft = null;
+  render();
+});
+
+$('#undo').addEventListener('click', () => { items.pop(); render(); });
+$('#clear').addEventListener('click', () => { items = []; render(); });
+$('#save').addEventListener('click', async () => {
+  const blob = await canvasToBlob(cv, 'image/png');
+  download(blob, `${fileName}-annotated.png`);
+});
+
+dropZone($('#drop'), {
+  accept: 'image/*',
+  label: 'Choose a screenshot or image',
+  onFiles: async ([file]) => {
+    fileName = baseName(file.name);
+    img = await loadImage(file);
+    cv.width = img.naturalWidth;
+    cv.height = img.naturalHeight;
+    items = [];
+    $('#work').hidden = false;
+    render();
+  },
+});
+</script>
+</body>
+</html>

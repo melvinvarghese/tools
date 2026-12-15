@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>XIRR calculator: annualized return for irregular cashflows, free online</title>
+<meta name="description" content="Calculate the exact annualized XIRR return from irregular investment and withdrawal dates and amounts locally in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/xirr-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="XIRR calculator: annualized return for irregular cashflows, free online">
+<meta property="og:description" content="Calculate the exact annualized XIRR return from irregular investment and withdrawal dates and amounts locally in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/xirr-calculator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/xirr-calculator/#app","name":"XIRR calculator","url":"https://tools.melvinvarghese.in/tools/xirr-calculator/","description":"Calculate the exact annualized XIRR return from irregular investment and withdrawal dates and amounts locally in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tools.melvinvarghese.in/calculators/"},{"@type":"ListItem","position":3,"name":"XIRR calculator","item":"https://tools.melvinvarghese.in/tools/xirr-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What sign should investments have?","acceptedAnswer":{"@type":"Answer","text":"Enter outflows (investments) as negative numbers and inflows or current value as positive."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="xirr-calculator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/calculators/">Calculators</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>XIRR calculator</h1>
+    <p>Enter dates and cashflows (negative for investments, positive for redemptions or current value) to calculate exact annualized XIRR.</p>
+  </header>
+  <div class="panel stack">
+    <div class="field">
+      <label for="rows">Date, Amount (one per line, YYYY-MM-DD, amount)</label>
+      <textarea id="rows" class="code" style="min-height:160px">2024-01-10, -50000
+2024-07-10, -50000
+2025-01-10, -50000
+2026-01-10, 185000</textarea>
+    </div>
+    <div class="panel" style="margin-bottom:0;background:var(--field)">
+      <span class="muted small">Annualized return (XIRR)</span>
+      <div id="out" style="font-size:2.2rem;font-weight:800;color:var(--ok)">0.00%</div>
+      <p class="msg bad" id="err" hidden style="margin:8px 0 0"></p>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to calculate XIRR</h2>
+  <ol class="steps">
+    <li>Enter YYYY-MM-DD, amount rows (negative for investments, positive for returns).</li>
+    <li>View the annualized XIRR percentage immediately.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="what-sign-should-investments-have">What sign should investments have?</h3>
+    <p>Enter outflows (investments) as negative numbers and inflows or current value as positive.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other calculators</h2>
+  <ul class="index">
+    <li><a href="/tools/unit-converter/"><strong>Unit converter</strong><span>Length, weight, temperature, data and more</span></a></li>
+    <li><a href="/tools/percentage-calculator/"><strong>Percentage calculator</strong><span>Percent of a number, and percent change</span></a></li>
+    <li><a href="/tools/emi-calculator/"><strong>EMI and loan calculator</strong><span>Monthly payment and total interest on a loan</span></a></li>
+    <li><a href="/tools/sip-calculator/"><strong>SIP calculator</strong><span>What a monthly investment could grow to</span></a></li>
+    <li><a href="/tools/compound-interest/"><strong>Compound interest calculator</strong><span>Growth of savings with compounding</span></a></li>
+    <li><a href="/tools/gst-calculator/"><strong>GST calculator</strong><span>Add or remove GST from a price</span></a></li>
+    <li><a href="/tools/bmi-calculator/"><strong>BMI calculator</strong><span>Body mass index in metric or imperial</span></a></li>
+    <li><a href="/tools/number-to-words/"><strong>Number to words</strong><span>Write a number or amount in words</span></a></li>
+    <li><a href="/tools/roman-numerals/"><strong>Roman numeral converter</strong><span>Numbers to Roman numerals and back</span></a></li>
+    <li><a href="/tools/scientific-calculator/"><strong>Scientific calculator</strong><span>Trigonometry, logs, powers and roots</span></a></li>
+    <li><a href="/tools/discount-calculator/"><strong>Discount calculator</strong><span>Sale price after a percentage off</span></a></li>
+    <li><a href="/tools/tip-calculator/"><strong>Tip and bill splitter</strong><span>Split a bill and tip between people</span></a></li>
+    <li><a href="/tools/fd-calculator/"><strong>FD calculator</strong><span>Fixed deposit maturity amount and interest</span></a></li>
+    <li><a href="/tools/cgpa-to-percentage/"><strong>CGPA to percentage</strong><span>Convert CGPA to percentage and back</span></a></li>
+    <li><a href="/tools/statistics-calculator/"><strong>Mean, median and mode</strong><span>Average, median, mode, range and standard deviation</span></a></li>
+    <li><a href="/tools/fraction-calculator/"><strong>Fraction calculator</strong><span>Add, subtract, multiply and divide fractions</span></a></li>
+    <li><a href="/tools/aspect-ratio-calculator/"><strong>Aspect ratio calculator</strong><span>Width or height for a ratio like 16:9</span></a></li>
+    <li><a href="/tools/calorie-calculator/"><strong>Calorie calculator</strong><span>Daily calories to keep, lose or gain weight</span></a></li>
+    <li><a href="/tools/indian-currency-counter/"><strong>Indian currency note counter</strong><span>Count rupee notes and coins by denomination</span></a></li>
+    <li><a href="/tools/cheque-writing-assistant/"><strong>Cheque writing assistant</strong><span>Write rupees and paise in words with lakh and crore</span></a></li>
+    <li><a href="/tools/land-area-converter/"><strong>Land area converter</strong><span>Convert cent, acre, are, hectare, square feet and square metres</span></a></li>
+    <li><a href="/tools/gold-price-calculator/"><strong>Gold price and making charge calculator</strong><span>Estimate jewellery cost from weight, rate and extra charges</span></a></li>
+    <li><a href="/tools/rd-calculator/"><strong>Recurring deposit calculator</strong><span>Estimate maturity and interest on monthly deposits</span></a></li>
+    <li><a href="/tools/ppf-calculator/"><strong>PPF calculator</strong><span>Project contributions and annual interest over a chosen term</span></a></li>
+    <li><a href="/tools/loan-prepayment-calculator/"><strong>Loan prepayment calculator</strong><span>Compare interest and remaining term after an extra payment</span></a></li>
+    <li><a href="/tools/fuel-cost-calculator/"><strong>Fuel cost and mileage calculator</strong><span>Calculate trip fuel costs and mileage from measured litres</span></a></li>
+    <li><a href="/tools/indian-fiscal-year/"><strong>Indian fiscal year calculator</strong><span>Find the April to March year, quarter and following year</span></a></li>
+    <li><a href="/tools/electricity-bill-estimator/"><strong>Electricity bill estimator</strong><span>Estimate a bill with editable slab rates and fixed charges</span></a></li>
+    <li><a href="/tools/indian-number-format-converter/"><strong>Indian number format converter</strong><span>Convert batches of digit strings between Indian and international comma grouping</span></a></li>
+    <li><a href="/tools/group-expense-settlement/"><strong>Group expense settlement</strong><span>Split multiple expenses with different payers and participants and suggest transfers</span></a></li>
+    <li><a href="/tools/cgpa-calculator/"><strong>CGPA calculator</strong><span>Calculate CGPA from semester SGPA and credits</span></a></li>
+    <li><a href="/tools/attendance-calculator/"><strong>Attendance calculator</strong><span>Find how many classes to attend or miss for a target percentage</span></a></li>
+    <li><a href="/tools/lcm-hcf-calculator/"><strong>LCM and HCF calculator</strong><span>Find the least common multiple and greatest common divisor of several integers</span></a></li>
+    <li><a href="/tools/ratio-calculator/"><strong>Ratio calculator</strong><span>Simplify ratios, solve proportions and divide an amount</span></a></li>
+    <li><a href="/tools/prime-number-checker/"><strong>Prime number checker</strong><span>Test integers for primality and see a factor for composite numbers</span></a></li>
+    <li><a href="/tools/quadratic-equation-solver/"><strong>Quadratic equation solver</strong><span>Find real and complex roots with discriminant steps</span></a></li>
+    <li><a href="/tools/final-grade-calculator/"><strong>Final grade calculator</strong><span>Estimate the exam marks needed to reach your target grade</span></a></li>
+    <li><a href="/tools/cricket-run-rate-calculator/"><strong>Cricket run rate calculator</strong><span>Calculate current and required runs per over in a chase</span></a></li>
+    <li><a href="/tools/height-comparison/"><strong>Height comparison</strong><span>Compare heights side by side on a common scale</span></a></li>
+    <li><a href="/tools/area-calculator/"><strong>Area calculator</strong><span>Measure rectangles, circles, triangles and trapeziums</span></a></li>
+    <li><a href="/tools/volume-calculator/"><strong>Volume calculator</strong><span>Calculate volume of boxes, cubes, cylinders, cones and spheres</span></a></li>
+    <li><a href="/tools/cubic-feet-calculator/"><strong>Cubic feet calculator</strong><span>Estimate CFT for timber, parcels and rectangular objects</span></a></li>
+    <li><a href="/tools/matrix-calculator/"><strong>Matrix calculator</strong><span>Add, multiply and transpose matrices or calculate a determinant</span></a></li>
+    <li><a href="/tools/square-root-calculator/"><strong>Square root calculator</strong><span>Find square roots, cube roots and simplified radicals</span></a></li>
+    <li><a href="/tools/dog-age-calculator/"><strong>Dog age calculator</strong><span>Estimate dog years in human years by adult size</span></a></li>
+    <li><a href="/tools/hra-calculator/"><strong>HRA exemption calculator</strong><span>Calculate exempt and taxable House Rent Allowance under Indian tax rules</span></a></li>
+    <li><a href="/tools/gratuity-calculator/"><strong>Gratuity calculator</strong><span>Estimate Indian gratuity payout from basic + DA and years of service</span></a></li>
+    <li><a href="/tools/tds-calculator/"><strong>TDS deduction calculator</strong><span>Calculate TDS deducted and net payable for Indian TDS sections</span></a></li>
+    <li><a href="/tools/income-tax-regime-comparator/"><strong>Old vs New tax regime comparator</strong><span>Compare Indian income tax liability under Old and New regimes</span></a></li>
+    <li><a href="/tools/epf-calculator/"><strong>EPF &amp; VPF corpus calculator</strong><span>Project Employee Provident Fund maturity balance at retirement</span></a></li>
+    <li><a href="/tools/step-up-sip-calculator/"><strong>Step-Up SIP calculator</strong><span>Project mutual fund SIP growth with annual percentage top-ups</span></a></li>
+    <li><a href="/tools/swp-calculator/"><strong>SWP calculator</strong><span>Estimate monthly retirement withdrawals and remaining corpus</span></a></li>
+    <li><a href="/tools/lumpsum-calculator/"><strong>Lumpsum investment calculator</strong><span>Calculate compound growth on a one-time lumpsum investment</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $ } from '../../assets/js/site.js';
+
+function xirr(flows) {
+  const t0 = flows[0].date;
+  const f = (r) => flows.reduce((acc, c) => acc + c.amt / Math.pow(1 + r, (c.date - t0) / 31536000000), 0);
+  let lo = -0.99, hi = 10;
+  let flo = f(lo), fhi = f(hi);
+  if (flo * fhi > 0) throw new Error('Cashflows must include both negative (invested) and positive (returned) amounts.');
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    const fmid = f(mid);
+    if (Math.abs(fmid) < 1e-6) return mid;
+    if (flo * fmid <= 0) { hi = mid; fhi = fmid; }
+    else { lo = mid; flo = fmid; }
+  }
+  return (lo + hi) / 2;
+}
+
+function calc() {
+  $('#err').hidden = true;
+  try {
+    const flows = $('#rows').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+      const [d, a] = l.split(',').map((x) => x.trim());
+      const date = Date.parse(d);
+      const amt = parseFloat(a);
+      if (Number.isNaN(date) || Number.isNaN(amt)) throw new Error(`Invalid row: "${l}"`);
+      return { date, amt };
+    }).sort((a, b) => a.date - b.date);
+    if (flows.length < 2) throw new Error('Enter at least 2 cashflows.');
+    const rate = xirr(flows);
+    $('#out').textContent = (rate * 100).toFixed(2) + '%';
+  } catch (e) {
+    $('#out').textContent = '—';
+    $('#err').textContent = e.message;
+    $('#err').hidden = false;
+  }
+}
+
+$('#rows').addEventListener('input', calc);
+calc();
+</script>
+</body>
+</html>

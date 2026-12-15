@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>GPA &amp; SGPA calculator: 4.0 and 10.0 grade point calculator, free online</title>
+<meta name="description" content="Calculate your semester GPA or SGPA on a 4.0 or 10.0 scale with course credits and letter grades. Runs locally in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/gpa-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="GPA &amp; SGPA calculator: 4.0 and 10.0 grade point calculator, free online">
+<meta property="og:description" content="Calculate your semester GPA or SGPA on a 4.0 or 10.0 scale with course credits and letter grades. Runs locally in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/gpa-calculator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/gpa-calculator/#app","name":"GPA & SGPA calculator","url":"https://tools.melvinvarghese.in/tools/gpa-calculator/","description":"Calculate your semester GPA or SGPA on a 4.0 or 10.0 scale with course credits and letter grades. Runs locally in your browser.","applicationCategory":"EducationalApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Education tools","item":"https://tools.melvinvarghese.in/education-tools/"},{"@type":"ListItem","position":3,"name":"GPA & SGPA calculator","item":"https://tools.melvinvarghese.in/tools/gpa-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is GPA calculated?","acceptedAnswer":{"@type":"Answer","text":"Each course’s credit hours are multiplied by its grade points, summed, and divided by total credits."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="gpa-calculator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/education-tools/">Education tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>GPA &amp; SGPA calculator</h1>
+    <p>Add your courses, credit hours and grades to calculate your semester GPA or SGPA on a 4.0 or 10.0 scale.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow">
+        <label for="scale">Grade scale</label>
+        <select id="scale">
+          <option value="10">10.0 Scale (O / A+ / A / B+ / B / C / P / F)</option>
+          <option value="4">4.0 Scale (A / A- / B+ / B / B- / C+ / C / D / F)</option>
+        </select>
+      </div>
+      <button class="btn" id="addRow" type="button">Add course</button>
+    </div>
+    <div id="rows" class="stack"></div>
+    <div class="panel" style="margin-bottom:0;background:var(--field)">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div>
+          <span class="muted small">Calculated GPA / SGPA</span>
+          <div id="gpa" style="font-size:2.4rem;font-weight:800;line-height:1.1">0.00</div>
+        </div>
+        <div class="muted small" id="creditsOut">0 total credits</div>
+      </div>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to use the GPA &amp; SGPA calculator</h2>
+  <ol class="steps">
+    <li>Choose a 4.0 or 10.0 grade scale.</li>
+    <li>Enter each course’s credits and grade to see your GPA update live.</li>
+  </ol>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-is-gpa-calculated">How is GPA calculated?</h3>
+    <p>Each course’s credit hours are multiplied by its grade points, summed, and divided by total credits.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other education tools</h2>
+  <ul class="index">
+    <li><a href="/tools/multiplication-table-generator/"><strong>Multiplication table generator</strong><span>Print times tables with answers or blank spaces for practice</span></a></li>
+    <li><a href="/tools/graph-paper-generator/"><strong>Graph paper generator</strong><span>Create printable A4 graph paper with custom spacing and colour</span></a></li>
+    <li><a href="/tools/omr-sheet-generator/"><strong>OMR sheet generator</strong><span>Print a practice answer sheet with 25 to 200 multiple-choice questions</span></a></li>
+    <li><a href="/tools/school-timetable-maker/"><strong>School timetable maker</strong><span>Plan periods and breaks across the school week</span></a></li>
+    <li><a href="/tools/marks-percentage-calculator/"><strong>Marks percentage calculator</strong><span>Calculate subject percentages and combined exam marks</span></a></li>
+    <li><a href="/tools/easy-grade-calculator/"><strong>Easy grade calculator</strong><span>Convert wrong answers into a score and custom letter grade</span></a></li>
+    <li><a href="/tools/negative-marking-calculator/"><strong>Negative marking calculator</strong><span>Estimate exam marks after wrong-answer deductions</span></a></li>
+    <li><a href="/tools/long-division-calculator/"><strong>Long division calculator</strong><span>See each division step with the quotient and remainder</span></a></li>
+    <li><a href="/tools/flashcard-maker/"><strong>Flashcard maker</strong><span>Make printable question and answer cards from your notes</span></a></li>
+    <li><a href="/tools/handwriting-practice-sheet/"><strong>Handwriting practice sheet</strong><span>Make dotted tracing worksheets for letters and words</span></a></li>
+    <li><a href="/tools/lined-paper-generator/"><strong>Lined paper generator</strong><span>Print ruled, dotted or double-lined notebook paper</span></a></li>
+    <li><a href="/tools/music-staff-paper-generator/"><strong>Music staff &amp; guitar TAB paper</strong><span>Download printable A4 5-line manuscript or 6-line guitar TAB PDF</span></a></li>
+    <li><a href="/tools/isometric-grid-paper-generator/"><strong>Isometric &amp; dot grid paper</strong><span>Download printable A4 isometric triangle or dot grid PDF</span></a></li>
+    <li><a href="/tools/math-worksheet-generator/"><strong>Math worksheet generator</strong><span>Generate randomised arithmetic drill sheets with an answer key PDF</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const SCALES = {
+  10: [
+    ['O (10)', 10], ['A+ (9)', 9], ['A (8)', 8], ['B+ (7)', 7],
+    ['B (6)', 6], ['C (5)', 5], ['P (4)', 4], ['F (0)', 0],
+  ],
+  4: [
+    ['A (4.0)', 4.0], ['A- (3.7)', 3.7], ['B+ (3.3)', 3.3], ['B (3.0)', 3.0],
+    ['B- (2.7)', 2.7], ['C+ (2.3)', 2.3], ['C (2.0)', 2.0], ['D (1.0)', 1.0], ['F (0.0)', 0.0],
+  ],
+};
+
+const rowsEl = $('#rows');
+const scaleEl = $('#scale');
+
+function addCourse(name = '', credits = 3, gradeIdx = 0) {
+  const opts = SCALES[scaleEl.value];
+  const sel = h('select', { onchange: calc },
+    ...opts.map(([label, val], idx) => h('option', { value: val, selected: idx === gradeIdx }, label))
+  );
+  const cred = h('input', { type: 'number', min: '0.5', step: '0.5', value: String(credits), oninput: calc });
+  const course = h('input', { type: 'text', placeholder: 'Course name (optional)', value: name });
+  const row = h('div', { class: 'row' },
+    h('div', { class: 'field grow' }, course),
+    h('div', { class: 'field', style: 'width:110px' }, cred),
+    h('div', { class: 'field', style: 'width:150px' }, sel),
+    h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { row.remove(); calc(); } }, 'Remove')
+  );
+  row._cred = cred;
+  row._sel = sel;
+  rowsEl.append(row);
+  calc();
+}
+
+function calc() {
+  let totalPts = 0;
+  let totalCred = 0;
+  for (const row of rowsEl.children) {
+    const c = parseFloat(row._cred.value) || 0;
+    const g = parseFloat(row._sel.value) || 0;
+    if (c > 0) {
+      totalCred += c;
+      totalPts += c * g;
+    }
+  }
+  $('#gpa').textContent = totalCred ? (totalPts / totalCred).toFixed(2) : '0.00';
+  $('#creditsOut').textContent = `${totalCred} total credits`;
+}
+
+scaleEl.addEventListener('change', () => {
+  const opts = SCALES[scaleEl.value];
+  for (const row of rowsEl.children) {
+    row._sel.replaceChildren(...opts.map(([label, val]) => h('option', { value: val }, label)));
+  }
+  calc();
+});
+
+$('#addRow').addEventListener('click', () => addCourse('', 3, 0));
+addCourse('Course 1', 4, 0);
+addCourse('Course 2', 3, 1);
+addCourse('Course 3', 3, 2);
+</script>
+</body>
+</html>
