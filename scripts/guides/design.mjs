@@ -1,4 +1,14 @@
 export default {
+  'css-flexbox-playground': {
+    how: "use CSS flexbox playground",
+    steps: ["Choose the main direction, spacing and wrapping behaviour.","Select Run.","Apply the generated declarations to the parent container."],
+    faq: [["Why do items wrap differently on my site?","Item sizes and the available container width affect line breaks."]],
+  },
+  'css-clip-path-generator': {
+    how: "use CSS clip-path generator",
+    steps: ["Enter each polygon vertex as an X,Y pair from 0 to 100.","Select Run.","Preview the shape and copy the clip-path declaration."],
+    faq: [["Where is the origin?","The top left is 0,0. The right and bottom edges are at 100 percent."]],
+  },
   'golden-ratio-calculator': {
     how: "use the Golden Ratio Calculator",
     steps: ["Split a length into golden ratio proportions.","Enter the full length and review both parts."],

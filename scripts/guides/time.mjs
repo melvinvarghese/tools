@@ -1,5 +1,20 @@
 // How-to steps and questions for the time tools. [[slug]] links to another tool.
 export default {
+  'event-calendar-file-generator': {
+    how: "use Event calendar file generator",
+    steps: ["Enter a title, location and UTC start and finish times.","Select Run.","Download the ICS file and check the time in your calendar."],
+    faq: [["What does the all-day option use?","It creates one calendar day using the start date."]],
+  },
+  'shift-roster-maker': {
+    how: "use Shift roster maker",
+    steps: ["Use a calendar date and 24-hour start and finish times for each shift.","Select Run.","Review the overlap column for scheduling conflicts."],
+    faq: [["Can a shift cross midnight?","An end time at or before the start is treated as the following day."]],
+  },
+  'time-duration-adder': {
+    how: "use Time duration adder",
+    steps: ["Enter one duration per line with seconds in the last position.","Select Run.","Copy the total in hours, minutes and seconds."],
+    faq: [["Does the total wrap after midnight?","No. Adding 23:45:00 and 01:30:00 gives 25:15:00."]],
+  },
   'online-scoreboard': {
     how: "use the Online scoreboard",
     steps: ["Name both teams, set a time and use the scoring buttons."],

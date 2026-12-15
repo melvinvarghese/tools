@@ -1,6 +1,31 @@
 // How-to steps and questions for the audio, video and ZIP tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'video-contact-sheet': {
+    how: "use Video contact sheet",
+    steps: ["Choose a video that plays in your browser and specify a frame count.","Select Run.","Review the time labels and download the PNG index."],
+    faq: [["How are frames selected?","Each frame is sampled near the middle of an equal interval of the video."]],
+  },
+  'subtitle-editor-and-converter': {
+    how: "use Subtitle editor and converter",
+    steps: ["Paste subtitle cues or open an SRT or WebVTT file.","Select Run.","Adjust the time offset, select the output format and check the cue order."],
+    faq: [["Are styling and cue settings preserved?","The conversion focuses on text and timings. Advanced layout metadata is omitted."]],
+  },
+  'audio-waveform-image-maker': {
+    how: "use Audio waveform image maker",
+    steps: ["Choose a recording, output dimensions and waveform colour.","Select Run.","Save the preview as a PNG."],
+    faq: [["How are stereo channels represented?","The waveform uses the largest sample magnitude across channels in each pixel interval."]],
+  },
+  'audio-joiner': {
+    how: "use Audio joiner",
+    steps: ["Select recordings and specify their order by file number.","Select Run.","Choose the gap duration and save the joined WAV."],
+    faq: [["Can I mix mono and stereo?","Mono is copied to both output channels for a stereo result."]],
+  },
+  'animated-gif-splitter': {
+    how: "use Animated GIF splitter",
+    steps: ["Open an animated GIF in a browser with ImageDecoder support.","Select Run.","Review the frame timings and download the PNG archive."],
+    faq: [["Does the ZIP include animation timing?","The ZIP contains individual images. Timings appear separately in the table."]],
+  },
   'file-list-to-excel': {
     how: "use the File list to Excel",
     steps: ["Choose files or a folder.","Review the rows and download the workbook."],

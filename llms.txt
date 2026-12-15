@@ -49,6 +49,15 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [PDF margin editor](https://tools.melvinvarghese.in/tools/pdf-margin-editor/): Add blank space around PDF pages in millimetres
 - [Text to PDF](https://tools.melvinvarghese.in/tools/text-to-pdf/): Turn plain text into a paginated A4 PDF
 - [PDF presentation mode](https://tools.melvinvarghese.in/tools/pdf-presentation/): Show a PDF as a full-screen slideshow
+- [Scanned PDF to text](https://tools.melvinvarghese.in/tools/scanned-pdf-to-text/): Select pages and run OCR locally with a chosen language, including Malayalam
+- [PDF form filler](https://tools.melvinvarghese.in/tools/pdf-form-filler/): Fill existing standard PDF form fields and save a copy
+- [PDF bookmark editor](https://tools.melvinvarghese.in/tools/pdf-bookmark-editor/): Add, rename and reorder simple page bookmarks in a PDF copy
+- [PDF attachment extractor](https://tools.melvinvarghese.in/tools/pdf-attachment-extractor/): List embedded attachments and save selected files without opening them
+- [Split PDF by bookmarks](https://tools.melvinvarghese.in/tools/split-pdf-by-bookmarks/): Export one PDF per top-level chapter in a ZIP and include any front matter
+- [Remove duplicate PDF pages](https://tools.melvinvarghese.in/tools/remove-duplicate-pdf-pages/): Group visually identical page renders and let the user select removals before export
+- [Search across PDFs](https://tools.melvinvarghese.in/tools/search-across-pdfs/): Search selectable text in multiple local PDFs and export filenames, pages and excerpts
+- [PDF table extractor](https://tools.melvinvarghese.in/tools/pdf-table-extractor/): Let users select one rectangular table in a text PDF, adjust column boundaries and export CSV
+- [PDF mail merge](https://tools.melvinvarghese.in/tools/pdf-mail-merge/): Place CSV fields at chosen coordinates on a one-page PDF template and export personalized copies
 
 ## Image tools
 
@@ -102,6 +111,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Film grain generator](https://tools.melvinvarghese.in/tools/film-grain/): Add fine monochrome noise to a photo
 - [White background remover](https://tools.melvinvarghese.in/tools/remove-white-background/): Replace white and near-white pixels with transparency
 - [Image to ICO converter](https://tools.melvinvarghese.in/tools/image-to-ico/): Create a multi-resolution Windows icon
+- [Printable poster tiler](https://tools.melvinvarghese.in/tools/printable-poster-tiler/): Split one large image into printable A4 pages with overlap and alignment marks
+- [Screenshot stitcher](https://tools.melvinvarghese.in/tools/screenshot-stitcher/): Combine scrolling screenshots into a single image with overlap controls for each seam
+- [Colour replacement tool](https://tools.melvinvarghese.in/tools/colour-replacement-tool/): Pick a source colour, adjust tolerance and replace matching pixels while preserving opacity
+- [Photo contact sheet](https://tools.melvinvarghese.in/tools/photo-contact-sheet/): Make a printable index from a folder of photos with filenames and optional dates
 
 ## Audio, video and file tools
 
@@ -126,6 +139,11 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [File inspector](https://tools.melvinvarghese.in/tools/file-inspector/): Inspect the name, size, modification date and first bytes of a file
 - [File size analyzer](https://tools.melvinvarghese.in/tools/file-size-analyzer/): Rank files by size and compare their share of the total
 - [File list to Excel](https://tools.melvinvarghese.in/tools/file-list-to-excel/): Export filenames, paths and sizes as an XLSX workbook
+- [Animated GIF splitter](https://tools.melvinvarghese.in/tools/animated-gif-splitter/): Decode frames, show timings and export composited PNGs in a ZIP
+- [Audio joiner](https://tools.melvinvarghese.in/tools/audio-joiner/): Reorder recordings, insert optional gaps and export a single WAV file
+- [Audio waveform image maker](https://tools.melvinvarghese.in/tools/audio-waveform-image-maker/): Select a recording, choose dimensions and colours and export a waveform PNG
+- [Subtitle editor and converter](https://tools.melvinvarghese.in/tools/subtitle-editor-and-converter/): Read SRT and WebVTT, shift timestamps, edit cues and save either format
+- [Video contact sheet](https://tools.melvinvarghese.in/tools/video-contact-sheet/): Sample evenly spaced frames with timestamps and export an image index
 
 ## Text tools
 
@@ -165,6 +183,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Smart Quotes Converter](https://tools.melvinvarghese.in/tools/smart-quotes-converter/): Convert straight quotes to curly quotes or reverse them
 - [Fancy Text to Plain Text](https://tools.melvinvarghese.in/tools/fancy-text-to-plain-text/): Normalize decorative Unicode lettering to standard characters
 - [Line Number Generator](https://tools.melvinvarghese.in/tools/line-number-generator/): Prefix each line with a sequence number
+- [Compare two lists](https://tools.melvinvarghese.in/tools/compare-two-lists/): Paste two lists and copy shared or unique entries with optional case and space matching
+- [Teleprompter](https://tools.melvinvarghese.in/tools/teleprompter/): Paste a speech, set a comfortable size and scroll speed, then pause or mirror the text
 
 ## Developer tools
 
@@ -216,6 +236,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [SQL IN Clause Generator](https://tools.melvinvarghese.in/tools/sql-in-clause-generator/): Convert lines of values into an SQL IN list
 - [Regex Match Extractor](https://tools.melvinvarghese.in/tools/regex-match-extractor/): Collect matches or captured groups from text
 - [Whitespace Visualizer](https://tools.melvinvarghese.in/tools/whitespace-visualizer/): Reveal spaces, tabs and newlines in text
+- [List to dropdown options](https://tools.melvinvarghese.in/tools/list-to-dropdown-options/): Convert a list or value-label pairs into HTML select options
+- [JSON field extractor](https://tools.melvinvarghese.in/tools/json-field-extractor/): Choose a nested field in an array of records and copy or download the values
 
 ## Generators
 
@@ -241,6 +263,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Certificate generator](https://tools.melvinvarghese.in/tools/certificate-generator/): Create certificates for one person or a CSV list of recipients
 - [vCard QR Generator](https://tools.melvinvarghese.in/tools/vcard-qr-generator/): Turn contact details into a scannable QR code
 - [Random Team Generator](https://tools.melvinvarghese.in/tools/random-team-generator/): Shuffle names into balanced teams
+- [WhatsApp link generator](https://tools.melvinvarghese.in/tools/whatsapp-link-generator/): Enter a number with country code and an optional message
+- [Bulk QR code generator](https://tools.melvinvarghese.in/tools/bulk-qr-code-generator/): Import labels and links from CSV, preview a sheet and export A4 PDF or a ZIP of PNGs
+- [Numbered ticket generator](https://tools.melvinvarghese.in/tools/numbered-ticket-generator/): Generate printable tickets with matching stubs, a prefix and consecutive numbers
+- [Name tent card maker](https://tools.melvinvarghese.in/tools/name-tent-card-maker/): Turn a guest list into foldable table cards, with the far face rotated for folding
 
 ## Calculators
 
@@ -272,6 +298,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Fuel cost and mileage calculator](https://tools.melvinvarghese.in/tools/fuel-cost-calculator/): Calculate trip fuel costs and mileage from measured litres
 - [Indian fiscal year calculator](https://tools.melvinvarghese.in/tools/indian-fiscal-year/): Find the April to March year, quarter and following year
 - [Electricity bill estimator](https://tools.melvinvarghese.in/tools/electricity-bill-estimator/): Estimate a bill with editable slab rates and fixed charges
+- [Indian number format converter](https://tools.melvinvarghese.in/tools/indian-number-format-converter/): Convert batches of digit strings between Indian and international comma grouping
+- [Group expense settlement](https://tools.melvinvarghese.in/tools/group-expense-settlement/): Split multiple expenses with different payers and participants and suggest transfers
 
 ## Business tools
 
@@ -308,6 +336,25 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Savings Goal Calculator](https://tools.melvinvarghese.in/tools/savings-goal-calculator/): Find the monthly deposit needed to reach a target
 - [Inflation Calculator](https://tools.melvinvarghese.in/tools/inflation-calculator/): Estimate price changes at a constant annual rate
 - [CAGR Calculator](https://tools.melvinvarghese.in/tools/cagr-calculator/): Measure compound annual growth between two values
+- [SKU generator](https://tools.melvinvarghese.in/tools/sku-generator/): Combine product, size, colour and a padded sequence into a CSV of unique stock codes
+- [Reorder point calculator](https://tools.melvinvarghese.in/tools/reorder-point-calculator/): Estimate a stock trigger from daily usage, delivery lead time and a user-entered reserve
+- [Selling price after fees](https://tools.melvinvarghese.in/tools/selling-price-after-fees/): Find the minimum sale price for a target cash profit after fixed and percentage fees
+- [Volumetric weight calculator](https://tools.melvinvarghese.in/tools/volumetric-weight-calculator/): Use package dimensions, actual weight and a user-supplied shipping divisor to compare actual and volumetric weight
+- [Meeting cost calculator](https://tools.melvinvarghese.in/tools/meeting-cost-calculator/): Enter participant groups, hourly costs and duration to estimate one meeting or a recurring series
+- [Cash drawer reconciliation](https://tools.melvinvarghese.in/tools/cash-drawer-reconciliation/): Compare counted cash with opening float plus cash sales less refunds and payouts
+- [Payment reconciliation](https://tools.melvinvarghese.in/tools/payment-reconciliation/): Match two CSV exports by reference and amount
+- [Invoice due date tracker](https://tools.melvinvarghese.in/tools/invoice-due-date-tracker/): Import invoice dates, terms, amounts and payments
+- [Customer statement generator](https://tools.melvinvarghese.in/tools/customer-statement-generator/): Turn opening balance, charges and payments into a running statement and PDF
+- [Petty cash book](https://tools.melvinvarghese.in/tools/petty-cash-book/): Record cash received and spent with categories, running balance and CSV export
+- [Stock movement register](https://tools.melvinvarghese.in/tools/stock-movement-register/): Combine opening quantities, receipts, sales and returns by SKU to calculate closing stock
+- [Inventory valuation](https://tools.melvinvarghese.in/tools/inventory-valuation/): Multiply counted quantities by supplied unit costs and group totals by category
+- [Purchase comparison sheet](https://tools.melvinvarghese.in/tools/purchase-comparison-sheet/): Compare supplier quotes by pack size, quantity, discounts and delivery charges
+- [Job card generator](https://tools.melvinvarghese.in/tools/job-card-generator/): Create a printable service or repair intake form with reported issue, accessories and estimate
+- [Rental return tracker](https://tools.melvinvarghese.in/tools/rental-return-tracker/): Track borrowed items, due dates and partial returns in a local CSV-backed session
+- [Price list maker](https://tools.melvinvarghese.in/tools/price-list-maker/): Turn product CSV rows into a grouped PDF catalogue with optional SKU and unit columns
+- [Thermal receipt layout maker](https://tools.melvinvarghese.in/tools/thermal-receipt-layout-maker/): Prepare a narrow point-of-sale receipt PDF for 58 mm or 80 mm rolls with itemized totals
+- [Attendance register](https://tools.melvinvarghese.in/tools/attendance-register/): Create a monthly attendance grid with daily marks, totals and Excel export
+- [Envelope address printer](https://tools.melvinvarghese.in/tools/envelope-address-printer/): Place sender and recipient text directly on a selected envelope size with offsets
 
 ## Time tools
 
@@ -321,6 +368,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Week number](https://tools.melvinvarghese.in/tools/week-number/): Which week of the year a date falls in
 - [Age calculator](https://tools.melvinvarghese.in/tools/age-calculator/): Exact age in years, months and days
 - [Online scoreboard](https://tools.melvinvarghese.in/tools/online-scoreboard/): Track two teams, undo scores and run a match clock
+- [Time duration adder](https://tools.melvinvarghese.in/tools/time-duration-adder/): Paste a list of video or task durations in HH:MM:SS or MM:SS and total them without a 24-hour rollover
+- [Shift roster maker](https://tools.melvinvarghese.in/tools/shift-roster-maker/): Assign named staff to shifts, highlight clashes and export a weekly schedule
+- [Event calendar file generator](https://tools.melvinvarghese.in/tools/event-calendar-file-generator/): Create an ICS download for a one-off event with a location and optional description
 
 ## Device tools
 
@@ -347,6 +397,14 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSV column merger](https://tools.melvinvarghese.in/tools/csv-column-merger/): Join selected fields using a custom separator
 - [CSV to SQL](https://tools.melvinvarghese.in/tools/csv-to-sql/): Generate SQL INSERT statements from header-based CSV
 - [JSON to SQL](https://tools.melvinvarghese.in/tools/json-to-sql/): Convert an array of JSON objects into SQL inserts
+- [Excel to CSV](https://tools.melvinvarghese.in/tools/excel-to-csv/): Choose a sheet in an XLSX workbook and export its values as UTF-8 CSV
+- [CSV to Excel](https://tools.melvinvarghese.in/tools/csv-to-excel/): Turn a delimited file into an XLSX workbook with a header row and text-safe columns
+- [Merge CSV files](https://tools.melvinvarghese.in/tools/merge-csv-files/): Stack files with matching column names into one download
+- [CSV file splitter](https://tools.melvinvarghese.in/tools/csv-file-splitter/): Split a table into files by row count or group, keep headers and download a ZIP
+- [Table transposer](https://tools.melvinvarghese.in/tools/table-transposer/): Paste a spreadsheet range or CSV to swap rows and columns and copy it back
+- [CSV to Markdown table](https://tools.melvinvarghese.in/tools/csv-to-markdown-table/): Convert spreadsheet rows to a Markdown table with column alignment controls
+- [Excel worksheet comparison](https://tools.melvinvarghese.in/tools/excel-worksheet-comparison/): Select a key column in each workbook and export added, removed and changed rows
+- [CSV lookup and join](https://tools.melvinvarghese.in/tools/csv-lookup-and-join/): Match two CSV files by key and add selected columns to the primary table
 
 ## Design tools
 
@@ -359,6 +417,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSS Clamp Generator](https://tools.melvinvarghese.in/tools/css-clamp-generator/): Create a fluid CSS length between two viewport widths
 - [Responsive Font Size Calculator](https://tools.melvinvarghese.in/tools/responsive-font-size-calculator/): Estimate fluid font sizes across screen widths
 - [Golden Ratio Calculator](https://tools.melvinvarghese.in/tools/golden-ratio-calculator/): Split a length into golden ratio proportions
+- [CSS clip-path generator](https://tools.melvinvarghese.in/tools/css-clip-path-generator/): Drag or type polygon points, preview the clipped shape and copy percentage-based CSS
+- [CSS flexbox playground](https://tools.melvinvarghese.in/tools/css-flexbox-playground/): Arrange sample items with direction, wrapping, alignment and gap
 
 ## About
 

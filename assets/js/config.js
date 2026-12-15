@@ -12,7 +12,7 @@ export const SITE = {
   gtmId: 'GTM-PNT6X7B9',
   // Google AdSense publisher ID, e.g. 'ca-pub-1234567890123456'.
   // Leave empty until AdSense approves the site; when set, Auto ads load on every page.
-  adsenseClient: '',
+  adsenseClient: 'ca-pub-9405350258891799',
 };
 
 // Third-party libraries, loaded on demand only by the tools that need them.

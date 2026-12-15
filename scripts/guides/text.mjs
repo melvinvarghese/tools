@@ -1,5 +1,15 @@
 // How-to steps and questions for the text tools. [[slug]] links to another tool.
 export default {
+  'teleprompter': {
+    how: "use Teleprompter",
+    steps: ["Paste your script and choose a font size and scrolling speed.","Select Run.","Press Play and use Pause to hold your place."],
+    faq: [["When should I mirror the script?","Use the mirrored view when reading through a reflective teleprompter."]],
+  },
+  'compare-two-lists': {
+    how: "use Compare two lists",
+    steps: ["Put one entry per line in each box and choose how to handle spaces and case.","Select Run.","Filter the downloaded table by First, Second or Both."],
+    faq: [["Are duplicates retained?","Each distinct matching key appears once using its first spelling."]],
+  },
   'line-number-generator': {
     how: "use the Line Number Generator",
     steps: ["Prefix each line with a sequence number.","Set the first number, padding and separator."],

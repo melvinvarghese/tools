@@ -1,5 +1,15 @@
 // How-to steps and questions for the developer tools. [[slug]] links to another tool.
 export default {
+  'json-field-extractor': {
+    how: "use JSON field extractor",
+    steps: ["Paste a JSON array and type a dot-separated field path such as user.name.","Select Run.","Review the output in record order."],
+    faq: [["Can I distinguish absent values from false?","Missing fields show a marker. Zero, false and null retain their JSON values."]],
+  },
+  'list-to-dropdown-options': {
+    how: "use List to dropdown options",
+    steps: ["Enter each option on its own line or use value,label pairs.","Select Run.","Copy the option elements inside a select element."],
+    faq: [["Does the first line become a header?","Every row becomes an option. Remove column headings before conversion."]],
+  },
   'whitespace-visualizer': {
     how: "use the Whitespace Visualizer",
     steps: ["Reveal spaces, tabs and newlines in text.","Paste text and inspect the visible markers."],

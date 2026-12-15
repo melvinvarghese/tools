@@ -1,5 +1,25 @@
 // How-to steps and questions for the image tools. [[slug]] links to another tool.
 export default {
+  'photo-contact-sheet': {
+    how: "use Photo contact sheet",
+    steps: ["Select the photos and choose whether to include dates.","Select Run.","Download the PDF and check the filenames under each thumbnail."],
+    faq: [["Which date is shown?","The optional date is the modification date supplied by the browser."]],
+  },
+  'colour-replacement-tool': {
+    how: "use Colour replacement tool",
+    steps: ["Choose the colour to find and a replacement colour.","Select Run.","Set a tolerance and compare the preview with the original image."],
+    faq: [["Does it change transparency?","The operation changes RGB channels and preserves the original alpha channel."]],
+  },
+  'screenshot-stitcher': {
+    how: "use Screenshot stitcher",
+    steps: ["Choose equal-width screenshots in top-to-bottom order.","Select Run.","Enter top crop values for the second and subsequent screenshots before saving."],
+    faq: [["How do I remove a repeated header?","Include its height in the number of overlapping pixels to remove."]],
+  },
+  'printable-poster-tiler': {
+    how: "use Printable poster tiler",
+    steps: ["Set the desired print width and the overlap between adjacent sheets.","Select Run.","Print the A4 tiles at actual size and align their marked edges."],
+    faq: [["How is poster height calculated?","The original proportions determine height from the selected width."]],
+  },
   'image-to-ico': {
     how: "use the Image to ICO converter",
     steps: ["Choose a square image or logo.","Download the ICO file."],

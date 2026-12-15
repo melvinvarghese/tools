@@ -1,4 +1,44 @@
 export default {
+  'csv-lookup-and-join': {
+    how: "use CSV lookup and join",
+    steps: ["Choose the primary and lookup CSV files and identify the common key column.","Select Run.","Choose columns to bring across and review the output row count."],
+    faq: [["Why did the row count grow?","Multiple matching lookup rows expand the result. Unmatched primary records keep blank lookup cells."]],
+  },
+  'excel-worksheet-comparison': {
+    how: "use Excel worksheet comparison",
+    steps: ["Choose two XLSX files and specify their worksheets and a shared key column.","Select Run.","Review changed, added and removed rows and inspect duplicate keys separately."],
+    faq: [["Do the columns need to match?","Use the same column headings in the same order for both sheets."]],
+  },
+  'csv-to-markdown-table': {
+    how: "use CSV to Markdown table",
+    steps: ["Choose a CSV file or paste tab-separated cells and pick an alignment.","Select Run.","Copy the table into a Markdown editor with table support."],
+    faq: [["Which row supplies headings?","The first row becomes the header. Vertical bars inside cells are escaped."]],
+  },
+  'table-transposer': {
+    how: "use Table transposer",
+    steps: ["Paste a rectangular range including blank cells.","Select Run.","Download the swapped table as a spreadsheet or CSV."],
+    faq: [["Do formulas carry over?","Pasted values are treated as text. Formatting and formulas are not recreated."]],
+  },
+  'csv-file-splitter': {
+    how: "use CSV file splitter",
+    steps: ["Choose a row count or a column number for grouping.","Select Run.","Download the ZIP and check the header of each part."],
+    faq: [["Does the row limit include the header?","Each part gets its own copy of the header in addition to its data rows."]],
+  },
+  'merge-csv-files': {
+    how: "use Merge CSV files",
+    steps: ["Select your CSV files together in the file picker.","Select Run.","Check the combined row count before downloading."],
+    faq: [["Does column order matter?","The first file sets the order. Later columns are matched by exact header name."]],
+  },
+  'csv-to-excel': {
+    how: "use CSV to Excel",
+    steps: ["Paste a table with a header row or choose a CSV file.","Select Run.","Select Download XLSX to keep identifiers such as 001 as text."],
+    faq: [["Which delimiters work?","Use commas or tabs. A selected file takes precedence over pasted text."]],
+  },
+  'excel-to-csv': {
+    how: "use Excel to CSV",
+    steps: ["Open an XLSX file and enter the sheet number, starting at 1.","Select Run.","Choose Download CSV after checking the preview."],
+    faq: [["Are formulas recalculated?","The export uses saved values. Recalculate and save the workbook first if results are missing."]],
+  },
   'json-to-sql': {
     how: "use the JSON to SQL",
     steps: ["Enter the target table.","Paste the object array and review the resulting statements."],

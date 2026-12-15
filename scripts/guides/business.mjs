@@ -1,6 +1,101 @@
 // How-to steps and questions for the business tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'envelope-address-printer': {
+    how: "use Envelope address printer",
+    steps: ["Enter both addresses and choose the envelope size.","Select Run.","Adjust recipient offsets after checking a test print."],
+    faq: [["Which sizes are included?","DL uses 220 × 110 mm and C5 uses 229 × 162 mm in landscape orientation."]],
+  },
+  'attendance-register': {
+    how: "use Attendance register",
+    steps: ["Select the month and put daily marks after each name in day order.","Select Run.","Export the monthly register to Excel to continue editing."],
+    faq: [["How do I leave a day unmarked?","Use an empty field. P means present, A absent and L leave."]],
+  },
+  'thermal-receipt-layout-maker': {
+    how: "use Thermal receipt layout maker",
+    steps: ["List each item with its quantity and unit price and choose a roll width.","Select Run.","Save the PDF and print at actual size with matching paper settings."],
+    faq: [["Does this connect directly to the printer?","The tool creates a PDF. Set the paper width and margins in the printer dialogue."]],
+  },
+  'price-list-maker': {
+    how: "use Price list maker",
+    steps: ["Enter one product per row with its group, code, unit and selling price.","Select Run.","Check the grouped list and download the PDF."],
+    faq: [["Can I omit a code?","Leave the field empty between commas to preserve the position of the next column."]],
+  },
+  'rental-return-tracker': {
+    how: "use Rental return tracker",
+    steps: ["Record the issued and returned quantities for each borrower.","Select Run.","Set a review date to find overdue items with units outstanding."],
+    faq: [["What happens after a partial return?","Only the outstanding quantity remains due."]],
+  },
+  'job-card-generator': {
+    how: "use Job card generator",
+    steps: ["Enter the customer, device, reported issue, accessories and estimate.","Select Run.","Review the first page and download a copy for signatures."],
+    faq: [["How do I include commas in a description?","Wrap the whole description in double quotes."]],
+  },
+  'purchase-comparison-sheet': {
+    how: "use Purchase comparison sheet",
+    steps: ["Use one common unit and supply the pack size and number of packs.","Select Run.","Compare offers ranked by delivered cost per unit."],
+    faq: [["How do I enter discounts?","Enter a total discount amount for the order in the same currency as delivery."]],
+  },
+  'inventory-valuation': {
+    how: "use Inventory valuation",
+    steps: ["Enter each product, its category, quantity and unit cost.","Select Run.","Check category subtotals and missing values before exporting."],
+    faq: [["Is an empty cost the same as zero?","An empty cost is flagged and excluded. A numeric zero is included."]],
+  },
+  'stock-movement-register': {
+    how: "use Stock movement register",
+    steps: ["Start each SKU with an opening row and give every movement a unique reference.","Select Run.","Review closing stock and any negative quantities."],
+    faq: [["Which movements add stock?","Receipts and returns add units. Sales deduct units."]],
+  },
+  'petty-cash-book': {
+    how: "use Petty cash book",
+    steps: ["Enter the opening cash and record each receipt or expense on a separate line.","Select Run.","Check the closing balance before downloading the ledger."],
+    faq: [["Can the balance become negative?","Yes. Review negative balances for missing receipts or incorrect amounts."]],
+  },
+  'customer-statement-generator': {
+    how: "use Customer statement generator",
+    steps: ["Enter the opening balance and list transactions in date order.","Select Run.","Review the running balance and choose a PDF or spreadsheet export."],
+    faq: [["What increases the balance?","Charges increase it and payments decrease it. Rows are processed in input order."]],
+  },
+  'invoice-due-date-tracker': {
+    how: "use Invoice due date tracker",
+    steps: ["Use YYYY-MM-DD dates and enter the term in calendar days.","Select Run.","Set the review date to distinguish overdue and upcoming amounts."],
+    faq: [["How are partial payments treated?","The balance is the original amount less the amount paid. Zero balances are closed."]],
+  },
+  'payment-reconciliation': {
+    how: "use Payment reconciliation",
+    steps: ["Paste sale references and amounts on the left and payment records in the second field.","Select Run.","Review missing, duplicate and mismatched entries before saving."],
+    faq: [["Are repeated references paired automatically?","Duplicate references are listed for review so you can resolve them manually."]],
+  },
+  'cash-drawer-reconciliation': {
+    how: "use Cash drawer reconciliation",
+    steps: ["Enter opening cash, cash sales, refunds, payouts and the counted balance.","Select Run.","Check whether the reported difference is positive or negative."],
+    faq: [["Do UPI payments count as drawer cash?","Use only money that moved through the cash drawer."]],
+  },
+  'meeting-cost-calculator': {
+    how: "use Meeting cost calculator",
+    steps: ["Add a row of headcount and hourly cost for each participant group.","Select Run.","Check the cost for one meeting and the complete series."],
+    faq: [["Which currency is used?","Use a single currency for all rates. No conversion takes place."]],
+  },
+  'volumetric-weight-calculator': {
+    how: "use Volumetric weight calculator",
+    steps: ["Measure the parcel in centimetres and enter the divisor provided by your carrier.","Select Run.","Compare the calculated weight with the scale reading."],
+    faq: [["Is the higher value a final shipping quote?","No. Carrier rounding, tariffs and surcharges are outside this calculation."]],
+  },
+  'selling-price-after-fees': {
+    how: "use Selling price after fees",
+    steps: ["Enter your costs, percentage fee and desired cash profit.","Select Run.","Review the calculated profit after rounding the selling price."],
+    faq: [["Where is the percentage applied?","The fee applies to the sale price. The tool rounds the price up to the next hundredth where necessary."]],
+  },
+  'reorder-point-calculator': {
+    how: "use Reorder point calculator",
+    steps: ["Use the same stock unit for daily demand and reserve quantity.","Select Run.","Compare the trigger quantity with current stock."],
+    faq: [["How does the reserve affect the result?","It is added to expected use during lead time before rounding up."]],
+  },
+  'sku-generator': {
+    how: "use SKU generator",
+    steps: ["Enter a product prefix and comma-separated variations.","Select Run.","Review the generated combinations and export the SKU table."],
+    faq: [["Can I import these into stock tools?","Use the SKU column as a product identifier. Keep your original variation order for repeatable numbering."]],
+  },
   'cagr-calculator': {
     how: "use the CAGR Calculator",
     steps: ["Measure compound annual growth between two values.","Enter the elapsed years."],

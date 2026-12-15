@@ -1,6 +1,51 @@
 // How-to steps and questions for the PDF tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'pdf-mail-merge': {
+    how: "use PDF mail merge",
+    steps: ["Choose a one-page template and paste data with named column headings.","Select Run.","Map the fields to positions from the top left and verify the resulting pages."],
+    faq: [["Does the template remain editable?","Each record becomes a flattened page in one PDF."]],
+  },
+  'pdf-table-extractor': {
+    how: "use PDF table extractor",
+    steps: ["Choose a page and enter the table bounds as percentages of its width and height.","Select Run.","Adjust the column breaks and edit tab-separated cells before exporting."],
+    faq: [["What if cells are grouped together?","Text blocks are assigned by their starting position. Correct merged cells in the preview."]],
+  },
+  'search-across-pdfs': {
+    how: "use Search across PDFs",
+    steps: ["Select several PDFs and enter a phrase to find.","Select Run.","Review page references and export matching excerpts."],
+    faq: [["Will it search a scanned page?","Pages without selectable text are flagged. Run scanned PDF recognition for those."]],
+  },
+  'remove-duplicate-pdf-pages': {
+    how: "use Remove duplicate PDF pages",
+    steps: ["Load a PDF to compare page renderings.","Select Run.","Select only the candidates you want removed and download a copy."],
+    faq: [["Can identical pages have different underlying data?","Yes. Check forms, annotations and links before removing any page."]],
+  },
+  'split-pdf-by-bookmarks': {
+    how: "use Split PDF by bookmarks",
+    steps: ["Choose a document with top-level chapter bookmarks in page order.","Select Run.","Download the ZIP and review each chapter."],
+    faq: [["What happens before the first bookmark?","Any preceding pages are saved as a separate front matter file."]],
+  },
+  'pdf-attachment-extractor': {
+    how: "use PDF attachment extractor",
+    steps: ["Choose a PDF to list its embedded files.","Select Run.","Save individual attachments only from documents you trust."],
+    faq: [["Are page images attachments?","Page artwork is separate. Use Extract images from PDF to save page images."]],
+  },
+  'pdf-bookmark-editor': {
+    how: "use PDF bookmark editor",
+    steps: ["Choose a document and review its existing top-level bookmarks.","Select Run.","Enter a page and title on each line in the desired order and save a copy."],
+    faq: [["Are nested bookmarks supported?","Only flat lists with page destinations are supported. Saving replaces the existing outline."]],
+  },
+  'pdf-form-filler': {
+    how: "use PDF form filler",
+    steps: ["Choose an unsigned PDF that already contains interactive fields.","Select Run.","Edit the fields below the file picker and save a copy."],
+    faq: [["Can I fill a scanned blank form?","A flat scan has no fields. Use Add text to PDF for a flat document."]],
+  },
+  'scanned-pdf-to-text': {
+    how: "use Scanned PDF to text",
+    steps: ["Choose the language that best matches the scanned pages and set the page range.","Select Run.","Review the recognized text before copying or downloading."],
+    faq: [["Why is the first run slower?","The browser loads a recognition engine and language files. Scans remain on your device."]],
+  },
   'pdf-presentation': {
     how: "use the PDF presentation mode",
     steps: ["Open a PDF and enter full screen.","Use the arrow keys or page controls."],

@@ -1,5 +1,25 @@
 // How-to steps and questions for the generators. [[slug]] links to another tool.
 export default {
+  'name-tent-card-maker': {
+    how: "use Name tent card maker",
+    steps: ["Enter one guest name per line and use quotes for names containing commas.","Select Run.","Print on A4 and fold each card along its middle rule."],
+    faq: [["Why is one side upside down?","Folding brings the two faces upright on opposite sides."]],
+  },
+  'numbered-ticket-generator': {
+    how: "use Numbered ticket generator",
+    steps: ["Choose a ticket title, prefix, starting number and quantity.","Select Run.","Check matching numbers on the ticket and its stub before printing."],
+    faq: [["How many tickets fit per sheet?","Six tickets fit on A4. The final sheet may have empty slots."]],
+  },
+  'bulk-qr-code-generator': {
+    how: "use Bulk QR code generator",
+    steps: ["Paste one label and its QR payload per row.","Select Run.","Download a sheet for printing or a ZIP of individual codes."],
+    faq: [["How many codes fit per sheet?","The A4 layout places twelve codes in three columns. Print at actual size and test a scan."]],
+  },
+  'whatsapp-link-generator': {
+    how: "use WhatsApp link generator",
+    steps: ["Type the phone number with its country code and add an optional message.","Select Run.","Copy the generated link or save and scan the QR image."],
+    faq: [["Does this send a message?","No. Opening the link shares the number and draft with WhatsApp. The recipient can see a message only after it is sent."]],
+  },
   'random-team-generator': {
     how: "use the Random Team Generator",
     steps: ["Shuffle names into balanced teams.","Enter one participant per line and choose a team count."],

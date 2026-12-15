@@ -1,5 +1,15 @@
 // How-to steps and questions for the calculators. [[slug]] links to another tool.
 export default {
+  'group-expense-settlement': {
+    how: "use Group expense settlement",
+    steps: ["Use one row per expense and separate the participating names with plus signs.","Select Run.","Review the suggested transfers and save the settlement list."],
+    faq: [["How are leftover cents shared?","Any remainder goes to participants in list order one cent at a time."]],
+  },
+  'indian-number-format-converter': {
+    how: "use Indian number format converter",
+    steps: ["Enter one number per line and choose Indian or international grouping.","Select Run.","Copy the formatted list with its decimal places intact."],
+    faq: [["Is a currency conversion involved?","Only digit grouping changes. The tool uses no exchange rate."]],
+  },
   'electricity-bill-estimator': {
     how: "use the Electricity bill estimator",
     steps: ["Enter the meter readings and your tariff thresholds, rates and fixed costs.","Review the results and change the inputs to compare another scenario."],
