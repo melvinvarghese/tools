@@ -1,5 +1,20 @@
 // How-to steps and questions for the generators. [[slug]] links to another tool.
 export default {
+  'tally-counter': {
+    how: "use the Tally counter",
+    steps: ["Choose a target if needed.","Tap the buttons or use arrow keys."],
+    faq: [["Can I keep the count?","Enable device storage to keep the count in this browser."]],
+  },
+  'couple-name-hashtag-generator': {
+    how: "use the Couple name hashtag generator",
+    steps: ["Enter both names.","Copy a favourite combination or save the whole list."],
+    faq: [["Can I use Malayalam?","Unicode letters and combining marks are kept."]],
+  },
+  'marriage-biodata-maker': {
+    how: "use the Marriage biodata maker",
+    steps: ["Edit the headings and details.","Preview your A4 PDF before saving."],
+    faq: [["Are empty sections printed?","Leave a section blank to omit it."]],
+  },
   'name-tent-card-maker': {
     how: "use Name tent card maker",
     steps: ["Enter one guest name per line and use quotes for names containing commas.","Select Run.","Print on A4 and fold each card along its middle rule."],

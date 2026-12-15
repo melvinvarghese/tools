@@ -1,6 +1,16 @@
 // How-to steps and questions for the business tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'resume-maker': {
+    how: "use the Resume maker",
+    steps: ["Add your contact line and experience.","Check the preview before saving."],
+    faq: [["Can I copy the text?","Standard Latin text is selectable. Complex script lines may render as images."]],
+  },
+  'stamp-maker': {
+    how: "use the Stamp maker",
+    steps: ["Enter a business name and location.","Choose the ink colour and save PNG."],
+    faq: [["Can I use a date?","Enter a date in the centre line or use the date option."]],
+  },
   'envelope-address-printer': {
     how: "use Envelope address printer",
     steps: ["Enter both addresses and choose the envelope size.","Select Run.","Adjust recipient offsets after checking a test print."],

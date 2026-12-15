@@ -1,6 +1,11 @@
 // How-to steps and questions for the audio, video and ZIP tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'tap-tempo': {
+    how: "use the Tap tempo",
+    steps: ["Tap on successive beats.","Read the average BPM."],
+    faq: [["How does a pause affect the result?","A pause longer than three seconds begins a new measurement."]],
+  },
   'video-contact-sheet': {
     how: "use Video contact sheet",
     steps: ["Choose a video that plays in your browser and specify a frame count.","Select Run.","Review the time labels and download the PNG index."],

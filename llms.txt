@@ -144,6 +144,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Audio waveform image maker](https://tools.melvinvarghese.in/tools/audio-waveform-image-maker/): Select a recording, choose dimensions and colours and export a waveform PNG
 - [Subtitle editor and converter](https://tools.melvinvarghese.in/tools/subtitle-editor-and-converter/): Read SRT and WebVTT, shift timestamps, edit cues and save either format
 - [Video contact sheet](https://tools.melvinvarghese.in/tools/video-contact-sheet/): Sample evenly spaced frames with timestamps and export an image index
+- [Tap tempo](https://tools.melvinvarghese.in/tools/tap-tempo/): Measure beats per minute by tapping along to music
 
 ## Text tools
 
@@ -185,6 +186,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Line Number Generator](https://tools.melvinvarghese.in/tools/line-number-generator/): Prefix each line with a sequence number
 - [Compare two lists](https://tools.melvinvarghese.in/tools/compare-two-lists/): Paste two lists and copy shared or unique entries with optional case and space matching
 - [Teleprompter](https://tools.melvinvarghese.in/tools/teleprompter/): Paste a speech, set a comfortable size and scroll speed, then pause or mirror the text
+- [English to Malayalam typing](https://tools.melvinvarghese.in/tools/english-to-malayalam-typing/): Type Manglish and copy Malayalam text
+- [Online notepad](https://tools.melvinvarghese.in/tools/online-notepad/): Write and search notes with optional local autosave
 
 ## Developer tools
 
@@ -267,6 +270,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Bulk QR code generator](https://tools.melvinvarghese.in/tools/bulk-qr-code-generator/): Import labels and links from CSV, preview a sheet and export A4 PDF or a ZIP of PNGs
 - [Numbered ticket generator](https://tools.melvinvarghese.in/tools/numbered-ticket-generator/): Generate printable tickets with matching stubs, a prefix and consecutive numbers
 - [Name tent card maker](https://tools.melvinvarghese.in/tools/name-tent-card-maker/): Turn a guest list into foldable table cards, with the far face rotated for folding
+- [Marriage biodata maker](https://tools.melvinvarghese.in/tools/marriage-biodata-maker/): Prepare a one-page marriage profile with an optional portrait
+- [Couple name hashtag generator](https://tools.melvinvarghese.in/tools/couple-name-hashtag-generator/): Make wedding hashtags from two names and an optional year
+- [Tally counter](https://tools.melvinvarghese.in/tools/tally-counter/): Count items with plus, minus and undo controls
 
 ## Calculators
 
@@ -300,6 +306,13 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Electricity bill estimator](https://tools.melvinvarghese.in/tools/electricity-bill-estimator/): Estimate a bill with editable slab rates and fixed charges
 - [Indian number format converter](https://tools.melvinvarghese.in/tools/indian-number-format-converter/): Convert batches of digit strings between Indian and international comma grouping
 - [Group expense settlement](https://tools.melvinvarghese.in/tools/group-expense-settlement/): Split multiple expenses with different payers and participants and suggest transfers
+- [CGPA calculator](https://tools.melvinvarghese.in/tools/cgpa-calculator/): Calculate CGPA from semester SGPA and credits
+- [Attendance calculator](https://tools.melvinvarghese.in/tools/attendance-calculator/): Find how many classes to attend or miss for a target percentage
+- [LCM and HCF calculator](https://tools.melvinvarghese.in/tools/lcm-hcf-calculator/): Find the least common multiple and greatest common divisor of several integers
+- [Ratio calculator](https://tools.melvinvarghese.in/tools/ratio-calculator/): Simplify ratios, solve proportions and divide an amount
+- [Prime number checker](https://tools.melvinvarghese.in/tools/prime-number-checker/): Test integers for primality and see a factor for composite numbers
+- [Quadratic equation solver](https://tools.melvinvarghese.in/tools/quadratic-equation-solver/): Find real and complex roots with discriminant steps
+- [Final grade calculator](https://tools.melvinvarghese.in/tools/final-grade-calculator/): Estimate the exam marks needed to reach your target grade
 
 ## Business tools
 
@@ -355,6 +368,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Thermal receipt layout maker](https://tools.melvinvarghese.in/tools/thermal-receipt-layout-maker/): Prepare a narrow point-of-sale receipt PDF for 58 mm or 80 mm rolls with itemized totals
 - [Attendance register](https://tools.melvinvarghese.in/tools/attendance-register/): Create a monthly attendance grid with daily marks, totals and Excel export
 - [Envelope address printer](https://tools.melvinvarghese.in/tools/envelope-address-printer/): Place sender and recipient text directly on a selected envelope size with offsets
+- [Stamp maker](https://tools.melvinvarghese.in/tools/stamp-maker/): Design a round or rectangular business stamp with a transparent background
+- [Resume maker](https://tools.melvinvarghese.in/tools/resume-maker/): Create a one-page fresher résumé with education and project details
 
 ## Time tools
 
@@ -371,6 +386,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Time duration adder](https://tools.melvinvarghese.in/tools/time-duration-adder/): Paste a list of video or task durations in HH:MM:SS or MM:SS and total them without a 24-hour rollover
 - [Shift roster maker](https://tools.melvinvarghese.in/tools/shift-roster-maker/): Assign named staff to shifts, highlight clashes and export a weekly schedule
 - [Event calendar file generator](https://tools.melvinvarghese.in/tools/event-calendar-file-generator/): Create an ICS download for a one-off event with a location and optional description
+- [Online clock](https://tools.melvinvarghese.in/tools/online-clock/): Display a full-screen digital clock using device time
 
 ## Device tools
 
@@ -387,6 +403,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Screen refresh rate tester](https://tools.melvinvarghese.in/tools/screen-refresh-rate-tester/): Estimate display refresh rate from browser frame timing
 - [Browser information](https://tools.melvinvarghese.in/tools/browser-information/): Inspect local browser features, language and platform
 - [Reaction time test](https://tools.melvinvarghese.in/tools/reaction-time-test/): Measure your response to a visual cue over multiple trials
+- [CPS test](https://tools.melvinvarghese.in/tools/cps-test/): Measure clicks or taps per second
+- [Spacebar counter](https://tools.melvinvarghese.in/tools/spacebar-counter/): Count spacebar presses in timed or unlimited rounds
+- [Online ruler](https://tools.melvinvarghese.in/tools/online-ruler/): Measure in centimetres and inches after calibrating the screen
 
 ## Data tools
 
@@ -419,6 +438,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Golden Ratio Calculator](https://tools.melvinvarghese.in/tools/golden-ratio-calculator/): Split a length into golden ratio proportions
 - [CSS clip-path generator](https://tools.melvinvarghese.in/tools/css-clip-path-generator/): Drag or type polygon points, preview the clipped shape and copy percentage-based CSS
 - [CSS flexbox playground](https://tools.melvinvarghese.in/tools/css-flexbox-playground/): Arrange sample items with direction, wrapping, alignment and gap
+- [Online whiteboard](https://tools.melvinvarghese.in/tools/online-whiteboard/): Draw on a personal whiteboard and download a PNG
 
 ## About
 

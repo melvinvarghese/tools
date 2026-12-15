@@ -1,4 +1,19 @@
 export default {
+  'online-ruler': {
+    how: "use the Online ruler",
+    steps: ["Match the reference line to a physical ruler.","Align the item at zero."],
+    faq: [["When should I recalibrate?","Check again after changing browser zoom or screen."]],
+  },
+  'spacebar-counter': {
+    how: "use the Spacebar counter",
+    steps: ["Select a round and focus the test area.","Press and release the spacebar repeatedly."],
+    faq: [["Does holding the key count?","Auto-repeat events are ignored."]],
+  },
+  'cps-test': {
+    how: "use the CPS test",
+    steps: ["Choose a round length.","Start with your first click."],
+    faq: [["How is speed calculated?","Fifty clicks in ten seconds give 5 CPS."]],
+  },
   'reaction-time-test': {
     how: "use the Reaction time test",
     steps: ["Start a round and wait for the signal before tapping."],

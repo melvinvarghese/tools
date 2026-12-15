@@ -149,6 +149,7 @@ export const TOOLS = [
   { slug: 'audio-waveform-image-maker', cat: 'media', name: 'Audio waveform image maker', desc: 'Select a recording, choose dimensions and colours and export a waveform PNG', keywords: 'audio waveform image maker' },
   { slug: 'subtitle-editor-and-converter', cat: 'media', name: 'Subtitle editor and converter', desc: 'Read SRT and WebVTT, shift timestamps, edit cues and save either format', keywords: 'subtitle editor and converter' },
   { slug: 'video-contact-sheet', cat: 'media', name: 'Video contact sheet', desc: 'Sample evenly spaced frames with timestamps and export an image index', keywords: 'video contact sheet' },
+  { slug: 'tap-tempo', cat: 'media', name: 'Tap tempo', desc: 'Measure beats per minute by tapping along to music', keywords: 'tap tempo' },
 
   { slug: 'word-counter', cat: 'text', name: 'Word counter', desc: 'Words, characters, sentences and reading time', keywords: 'character count length' },
   { slug: 'typing-speed-test', cat: 'text', name: 'Typing speed test', desc: 'Measure words per minute and accuracy as you type', keywords: 'wpm cpm words per minute keyboard typing practice timer' },
@@ -188,6 +189,8 @@ export const TOOLS = [
   { slug: 'line-number-generator', cat: 'text', name: 'Line Number Generator', desc: 'Prefix each line with a sequence number', keywords: 'line number generator' },
   { slug: 'compare-two-lists', cat: 'text', name: 'Compare two lists', desc: 'Paste two lists and copy shared or unique entries with optional case and space matching', keywords: 'compare two lists' },
   { slug: 'teleprompter', cat: 'text', name: 'Teleprompter', desc: 'Paste a speech, set a comfortable size and scroll speed, then pause or mirror the text', keywords: 'teleprompter' },
+  { slug: 'english-to-malayalam-typing', cat: 'text', name: 'English to Malayalam typing', desc: 'Type Manglish and copy Malayalam text', keywords: 'english to malayalam typing' },
+  { slug: 'online-notepad', cat: 'text', name: 'Online notepad', desc: 'Write and search notes with optional local autosave', keywords: 'online notepad' },
 
   { slug: 'json-formatter', cat: 'dev', name: 'JSON formatter', desc: 'Format, minify and check JSON', keywords: 'pretty print beautify validator lint' },
   { slug: 'csv-to-json', cat: 'dev', name: 'CSV to JSON', desc: 'Convert CSV to JSON and JSON to CSV', keywords: 'json to csv spreadsheet convert' },
@@ -266,6 +269,9 @@ export const TOOLS = [
   { slug: 'bulk-qr-code-generator', cat: 'generators', name: 'Bulk QR code generator', desc: 'Import labels and links from CSV, preview a sheet and export A4 PDF or a ZIP of PNGs', keywords: 'bulk qr code generator' },
   { slug: 'numbered-ticket-generator', cat: 'generators', name: 'Numbered ticket generator', desc: 'Generate printable tickets with matching stubs, a prefix and consecutive numbers', keywords: 'numbered ticket generator' },
   { slug: 'name-tent-card-maker', cat: 'generators', name: 'Name tent card maker', desc: 'Turn a guest list into foldable table cards, with the far face rotated for folding', keywords: 'name tent card maker' },
+  { slug: 'marriage-biodata-maker', cat: 'generators', name: 'Marriage biodata maker', desc: 'Prepare a one-page marriage profile with an optional portrait', keywords: 'marriage biodata maker' },
+  { slug: 'couple-name-hashtag-generator', cat: 'generators', name: 'Couple name hashtag generator', desc: 'Make wedding hashtags from two names and an optional year', keywords: 'couple name hashtag generator' },
+  { slug: 'tally-counter', cat: 'generators', name: 'Tally counter', desc: 'Count items with plus, minus and undo controls', keywords: 'tally counter' },
 
   { slug: 'unit-converter', cat: 'calculators', name: 'Unit converter', desc: 'Length, weight, temperature, data and more', keywords: 'convert metric imperial' },
   { slug: 'percentage-calculator', cat: 'calculators', name: 'Percentage calculator', desc: 'Percent of a number, and percent change', keywords: 'percent increase decrease' },
@@ -297,6 +303,13 @@ export const TOOLS = [
   { slug: 'electricity-bill-estimator', cat: 'calculators', name: 'Electricity bill estimator', desc: 'Estimate a bill with editable slab rates and fixed charges', keywords: 'electricity bill estimator' },
   { slug: 'indian-number-format-converter', cat: 'calculators', name: 'Indian number format converter', desc: 'Convert batches of digit strings between Indian and international comma grouping', keywords: 'indian number format converter' },
   { slug: 'group-expense-settlement', cat: 'calculators', name: 'Group expense settlement', desc: 'Split multiple expenses with different payers and participants and suggest transfers', keywords: 'group expense settlement' },
+  { slug: 'cgpa-calculator', cat: 'calculators', name: 'CGPA calculator', desc: 'Calculate CGPA from semester SGPA and credits', keywords: 'cgpa calculator' },
+  { slug: 'attendance-calculator', cat: 'calculators', name: 'Attendance calculator', desc: 'Find how many classes to attend or miss for a target percentage', keywords: 'attendance calculator' },
+  { slug: 'lcm-hcf-calculator', cat: 'calculators', name: 'LCM and HCF calculator', desc: 'Find the least common multiple and greatest common divisor of several integers', keywords: 'lcm hcf calculator' },
+  { slug: 'ratio-calculator', cat: 'calculators', name: 'Ratio calculator', desc: 'Simplify ratios, solve proportions and divide an amount', keywords: 'ratio calculator' },
+  { slug: 'prime-number-checker', cat: 'calculators', name: 'Prime number checker', desc: 'Test integers for primality and see a factor for composite numbers', keywords: 'prime number checker' },
+  { slug: 'quadratic-equation-solver', cat: 'calculators', name: 'Quadratic equation solver', desc: 'Find real and complex roots with discriminant steps', keywords: 'quadratic equation solver' },
+  { slug: 'final-grade-calculator', cat: 'calculators', name: 'Final grade calculator', desc: 'Estimate the exam marks needed to reach your target grade', keywords: 'final grade calculator' },
 
   { slug: 'invoice-generator', cat: 'business', name: 'Invoice generator', desc: 'Make a PDF invoice with GST, VAT or sales tax', keywords: 'bill gst invoice maker tax billing' },
   { slug: 'business-card-maker', cat: 'business', name: 'Business card maker', desc: 'Design a contact card and print a full A4 sheet', keywords: 'visiting card phone contact logo print business cards' },
@@ -350,6 +363,8 @@ export const TOOLS = [
   { slug: 'thermal-receipt-layout-maker', cat: 'business', name: 'Thermal receipt layout maker', desc: 'Prepare a narrow point-of-sale receipt PDF for 58 mm or 80 mm rolls with itemized totals', keywords: 'thermal receipt layout maker' },
   { slug: 'attendance-register', cat: 'business', name: 'Attendance register', desc: 'Create a monthly attendance grid with daily marks, totals and Excel export', keywords: 'attendance register' },
   { slug: 'envelope-address-printer', cat: 'business', name: 'Envelope address printer', desc: 'Place sender and recipient text directly on a selected envelope size with offsets', keywords: 'envelope address printer' },
+  { slug: 'stamp-maker', cat: 'business', name: 'Stamp maker', desc: 'Design a round or rectangular business stamp with a transparent background', keywords: 'stamp maker' },
+  { slug: 'resume-maker', cat: 'business', name: 'Resume maker', desc: 'Create a one-page fresher résumé with education and project details', keywords: 'resume maker' },
 
   { slug: 'stopwatch', cat: 'time', name: 'Stopwatch', desc: 'Time anything, with laps', keywords: 'timer lap' },
   { slug: 'countdown-timer', cat: 'time', name: 'Countdown timer', desc: 'Set a timer with an alarm', keywords: 'timer alarm countdown minutes' },
@@ -364,6 +379,7 @@ export const TOOLS = [
   { slug: 'time-duration-adder', cat: 'time', name: 'Time duration adder', desc: 'Paste a list of video or task durations in HH:MM:SS or MM:SS and total them without a 24-hour rollover', keywords: 'time duration adder' },
   { slug: 'shift-roster-maker', cat: 'time', name: 'Shift roster maker', desc: 'Assign named staff to shifts, highlight clashes and export a weekly schedule', keywords: 'shift roster maker' },
   { slug: 'event-calendar-file-generator', cat: 'time', name: 'Event calendar file generator', desc: 'Create an ICS download for a one-off event with a location and optional description', keywords: 'event calendar file generator' },
+  { slug: 'online-clock', cat: 'time', name: 'Online clock', desc: 'Display a full-screen digital clock using device time', keywords: 'online clock' },
   { slug: 'keyboard-tester', cat: 'devices', name: 'Keyboard tester', desc: 'See pressed and released keys and key combinations', keywords: 'keyboard tester' },
   { slug: 'mouse-tester', cat: 'devices', name: 'Mouse tester', desc: 'Test mouse buttons, wheel direction and pointer movement', keywords: 'mouse tester' },
   { slug: 'double-click-tester', cat: 'devices', name: 'Double-click tester', desc: 'Measure the interval between consecutive mouse presses', keywords: 'double click tester' },
@@ -377,6 +393,9 @@ export const TOOLS = [
   { slug: 'screen-refresh-rate-tester', cat: 'devices', name: 'Screen refresh rate tester', desc: 'Estimate display refresh rate from browser frame timing', keywords: 'screen refresh rate tester' },
   { slug: 'browser-information', cat: 'devices', name: 'Browser information', desc: 'Inspect local browser features, language and platform', keywords: 'browser information' },
   { slug: 'reaction-time-test', cat: 'devices', name: 'Reaction time test', desc: 'Measure your response to a visual cue over multiple trials', keywords: 'reaction time test' },
+  { slug: 'cps-test', cat: 'devices', name: 'CPS test', desc: 'Measure clicks or taps per second', keywords: 'cps test' },
+  { slug: 'spacebar-counter', cat: 'devices', name: 'Spacebar counter', desc: 'Count spacebar presses in timed or unlimited rounds', keywords: 'spacebar counter' },
+  { slug: 'online-ruler', cat: 'devices', name: 'Online ruler', desc: 'Measure in centimetres and inches after calibrating the screen', keywords: 'online ruler' },
   { slug: 'csv-cleaner', cat: 'data', name: 'CSV cleaner', desc: 'Trim fields, standardise case and remove empty rows', keywords: 'csv cleaner' },
   { slug: 'csv-duplicate-remover', cat: 'data', name: 'CSV duplicate remover', desc: 'Keep the first occurrence of each row or key', keywords: 'csv duplicate remover' },
   { slug: 'csv-missing-values', cat: 'data', name: 'CSV missing value finder', desc: 'Count empty fields and fill or discard incomplete rows', keywords: 'csv missing values' },
@@ -403,6 +422,7 @@ export const TOOLS = [
   { slug: 'golden-ratio-calculator', cat: 'design', name: 'Golden Ratio Calculator', desc: 'Split a length into golden ratio proportions', keywords: 'golden ratio calculator' },
   { slug: 'css-clip-path-generator', cat: 'design', name: 'CSS clip-path generator', desc: 'Drag or type polygon points, preview the clipped shape and copy percentage-based CSS', keywords: 'css clip path generator' },
   { slug: 'css-flexbox-playground', cat: 'design', name: 'CSS flexbox playground', desc: 'Arrange sample items with direction, wrapping, alignment and gap', keywords: 'css flexbox playground' },
+  { slug: 'online-whiteboard', cat: 'design', name: 'Online whiteboard', desc: 'Draw on a personal whiteboard and download a PNG', keywords: 'online whiteboard' },
 ];
 
 export const catById = (id) => CATEGORIES.find((c) => c.id === id);

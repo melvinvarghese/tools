@@ -1,4 +1,9 @@
 export default {
+  'online-whiteboard': {
+    how: "use the Online whiteboard",
+    steps: ["Choose a pen or eraser.","Draw with a pointer or touch."],
+    faq: [["Can others join?","The canvas works in one tab. Save the image before leaving."]],
+  },
   'css-flexbox-playground': {
     how: "use CSS flexbox playground",
     steps: ["Choose the main direction, spacing and wrapping behaviour.","Select Run.","Apply the generated declarations to the parent container."],

@@ -1,5 +1,10 @@
 // How-to steps and questions for the time tools. [[slug]] links to another tool.
 export default {
+  'online-clock': {
+    how: "use the Online clock",
+    steps: ["Choose a theme and hour format.","Toggle seconds and full screen."],
+    faq: [["How do I correct the time?","The display follows the clock on your device."]],
+  },
   'event-calendar-file-generator': {
     how: "use Event calendar file generator",
     steps: ["Enter a title, location and UTC start and finish times.","Select Run.","Download the ICS file and check the time in your calendar."],

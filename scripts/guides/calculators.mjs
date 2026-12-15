@@ -1,5 +1,40 @@
 // How-to steps and questions for the calculators. [[slug]] links to another tool.
 export default {
+  'final-grade-calculator': {
+    how: "use the Final grade calculator",
+    steps: ["Enter your coursework score and exam weight.","Set your desired overall grade."],
+    faq: [["What if the result exceeds 100 percent?","Your target is unreachable with the supplied weights."]],
+  },
+  'quadratic-equation-solver': {
+    how: "use the Quadratic equation solver",
+    steps: ["Enter the coefficients of ax² + bx + c = 0.","Review the roots."],
+    faq: [["Can a be zero?","When a is zero the solver checks for a linear equation."]],
+  },
+  'prime-number-checker': {
+    how: "use the Prime number checker",
+    steps: ["Paste one or more integers.","Check the classification for each."],
+    faq: [["Is one prime?","One is neither prime nor composite."]],
+  },
+  'ratio-calculator': {
+    how: "use the Ratio calculator",
+    steps: ["Choose an operation.","Enter the two parts and any amount needed."],
+    faq: [["How is a total divided?","A 2 to 3 split of 600 gives 240 and 360."]],
+  },
+  'lcm-hcf-calculator': {
+    how: "use the LCM and HCF calculator",
+    steps: ["Enter integers separated by spaces.","Review each reduction."],
+    faq: [["Is HCF the same as GCD?","Yes. For 12 and 18 the HCF is 6 and the LCM is 36."]],
+  },
+  'attendance-calculator': {
+    how: "use the Attendance calculator",
+    steps: ["Enter classes held and attended.","Adjust the target and remaining classes."],
+    faq: [["How do I reach 75 percent?","At 42 out of 60 you need 12 consecutive classes to reach 54 out of 72."]],
+  },
+  'cgpa-calculator': {
+    how: "use the CGPA calculator",
+    steps: ["Enter one SGPA and credit count per row.","Check the weighted average."],
+    faq: [["What if credits vary?","An 8 with 20 credits and a 9 with 10 give 8.33 overall."]],
+  },
   'group-expense-settlement': {
     how: "use Group expense settlement",
     steps: ["Use one row per expense and separate the participating names with plus signs.","Select Run.","Review the suggested transfers and save the settlement list."],

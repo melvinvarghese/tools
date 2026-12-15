@@ -1,5 +1,15 @@
 // How-to steps and questions for the text tools. [[slug]] links to another tool.
 export default {
+  'online-notepad': {
+    how: "use the Online notepad",
+    steps: ["Type a note and find a phrase.","Save as a UTF-8 text file."],
+    faq: [["Where are saved notes kept?","Optional autosave uses this browser on this device. Clear the note to remove the saved copy."]],
+  },
+  'english-to-malayalam-typing': {
+    how: "use the English to Malayalam typing",
+    steps: ["Type amma to see അമ്മ.","Switch languages for English words."],
+    faq: [["Is this translation?","Swanalekha converts typed sounds into Malayalam letters. Pasted text stays unchanged."]],
+  },
   'teleprompter': {
     how: "use Teleprompter",
     steps: ["Paste your script and choose a font size and scrolling speed.","Select Run.","Press Play and use Pause to hold your place."],
