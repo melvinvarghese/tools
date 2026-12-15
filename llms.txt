@@ -277,6 +277,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [TOML to JSON converter](https://tools.melvinvarghese.in/tools/toml-to-json/): Convert Cargo.toml, pyproject.toml or wrangler.toml to JSON and back
 - [JSONPath query tester](https://tools.melvinvarghese.in/tools/json-path-tester/): Filter and extract nested fields from JSON using path expressions
 - [CSP header generator](https://tools.melvinvarghese.in/tools/csp-header-generator/): Build Content-Security-Policy HTTP headers and meta tags visually
+- [XML validator](https://tools.melvinvarghese.in/tools/xml-validator/): Check pasted XML for syntax errors locally in your browser
 
 ## Generators
 
@@ -312,6 +313,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Tournament bracket generator](https://tools.melvinvarghese.in/tools/tournament-bracket-generator/): Make a printable knockout draw for up to 16 teams
 - [Cricket score sheet generator](https://tools.melvinvarghese.in/tools/cricket-score-sheet/): Print a blank cricket scorecard with batting and bowling tables
 - [Printable to-do list](https://tools.melvinvarghese.in/tools/printable-to-do-list/): Make a personalised checklist with space for notes
+- [Word cloud generator](https://tools.melvinvarghese.in/tools/word-cloud-generator/): Create and download a word cloud from text in your browser
 
 ## Calculators
 
@@ -373,6 +375,19 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [SWP calculator](https://tools.melvinvarghese.in/tools/swp-calculator/): Estimate monthly retirement withdrawals and remaining corpus
 - [Lumpsum investment calculator](https://tools.melvinvarghese.in/tools/lumpsum-calculator/): Calculate compound growth on a one-time lumpsum investment
 - [XIRR calculator](https://tools.melvinvarghese.in/tools/xirr-calculator/): Calculate exact annualized XIRR from irregular dates and cashflows
+- [Fabric yardage calculator](https://tools.melvinvarghese.in/tools/fabric-yardage-calculator/): Estimate fabric length for repeated pieces and a chosen fabric width
+- [Recipe scaler](https://tools.melvinvarghese.in/tools/recipe-scaler/): Scale ingredient amounts to a different number of servings
+- [Overtime pay calculator](https://tools.melvinvarghese.in/tools/overtime-pay-calculator/): Estimate gross pay using your hours, hourly rate and overtime multiplier
+- [Debt-to-income calculator](https://tools.melvinvarghese.in/tools/debt-to-income-calculator/): Calculate monthly debt payments as a share of gross monthly income
+- [Rent vs. buy calculator](https://tools.melvinvarghese.in/tools/rent-vs-buy-calculator/): Compare estimated rent costs with home ownership costs over time
+- [Resistor color code calculator](https://tools.melvinvarghese.in/tools/resistor-color-code-calculator/): Decode 4-band and 5-band resistor colours into resistance and tolerance
+- [LED resistor calculator](https://tools.melvinvarghese.in/tools/led-resistor-calculator/): Calculate a series resistor and power rating for an LED circuit
+- [Net worth calculator](https://tools.melvinvarghese.in/tools/net-worth-calculator/): Add up assets and debts to estimate your net worth
+- [Emergency fund calculator](https://tools.melvinvarghese.in/tools/emergency-fund-calculator/): Estimate an emergency savings target from monthly essential expenses
+- [Simple interest calculator](https://tools.melvinvarghese.in/tools/simple-interest-calculator/): Calculate simple interest and total repayment from principal, rate and time
+- [Shoe size converter](https://tools.melvinvarghese.in/tools/shoe-size-converter/): Compare approximate adult shoe sizes across common sizing systems
+- [Dividend income calculator](https://tools.melvinvarghese.in/tools/dividend-calculator/): Estimate dividend income from shares, payments and dividend yield
+- [Body fat calculator](https://tools.melvinvarghese.in/tools/body-fat-calculator/): Estimate body fat percentage using the US Navy circumference method
 
 ## Business tools
 
@@ -434,6 +449,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Rent receipt generator (HRA)](https://tools.melvinvarghese.in/tools/rent-receipt-generator/): Create monthly or quarterly HRA rent receipts as printable PDF
 - [QR & address label sheet](https://tools.melvinvarghese.in/tools/qr-address-label-sheet/): Print A4 parcel label sheets with QR code and address
 - [Payment gateway fee calculator](https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/): Calculate net settlement and reverse price after Razorpay or Stripe fees
+- [3D print cost calculator](https://tools.melvinvarghese.in/tools/3d-print-cost-calculator/): Estimate print material, electricity and labour cost from slicer details
+- [Pallet load calculator](https://tools.melvinvarghese.in/tools/pallet-load-calculator/): Estimate cartons per layer, pallet layers and total shipment weight
 
 ## Time tools
 
@@ -472,6 +489,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CPS test](https://tools.melvinvarghese.in/tools/cps-test/): Measure clicks or taps per second
 - [Spacebar counter](https://tools.melvinvarghese.in/tools/spacebar-counter/): Count spacebar presses in timed or unlimited rounds
 - [Online ruler](https://tools.melvinvarghese.in/tools/online-ruler/): Measure in centimetres and inches after calibrating the screen
+- [TV size and viewing distance calculator](https://tools.melvinvarghese.in/tools/tv-size-calculator/): Calculate screen dimensions and compare viewing distance ranges
 
 ## Data tools
 
@@ -545,6 +563,18 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Garden soil calculator](https://tools.melvinvarghese.in/tools/garden-soil-calculator/): Calculate soil litres and bag counts for beds or round pots
 - [Gravel and sand calculator](https://tools.melvinvarghese.in/tools/gravel-and-sand-calculator/): Estimate aggregate volume, weight and cost
 - [Carpet calculator](https://tools.melvinvarghese.in/tools/carpet-calculator/): Plan carpet rolls, strips and installation cost
+- [Stair calculator](https://tools.melvinvarghese.in/tools/stair-calculator/): Estimate stair riser count, riser height and tread run from floor height
+- [Mulch calculator](https://tools.melvinvarghese.in/tools/mulch-calculator/): Estimate mulch volume and bags from garden area and depth
+- [Roof pitch calculator](https://tools.melvinvarghese.in/tools/roof-pitch-calculator/): Convert roof rise and run into pitch, slope and angle
+- [Drywall calculator](https://tools.melvinvarghese.in/tools/drywall-calculator/): Estimate drywall sheets from wall dimensions and openings
+- [Fence calculator](https://tools.melvinvarghese.in/tools/fence-calculator/): Estimate fence posts, panels and material cost from the fence length
+- [Paver calculator](https://tools.melvinvarghese.in/tools/paver-calculator/): Estimate pavers, base aggregate and bedding sand for a patio
+- [Deck material calculator](https://tools.melvinvarghese.in/tools/deck-material-calculator/): Estimate deck boards and material cost from deck dimensions
+- [Grout calculator](https://tools.melvinvarghese.in/tools/grout-calculator/): Estimate tile grout quantity from area, tile and joint dimensions
+- [Insulation calculator](https://tools.melvinvarghese.in/tools/insulation-calculator/): Estimate insulation package count from area and package coverage
+- [Solar panel needs estimator](https://tools.melvinvarghese.in/tools/solar-panel-calculator/): Estimate panel count from monthly energy use and your system assumptions
+- [Roofing material estimator](https://tools.melvinvarghese.in/tools/roofing-material-calculator/): Estimate roof surface area and material quantity from roof dimensions
+- [Sod calculator](https://tools.melvinvarghese.in/tools/sod-calculator/): Estimate sod rolls needed for a rectangular lawn area
 
 ## About
 

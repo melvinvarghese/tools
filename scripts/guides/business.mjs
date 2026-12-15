@@ -369,4 +369,6 @@ export default {
     steps: ['Pick a preset such as Razorpay or Stripe, or enter a custom fee and tax rate.', 'Review both net settlement and the reverse-calculated gross price.'],
     faq: [['Does it include GST on the gateway fee?', 'Yes. Indian payment gateways charge 18% GST on their fee, which is included by default.']],
   },
+  '3d-print-cost-calculator': { how: 'estimate 3D printing cost', steps: ['Enter slicer filament use, spool price and spool weight.', 'Add print time, printer power, electricity rate and other costs.'], faq: [['Is print time detected from a file?', 'No. Enter the time and filament estimate shown by your slicer.']] },
+  'pallet-load-calculator': { how: 'estimate cartons on a pallet', steps: ['Enter carton and pallet dimensions.', 'Review a straight-row layer estimate and approximate carton weight.'], faq: [['Does this optimize carton placement?', 'No. It checks two straight orientations and does not optimize mixed patterns, stability or pallet strength.']] },
 };

@@ -307,4 +307,5 @@ export default {
       ['Is it safe to open a link from a QR code?', 'Check the address first. The tool shows the full link before you open it, so you can spot fake or misspelled sites.'],
     ],
   },
+  'word-cloud-generator': { how: 'create a word cloud', steps: ['Paste text into the editor.', 'Download the generated image as a PNG.'], faq: [['Is my text uploaded?', 'No. The word counts and image are created locally in your browser.']] },
 };

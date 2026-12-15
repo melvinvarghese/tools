@@ -617,4 +617,5 @@ export default {
     steps: ['Edit the directives such as default-src, script-src and img-src.', 'Copy the HTTP header or HTML meta tag.'],
     faq: [['Which directive prevents clickjacking?', 'Set frame-ancestors to \'none\' or \'self\'.']],
   },
+  'xml-validator': { how: 'check XML syntax', steps: ['Paste XML into the editor.', 'Review whether the document is well-formed.'], faq: [['Does this validate an XML schema or sitemap rules?', 'No. It checks XML syntax only; schema, namespace and sitemap requirements are not checked.']] },
 };
