@@ -330,6 +330,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [FD calculator](https://tools.melvinvarghese.in/tools/fd-calculator/): Fixed deposit maturity amount and interest
 - [CGPA to percentage](https://tools.melvinvarghese.in/tools/cgpa-to-percentage/): Convert CGPA to percentage and back
 - [Mean, median and mode](https://tools.melvinvarghese.in/tools/statistics-calculator/): Average, median, mode, range and standard deviation
+- [Speed, distance and time calculator](https://tools.melvinvarghese.in/tools/speed-distance-time-calculator/): Calculate average speed, distance or travel time from the other two values
+- [Weighted average calculator](https://tools.melvinvarghese.in/tools/weighted-average-calculator/): Calculate an average when values have different weights
+- [Cricket batting average calculator](https://tools.melvinvarghese.in/tools/batting-average-calculator/): Calculate batting average from runs, innings and not-outs
+- [Playback speed calculator](https://tools.melvinvarghese.in/tools/playback-speed-calculator/): Estimate playback time at a different speed
 - [Fraction calculator](https://tools.melvinvarghese.in/tools/fraction-calculator/): Add, subtract, multiply and divide fractions
 - [Aspect ratio calculator](https://tools.melvinvarghese.in/tools/aspect-ratio-calculator/): Width or height for a ratio like 16:9
 - [Calorie calculator](https://tools.melvinvarghese.in/tools/calorie-calculator/): Daily calories to keep, lose or gain weight

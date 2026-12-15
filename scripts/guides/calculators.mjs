@@ -330,6 +330,42 @@ export default {
       ['Can I paste a column from Excel?', 'Yes. Copy the column and paste it. Each cell arrives on its own line, which the tool reads as separate numbers.'],
     ],
   },
+  'speed-distance-time-calculator': {
+    how: 'calculate speed, distance or travel time',
+    steps: ['Choose the value to calculate.', 'Enter the other two values in kilometres, hours and kilometres per hour.', 'Read the calculated result.'],
+    faq: [
+      ['What is the average speed formula?', 'Average speed is distance divided by time. Enter kilometres and hours to get kilometres per hour.'],
+      ['How do I calculate travel time?', 'Divide distance in kilometres by speed in kilometres per hour to get time in hours.'],
+      ['Does the estimate include stops?', 'No. It uses the values entered and does not account for breaks, traffic or route changes.'],
+    ],
+  },
+  'weighted-average-calculator': {
+    how: 'calculate a weighted average',
+    steps: ['Enter values separated by commas, spaces or new lines.', 'Enter matching weights in the same order.', 'Read the weighted average and total weight.'],
+    faq: [
+      ['What is a weighted average?', 'It gives each value influence according to its weight instead of treating every value equally.'],
+      ['Do weights need to add up to 100?', 'No. The result divides the weighted total by the sum of the weights.'],
+      ['Can weights be zero?', 'Yes, but at least one weight must be greater than zero. Negative weights are not accepted.'],
+    ],
+  },
+  'batting-average-calculator': {
+    how: 'calculate a cricket batting average',
+    steps: ['Enter total runs scored and innings batted.', 'Enter how many innings ended not out.', 'Read the average runs per dismissal.'],
+    faq: [
+      ['How is a cricket batting average calculated?', 'Divide total runs scored by the number of times the batter was dismissed.'],
+      ['Do not-out innings count in the denominator?', 'No. A not-out innings is not a dismissal, so it is excluded from the number of dismissals.'],
+      ['What if the batter has not been dismissed?', 'There is no batting average to calculate until the batter has been dismissed at least once.'],
+    ],
+  },
+  'playback-speed-calculator': {
+    how: 'calculate playback time at a different speed',
+    steps: ['Enter the original duration in minutes.', 'Enter a playback speed such as 1.5×.', 'Read the estimated playback time in minutes and hours, minutes and seconds.'],
+    faq: [
+      ['How do I calculate playback time?', 'Divide the original duration by playback speed. A 60-minute video at 1.5× takes 40 minutes.'],
+      ['Does this include pauses or buffering?', 'No. It estimates continuous playback at the selected speed.'],
+      ['Can I enter a speed below 1×?', 'Yes. Enter a value above zero and below 1 to estimate slower playback.'],
+    ],
+  },
   'fraction-calculator': {
     how: 'calculate with fractions',
     steps: [

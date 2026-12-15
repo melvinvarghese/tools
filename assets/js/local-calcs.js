@@ -98,3 +98,72 @@ if(tool==='electricity-bill-estimator'){
     result.append(metrics([['Units',fmt(units)],['Tax',rupees(tax)],['Estimated bill',rupees(total+tax)]]),table(['Band','Units','Rate','Charge'],rows.map(([n,r],i)=>[i+1,fmt(n),rupees(r),rupees(n*r)])));
   },'Example tariff only. Use cumulative thresholds and rates per kWh for your billing period.');
 }
+if(tool==='speed-distance-time-calculator'){
+  controls.append(fields(
+    select('solve','Calculate',['speed','distance','time']),
+    number('speed','Speed (km/h)',60,0,1e9,.01),
+    number('distance','Distance (km)',120,0,1e12,.01),
+    number('time','Time (hours)',2,0,1e9,.01),
+  ),note('Enter any two values. The selected value is calculated. This uses average speed and does not include stops.'));
+  const refresh=live(()=>{
+    const target=val('solve');
+    for(const id of ['speed','distance','time'])$('#'+id).disabled=id===target;
+    const speed=num('speed'),distance=num('distance'),time=num('time');
+    let answer,label,unit;
+    if(target==='speed'){
+      check(distance>=0&&time>0,'Enter a non-negative distance and a time greater than zero.');
+      answer=distance/time;label='Average speed';unit='km/h';
+    }else if(target==='distance'){
+      check(speed>=0&&time>=0,'Enter non-negative speed and time.');
+      answer=speed*time;label='Distance';unit='km';
+    }else{
+      check(speed>0&&distance>=0,'Enter a speed greater than zero and a non-negative distance.');
+      answer=distance/speed;label='Travel time';unit='hours';
+    }
+    check(Number.isFinite(answer),'These values are outside the supported calculation range.');
+    result.append(metrics([[label,fmt(answer)+' '+unit]]));
+  });
+  $('#solve').addEventListener('change',refresh);
+}
+if(tool==='weighted-average-calculator'){
+  controls.append(fields(
+    area('values','Values (comma or space separated)','80, 90, 70'),
+    area('weights','Matching weights in the same order','20, 30, 50'),
+  ),note('Weights may be counts, credits or percentages. They do not need to add up to 100.'));
+  live(()=>{
+    const values=val('values').split(/[\s,;]+/).filter(Boolean).map(Number);
+    const weights=val('weights').split(/[\s,;]+/).filter(Boolean).map(Number);
+    check(values.length>0&&values.length===weights.length,'Enter the same number of values and weights.');
+    check(values.every(Number.isFinite)&&weights.every(Number.isFinite)&&weights.every(w=>w>=0),'Enter valid numbers and non-negative weights.');
+    const total=weights.reduce((sum,w)=>sum+w,0),weighted=values.reduce((sum,value,i)=>sum+value*weights[i],0);
+    check(total>0,'At least one weight must be greater than zero.');
+    check(Number.isFinite(weighted)&&Number.isFinite(weighted/total),'These values are outside the supported calculation range.');
+    result.append(metrics([['Weighted average',fmt(weighted/total)],['Total weight',fmt(total)]]));
+  });
+}
+if(tool==='batting-average-calculator'){
+  controls.append(fields(
+    number('runs','Runs scored',100,0,1e9,1),
+    number('innings','Innings batted',3,1,1e6,1),
+    number('not-outs','Not-out innings',1,0,1e6,1),
+  ),note('Batting average = total runs ÷ times dismissed. Not-out innings are not counted as dismissals.'));
+  live(()=>{
+    const runs=num('runs'),innings=num('innings'),notOuts=num('not-outs'),dismissals=innings-notOuts;
+    check(Number.isInteger(runs)&&Number.isInteger(innings)&&Number.isInteger(notOuts),'Enter whole-number runs and innings.');
+    check(runs>=0&&innings>=1&&notOuts>=0&&notOuts<=innings,'Not-out innings cannot exceed innings batted.');
+    if(dismissals===0){result.append(metrics([['Batting average','Not out yet'],['Dismissals',0]]));return;}
+    result.append(metrics([['Batting average',fmt(runs/dismissals)],['Dismissals',dismissals]]));
+  });
+}
+if(tool==='playback-speed-calculator'){
+  controls.append(fields(
+    number('duration','Original duration (minutes)',60,.000001,1e9,.01),
+    number('playback-speed','Playback speed (×)',1.5,.01,100,.01),
+  ),note('Estimated time assumes uninterrupted playback at the selected speed.'));
+  live(()=>{
+    const duration=num('duration'),speed=num('playback-speed'),minutes=duration/speed;
+    check(Number.isFinite(minutes)&&minutes>0,'Enter a valid duration and playback speed.');
+    const totalSeconds=Math.round(minutes*60),hours=Math.floor(totalSeconds/3600),mins=Math.floor(totalSeconds%3600/60),seconds=totalSeconds%60;
+    result.append(metrics([['Playback time',fmt(minutes)+' minutes'],['Time format',hours?`${hours}h ${mins}m ${seconds}s`:`${mins}m ${seconds}s`]]));
+  });
+}
