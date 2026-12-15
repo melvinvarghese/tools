@@ -1,6 +1,7 @@
 // Site-wide settings. Edit this file, nothing else needs to change.
 export const SITE = {
-  name: 'tools.',
+  name: 'Free Online Tools',
+  headerLabel: 'tools.',
   tagline: 'Free tools that run in your browser',
   // Your Cloudflare Pages domain, no trailing slash. Used by scripts/build.mjs.
   url: 'https://tools.melvinvarghese.in',

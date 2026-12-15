@@ -38,7 +38,7 @@ const kofi = (label, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${SITE.kof
 
 const header = ({ search = true, current } = {}) => `<header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/">${esc(SITE.name)}</a>
+    <a class="brand" href="/">${esc(SITE.headerLabel)}</a>
     <nav class="nav" aria-label="Categories">
       ${CATEGORIES.map((c) => `<a href="${catPath(c)}"${c.id === current ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('\n      ')}
     </nav>
