@@ -27,6 +27,14 @@ for (const path of paths) {
     else if (seen.has(name + value)) fail('duplicate ' + name + ' with ' + seen.get(name + value));
     else seen.set(name + value, path);
   }
+  for (const name of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:title', 'twitter:description', 'twitter:image']) {
+    if (!page.includes(`property="${name}"`) && !page.includes(`name="${name}"`)) fail('missing ' + name);
+  }
+  if (!page.includes('name="twitter:card" content="summary_large_image"')) fail('missing Twitter card type');
+  const structuredData = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  for (const [, json] of structuredData) {
+    try { JSON.parse(json); } catch { fail('invalid JSON-LD'); }
+  }
   for (const [,href] of markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const dest = new URL(href, url);
     if (dest.origin !== SITE.url) continue;
@@ -43,5 +51,11 @@ for (const path of paths) {
   if (!graph.some(x => x['@type'] === 'FAQPage' && x.mainEntity.length)) fail('missing FAQ data');
 }
 if (urls.length !== paths.length) problems.push('Unexpected sitemap length');
+for (const url of urls) {
+  if (!url.startsWith(SITE.url + '/')) problems.push('Sitemap URL outside canonical host: ' + url);
+}
+for (const [, lastmod] of sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) problems.push('Invalid sitemap lastmod: ' + lastmod);
+}
 console.log('Checked ' + paths.length + ' pages including ' + TOOLS.length + ' tools. Found ' + problems.length + ' issues.');
 if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; }

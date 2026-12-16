@@ -136,6 +136,15 @@ export default {
       ['Can I convert a YouTube link?', 'No. This tool works with video files on your device, not with links. To keep only part of the sound afterwards, use the [[audio-trimmer]].'],
     ],
   },
+  'm4a-to-mp3': {
+    how: 'convert an M4A file to MP3',
+    steps: ['Choose an M4A audio file from your device.', 'Select an MP3 bitrate: 96 kbps for speech, 192 kbps for everyday listening or 320 kbps for a larger, higher-bitrate file.', 'Wait for conversion, preview the MP3 and download it.'],
+    faq: [
+      ['Are my M4A files uploaded?', 'No. The audio is decoded and converted in your browser. The audio conversion library is downloaded from a public CDN when needed.'],
+      ['Will converting M4A to MP3 improve sound quality?', 'No. MP3 conversion is lossy. Choose a bitrate that suits the file size you need; converting cannot restore detail lost in the original.'],
+      ['Why might an M4A file fail?', 'The file may use an unsupported codec or be damaged. Try a recent version of Chrome, Edge, Firefox or Safari and confirm the audio plays on your device.'],
+    ],
+  },
   'audio-trimmer': {
     how: 'cut an audio file',
     steps: [

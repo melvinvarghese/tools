@@ -63,6 +63,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Markdown to PDF](https://tools.melvinvarghese.in/tools/markdown-to-pdf/): Convert Markdown headings, lists and code blocks into a paginated A4 PDF
 - [CSV to PDF table](https://tools.melvinvarghese.in/tools/csv-to-pdf/): Turn a CSV file or pasted rows into a formatted A4 PDF table
 - [Stamp logo on PDF](https://tools.melvinvarghese.in/tools/stamp-logo-on-pdf/): Add a PNG or JPG logo or seal onto every page of a PDF
+- [HEIC to PDF](https://tools.melvinvarghese.in/tools/heic-to-pdf/): Convert iPhone HEIC photos into a multi-page PDF
+- [TIFF to PDF](https://tools.melvinvarghese.in/tools/tiff-to-pdf/): Turn TIFF and multi-page TIFF scans into a PDF
+- [EPUB to PDF](https://tools.melvinvarghese.in/tools/epub-to-pdf/): Export an EPUB book as a paginated PDF
+- [PDF to Word](https://tools.melvinvarghese.in/tools/pdf-to-word/): Rebuild selectable PDF text as an editable DOCX file
 
 ## Image tools
 
@@ -97,6 +101,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Add text to a photo](https://tools.melvinvarghese.in/tools/add-text-to-photo/): Write on a photo with your choice of font
 - [Kerala PSC photo maker](https://tools.melvinvarghese.in/tools/kerala-psc-photo-maker/): Crop a 150 × 200 JPG with a name and photograph date
 - [Signature resize to KB](https://tools.melvinvarghese.in/tools/signature-resize-to-kb/): Fit a signature to pixel dimensions and a JPG size limit
+- [TIFF to JPG or PNG](https://tools.melvinvarghese.in/tools/tiff-to-jpg/): Convert TIFF images and individual TIFF pages in your browser
 - [Image collage maker](https://tools.melvinvarghese.in/tools/image-collage-maker/): Arrange photos in a grid with adjustable gaps and colour
 - [Image metadata viewer](https://tools.melvinvarghese.in/tools/image-metadata-viewer/): Inspect image dimensions, file size and embedded EXIF fields
 - [Image comparison slider](https://tools.melvinvarghese.in/tools/image-comparison-slider/): Slide between two images to review edits
@@ -129,6 +134,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 ## Audio, video and file tools
 
 - [Video to MP3](https://tools.melvinvarghese.in/tools/video-to-mp3/): Save the sound of a video as MP3 or WAV
+- [M4A to MP3](https://tools.melvinvarghese.in/tools/m4a-to-mp3/): Convert M4A audio files to MP3 in your browser
 - [Audio trimmer](https://tools.melvinvarghese.in/tools/audio-trimmer/): Cut a song or recording to the part you want
 - [Voice recorder](https://tools.melvinvarghese.in/tools/voice-recorder/): Record your microphone and save an MP3
 - [Screen recorder](https://tools.melvinvarghese.in/tools/screen-recorder/): Record your screen, a window or a tab

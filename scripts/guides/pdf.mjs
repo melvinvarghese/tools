@@ -1,6 +1,42 @@
 // How-to steps and questions for the PDF tools. [[slug]] links to another tool.
 // Keep answers short and complete on their own: search engines and AI answers quote them as they are.
 export default {
+  'heic-to-pdf': {
+    how: 'convert HEIC photos to PDF',
+    steps: ['Choose one or more HEIC or HEIF photos.', 'Set the page size and margin.', 'Create and download a PDF with one photo on each page.'],
+    faq: [
+      ['Can I add several HEIC photos to one PDF?', 'Yes. Choose several photos and the PDF uses their selected order, with one photo on each page.'],
+      ['Are the photos uploaded?', 'No. HEIC decoding and PDF creation happen in your browser. A conversion library is downloaded from a public CDN when needed.'],
+      ['Will this make a searchable PDF?', 'No. Each photo is placed as an image. Use Scanned PDF to text if you need to recognize words with OCR.'],
+    ],
+  },
+  'tiff-to-pdf': {
+    how: 'convert TIFF scans to PDF',
+    steps: ['Choose one or more TIFF or TIF files.', 'Set the page size and margin. Multi-page TIFF files add one PDF page per image frame.', 'Create and download the PDF.'],
+    faq: [
+      ['Does it support multi-page TIFF files?', 'Yes. Each TIFF frame becomes a separate PDF page in the output. Very large scans can use significant browser memory.'],
+      ['Is the PDF searchable?', 'No. The pages contain images. For text recognition, run the downloaded PDF through Scanned PDF to text.'],
+      ['Are TIFF files uploaded?', 'No. TIFF decoding and PDF creation happen in your browser. The decoder library is downloaded from a public CDN when needed.'],
+    ],
+  },
+  'epub-to-pdf': {
+    how: 'export an EPUB book as a PDF',
+    steps: ['Choose an unprotected EPUB file.', 'Wait while the tool extracts each readable chapter into a text preview.', 'Choose Print or save PDF and select Save as PDF in your browser’s print dialog. Images and original formatting are not included.'],
+    faq: [
+      ['Will the PDF look exactly like the EPUB?', 'No. This export is text-first: images, styling and original page breaks are omitted. Chapter text is laid out for printing, so the PDF will look different from the ebook reader.'],
+      ['Can I convert a DRM-protected EPUB?', 'No. This tool does not remove digital rights management or open encrypted books.'],
+      ['Are EPUB files uploaded?', 'No. The book is opened in your browser. A reader library is downloaded from a public CDN when first needed.'],
+    ],
+  },
+  'pdf-to-word': {
+    how: 'convert selectable PDF text into a Word document',
+    steps: ['Choose a PDF that contains selectable text.', 'Wait while each page’s text and approximate positions are read.', 'Download the editable DOCX and review it in Word or another DOCX editor.'],
+    faq: [
+      ['Will the Word file preserve the exact PDF layout?', 'No. PDF-to-Word conversion rebuilds text with approximate positioning; complex columns, tables, fonts and graphics may shift.'],
+      ['Can it convert a scanned PDF?', 'Not directly. A scan is an image without selectable text. Run Scanned PDF to text first, then review the OCR result.'],
+      ['Are my PDFs uploaded?', 'No. The PDF is read and the DOCX is built in your browser. Large or complex PDFs may take time or use substantial memory.'],
+    ],
+  },
   'pdf-mail-merge': {
     how: "use PDF mail merge",
     steps: ["Choose a one-page template and paste data with named column headings.","Select Run.","Map the fields to positions from the top left and verify the resulting pages."],

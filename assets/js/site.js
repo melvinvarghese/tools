@@ -256,7 +256,7 @@ export const unlockAudio = () => { audio ||= new AudioContext(); audio.resume();
 
 /* ---------- libraries ---------- */
 const libCache = {};
-const GLOBALS = { terser: 'Terser', zxing: 'ZXing', exceljs: 'ExcelJS' }; // libraries that only ship as classic scripts
+const GLOBALS = { terser: 'Terser', zxing: 'ZXing', exceljs: 'ExcelJS', utif: 'UTIF', epubjs: 'ePub', docx: 'docx' }; // libraries that only ship as classic scripts
 const loadScript = (src, global) => new Promise((res, rej) => {
   document.head.append(h('script', { src, onload: () => res(window[global]), onerror: () => rej(new Error(`Could not load ${src}`)) }));
 });

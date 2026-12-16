@@ -48,21 +48,21 @@ export const CATEGORY_PAGES = {
   },
   pdf: {
     title: 'Free PDF tools: merge, split, compress and sign PDFs online',
-    description: 'Merge, split, compress, sign, protect, redact and convert PDF files in your browser. Your PDFs are never uploaded. Free, with no sign-up.',
+    description: 'Merge, split, compress, sign, protect, redact and convert PDFs, including EPUB books and images. Your files stay in your browser. Free, with no sign-up.',
     h1: 'PDF tools',
-    intro: 'Merge, split, compress, sign and convert PDFs without uploading them. Each tool works on the file inside your browser, so contracts and statements stay on your device. Start with [[merge-pdf]], [[compress-pdf]], [[sign-pdf]] or [[protect-pdf]].',
+    intro: 'Merge, split, compress, sign and convert PDFs without uploading them. Convert photos with [[heic-to-pdf]] or [[tiff-to-pdf]], export ebooks with [[epub-to-pdf]], or make selectable PDF text editable with [[pdf-to-word]]. Start with [[merge-pdf]], [[compress-pdf]], [[sign-pdf]] or [[protect-pdf]].',
   },
   image: {
     title: 'Free image tools: compress, resize, crop and convert images online',
-    description: 'Compress, resize, crop and convert JPG, PNG, WebP and HEIC images, make passport photos and read text from pictures. Nothing is uploaded.',
+    description: 'Compress, resize, crop and convert JPG, PNG, WebP, HEIC and TIFF images, make passport photos and read text from pictures. Nothing is uploaded.',
     h1: 'Image tools',
-    intro: 'Shrink, resize, crop and convert photos without uploading them. Make a photo fit a form with [[compress-image-to-kb]], print [[passport-photo|passport photos]], or open iPhone photos with [[heic-to-jpg]].',
+    intro: 'Shrink, resize, crop and convert photos without uploading them. Make a photo fit a form with [[compress-image-to-kb]], print [[passport-photo|passport photos]], or open iPhone and TIFF photos with [[heic-to-jpg]] and [[tiff-to-jpg]].',
   },
   media: {
     title: 'Free audio and video tools: MP3 converter, recorder and more',
-    description: 'Trim audio and video, record your screen, rename files in bulk, find duplicates and open ZIP archives. Files stay on your device.',
+    description: 'Convert M4A audio to MP3, trim audio and video, record your screen, rename files in bulk and open ZIP archives. Files stay on your device.',
     h1: 'Audio, video and file tools',
-    intro: 'Convert, cut and record sound and video without uploading anything or installing an app. Save a video’s sound with [[video-to-mp3]], cut a song with the [[audio-trimmer]], or record a lesson with the [[screen-recorder]]. Sort out your files with the [[duplicate-file-finder]] and [[bulk-file-renamer]].',
+    intro: 'Convert M4A to MP3 with [[m4a-to-mp3]], save a video’s sound with [[video-to-mp3]], trim a song with the [[audio-trimmer]], or record a lesson with the [[screen-recorder]]. Sort out your files with the [[duplicate-file-finder]] and [[bulk-file-renamer]].',
   },
   text: {
     title: 'Free text tools: word counter, case converter and more',

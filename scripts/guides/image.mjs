@@ -356,6 +356,15 @@ export default {
       ['Are my iPhone photos uploaded?', 'No. HEIC photos are converted in your browser. Personal photos never leave your device.'],
     ],
   },
+  'tiff-to-jpg': {
+    how: 'convert a TIFF image to JPG or PNG',
+    steps: ['Choose a TIFF or TIF image. Multi-page TIFF files are split into individual images.', 'Choose JPG for smaller photos or PNG for lossless output.', 'Download each converted page, or download them together as a ZIP.'],
+    faq: [
+      ['Can I convert a multi-page TIFF?', 'Yes. Each page is converted separately. Download individual pages or put all results into one ZIP.'],
+      ['Should I choose JPG or PNG?', 'JPG is smaller for photographs but loses some image detail. PNG preserves pixels without lossy compression and is better for scans or diagrams.'],
+      ['Are TIFF files uploaded?', 'No. The TIFF decoder and conversion run in your browser. The decoder library is downloaded from a public CDN when first needed.'],
+    ],
+  },
   'image-to-text': {
     how: 'extract text from an image',
     steps: [

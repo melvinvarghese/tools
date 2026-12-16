@@ -74,6 +74,10 @@ export const TOOLS = [
   { slug: 'markdown-to-pdf', cat: 'pdf', name: 'Markdown to PDF', desc: 'Convert Markdown headings, lists and code blocks into a paginated A4 PDF', keywords: 'markdown md pdf export' },
   { slug: 'csv-to-pdf', cat: 'pdf', name: 'CSV to PDF table', desc: 'Turn a CSV file or pasted rows into a formatted A4 PDF table', keywords: 'csv table pdf export' },
   { slug: 'stamp-logo-on-pdf', cat: 'pdf', name: 'Stamp logo on PDF', desc: 'Add a PNG or JPG logo or seal onto every page of a PDF', keywords: 'logo stamp watermark pdf' },
+  { slug: 'heic-to-pdf', cat: 'pdf', name: 'HEIC to PDF', desc: 'Convert iPhone HEIC photos into a multi-page PDF', keywords: 'heif image photo apple iphone convert' },
+  { slug: 'tiff-to-pdf', cat: 'pdf', name: 'TIFF to PDF', desc: 'Turn TIFF and multi-page TIFF scans into a PDF', keywords: 'tif image scan convert' },
+  { slug: 'epub-to-pdf', cat: 'pdf', name: 'EPUB to PDF', desc: 'Export an EPUB book as a paginated PDF', keywords: 'ebook convert epub reader' },
+  { slug: 'pdf-to-word', cat: 'pdf', name: 'PDF to Word', desc: 'Rebuild selectable PDF text as an editable DOCX file', keywords: 'docx doc convert extract' },
 
   { slug: 'compress-image', cat: 'image', name: 'Compress image', desc: 'Make JPG, PNG and WebP files smaller', keywords: 'reduce size optimize shrink' },
   { slug: 'compress-image-to-kb', cat: 'image', name: 'Compress image to KB', desc: 'Shrink a photo to 20 KB, 50 KB or any size', keywords: 'reduce kb form upload 100kb 50kb 20kb' },
@@ -106,6 +110,7 @@ export const TOOLS = [
   { slug: 'add-text-to-photo', cat: 'image', name: 'Add text to a photo', desc: 'Write on a photo with your choice of font', keywords: 'caption write quote font image text' },
   { slug: 'kerala-psc-photo-maker', cat: 'image', name: 'Kerala PSC photo maker', desc: 'Crop a 150 × 200 JPG with a name and photograph date', keywords: 'kerala psc photo maker' },
   { slug: 'signature-resize-to-kb', cat: 'image', name: 'Signature resize to KB', desc: 'Fit a signature to pixel dimensions and a JPG size limit', keywords: 'signature resize to kb' },
+  { slug: 'tiff-to-jpg', cat: 'image', name: 'TIFF to JPG or PNG', desc: 'Convert TIFF images and individual TIFF pages in your browser', keywords: 'tif converter image photo scan' },
   { slug: 'image-collage-maker', cat: 'image', name: 'Image collage maker', desc: 'Arrange photos in a grid with adjustable gaps and colour', keywords: 'image collage maker' },
   { slug: 'image-metadata-viewer', cat: 'image', name: 'Image metadata viewer', desc: 'Inspect image dimensions, file size and embedded EXIF fields', keywords: 'image metadata viewer' },
   { slug: 'image-comparison-slider', cat: 'image', name: 'Image comparison slider', desc: 'Slide between two images to review edits', keywords: 'image comparison slider' },
@@ -136,6 +141,7 @@ export const TOOLS = [
   { slug: 'carousel-image-splitter', cat: 'image', name: 'Carousel panorama splitter', desc: 'Slice a wide panorama into swipeable carousel slides as a ZIP', keywords: 'instagram carousel panorama split' },
 
   { slug: 'video-to-mp3', cat: 'media', name: 'Video to MP3', desc: 'Save the sound of a video as MP3 or WAV', keywords: 'mp4 to mp3 extract audio convert mov wav music' },
+  { slug: 'm4a-to-mp3', cat: 'media', name: 'M4A to MP3', desc: 'Convert M4A audio files to MP3 in your browser', keywords: 'aac audio iphone itunes converter' },
   { slug: 'audio-trimmer', cat: 'media', name: 'Audio trimmer', desc: 'Cut a song or recording to the part you want', keywords: 'mp3 cutter cut trim ringtone song fade' },
   { slug: 'voice-recorder', cat: 'media', name: 'Voice recorder', desc: 'Record your microphone and save an MP3', keywords: 'audio recorder microphone mic sound record' },
   { slug: 'screen-recorder', cat: 'media', name: 'Screen recorder', desc: 'Record your screen, a window or a tab', keywords: 'screen capture record video tutorial' },
