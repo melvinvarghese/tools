@@ -89,6 +89,25 @@ export default {
       ['How do I find the date 90 days from today?', 'In the second panel, keep today as the start date, choose Add, type 90 and pick Days.'],
     ],
   },
+  'hours-minutes-days-converter': {
+    how: 'use the hours, minutes and days converter',
+    steps: [
+      'Choose Hours or Minutes as the starting unit. Enter a duration, such as 1.5 for an hour and a half when Hours is selected.',
+      'Read both totals as you type. The breakdown shows whole days and the time left over, down to seconds.',
+      'Use Copy beside a result to paste just the number into a spreadsheet or timesheet.',
+    ],
+    sections: [
+      { heading: 'How do you convert hours to minutes?', paragraphs: ['Multiply the number of hours by 60. A 2.75-hour flight takes 2.75 × 60 = 165 minutes, or 2 hours and 45 minutes.'] },
+      { heading: 'How do you convert hours to days?', paragraphs: ['Divide the number of hours by 24. A 36-hour trip lasts 36 ÷ 24 = 1.5 days. Multiply the fractional part by 24 to get the remaining 12 hours.'] },
+      { heading: 'How do you convert minutes to days?', paragraphs: ['Divide the number of minutes by 1,440 because each day has 24 × 60 minutes. For example, 2,160 ÷ 1,440 = 1.5 days.'] },
+    ],
+    faq: [
+      ['How many days is 1,500 minutes?', '1,500 minutes equals 1 day and 1 hour. Subtract 1,440 minutes for the first day and the remaining 60 minutes make one hour.'],
+      ['Why does the converter show ≈ beside some totals?', 'The ≈ symbol marks a decimal rounded to ten places. For example, 8 hours is exactly one third of a day. The breakdown uses the original duration, so rounding does not change the remaining hours or minutes.'],
+      ['Is 1.30 hours the same as 1 hour and 30 minutes?', 'No. The decimal part, 0.30 hours, equals 18 minutes. Enter 1.5 hours for 1 hour and 30 minutes. To total several clock durations, use the [[time-duration-adder]].'],
+      ['Does a day mean a workday?', 'A day here always means 24 hours. For eight-hour shifts, divide your hours by 8 instead. The [[hours-calculator]] can total shifts and subtract breaks.'],
+    ],
+  },
   'hours-calculator': {
     how: 'calculate hours worked',
     steps: [
@@ -98,7 +117,7 @@ export default {
     ],
     faq: [
       ['How do I calculate hours for a night shift?', 'Enter the times as they are, such as 22:00 to 06:00. An end time earlier than the start counts as the next day.'],
-      ['How do I convert minutes to decimal hours?', 'Divide the minutes by 60. 7 hours 45 minutes is 7.75 hours. The total is shown both ways.'],
+      ['How do I convert minutes to decimal hours?', 'Divide the minutes by 60. For example, 7 hours 45 minutes is 7.75 hours. You can also [[hours-minutes-days-converter|convert hours to minutes and days]].'],
       ['Can I add up a whole week?', 'Yes. Add a row for each day. The weekly total and pay update as you type.'],
     ],
   },

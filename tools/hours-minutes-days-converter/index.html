@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Hours to Minutes and Days Converter | Minutes to Days</title>
+<meta name="description" content="Convert hours to minutes or days, or minutes to days. Get decimal totals and an exact time breakdown. For example, 36 hours equals 2,160 minutes or 1.5 days.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/hours-minutes-days-converter/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<style>
+  .duration-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 30%) auto; }
+  .duration-fields :is(input, select, button) { font-size: 1rem; min-height: 46px; }
+  .duration-fields input { font-variant-numeric: tabular-nums; }
+  .totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+  .total { padding: 20px 0; }
+  .total:first-child { border-right: 1px solid var(--line); padding-right: 20px; }
+  .total + .total { padding-left: 20px; }
+  .total .row { justify-content: space-between; align-items: center; }
+  .total h2 { margin: 0; font-size: 1rem; }
+  .total strong { display: block; margin: 8px 0 4px; font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.15; font-weight: 750; letter-spacing: -.02em; }
+  .total strong, .total small, #breakdown { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #breakdown { margin: 0; font-weight: 600; }
+  #breakdown:empty { display: none; }
+  .examples { align-items: center; gap: 8px; }
+  @media (max-width: 620px) {
+    .duration-fields { grid-template-columns: minmax(0, 1fr) 7.5rem; }
+    .duration-fields button { grid-column: 1 / -1; min-height: 40px; }
+    .totals { grid-template-columns: minmax(0, 1fr); }
+    .total:first-child { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); }
+    .total + .total { padding-left: 0; }
+    .btn-sm { min-height: 36px; }
+  }
+</style>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Hours to Minutes and Days Converter | Minutes to Days">
+<meta property="og:description" content="Convert hours to minutes or days, or minutes to days. Get decimal totals and an exact time breakdown. For example, 36 hours equals 2,160 minutes or 1.5 days.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/hours-minutes-days-converter/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hours to Minutes and Days Converter | Minutes to Days">
+<meta name="twitter:description" content="Convert hours to minutes or days, or minutes to days. Get decimal totals and an exact time breakdown. For example, 36 hours equals 2,160 minutes or 1.5 days.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/hours-minutes-days-converter/#app","name":"Hours, minutes and days converter","url":"https://tools.melvinvarghese.in/tools/hours-minutes-days-converter/","description":"Convert hours to minutes or days, or minutes to days. Get decimal totals and an exact time breakdown. For example, 36 hours equals 2,160 minutes or 1.5 days.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Time tools","item":"https://tools.melvinvarghese.in/time-tools/"},{"@type":"ListItem","position":3,"name":"Hours, minutes and days converter","item":"https://tools.melvinvarghese.in/tools/hours-minutes-days-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many days is 1,500 minutes?","acceptedAnswer":{"@type":"Answer","text":"1,500 minutes equals 1 day and 1 hour. Subtract 1,440 minutes for the first day and the remaining 60 minutes make one hour."}},{"@type":"Question","name":"Why does the converter show ≈ beside some totals?","acceptedAnswer":{"@type":"Answer","text":"The ≈ symbol marks a decimal rounded to ten places. For example, 8 hours is exactly one third of a day. The breakdown uses the original duration, so rounding does not change the remaining hours or minutes."}},{"@type":"Question","name":"Is 1.30 hours the same as 1 hour and 30 minutes?","acceptedAnswer":{"@type":"Answer","text":"No. The decimal part, 0.30 hours, equals 18 minutes. Enter 1.5 hours for 1 hour and 30 minutes. To total several clock durations, use the Time duration adder."}},{"@type":"Question","name":"Does a day mean a workday?","acceptedAnswer":{"@type":"Answer","text":"A day here always means 24 hours. For eight-hour shifts, divide your hours by 8 instead. The Hours calculator can total shifts and subtract breaks."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="hours-minutes-days-converter">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/time-tools/">Time tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Hours, minutes and days converter</h1>
+    <p>One hour equals 60 minutes. One day equals 24 hours or 1,440 minutes. Enter a duration to see both totals and the time left over.</p>
+  </header>
+  <div class="panel stack">
+    <noscript>Enable JavaScript for live results, or use the formulas below.</noscript>
+    <div class="row duration-fields">
+      <div class="field">
+        <label for="amount">Duration</label>
+        <input type="text" inputmode="decimal" id="amount" value="36" placeholder="e.g. 1.5" autocomplete="off" aria-describedby="problem">
+      </div>
+      <div class="field">
+        <label for="unit">Unit</label>
+        <select id="unit">
+          <option value="hours">Hours</option>
+          <option value="minutes">Minutes</option>
+        </select>
+      </div>
+      <button type="button" class="btn" id="clear">Clear</button>
+    </div>
+    <div class="msg bad" id="problem" role="alert" hidden></div>
+    <div class="stack" aria-live="polite" aria-atomic="true">
+      <div class="totals">
+        <div class="total">
+          <div class="row">
+            <h2 id="other-unit">Minutes</h2>
+            <button type="button" class="btn btn-sm" id="copy-other" aria-label="Copy minutes" disabled>Copy</button>
+          </div>
+          <strong id="other">—</strong>
+          <small class="muted" id="other-formula"></small>
+        </div>
+        <div class="total">
+          <div class="row">
+            <h2>Days</h2>
+            <button type="button" class="btn btn-sm" id="copy-days" aria-label="Copy days" disabled>Copy</button>
+          </div>
+          <strong id="days">—</strong>
+          <small class="muted" id="days-formula"></small>
+        </div>
+      </div>
+      <p id="breakdown"></p>
+    </div>
+    <div class="row examples" role="group" aria-label="Example durations">
+      <span class="small muted">Try</span>
+      <button type="button" class="btn btn-sm" data-hours="1.5">1.5 hours</button>
+      <button type="button" class="btn btn-sm" data-hours="36">36 hours</button>
+      <button type="button" class="btn btn-sm" data-minutes="1500">1,500 minutes</button>
+    </div>
+  </div>
+  <section class="guide" aria-labelledby="conversion-chart">
+    <h2 id="conversion-chart">Hours, minutes and days conversion chart</h2>
+    <table class="data" aria-labelledby="conversion-chart">
+      <thead><tr><th scope="col">Hours</th><th scope="col">Minutes</th><th scope="col">Days</th></tr></thead>
+      <tbody>
+        <tr><td>0.5</td><td>30</td><td>1/48</td></tr>
+        <tr><td>1</td><td>60</td><td>1/24</td></tr>
+        <tr><td>1.5</td><td>90</td><td>1/16</td></tr>
+        <tr><td>6</td><td>360</td><td>0.25</td></tr>
+        <tr><td>8</td><td>480</td><td>1/3</td></tr>
+        <tr><td>12</td><td>720</td><td>0.5</td></tr>
+        <tr><td>24</td><td>1,440</td><td>1</td></tr>
+        <tr><td>36</td><td>2,160</td><td>1.5</td></tr>
+        <tr><td>48</td><td>2,880</td><td>2</td></tr>
+        <tr><td>72</td><td>4,320</td><td>3</td></tr>
+        <tr><td>168</td><td>10,080</td><td>7</td></tr>
+      </tbody>
+    </table>
+  </section>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to use the hours, minutes and days converter</h2>
+  <ol class="steps">
+    <li>Choose Hours or Minutes as the starting unit. Enter a duration, such as 1.5 for an hour and a half when Hours is selected.</li>
+    <li>Read both totals as you type. The breakdown shows whole days and the time left over, down to seconds.</li>
+    <li>Use Copy beside a result to paste just the number into a spreadsheet or timesheet.</li>
+  </ol>
+  <h2>How do you convert hours to minutes?</h2>
+  <p>Multiply the number of hours by 60. A 2.75-hour flight takes 2.75 × 60 = 165 minutes, or 2 hours and 45 minutes.</p>
+  <h2>How do you convert hours to days?</h2>
+  <p>Divide the number of hours by 24. A 36-hour trip lasts 36 ÷ 24 = 1.5 days. Multiply the fractional part by 24 to get the remaining 12 hours.</p>
+  <h2>How do you convert minutes to days?</h2>
+  <p>Divide the number of minutes by 1,440 because each day has 24 × 60 minutes. For example, 2,160 ÷ 1,440 = 1.5 days.</p>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-many-days-is-1-500-minutes">How many days is 1,500 minutes?</h3>
+    <p>1,500 minutes equals 1 day and 1 hour. Subtract 1,440 minutes for the first day and the remaining 60 minutes make one hour.</p>
+    <h3 id="why-does-the-converter-show-beside-some-totals">Why does the converter show ≈ beside some totals?</h3>
+    <p>The ≈ symbol marks a decimal rounded to ten places. For example, 8 hours is exactly one third of a day. The breakdown uses the original duration, so rounding does not change the remaining hours or minutes.</p>
+    <h3 id="is-1-30-hours-the-same-as-1-hour-and-30-minutes">Is 1.30 hours the same as 1 hour and 30 minutes?</h3>
+    <p>No. The decimal part, 0.30 hours, equals 18 minutes. Enter 1.5 hours for 1 hour and 30 minutes. To total several clock durations, use the <a href="/tools/time-duration-adder/">Time duration adder</a>.</p>
+    <h3 id="does-a-day-mean-a-workday">Does a day mean a workday?</h3>
+    <p>A day here always means 24 hours. For eight-hour shifts, divide your hours by 8 instead. The <a href="/tools/hours-calculator/">Hours calculator</a> can total shifts and subtract breaks.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other time tools</h2>
+  <ul class="index">
+    <li><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
+    <li><a href="/tools/time-duration-adder/"><strong>Time duration adder</strong><span>Paste a list of video or task durations in HH:MM:SS or MM:SS and total them without a 24-hour rollover</span></a></li>
+    <li><a href="/tools/time-zone-converter/"><strong>Time zone converter</strong><span>See a time in other cities</span></a></li>
+    <li><a href="/tools/days-between-dates/"><strong>Days between dates</strong><span>Count calendar and business days between dates, excluding optional holidays, or add days to a date</span></a></li>
+    <li><a href="/tools/stopwatch/"><strong>Stopwatch</strong><span>Time anything, with laps</span></a></li>
+    <li><a href="/tools/countdown-timer/"><strong>Countdown timer</strong><span>Set a timer with an alarm</span></a></li>
+    <li><a href="/tools/age-calculator/"><strong>Age calculator</strong><span>Exact age in years, months and days</span></a></li>
+    <li><a href="/tools/online-clock/"><strong>Online clock</strong><span>Display a full-screen digital clock using device time</span></a></li>
+    <li><a href="/tools/birthday-countdown/"><strong>Birthday and event countdown</strong><span>Count the days until your next birthday or a custom event date</span></a></li>
+    <li><a href="/tools/pomodoro-timer/"><strong>Pomodoro timer</strong><span>Work and break intervals</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module">
+import { $, $$, copy } from '../../assets/js/site.js';
+
+const amount = $('#amount');
+const unit = $('#unit');
+const problem = $('#problem');
+
+// Work in whole microseconds so a rounded day total never affects the breakdown.
+const precision = 10n ** 10n;
+const second = 1000000n;
+const minute = 60n * second;
+const hour = 60n * minute;
+const day = 24n * hour;
+
+function decimal(value, divisor) {
+  const scaled = value * precision;
+  const digits = ((scaled + divisor / 2n) / divisor).toString().padStart(11, '0');
+  const fraction = digits.slice(-10).replace(/0+$/, '');
+  return digits.slice(0, -10) + (fraction ? '.' + fraction : '');
+}
+
+function breakdown(time) {
+  const parts = [];
+  for (const [size, name] of [[day, 'day'], [hour, 'hour'], [minute, 'minute'], [second, 'second']]) {
+    const count = size === second ? decimal(time, second) : String(time / size);
+    if (count !== '0') parts.push(count + ' ' + name + (count === '1' ? '' : 's'));
+    time %= size;
+  }
+  return parts.join(' ') || '0 minutes';
+}
+
+function show(id, time, divisor, formula) {
+  const button = $('#copy-' + id);
+  button.disabled = time === null;
+  const result = time === null ? '' : decimal(time, divisor);
+  const rounded = time !== null && time * precision % divisor !== 0n;
+  $('#' + id).textContent = result ? (rounded ? '≈ ' : '') + result : '—';
+  $('#' + id + '-formula').textContent = result ? formula : '';
+  button.onclick = () => copy(result);
+}
+
+function convert() {
+  const hours = unit.value === 'hours';
+  const raw = amount.value.trim();
+  const value = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(raw) ? raw.replaceAll(',', '') : raw;
+  let time = null;
+  if (value.length <= 32 && /^(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(value)) {
+    const [whole, fraction = ''] = value.split('.');
+    const units = BigInt(whole + fraction.padEnd(6, '0'));
+    time = units * (hours ? 3600n : 60n);
+  }
+  const invalid = raw !== '' && time === null;
+  amount.setAttribute('aria-invalid', String(invalid));
+  problem.hidden = !invalid;
+  problem.textContent = value.length > 32 ? 'Use at most 32 characters.' :
+    invalid ? 'Enter zero or a positive number with up to 6 decimal places, such as 1.5.' : '';
+  $('#other-unit').textContent = hours ? 'Minutes' : 'Hours';
+  $('#copy-other').setAttribute('aria-label', hours ? 'Copy minutes' : 'Copy hours');
+  show('other', time, hours ? minute : hour, raw + (hours ? ' × 60' : ' ÷ 60'));
+  show('days', time, day, raw + (hours ? ' ÷ 24' : ' ÷ 1,440'));
+  $('#breakdown').textContent = time === null ? '' : breakdown(time);
+}
+
+amount.addEventListener('input', convert);
+unit.addEventListener('change', convert);
+$('#clear').addEventListener('click', () => {
+  amount.value = '';
+  convert();
+  amount.focus();
+});
+for (const button of $$('.examples button')) {
+  button.addEventListener('click', () => {
+    unit.value = button.dataset.hours ? 'hours' : 'minutes';
+    amount.value = button.dataset[unit.value];
+    convert();
+  });
+}
+convert();
+</script>
+</body>
+</html>

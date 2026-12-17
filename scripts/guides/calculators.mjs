@@ -151,6 +151,7 @@ export default {
     ],
     faq: [
       ['How many centimetres are in an inch?', 'One inch is exactly 2.54 centimetres, and one foot is 30.48 centimetres.'],
+      ['How can I see whole days and leftover hours?', 'Use the [[hours-minutes-days-converter|hours, minutes and days converter]] to split a duration into whole days and the time left over. For example, 50 hours is 2 days and 2 hours.'],
       ['How do I convert Celsius to Fahrenheit?', 'Multiply by 9/5 and add 32. So 30 °C is 86 °F. Choose Temperature here to convert instantly.'],
       ['Is a kilobyte 1000 or 1024 bytes?', 'Officially, a kilobyte (KB) is 1000 bytes and a kibibyte (KiB) is 1024 bytes. Windows still labels 1024 bytes as KB.'],
     ],

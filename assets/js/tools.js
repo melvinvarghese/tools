@@ -443,6 +443,7 @@ export const TOOLS = [
   { slug: 'time-zone-converter', cat: 'time', name: 'Time zone converter', desc: 'See a time in other cities', keywords: 'timezone world clock meeting ist utc' },
   { slug: 'days-between-dates', cat: 'time', name: 'Days between dates', desc: 'Count calendar and business days between dates, excluding optional holidays, or add days to a date', keywords: 'date difference calculator duration working business days public holidays' },
   { slug: 'hours-calculator', cat: 'time', name: 'Hours calculator', desc: 'Hours worked between two times, with breaks', keywords: 'time duration timesheet work hours' },
+  { slug: 'hours-minutes-days-converter', cat: 'time', name: 'Hours, minutes and days converter', desc: 'Convert hours to minutes, hours to days or minutes to days with a time breakdown', keywords: 'time duration decimal hour minute day hrs mins h min to converter' },
   { slug: 'pomodoro-timer', cat: 'time', name: 'Pomodoro timer', desc: 'Work and break intervals', keywords: 'focus study timer' },
   { slug: 'alarm-clock', cat: 'time', name: 'Alarm clock', desc: 'Set an alarm in your browser', keywords: 'online alarm wake' },
   { slug: 'week-number', cat: 'time', name: 'Week number', desc: 'Which week of the year a date falls in', keywords: 'iso week calendar' },

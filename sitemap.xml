@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tools.melvinvarghese.in/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/privacy/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/pdf-tools/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/image-tools/</loc><lastmod>2026-12-16</lastmod></url>
@@ -10,7 +10,7 @@
   <url><loc>https://tools.melvinvarghese.in/generators/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/calculators/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/business-tools/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/time-tools/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/time-tools/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/device-tools/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/data-tools/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/design-tools/</loc><lastmod>2026-12-16</lastmod></url>
@@ -311,7 +311,7 @@
   <url><loc>https://tools.melvinvarghese.in/tools/tournament-bracket-generator/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/cricket-score-sheet/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/printable-to-do-list/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/unit-converter/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/unit-converter/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/percentage-calculator/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/emi-calculator/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/sip-calculator/</loc><lastmod>2026-12-16</lastmod></url>
@@ -427,22 +427,23 @@
   <url><loc>https://tools.melvinvarghese.in/tools/rent-receipt-generator/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/qr-address-label-sheet/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/payment-gateway-fee-calculator/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/stopwatch/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/countdown-timer/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/time-zone-converter/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/days-between-dates/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/hours-calculator/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/pomodoro-timer/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/alarm-clock/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/week-number/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/age-calculator/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/online-scoreboard/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/time-duration-adder/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/shift-roster-maker/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/event-calendar-file-generator/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/online-clock/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/printable-calendar/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/habit-tracker-generator/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/stopwatch/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/countdown-timer/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/time-zone-converter/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/days-between-dates/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/hours-calculator/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/hours-minutes-days-converter/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/pomodoro-timer/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/alarm-clock/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/week-number/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/age-calculator/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/online-scoreboard/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/time-duration-adder/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/shift-roster-maker/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/event-calendar-file-generator/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/online-clock/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/printable-calendar/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/habit-tracker-generator/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/keyboard-tester/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/mouse-tester/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/double-click-tester/</loc><lastmod>2026-12-16</lastmod></url>
@@ -568,7 +569,7 @@
   <url><loc>https://tools.melvinvarghese.in/tools/character-frequency-counter/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/line-counter/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/random-letter-picker/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/birthday-countdown/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/birthday-countdown/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/ctr-calculator/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/cpc-calculator/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/cpm-calculator/</loc><lastmod>2026-12-16</lastmod></url>
