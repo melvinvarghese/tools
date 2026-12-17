@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Fuel mileage calculator online</title>
+<meta name="description" content="Calculate km/L, L/100 km and US or UK MPG from two odometer readings and a fuel refill.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  #estimate input { font: inherit; padding: 9px 11px; min-width: 0; width: 100%; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--field); color: var(--ink); }
+  #answers { grid-template-columns: repeat(auto-fit,minmax(min(100%, 205px),1fr)); overflow-wrap: anywhere; }
+  #answers b { margin-top: 4px; font-size: 1.45rem; }
+</style>
+<script type="module" src="/assets/js/estimate-form.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Fuel mileage calculator online">
+<meta property="og:description" content="Calculate km/L, L/100 km and US or UK MPG from two odometer readings and a fuel refill.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fuel mileage calculator online">
+<meta name="twitter:description" content="Calculate km/L, L/100 km and US or UK MPG from two odometer readings and a fuel refill.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/#app","name":"Fuel mileage calculator","url":"https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/","description":"Calculate km/L, L/100 km and US or UK MPG from two odometer readings and a fuel refill.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tools.melvinvarghese.in/calculators/"},{"@type":"ListItem","position":3,"name":"Fuel mileage calculator","item":"https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I record the readings?","acceptedAnswer":{"@type":"Answer","text":"Start with a full tank. Record the odometer again at the next full refill and include any fuel bought in between. A partial final refill can overstate mileage."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="fuel-mileage-calculator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/calculators/">Calculators</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Fuel mileage calculator</h1>
+    <p>Calculate km/L, L/100 km and US or UK MPG from two odometer readings and a fuel refill.</p>
+  </header>
+  <form class="panel stack" id="estimate" autocomplete="off">
+    <noscript>Enable JavaScript for live calculations.</noscript>
+    <div class="cols">
+      <div class="field"><label for="field-start">Previous odometer (km)</label><input id="field-start" name="start" required type="number" value="12000" min="0" max="1000000000" step="any"></div>
+      <div class="field"><label for="field-end">Current odometer (km)</label><input id="field-end" name="end" required type="number" value="12450" min="0.000001" max="1000000000" step="any"></div>
+      <div class="field"><label for="field-fuel">Fuel added (litres)</label><input id="field-fuel" name="fuel" required type="number" value="30" min="0.000001" max="1000000000" step="any"></div>
+    </div>
+    <div class="msg bad" id="problem" role="alert" hidden></div>
+    <div class="stats" id="answers" aria-live="polite"></div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" id="copy" disabled>Copy results</button>
+      <button type="reset" class="btn">Reset</button>
+    </div>
+  </form>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to use the fuel mileage calculator</h2>
+  <ol class="steps">
+    <li>Enter the odometer readings at two full refills. Include all litres purchased after the first reading through the second refill.</li>
+    <li>Review the result and use Copy results to save the figures. Reset restores the starting values.</li>
+  </ol>
+  <h2>Calculation and example</h2>
+  <p>Subtract the previous reading from the current reading and divide by refill litres. A 450 km trip on 30 litres gives 15 km/L or about 6.67 L/100 km.</p>
+  <p>Related tool — <a href="/tools/fuel-cost-calculator/">Fuel cost and mileage calculator</a>.</p>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="when-should-i-record-the-readings">When should I record the readings?</h3>
+    <p>Start with a full tank. Record the odometer again at the next full refill and include any fuel bought in between. A partial final refill can overstate mileage.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other calculators</h2>
+  <ul class="index">
+    <li><a href="/tools/fuel-cost-calculator/"><strong>Fuel cost and mileage calculator</strong><span>Calculate trip fuel costs and mileage from measured litres</span></a></li>
+    <li><a href="/tools/batting-average-calculator/"><strong>Cricket batting average calculator</strong><span>Calculate batting average from runs, innings and not-outs</span></a></li>
+    <li><a href="/tools/cgpa-calculator/"><strong>CGPA calculator</strong><span>Calculate CGPA from semester SGPA and credits</span></a></li>
+    <li><a href="/tools/xirr-calculator/"><strong>XIRR calculator</strong><span>Calculate exact annualized XIRR from irregular dates and cashflows</span></a></li>
+    <li><a href="/tools/simple-interest-calculator/"><strong>Simple interest calculator</strong><span>Calculate simple interest and total repayment from principal, rate and time</span></a></li>
+    <li><a href="/tools/gst-calculator/"><strong>GST calculator</strong><span>Add or remove GST from a price</span></a></li>
+    <li><a href="/tools/speed-distance-time-calculator/"><strong>Speed, distance and time calculator</strong><span>Calculate average speed, distance, travel time or running pace and race finish estimates</span></a></li>
+    <li><a href="/tools/weighted-average-calculator/"><strong>Weighted average calculator</strong><span>Calculate an average when values have different weights</span></a></li>
+    <li><a href="/tools/gold-price-calculator/"><strong>Gold price and making charge calculator</strong><span>Estimate jewellery cost from weight, rate and extra charges</span></a></li>
+    <li><a href="/tools/cricket-run-rate-calculator/"><strong>Cricket run rate calculator</strong><span>Calculate current and required runs per over in a chase</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+</body>
+</html>

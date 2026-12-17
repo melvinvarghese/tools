@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>IEEE 754 floating point converter online</title>
+<meta name="description" content="Inspect 32-bit and 64-bit floating point values in decimal, binary and hex, with separate sign, exponent and fraction bits.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/ieee-754-converter/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/workspace.css">
+<script type="module" src="/assets/js/utility-bits.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="IEEE 754 floating point converter online">
+<meta property="og:description" content="Inspect 32-bit and 64-bit floating point values in decimal, binary and hex, with separate sign, exponent and fraction bits.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/ieee-754-converter/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IEEE 754 floating point converter online">
+<meta name="twitter:description" content="Inspect 32-bit and 64-bit floating point values in decimal, binary and hex, with separate sign, exponent and fraction bits.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/ieee-754-converter/#app","name":"IEEE 754 floating point converter","url":"https://tools.melvinvarghese.in/tools/ieee-754-converter/","description":"Inspect 32-bit and 64-bit floating point values in decimal, binary and hex, with separate sign, exponent and fraction bits.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"IEEE 754 floating point converter","item":"https://tools.melvinvarghese.in/tools/ieee-754-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does 0.1 change in single precision?","acceptedAnswer":{"@type":"Answer","text":"The binary expansion repeats. The browser reads a decimal as a double before storing it at the selected precision. Use the Number base converter for whole numbers."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="ieee-754-converter">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>IEEE 754 floating point converter</h1>
+    <p>Inspect 32-bit and 64-bit floating point values in decimal, binary and hex, with separate sign, exponent and fraction bits.</p>
+  </header>
+  <div class="panel stack" id="workspace">
+    <noscript>Enable JavaScript to use this tool.</noscript>
+    <div class="stack" id="controls"></div>
+    <div class="msg bad" id="problem" role="alert" hidden></div>
+    <div class="stack" id="result" aria-live="polite"></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to use the IEEE 754 floating point converter</h2>
+  <ol class="steps">
+    <li>Choose a precision and decimal, hex or binary input.</li>
+    <li>Enter the complete bit pattern with the most significant byte first, or type a decimal such as 0.1.</li>
+  </ol>
+  <h2>Worked example</h2>
+  <p>In single precision, 3F800000 represents 1. The sign is zero, the stored exponent is 127 and all fraction bits are zero.</p>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="why-does-0-1-change-in-single-precision">Why does 0.1 change in single precision?</h3>
+    <p>The binary expansion repeats. The browser reads a decimal as a double before storing it at the selected precision. Use the <a href="/tools/number-base-converter/">Number base converter</a> for whole numbers.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/number-base-converter/"><strong>Number base converter</strong><span>Binary, octal, decimal and hex</span></a></li>
+    <li><a href="/tools/twos-complement-calculator/"><strong>Two’s complement calculator</strong><span>Convert signed decimal and binary numbers at 4, 8, 16, 32 or 64 bits. Compare signed and unsigned values and see negation overflow.</span></a></li>
+    <li><a href="/tools/ascii-table/"><strong>ASCII Table</strong><span>Explore the 128 ASCII codes in decimal, hex and binary</span></a></li>
+    <li><a href="/tools/bitwise-calculator/"><strong>Bitwise calculator</strong><span>Compare AND, OR, XOR, NOT and logical shifts with aligned bits and decimal and hexadecimal results.</span></a></li>
+    <li><a href="/tools/file-hex-viewer/"><strong>File hex viewer and byte search</strong><span>Read local files in 256-byte pages, jump to a decimal offset and search for hexadecimal bytes beside an ASCII preview.</span></a></li>
+    <li><a href="/tools/timestamp-converter/"><strong>Timestamp converter</strong><span>Unix time to a date, and back</span></a></li>
+    <li><a href="/tools/px-to-rem/"><strong>PX to REM converter</strong><span>Convert pixels to rem and back</span></a></li>
+    <li><a href="/tools/url-parser/"><strong>URL Parser</strong><span>Inspect the parts of a web address</span></a></li>
+    <li><a href="/tools/sql-in-clause-generator/"><strong>SQL IN Clause Generator</strong><span>Convert lines of values into an SQL IN list</span></a></li>
+    <li><a href="/tools/json-field-extractor/"><strong>JSON field extractor</strong><span>Choose a nested field in an array of records and copy or download the values</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+</body>
+</html>

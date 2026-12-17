@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Hex dump to text converter online</title>
+<meta name="description" content="Decode hexadecimal bytes, escaped hex or a pasted dump with offsets and ASCII columns into UTF-8 text.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/hex-dump-to-text/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/workspace.css">
+<script type="module" src="/assets/js/utility-codecs.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Hex dump to text converter online">
+<meta property="og:description" content="Decode hexadecimal bytes, escaped hex or a pasted dump with offsets and ASCII columns into UTF-8 text.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/hex-dump-to-text/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hex dump to text converter online">
+<meta name="twitter:description" content="Decode hexadecimal bytes, escaped hex or a pasted dump with offsets and ASCII columns into UTF-8 text.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/hex-dump-to-text/#app","name":"Hex dump to text converter","url":"https://tools.melvinvarghese.in/tools/hex-dump-to-text/","description":"Decode hexadecimal bytes, escaped hex or a pasted dump with offsets and ASCII columns into UTF-8 text.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Text tools","item":"https://tools.melvinvarghese.in/text-tools/"},{"@type":"ListItem","position":3,"name":"Hex dump to text converter","item":"https://tools.melvinvarghese.in/tools/hex-dump-to-text/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do some dumps fail to decode?","acceptedAnswer":{"@type":"Answer","text":"Images and other binary formats can contain invalid UTF-8. Inspect the actual bytes with the File hex viewer and byte search."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="hex-dump-to-text">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/text-tools/">Text tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Hex dump to text converter</h1>
+    <p>Decode hexadecimal bytes, escaped hex or a pasted dump with offsets and ASCII columns into UTF-8 text.</p>
+  </header>
+  <div class="panel stack" id="workspace">
+    <noscript>Enable JavaScript to use this tool.</noscript>
+    <div class="stack" id="controls"></div>
+    <div class="msg bad" id="problem" role="alert" hidden></div>
+    <div class="stack" id="result" aria-live="polite"></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to use the hex dump to text converter</h2>
+  <ol class="steps">
+    <li>Paste hex pairs with optional spaces, commas, 0x prefixes or backslash-x escapes.</li>
+    <li>Put a colon after a line offset and a vertical bar before any ASCII column. Copy the decoded text.</li>
+  </ol>
+  <h2>Worked example</h2>
+  <p>48 69 21 and 486921 both decode to Hi! Each pair represents one byte.</p>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="why-do-some-dumps-fail-to-decode">Why do some dumps fail to decode?</h3>
+    <p>Images and other binary formats can contain invalid UTF-8. Inspect the actual bytes with the <a href="/tools/file-hex-viewer/">File hex viewer and byte search</a>.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other text tools</h2>
+  <ul class="index">
+    <li><a href="/tools/binary-to-text/"><strong>Binary to text</strong><span>Decode binary bytes into readable text and download a TXT file</span></a></li>
+    <li><a href="/tools/unicode-escape-converter/"><strong>Unicode escape encoder and decoder</strong><span>Convert text to Unicode escapes or decode four-digit escapes and braced code points, including emoji.</span></a></li>
+    <li><a href="/tools/text-to-handwriting/"><strong>Text to handwriting</strong><span>Turn typed text into handwriting on ruled paper</span></a></li>
+    <li><a href="/tools/malayalam-unicode-converter/"><strong>Malayalam Unicode converter</strong><span>Convert legacy Malayalam text and normalise Unicode chillus</span></a></li>
+    <li><a href="/tools/line-counter/"><strong>Line counter</strong><span>Count total, non-empty and blank lines in pasted text</span></a></li>
+    <li><a href="/tools/case-converter/"><strong>Case converter</strong><span>UPPER, lower, Title, camelCase, snake_case</span></a></li>
+    <li><a href="/tools/find-and-replace/"><strong>Find and replace</strong><span>Replace words or phrases across a text</span></a></li>
+    <li><a href="/tools/remove-line-breaks/"><strong>Remove line breaks</strong><span>Join lines and clean up extra spaces</span></a></li>
+    <li><a href="/tools/text-diff/"><strong>Text diff</strong><span>Compare two texts line by line</span></a></li>
+    <li><a href="/tools/fancy-text/"><strong>Fancy text</strong><span>Bold, italic and script letters for bios and posts</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+</body>
+</html>

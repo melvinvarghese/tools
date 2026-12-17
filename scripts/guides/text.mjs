@@ -250,6 +250,23 @@ export default {
       ['Is the pasted text uploaded?', 'No. Addresses are found by your browser, so customer lists and email threads stay private.'],
     ],
   },
+  'binary-to-text': {
+    how: 'convert binary to text',
+    steps: [
+      'Paste binary digits in groups of eight or as one continuous string. Keep the leading zeros.',
+      'Read the decoded text as you type. If a byte is incomplete, check the source before adding any digits.',
+      'Copy the text or download it as a UTF-8 text file.',
+    ],
+    sections: [{
+      heading: 'What does 01001000 01101001 mean?',
+      paragraphs: ['01001000 01101001 spells Hi. The first byte has the decimal value 72, the code for uppercase H. The second is 105, the code for lowercase i. You can look up other letters in the [[ascii-table]].'],
+    }],
+    faq: [
+      ['Can I decode binary without spaces?', 'Yes. The converter reads eight bits at a time from the left. Both 0100000101000010 and 01000001 01000010 spell AB.'],
+      ['Why does a complete byte sometimes produce an error?', 'Some UTF-8 characters span several bytes. For example, 11000011 needs a following byte. Together, 11000011 10101001 decode to é. Check that the original data uses UTF-8.'],
+      ['How do I turn a message into binary?', 'Use [[text-to-binary]] to encode a message and copy the resulting bytes.'],
+    ],
+  },
   'text-to-binary': {
     how: 'convert text to binary',
     steps: [
@@ -260,7 +277,7 @@ export default {
     faq: [
       ['How is text turned into binary?', 'Each character is encoded as UTF-8, then each byte is written as eight 0s and 1s. The letter A is 01000001.'],
       ['Why does one emoji give four bytes?', 'UTF-8 uses one byte for English letters and up to four for other characters. Most emoji take four bytes.'],
-      ['Can it convert binary back to text?', 'Yes. Paste the binary, with spaces between bytes, into the code box and the text appears.'],
+      ['Can it convert binary back to text?', 'Yes. Paste the bytes into the code box, or use [[binary-to-text]] to check byte lengths and download the decoded text.'],
     ],
   },
   'morse-code': {

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Binary to Text Converter | Decode ASCII and UTF-8 Online</title>
+<meta name="description" content="Convert binary to text with or without spaces. Decode ASCII and UTF-8 bytes, find incomplete groups and copy or download the result as a TXT file.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/binary-to-text/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="module" src="/assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Binary to Text Converter | Decode ASCII and UTF-8 Online">
+<meta property="og:description" content="Convert binary to text with or without spaces. Decode ASCII and UTF-8 bytes, find incomplete groups and copy or download the result as a TXT file.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/binary-to-text/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Binary to Text Converter | Decode ASCII and UTF-8 Online">
+<meta name="twitter:description" content="Convert binary to text with or without spaces. Decode ASCII and UTF-8 bytes, find incomplete groups and copy or download the result as a TXT file.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/binary-to-text/#app","name":"Binary to text","url":"https://tools.melvinvarghese.in/tools/binary-to-text/","description":"Convert binary to text with or without spaces. Decode ASCII and UTF-8 bytes, find incomplete groups and copy or download the result as a TXT file.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Text tools","item":"https://tools.melvinvarghese.in/text-tools/"},{"@type":"ListItem","position":3,"name":"Binary to text","item":"https://tools.melvinvarghese.in/tools/binary-to-text/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I decode binary without spaces?","acceptedAnswer":{"@type":"Answer","text":"Yes. The converter reads eight bits at a time from the left. Both 0100000101000010 and 01000001 01000010 spell AB."}},{"@type":"Question","name":"Why does a complete byte sometimes produce an error?","acceptedAnswer":{"@type":"Answer","text":"Some UTF-8 characters span several bytes. For example, 11000011 needs a following byte. Together, 11000011 10101001 decode to é. Check that the original data uses UTF-8."}},{"@type":"Question","name":"How do I turn a message into binary?","acceptedAnswer":{"@type":"Answer","text":"Use Text to binary to encode a message and copy the resulting bytes."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="binary-to-text">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/text-tools/">Text tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Binary to text</h1>
+    <p>Paste binary digits to decode ASCII or UTF-8 text. Spaces, commas and line breaks between bytes are optional.</p>
+  </header>
+  <div class="panel stack">
+    <noscript>Enable JavaScript to decode binary in your browser.</noscript>
+    <div class="cols">
+      <div class="field">
+        <label for="binary">Binary code</label>
+        <textarea id="binary" class="code" spellcheck="false" placeholder="01001000 01101001" aria-describedby="status"></textarea>
+      </div>
+      <div class="field">
+        <label for="decoded">Decoded text</label>
+        <textarea id="decoded" readonly dir="auto" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div id="status" role="status" class="muted small"></div>
+    <div class="row">
+      <button class="btn btn-primary" id="copy" disabled>Copy text</button>
+      <button class="btn" id="save" disabled>Download TXT</button>
+      <button class="btn" id="example">Try example</button>
+      <button class="btn" id="clear">Clear</button>
+    </div>
+    <a href="/tools/text-to-binary/">Convert text to binary</a>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to convert binary to text</h2>
+  <ol class="steps">
+    <li>Paste binary digits in groups of eight or as one continuous string. Keep the leading zeros.</li>
+    <li>Read the decoded text as you type. If a byte is incomplete, check the source before adding any digits.</li>
+    <li>Copy the text or download it as a UTF-8 text file.</li>
+  </ol>
+  <h2>What does 01001000 01101001 mean?</h2>
+  <p>01001000 01101001 spells Hi. The first byte has the decimal value 72, the code for uppercase H. The second is 105, the code for lowercase i. You can look up other letters in the <a href="/tools/ascii-table/">ASCII Table</a>.</p>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="can-i-decode-binary-without-spaces">Can I decode binary without spaces?</h3>
+    <p>Yes. The converter reads eight bits at a time from the left. Both 0100000101000010 and 01000001 01000010 spell AB.</p>
+    <h3 id="why-does-a-complete-byte-sometimes-produce-an-error">Why does a complete byte sometimes produce an error?</h3>
+    <p>Some UTF-8 characters span several bytes. For example, 11000011 needs a following byte. Together, 11000011 10101001 decode to é. Check that the original data uses UTF-8.</p>
+    <h3 id="how-do-i-turn-a-message-into-binary">How do I turn a message into binary?</h3>
+    <p>Use <a href="/tools/text-to-binary/">Text to binary</a> to encode a message and copy the resulting bytes.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other text tools</h2>
+  <ul class="index">
+    <li><a href="/tools/hex-dump-to-text/"><strong>Hex dump to text converter</strong><span>Decode hexadecimal bytes, escaped hex or a pasted dump with offsets and ASCII columns into UTF-8 text.</span></a></li>
+    <li><a href="/tools/unicode-escape-converter/"><strong>Unicode escape encoder and decoder</strong><span>Convert text to Unicode escapes or decode four-digit escapes and braced code points, including emoji.</span></a></li>
+    <li><a href="/tools/text-to-binary/"><strong>Text to binary</strong><span>Convert text to binary and back</span></a></li>
+    <li><a href="/tools/morse-code/"><strong>Morse code translator</strong><span>Text to Morse code and back, with sound</span></a></li>
+    <li><a href="/tools/text-to-handwriting/"><strong>Text to handwriting</strong><span>Turn typed text into handwriting on ruled paper</span></a></li>
+    <li><a href="/tools/malayalam-unicode-converter/"><strong>Malayalam Unicode converter</strong><span>Convert legacy Malayalam text and normalise Unicode chillus</span></a></li>
+    <li><a href="/tools/html-tag-remover/"><strong>HTML Tag Remover</strong><span>Extract readable plain text from HTML</span></a></li>
+    <li><a href="/tools/line-counter/"><strong>Line counter</strong><span>Count total, non-empty and blank lines in pasted text</span></a></li>
+    <li><a href="/tools/case-converter/"><strong>Case converter</strong><span>UPPER, lower, Title, camelCase, snake_case</span></a></li>
+    <li><a href="/tools/find-and-replace/"><strong>Find and replace</strong><span>Replace words or phrases across a text</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<script type="module">
+import { $, copy, download } from '../../assets/js/site.js';
+
+const binary = $('#binary'), decoded = $('#decoded'), status = $('#status');
+let text = '';
+
+function decode(raw) {
+  if (/[^01\s,]/.test(raw)) throw new Error('Use only 0 and 1, with optional spaces, commas or line breaks.');
+  const groups = raw.split(/[\s,]+/).filter(Boolean);
+  if (!groups.length) throw new Error('Enter at least one byte of eight bits.');
+  for (const [i, group] of groups.entries()) {
+    const extra = group.length % 8;
+    if (extra) throw new Error(`Group ${i + 1} ends with ${extra} of 8 bits. Check for missing digits or a misplaced separator.`);
+  }
+  const bits = groups.join('');
+  const bytes = new Uint8Array(bits.length / 8);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
+  try {
+    return { value: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes), count: bytes.length };
+  } catch {
+    throw new Error('These bytes do not form valid UTF-8 text. Check the encoding and byte order.');
+  }
+}
+
+function update() {
+  text = '';
+  let message = 'Enter eight bits per byte.', invalid = false;
+  if (binary.value.trim()) {
+    try {
+      const { value, count } = decode(binary.value);
+      text = value;
+      message = count + (count === 1 ? ' byte decoded' : ' bytes decoded');
+      if (!text.trim()) message += ' (whitespace only)';
+    } catch (error) {
+      invalid = true;
+      message = error.message;
+    }
+  }
+  binary.setAttribute('aria-invalid', String(invalid));
+  status.className = invalid ? 'msg bad' : 'muted small';
+  status.textContent = message;
+  decoded.value = text;
+  $('#copy').disabled = $('#save').disabled = !text;
+}
+binary.oninput = update;
+$('#copy').onclick = () => copy(text);
+$('#save').onclick = () => download(new Blob([text], { type: 'text/plain;charset=utf-8' }), 'decoded.txt');
+$('#example').onclick = () => { binary.value = '01001000 01101001 00100001'; update(); };
+$('#clear').onclick = () => { binary.value = ''; update(); binary.focus(); };
+update();
+</script>
+</body>
+</html>

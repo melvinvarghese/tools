@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Base32 encoder and decoder online</title>
+<meta name="description" content="Encode UTF-8 text as padded Base32 or decode uppercase, lowercase and unpadded Base32 text in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/base32-converter/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/workspace.css">
+<script type="module" src="/assets/js/utility-codecs.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Base32 encoder and decoder online">
+<meta property="og:description" content="Encode UTF-8 text as padded Base32 or decode uppercase, lowercase and unpadded Base32 text in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/base32-converter/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base32 encoder and decoder online">
+<meta name="twitter:description" content="Encode UTF-8 text as padded Base32 or decode uppercase, lowercase and unpadded Base32 text in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/base32-converter/#app","name":"Base32 encoder and decoder","url":"https://tools.melvinvarghese.in/tools/base32-converter/","description":"Encode UTF-8 text as padded Base32 or decode uppercase, lowercase and unpadded Base32 text in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"Base32 encoder and decoder","item":"https://tools.melvinvarghese.in/tools/base32-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Base32 case sensitive here?","acceptedAnswer":{"@type":"Answer","text":"The decoder accepts both cases and ignores whitespace. It uses letters A–Z and digits 2–7. For a different alphabet use Base64 encode and decode."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="base32-converter">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Base32 encoder and decoder</h1>
+    <p>Encode UTF-8 text as padded Base32 or decode uppercase, lowercase and unpadded Base32 text in your browser.</p>
+  </header>
+  <div class="panel stack" id="workspace">
+    <noscript>Enable JavaScript to use this tool.</noscript>
+    <div class="stack" id="controls"></div>
+    <div class="msg bad" id="problem" role="alert" hidden></div>
+    <div class="stack" id="result" aria-live="polite"></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to use the base32 encoder and decoder</h2>
+  <ol class="steps">
+    <li>Choose Encode or Decode and paste your source text.</li>
+    <li>Swap the result into the input to check the reverse operation.</li>
+  </ol>
+  <h2>Worked example</h2>
+  <p>The three letters foo encode as MZXW6===. The equals signs complete the eight-character block.</p>
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="is-base32-case-sensitive-here">Is Base32 case sensitive here?</h3>
+    <p>The decoder accepts both cases and ignores whitespace. It uses letters A–Z and digits 2–7. For a different alphabet use <a href="/tools/base64/">Base64 encode and decode</a>.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/base64/"><strong>Base64 encode and decode</strong><span>Convert text to Base64 and back</span></a></li>
+    <li><a href="/tools/url-encoder/"><strong>URL encode and decode</strong><span>Encode, decode and read query strings</span></a></li>
+    <li><a href="/tools/html-entities/"><strong>HTML entities</strong><span>Escape and unescape HTML characters</span></a></li>
+    <li><a href="/tools/jwt-decoder/"><strong>JWT decoder</strong><span>Read the header and payload of a token</span></a></li>
+    <li><a href="/tools/regex-tester/"><strong>Regex tester</strong><span>Try a regular expression on your text</span></a></li>
+    <li><a href="/tools/rsa-key-generator/"><strong>RSA / ECDSA keypair generator</strong><span>Generate RSA or ECDSA public and private PEM keys in your browser</span></a></li>
+    <li><a href="/tools/xml-validator/"><strong>XML validator</strong><span>Check pasted XML for syntax errors locally in your browser</span></a></li>
+    <li><a href="/tools/number-base-converter/"><strong>Number base converter</strong><span>Binary, octal, decimal and hex</span></a></li>
+    <li><a href="/tools/timestamp-converter/"><strong>Timestamp converter</strong><span>Unix time to a date, and back</span></a></li>
+    <li><a href="/tools/px-to-rem/"><strong>PX to REM converter</strong><span>Convert pixels to rem and back</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+</body>
+</html>
