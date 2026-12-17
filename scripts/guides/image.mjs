@@ -555,4 +555,24 @@ export default {
     steps: ['Choose a wide image or panorama.', 'Pick 2 to 10 slides and press Download slides (ZIP).'],
     faq: [['Are the slices seamless?', 'Yes. The image is divided into equal-width vertical strips with zero gap.']],
   },
+  'image-palette-extractor': {
+    how: 'extract a colour palette from an image',
+    steps: ['Drop any photo, logo or screenshot.', 'Click any colour swatch to copy its HEX code or copy all as CSS variables.'],
+    faq: [['Does it upload my image?', 'No. Pixels are sampled locally on an HTML canvas in your browser.']],
+  },
+  'image-pixel-ruler': {
+    how: 'measure pixel distances on an image',
+    steps: ['Upload a screenshot or image.', 'Click and drag between two points to read distance, ΔX, ΔY and angle.'],
+    faq: [['Are measurements in original image pixels?', 'Yes. Coordinates are scaled to the image’s natural pixel dimensions.']],
+  },
+  'image-aspect-ratio-pad': {
+    how: 'pad an image to an aspect ratio without cropping',
+    steps: ['Drop an image and pick 1:1, 4:5, 9:16 or 16:9.', 'Choose blurred or solid padding and download the PNG.'],
+    faq: [['Is any part of my photo cropped?', 'No. Your original image stays 100% intact in the centre.']],
+  },
+  'image-mirror-collage': {
+    how: 'create a mirror reflection of a photo',
+    steps: ['Choose a photo and select Left-Right, Top-Bottom or 4-Way Mirror.', 'Press Download PNG to save the reflection.'],
+    faq: [['Does it keep original resolution?', 'Yes. Each mirrored tile uses the original pixel dimensions.']],
+  },
 };

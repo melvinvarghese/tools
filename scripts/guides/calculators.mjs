@@ -474,4 +474,64 @@ export default {
   'rent-vs-buy-calculator': { how: 'compare rent and buying costs', steps: ['Enter rent, home price, down payment, mortgage rate and comparison period.', 'Review the simplified cash-cost estimate and read its exclusions.'], faq: [['Does this predict which option is financially best?', 'No. It excludes several costs and assumptions, including price changes, rent increases, transaction fees and investment returns.']] },
   'resistor-color-code-calculator': { how: 'decode resistor colour bands', steps: ['Choose four or five bands.', 'Select the band colours to read resistance and tolerance.'], faq: [['Which band colors are supported?', 'The tool supports standard digit and multiplier colors plus common tolerance bands.']] },
   'led-resistor-calculator': { how: 'calculate an LED series resistor', steps: ['Enter supply voltage, LED forward voltage and current.', 'Choose a resistor at or above the calculated value and check its power rating.'], faq: [['Why should I round the resistor value up?', 'A higher resistance reduces current. Check the LED datasheet and resistor power rating before building a circuit.']] },
+  'loan-amortization-schedule': {
+    how: 'generate a loan amortization schedule',
+    steps: ['Enter loan amount, annual interest rate and tenure in years.', 'Review the monthly principal/interest table or download CSV/PDF.'],
+    faq: [['Can I export the schedule?', 'Yes. Both CSV and A4 PDF downloads are supported.']],
+  },
+  'credit-card-payoff-calculator': {
+    how: 'calculate credit card payoff time',
+    steps: ['Enter your balance, APR and planned monthly payment.', 'See how many months and how much interest it will take to clear the balance.'],
+    faq: [['Why does it show infinity?', 'If your monthly payment is less than or equal to the monthly interest, the balance never shrinks.']],
+  },
+  'sleep-cycle-calculator': {
+    how: 'plan sleep cycles',
+    steps: ['Choose whether you are calculating wake-up time or bedtime and pick a time.', 'Pick one of the 90-minute cycle options shown.'],
+    faq: [['Does it include time to fall asleep?', 'Yes. It adds 15 minutes for falling asleep.']],
+  },
+  'water-intake-calculator': {
+    how: 'estimate daily water intake',
+    steps: ['Enter your body weight in kg and daily exercise minutes.', 'Review your daily target in litres and 250 ml glasses.'],
+    faq: [['Is this medical advice?', 'No. It is a general hydration estimate; individual needs vary with climate and health.']],
+  },
+  'ideal-weight-calculator': {
+    how: 'estimate ideal body weight',
+    steps: ['Select sex and enter height in centimetres.', 'Compare the four standard clinical formulas shown.'],
+    faq: [['Why do the four formulas differ slightly?', 'Devine, Robinson, Miller and Hamwi were derived from different reference populations.']],
+  },
+  'pregnancy-due-date-calculator': {
+    how: 'estimate pregnancy due date',
+    steps: ['Enter the first day of your last menstrual period (LMP) and cycle length.', 'View the estimated due date, current week and trimester.'],
+    faq: [['How accurate is Naegele’s rule?', 'It gives a standard 40-week estimate; an ultrasound scan provides a more precise clinical date.']],
+  },
+  'loan-comparison-calculator': {
+    how: 'compare two loan offers',
+    steps: ['Enter amount, interest rate, tenure and processing fee for Loan A and Loan B.', 'Review which offer has the lower total cost.'],
+    faq: [['Are processing fees included?', 'Yes. Total cost adds the processing fee to total EMI payments.']],
+  },
+  'sip-goal-calculator': {
+    how: 'calculate the monthly SIP for a goal',
+    steps: ['Enter your target corpus, expected annual return and years.', 'Review the required monthly SIP and total investment.'],
+    faq: [['Does it assume monthly compounding?', 'Yes. It converts the annual return to an effective monthly rate.']],
+  },
+  'retirement-corpus-calculator': {
+    how: 'estimate your retirement corpus',
+    steps: ['Enter current monthly expenses, years to retire, inflation and safe withdrawal rate.', 'See your inflation-adjusted monthly expense and target corpus.'],
+    faq: [['What is a typical safe withdrawal rate?', '4% per year is a common starting benchmark, though many planners use 3–3.5% for longer retirements.']],
+  },
+  'fuel-split-calculator': {
+    how: 'split road trip fuel costs',
+    steps: ['Enter distance, vehicle mileage, fuel price, tolls and passenger count.', 'See total trip cost and each person’s share.'],
+    faq: [['Are tolls included in the split?', 'Yes. Tolls and parking are added to fuel cost before dividing by passengers.']],
+  },
+  'pace-calculator': {
+    how: 'calculate running pace and race splits',
+    steps: ['Enter your distance in kilometres and total time in minutes.', 'View min/km, min/mile and projected 5K through Marathon times.'],
+    faq: [['Are race times linear projections?', 'Yes. Projected 5K, 10K, Half and Full Marathon times assume holding the same pace.']],
+  },
+  'protein-intake-calculator': {
+    how: 'estimate daily protein intake',
+    steps: ['Enter your body weight in kg and pick your fitness goal.', 'View your daily gram target and per-meal breakdown.'],
+    faq: [['Is this medical advice?', 'No. It is a general fitness guideline based on standard g/kg ranges.']],
+  },
 };

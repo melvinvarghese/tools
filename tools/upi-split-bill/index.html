@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>UPI split-bill QR generator: split a bill and share UPI QR codes, free online</title>
+<meta name="description" content="Split a restaurant or group bill evenly and generate ready-to-scan UPI payment QR codes for each person's share locally in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/upi-split-bill/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="UPI split-bill QR generator: split a bill and share UPI QR codes, free online">
+<meta property="og:description" content="Split a restaurant or group bill evenly and generate ready-to-scan UPI payment QR codes for each person's share locally in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/upi-split-bill/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UPI split-bill QR generator: split a bill and share UPI QR codes, free online">
+<meta name="twitter:description" content="Split a restaurant or group bill evenly and generate ready-to-scan UPI payment QR codes for each person's share locally in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/upi-split-bill/#app","name":"UPI split-bill QR generator","url":"https://tools.melvinvarghese.in/tools/upi-split-bill/","description":"Split a restaurant or group bill evenly and generate ready-to-scan UPI payment QR codes for each person's share locally in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"UPI split-bill QR generator","item":"https://tools.melvinvarghese.in/tools/upi-split-bill/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work with GPay, PhonePe and Paytm?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses the standard upi://pay URI supported by all Indian UPI apps."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="upi-split-bill">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/generators/">Generators</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>UPI split-bill QR generator</h1>
+    <p>Split a bill between friends and generate a scannable UPI payment QR code for each person’s share.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="vpa">Your UPI ID (VPA)</label><input type="text" id="vpa" placeholder="name@upi" value="melvin@upi"></div>
+      <div class="field"><label for="payee">Payee name</label><input type="text" id="payee" value="Melvin"></div>
+      <div class="field"><label for="total">Total bill (₹)</label><input type="number" id="total" min="1" value="1200"></div>
+      <div class="field"><label for="people">Split between (people)</label><input type="number" id="people" min="2" max="20" value="4"></div>
+    </div>
+    <div class="field"><label for="note">Payment note</label><input type="text" id="note" value="Dinner split"></div>
+    <div class="row"><button class="btn btn-primary" id="genBtn" type="button">Generate split QR</button></div>
+    <div id="qrBox" class="panel" style="margin-bottom:0;background:var(--field);text-align:center" hidden>
+      <div id="shareLbl" style="font-size:1.6rem;font-weight:800;margin-bottom:10px"></div>
+      <canvas id="qrCv" style="border-radius:8px"></canvas>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <button class="btn" id="dlBtn" type="button">Download QR PNG</button>
+      </div>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to split a bill with a UPI QR code</h2>
+  <ol class="steps">
+    <li>Enter your UPI ID, total bill and number of people.</li>
+    <li>Press Generate split QR and let friends scan to pay their share.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-work-with-gpay-phonepe-and-paytm">Does it work with GPay, PhonePe and Paytm?</h3>
+    <p>Yes. It uses the standard upi://pay URI supported by all Indian UPI apps.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other generators</h2>
+  <ul class="index">
+    <li><a href="/tools/upi-qr-code-generator/"><strong>UPI QR code generator</strong><span>Make a printable payment QR for a UPI ID</span></a></li>
+    <li><a href="/tools/qr-code-generator/"><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
+    <li><a href="/tools/vcard-qr-generator/"><strong>vCard QR Generator</strong><span>Turn contact details into a scannable QR code</span></a></li>
+    <li><a href="/tools/numbered-ticket-generator/"><strong>Numbered ticket generator</strong><span>Generate printable tickets with matching stubs, a prefix and consecutive numbers</span></a></li>
+    <li><a href="/tools/bulk-password-generator/"><strong>Random password list generator</strong><span>Generate up to 1,000 distinct random passwords locally with optional symbols and lookalike filtering. Copy or download a plain text list.</span></a></li>
+    <li><a href="/tools/password-generator/"><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/wifi-qr-print-card/"><strong>Wi-Fi QR print card</strong><span>Make a printable guest Wi-Fi sign with a QR code</span></a></li>
+    <li><a href="/tools/barcode-generator/"><strong>Barcode generator</strong><span>Code 128, EAN-13, UPC and more</span></a></li>
+    <li><a href="/tools/barcode-scanner/"><strong>Barcode scanner</strong><span>Read product labels with your camera or an image</span></a></li>
+    <li><a href="/tools/bulk-barcode-generator/"><strong>Bulk barcode generator</strong><span>Print sequential or imported barcodes on sheets and rolls</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, loadLib, download } from '../../assets/js/site.js';
+
+async function generate() {
+  const vpa = $('#vpa').value.trim();
+  const payee = $('#payee').value.trim() || 'Payee';
+  const total = parseFloat($('#total').value) || 0;
+  const people = Math.max(2, parseInt($('#people').value || '2', 10));
+  const note = $('#note').value.trim() || 'Split bill';
+  if (!vpa || total <= 0) return;
+
+  const share = (total / people).toFixed(2);
+  const upiUrl = `upi://pay?pa=${encodeURIComponent(vpa)}&pn=${encodeURIComponent(payee)}&am=${share}&cu=INR&tn=${encodeURIComponent(note)}`;
+  const QRCode = (await loadLib('qrcode')).default;
+  await QRCode.toCanvas($('#qrCv'), upiUrl, { width: 220, margin: 2 });
+  $('#shareLbl').textContent = `₹${share} per person (${people} people)`;
+  $('#qrBox').hidden = false;
+}
+
+$('#genBtn').addEventListener('click', generate);
+$('#dlBtn').addEventListener('click', () => {
+  $('#qrCv').toBlob((b) => b && download(b, 'upi-split-qr.png'));
+});
+generate();
+</script>
+</body>
+</html>

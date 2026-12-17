@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Guitar &amp; ukulele tuner: tune by ear or microphone, free online</title>
+<meta name="description" content="Tune your guitar or ukulele in your browser using reference string tones or live microphone pitch detection via Web Audio API.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/guitar-tuner/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Guitar &amp; ukulele tuner: tune by ear or microphone, free online">
+<meta property="og:description" content="Tune your guitar or ukulele in your browser using reference string tones or live microphone pitch detection via Web Audio API.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/guitar-tuner/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guitar &amp; ukulele tuner: tune by ear or microphone, free online">
+<meta name="twitter:description" content="Tune your guitar or ukulele in your browser using reference string tones or live microphone pitch detection via Web Audio API.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/guitar-tuner/#app","name":"Guitar & ukulele tuner","url":"https://tools.melvinvarghese.in/tools/guitar-tuner/","description":"Tune your guitar or ukulele in your browser using reference string tones or live microphone pitch detection via Web Audio API.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Audio, video and file tools","item":"https://tools.melvinvarghese.in/audio-video-tools/"},{"@type":"ListItem","position":3,"name":"Guitar & ukulele tuner","item":"https://tools.melvinvarghese.in/tools/guitar-tuner/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work without a microphone?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can still play reference string pitches by ear without mic permission."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="guitar-tuner">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/audio-video-tools/">Audio, video and file tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Guitar &amp; ukulele tuner</h1>
+    <p>Play reference string tones or allow microphone access to tune your guitar or ukulele live in your browser.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="field grow">
+        <label for="tuning">Instrument tuning</label>
+        <select id="tuning">
+          <option value="std">Guitar Standard (E2 A2 D3 G3 B3 E4)</option>
+          <option value="dropd">Guitar Drop D (D2 A2 D3 G3 B3 E4)</option>
+          <option value="uke">Ukulele Standard (G4 C4 E4 A4)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="micBtn" type="button">Start mic tuner</button>
+    </div>
+    <div id="strings" class="btn-group"></div>
+    <div class="panel" style="margin-bottom:0;background:var(--field);text-align:center">
+      <div id="note" style="font-size:3rem;font-weight:800">—</div>
+      <div id="status" class="muted">Tap a string button to hear its pitch, or start the mic tuner.</div>
+    </div>
+    <p class="msg bad" id="err" hidden></p>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to tune a guitar or ukulele</h2>
+  <ol class="steps">
+    <li>Tap a string button to hear a reference tone, or press Start mic tuner.</li>
+    <li>Watch the note and cents offset as you tune each string.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-work-without-a-microphone">Does it work without a microphone?</h3>
+    <p>Yes. You can still play reference string pitches by ear without mic permission.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other audio, video and file tools</h2>
+  <ul class="index">
+    <li><a href="/tools/audio-pitch-detector/"><strong>Audio pitch &amp; frequency detector</strong><span>Detect live microphone frequency in Hz and closest musical note</span></a></li>
+    <li><a href="/tools/voice-recorder/"><strong>Voice recorder</strong><span>Record your microphone and save an MP3</span></a></li>
+    <li><a href="/tools/tone-generator/"><strong>Tone &amp; frequency generator</strong><span>Play 20 Hz to 20 kHz sine, square, triangle or sawtooth tones</span></a></li>
+    <li><a href="/tools/video-to-mp3/"><strong>Video to MP3</strong><span>Save the sound of a video as MP3 or WAV</span></a></li>
+    <li><a href="/tools/m4a-to-mp3/"><strong>M4A to MP3</strong><span>Convert M4A audio files to MP3 in your browser</span></a></li>
+    <li><a href="/tools/audio-trimmer/"><strong>Audio trimmer</strong><span>Cut a song or recording to the part you want</span></a></li>
+    <li><a href="/tools/screen-recorder/"><strong>Screen recorder</strong><span>Record your screen, a window or a tab</span></a></li>
+    <li><a href="/tools/video-to-gif/"><strong>Video to GIF</strong><span>Turn a few seconds of video into a GIF</span></a></li>
+    <li><a href="/tools/video-trimmer/"><strong>Video trimmer</strong><span>Cut and preview a clip from a local video</span></a></li>
+    <li><a href="/tools/zip-files/"><strong>Create and open ZIP files</strong><span>Zip files and folders, or open a ZIP</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const TUNINGS = {
+  std: [['E2', 82.41], ['A2', 110.0], ['D3', 146.83], ['G3', 196.0], ['B3', 246.94], ['E4', 329.63]],
+  dropd: [['D2', 73.42], ['A2', 110.0], ['D3', 146.83], ['G3', 196.0], ['B3', 246.94], ['E4', 329.63]],
+  uke: [['G4', 392.0], ['C4', 261.63], ['E4', 329.63], ['A4', 440.0]],
+};
+const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+let ctx = null, stream = null, raf = 0;
+
+function playTone(hz, label) {
+  ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = hz;
+  gain.gain.setValueAtTime(0.25, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.6);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 1.6);
+  $('#note').textContent = label;
+  $('#status').textContent = `Reference tone: ${hz} Hz`;
+}
+
+function renderStrings() {
+  const list = TUNINGS[$('#tuning').value];
+  $('#strings').replaceChildren(...list.map(([label, hz]) =>
+    h('button', { type: 'button', class: 'btn', onclick: () => playTone(hz, label) }, `${label} (${hz} Hz)`)
+  ));
+}
+
+function autoCorrelate(buf, sr) {
+  let rms = 0;
+  for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+  if (Math.sqrt(rms / buf.length) < 0.015) return -1;
+  let bestOff = -1, bestCorr = 0;
+  const minLag = Math.floor(sr / 1000), maxLag = Math.floor(sr / 60);
+  for (let lag = minLag; lag <= maxLag; lag++) {
+    let corr = 0;
+    for (let i = 0; i < buf.length - lag; i++) corr += buf[i] * buf[i + lag];
+    if (corr > bestCorr) { bestCorr = corr; bestOff = lag; }
+  }
+  return bestOff > 0 ? sr / bestOff : -1;
+}
+
+$('#micBtn').addEventListener('click', async () => {
+  $('#err').hidden = true;
+  if (stream) {
+    cancelAnimationFrame(raf);
+    stream.getTracks().forEach((t) => t.stop());
+    stream = null;
+    $('#micBtn').textContent = 'Start mic tuner';
+    return;
+  }
+  try {
+    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') await ctx.resume();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const src = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    src.connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    $('#micBtn').textContent = 'Stop mic tuner';
+
+    const tick = () => {
+      analyser.getFloatTimeDomainData(buf);
+      const hz = autoCorrelate(buf, ctx.sampleRate);
+      if (hz > 0) {
+        const midi = Math.round(12 * Math.log2(hz / 440) + 69);
+        const targetHz = 440 * Math.pow(2, (midi - 69) / 12);
+        const cents = Math.round(1200 * Math.log2(hz / targetHz));
+        const name = NOTES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+        $('#note').textContent = name;
+        $('#status').textContent = `${hz.toFixed(1)} Hz · ${cents === 0 ? 'In tune!' : cents > 0 ? `+${cents} cents (sharp)` : `${cents} cents (flat)`}`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (e) {
+    $('#err').textContent = 'Microphone access denied or unavailable.';
+    $('#err').hidden = false;
+  }
+});
+
+$('#tuning').addEventListener('change', renderStrings);
+renderStrings();
+</script>
+</body>
+</html>

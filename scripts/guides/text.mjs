@@ -417,4 +417,9 @@ export default {
     steps: ['Enter visible cover text and a hidden secret message.', 'Copy the encoded text or paste encoded text below to reveal its secret.'],
     faq: [['How does it stay invisible?', 'It encodes bits as zero-width Unicode characters between visible letters.']],
   },
+  'braille-translator': {
+    how: 'translate text to Unicode Braille',
+    steps: ['Choose Text → Braille or Braille → Text and type your message.', 'Copy the Unicode Braille output.'],
+    faq: [['Which Braille grade is used?', 'Grade-1 (uncontracted) English Braille with standard number sign prefixes.']],
+  },
 };

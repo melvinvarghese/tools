@@ -249,4 +249,14 @@ export default {
     steps: ['Enter a frequency from 20 Hz to 20,000 Hz and pick a waveform.', 'Press Play tone to hear it through your speakers or headphones.'],
     faq: [['Which waveform is purest?', 'Sine produces a single fundamental frequency with no harmonics.']],
   },
+  'guitar-tuner': {
+    how: 'tune a guitar or ukulele',
+    steps: ['Tap a string button to hear a reference tone, or press Start mic tuner.', 'Watch the note and cents offset as you tune each string.'],
+    faq: [['Does it work without a microphone?', 'Yes. You can still play reference string pitches by ear without mic permission.']],
+  },
+  'audio-pitch-detector': {
+    how: 'detect audio pitch in real time',
+    steps: ['Press Start microphone and allow browser mic access.', 'Sing or play a note to see its frequency in Hz and closest musical note.'],
+    faq: [['Is any audio recorded or uploaded?', 'No. Web Audio analyses the microphone stream locally in memory.']],
+  },
 };

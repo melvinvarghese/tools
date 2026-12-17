@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>HIIT &amp; interval workout timer: work, rest &amp; rounds with audio, free online</title>
+<meta name="description" content="Customizable HIIT and Tabata interval workout timer with work duration, rest duration, rounds and Web Audio beep cues in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/stopwatch-interval-hiit/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="HIIT &amp; interval workout timer: work, rest &amp; rounds with audio, free online">
+<meta property="og:description" content="Customizable HIIT and Tabata interval workout timer with work duration, rest duration, rounds and Web Audio beep cues in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/stopwatch-interval-hiit/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIIT &amp; interval workout timer: work, rest &amp; rounds with audio, free online">
+<meta name="twitter:description" content="Customizable HIIT and Tabata interval workout timer with work duration, rest duration, rounds and Web Audio beep cues in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/stopwatch-interval-hiit/#app","name":"HIIT / interval workout timer","url":"https://tools.melvinvarghese.in/tools/stopwatch-interval-hiit/","description":"Customizable HIIT and Tabata interval workout timer with work duration, rest duration, rounds and Web Audio beep cues in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Time tools","item":"https://tools.melvinvarghese.in/time-tools/"},{"@type":"ListItem","position":3,"name":"HIIT / interval workout timer","item":"https://tools.melvinvarghese.in/tools/stopwatch-interval-hiit/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it play sound between rounds?","acceptedAnswer":{"@type":"Answer","text":"Yes. Web Audio plays short cues at transitions and the final 3 seconds."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="stopwatch-interval-hiit">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/time-tools/">Time tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>HIIT / interval workout timer</h1>
+    <p>Set work, rest and round counts with crisp Web Audio beep cues for HIIT, Tabata or study intervals.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="workSec">Work (seconds)</label><input type="number" id="workSec" min="5" value="40"></div>
+      <div class="field"><label for="restSec">Rest (seconds)</label><input type="number" id="restSec" min="0" value="20"></div>
+      <div class="field"><label for="rounds">Rounds</label><input type="number" id="rounds" min="1" max="50" value="8"></div>
+    </div>
+    <div class="panel" style="margin-bottom:0;background:var(--field);text-align:center">
+      <div id="phase" class="muted" style="font-weight:700;font-size:1.1rem">READY</div>
+      <div id="clock" style="font-size:4rem;font-weight:800;font-variant-numeric:tabular-nums">00:40</div>
+      <div id="roundLbl" class="muted small">Round 1 of 8</div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="btn btn-primary" id="startBtn" type="button">Start</button>
+      <button class="btn" id="resetBtn" type="button">Reset</button>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to run a HIIT interval timer</h2>
+  <ol class="steps">
+    <li>Set work seconds, rest seconds and number of rounds.</li>
+    <li>Press Start to run the timer with audio beep cues.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-play-sound-between-rounds">Does it play sound between rounds?</h3>
+    <p>Yes. Web Audio plays short cues at transitions and the final 3 seconds.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other time tools</h2>
+  <ul class="index">
+    <li><a href="/tools/pomodoro-timer/"><strong>Pomodoro timer</strong><span>Work and break intervals</span></a></li>
+    <li><a href="/tools/stopwatch/"><strong>Stopwatch</strong><span>Time anything, with laps</span></a></li>
+    <li><a href="/tools/countdown-timer/"><strong>Countdown timer</strong><span>Set a timer with an alarm</span></a></li>
+    <li><a href="/tools/hours-calculator/"><strong>Hours calculator</strong><span>Hours worked between two times, with breaks</span></a></li>
+    <li><a href="/tools/work-hours-remaining-calculator/"><strong>Work hours remaining calculator</strong><span>Find your clock-out time and remaining work from your shift start, required paid hours and unpaid breaks.</span></a></li>
+    <li><a href="/tools/time-zone-converter/"><strong>Time zone converter</strong><span>See a time in other cities</span></a></li>
+    <li><a href="/tools/days-between-dates/"><strong>Days between dates</strong><span>Count calendar and business days between dates, excluding optional holidays, or add days to a date</span></a></li>
+    <li><a href="/tools/hours-minutes-days-converter/"><strong>Hours, minutes and days converter</strong><span>Convert hours to minutes, hours to days or minutes to days with a time breakdown</span></a></li>
+    <li><a href="/tools/alarm-clock/"><strong>Alarm clock</strong><span>Set an alarm in your browser</span></a></li>
+    <li><a href="/tools/week-number/"><strong>Week number</strong><span>Which week of the year a date falls in</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $ } from '../../assets/js/site.js';
+
+let timer = null, ctx = null;
+let phase = 'work', rem = 40, round = 1, totalRounds = 8;
+
+function beep(freq = 880, dur = 0.14) {
+  ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.frequency.value = freq;
+  g.gain.value = 0.2;
+  o.connect(g).connect(ctx.destination);
+  o.start();
+  o.stop(ctx.currentTime + dur);
+}
+
+function draw() {
+  const m = Math.floor(rem / 60);
+  const s = rem % 60;
+  $('#clock').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  $('#phase').textContent = phase.toUpperCase();
+  $('#roundLbl').textContent = `Round ${round} of ${totalRounds}`;
+}
+
+function reset() {
+  clearInterval(timer); timer = null;
+  phase = 'work';
+  rem = Math.max(5, parseInt($('#workSec').value || '40', 10));
+  round = 1;
+  totalRounds = Math.max(1, parseInt($('#rounds').value || '8', 10));
+  $('#startBtn').textContent = 'Start';
+  draw();
+}
+
+$('#startBtn').addEventListener('click', () => {
+  if (timer) { clearInterval(timer); timer = null; $('#startBtn').textContent = 'Resume'; return; }
+  beep(880, 0.12);
+  $('#startBtn').textContent = 'Pause';
+  timer = setInterval(() => {
+    rem--;
+    if (rem <= 3 && rem > 0) beep(660, 0.08);
+    if (rem <= 0) {
+      const rest = Math.max(0, parseInt($('#restSec').value || '0', 10));
+      if (phase === 'work' && rest > 0 && round < totalRounds) {
+        phase = 'rest'; rem = rest; beep(520, 0.2);
+      } else if (round < totalRounds) {
+        round++; phase = 'work'; rem = Math.max(5, parseInt($('#workSec').value || '40', 10)); beep(980, 0.2);
+      } else {
+        clearInterval(timer); timer = null; phase = 'done'; rem = 0; beep(1046, 0.35);
+        $('#startBtn').textContent = 'Start';
+      }
+    }
+    draw();
+  }, 1000);
+});
+
+$('#resetBtn').addEventListener('click', reset);
+for (const id of ['workSec', 'restSec', 'rounds']) $(`#${id}`).addEventListener('input', reset);
+reset();
+</script>
+</body>
+</html>

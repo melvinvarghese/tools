@@ -74,4 +74,14 @@ export default {
     steps: ['Choose the arithmetic operation, max number and problem count.', 'Press Download PDF + Answer Key.'],
     faq: [['Does the PDF include answers?', 'Yes. Page 1 has the problems and Page 2 has the matching answer key.']],
   },
+  'citation-generator': {
+    how: 'format an academic citation',
+    steps: ['Enter author, year, title, publisher and optional URL.', 'Pick APA 7th, MLA 9th or IEEE and copy the formatted reference.'],
+    faq: [['Which citation styles are supported?', 'APA 7th Edition, MLA 9th Edition and IEEE.']],
+  },
+  'cgpa-target-calculator': {
+    how: 'calculate your required SGPA',
+    steps: ['Enter your current CGPA, completed credits, target CGPA and remaining credits.', 'See the exact average SGPA needed to hit your goal.'],
+    faq: [['Can I use semester counts instead of credits?', 'Yes, if every semester has equal credit weight.']],
+  },
 };

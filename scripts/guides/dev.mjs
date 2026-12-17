@@ -629,4 +629,64 @@ export default {
     faq: [['Which directive prevents clickjacking?', 'Set frame-ancestors to \'none\' or \'self\'.']],
   },
   'xml-validator': { how: 'check XML syntax', steps: ['Paste XML into the editor.', 'Review whether the document is well-formed.'], faq: [['Does this validate an XML schema or sitemap rules?', 'No. It checks XML syntax only; schema, namespace and sitemap requirements are not checked.']] },
+  'diff-to-patch': {
+    how: 'generate a unified diff patch',
+    steps: ['Enter a filename and paste the original and modified text.', 'Copy or download the .patch file.'],
+    faq: [['Is the output compatible with git apply?', 'Yes. It uses standard unified diff headers and hunk markers.']],
+  },
+  'sql-to-json': {
+    how: 'convert SQL INSERT statements to JSON',
+    steps: ['Paste one or more INSERT INTO ... VALUES (...); statements.', 'Copy the parsed JSON array on the right.'],
+    faq: [['Are quoted strings and NULL values handled?', 'Yes. Single-quoted strings, numbers, booleans and NULL are parsed into JSON types.']],
+  },
+  'json-flatten': {
+    how: 'flatten or unflatten JSON',
+    steps: ['Choose Flatten or Unflatten and paste JSON.', 'Copy the dot-notation or nested JSON result.'],
+    faq: [['Can I use a custom delimiter?', 'Yes. Change the delimiter field from a dot to any character.']],
+  },
+  'markdown-table-generator': {
+    how: 'build a Markdown table',
+    steps: ['Set column and row counts and fill in the grid.', 'Choose Left, Center or Right alignment and copy the Markdown.'],
+    faq: [['Are pipe characters escaped?', 'Yes. Literal | characters inside cells are escaped automatically.']],
+  },
+  'semver-range-checker': {
+    how: 'check semver version ranges',
+    steps: ['Enter a range like ^1.2.0 or ~1.4.0 and list versions to test.', 'See immediately which versions match.'],
+    faq: [['Are || OR ranges supported?', 'Yes. You can combine ranges with || and space-separated AND bounds.']],
+  },
+  'svg-to-jsx': {
+    how: 'convert an SVG to React JSX',
+    steps: ['Drop an SVG file or paste SVG markup.', 'Copy the React JSX component output.'],
+    faq: [['Which attributes are converted?', 'Hyphenated and namespaced attributes (such as stroke-width, class and for) are converted to camelCase JSX props.']],
+  },
+  'open-graph-previewer': {
+    how: 'preview Open Graph social cards',
+    steps: ['Enter your title, URL and description.', 'Check the character counts and Google / social card previews live.'],
+    faq: [['What is the recommended title length?', 'Around 50 to 60 characters avoids truncation in most search and social cards.']],
+  },
+  'css-specificity-calculator': {
+    how: 'calculate CSS selector specificity',
+    steps: ['Paste CSS selectors, one per line.', 'Review the sorted list with (ID, Class, Element) weights.'],
+    faq: [['How are weights compared?', 'IDs outweigh classes/attributes/pseudo-classes, which outweigh element selectors.']],
+  },
+  'http-header-parser': {
+    how: 'parse raw HTTP headers',
+    steps: ['Paste raw HTTP response headers or Set-Cookie lines.', 'Copy the structured JSON breakdown.'],
+    faq: [['Are Set-Cookie attributes parsed?', 'Yes. Flags such as HttpOnly, Secure and SameSite are grouped into a cookies array.']],
+  },
+  'base32-encode-decode': {
+    how: 'encode or decode Base32',
+    steps: ['Choose Encode or Decode and enter your text or Base32 string.', 'Copy the RFC 4648 output.'],
+    faq: [['Where is Base32 commonly used?', 'TOTP / 2FA secret keys and case-insensitive encoding.']],
+  },
+  'text-to-hex': {
+    how: 'convert text to hex bytes',
+    steps: ['Choose Text → Hex or Hex → Text.', 'Copy the hexadecimal bytes or decoded UTF-8 text.'],
+    faq: [['Are multi-byte UTF-8 characters supported?', 'Yes. TextEncoder/TextDecoder handles all UTF-8 characters including emoji.']],
+  },
+  'yaml-to-toml': {
+    how: 'convert YAML to TOML',
+    steps: ['Choose YAML → TOML or TOML → YAML and paste your config.', 'Copy the converted config.'],
+    faq: [['Does it run offline?', 'Yes, once the YAML parser module has loaded in your browser.']],
+  },
 };

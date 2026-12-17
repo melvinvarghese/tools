@@ -91,4 +91,24 @@ export default {
     steps: ['Drop 2 or more PNG icons.', 'Download sprite.png and copy the generated CSS classes.'],
     faq: [['Why use a sprite sheet?', 'Packing small icons into one image reduces HTTP requests.']],
   },
+  'bio-link-page-generator': {
+    how: 'create a single-file bio link page',
+    steps: ['Enter your name, bio, colours and links.', 'Download index.html and host it on any static host.'],
+    faq: [['Does it need a backend or database?', 'No. Everything is self-contained in a single HTML file.']],
+  },
+  'color-contrast-matrix': {
+    how: 'check WCAG contrast across a palette',
+    steps: ['Paste 2 to 8 HEX colours separated by commas or spaces.', 'Inspect every foreground/background pair for AA and AAA compliance.'],
+    faq: [['What ratio is needed for WCAG AA?', 'At least 4.5:1 for normal text and 3.0:1 for large text (AA18).']],
+  },
+  'css-animation-easing-preview': {
+    how: 'preview CSS cubic-bezier easing',
+    steps: ['Pick a preset or adjust the four control points.', 'Press Play transition and copy the CSS rule.'],
+    faq: [['Can y1 or y2 go outside 0 to 1?', 'Yes. Values above 1 or below 0 create overshoot/bounce curves like easeOutBack.']],
+  },
+  'favicon-previewer': {
+    how: 'preview a favicon in browser tabs',
+    steps: ['Drop a PNG, SVG or ICO icon.', 'Inspect how it looks at 16×16 inside both light and dark browser tabs.'],
+    faq: [['Is my icon uploaded?', 'No. It loads via a local object URL in your browser.']],
+  },
 };

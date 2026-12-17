@@ -538,4 +538,19 @@ export default {
     steps: ['Select a PDF and a PNG or JPG logo.', 'Choose corner, width and opacity, then press Stamp & download PDF.'],
     faq: [['Are all pages stamped?', 'Yes. The logo is placed consistently on every page of the PDF.']],
   },
+  'pdf-split-every-n-pages': {
+    how: 'split a PDF every N pages',
+    steps: ['Choose a PDF and enter how many pages belong in each split file.', 'Press Split & download ZIP.'],
+    faq: [['What if the total pages do not divide evenly?', 'The final PDF simply contains the remaining pages.']],
+  },
+  'pdf-rotate-odd-even': {
+    how: 'rotate odd or even PDF pages',
+    steps: ['Drop a PDF and choose Even pages or Odd pages.', 'Pick 90°, 180° or 270° and press Rotate & download PDF.'],
+    faq: [['Are the other pages touched?', 'No. Only odd or only even pages are rotated; the rest stay unchanged.']],
+  },
+  'pdf-add-blank-page': {
+    how: 'insert blank pages into a PDF',
+    steps: ['Drop a PDF and choose where to insert blank pages.', 'Press Insert & download PDF.'],
+    faq: [['What size are the blank pages?', 'Each blank page matches the dimensions of the adjacent PDF page.']],
+  },
 };

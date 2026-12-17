@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Image colour palette extractor: extract HEX &amp; RGB colours from photos, free online</title>
+<meta name="description" content="Upload any photo or logo to extract its dominant colour palette in HEX and RGB locally in your browser. Click any swatch to copy.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/image-palette-extractor/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Image colour palette extractor: extract HEX &amp; RGB colours from photos, free online">
+<meta property="og:description" content="Upload any photo or logo to extract its dominant colour palette in HEX and RGB locally in your browser. Click any swatch to copy.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/image-palette-extractor/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image colour palette extractor: extract HEX &amp; RGB colours from photos, free online">
+<meta name="twitter:description" content="Upload any photo or logo to extract its dominant colour palette in HEX and RGB locally in your browser. Click any swatch to copy.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/image-palette-extractor/#app","name":"Image colour palette extractor","url":"https://tools.melvinvarghese.in/tools/image-palette-extractor/","description":"Upload any photo or logo to extract its dominant colour palette in HEX and RGB locally in your browser. Click any swatch to copy.","applicationCategory":"MultimediaApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://tools.melvinvarghese.in/image-tools/"},{"@type":"ListItem","position":3,"name":"Image colour palette extractor","item":"https://tools.melvinvarghese.in/tools/image-palette-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it upload my image?","acceptedAnswer":{"@type":"Answer","text":"No. Pixels are sampled locally on an HTML canvas in your browser."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="image-palette-extractor">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/image-tools/">Image tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Image colour palette extractor</h1>
+    <p>Drop any photo, artwork or screenshot to extract its dominant HEX and RGB colours locally in your browser.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <div class="row">
+      <div class="field" style="width:160px"><label for="count">Colours (3–12)</label><input type="number" id="count" min="3" max="12" value="6"></div>
+      <button class="btn" id="copyCss" type="button">Copy CSS variables</button>
+    </div>
+    <div id="swatches" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px"></div>
+    <div class="preview" id="imgPreview"></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to extract a colour palette from an image</h2>
+  <ol class="steps">
+    <li>Drop any photo, logo or screenshot.</li>
+    <li>Click any colour swatch to copy its HEX code or copy all as CSS variables.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-upload-my-image">Does it upload my image?</h3>
+    <p>No. Pixels are sampled locally on an HTML canvas in your browser.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other image tools</h2>
+  <ul class="index">
+    <li><a href="/tools/image-color-picker/"><strong>Image colour picker</strong><span>Get the colour of any pixel in an image</span></a></li>
+    <li><a href="/tools/compress-image-to-kb/"><strong>Compress image to KB</strong><span>Shrink a photo to 20 KB, 50 KB or any size</span></a></li>
+    <li><a href="/tools/image-to-text/"><strong>Image to text (OCR)</strong><span>Copy the text out of a photo or screenshot</span></a></li>
+    <li><a href="/tools/blur-image/"><strong>Blur or pixelate image</strong><span>Hide faces, names or numbers in a photo</span></a></li>
+    <li><a href="/tools/rotate-flip-image/"><strong>Rotate and flip image</strong><span>Turn or mirror a photo</span></a></li>
+    <li><a href="/tools/watermark-image/"><strong>Watermark image</strong><span>Add your name or a logo text to photos</span></a></li>
+    <li><a href="/tools/meme-generator/"><strong>Meme generator</strong><span>Add top and bottom text to any image</span></a></li>
+    <li><a href="/tools/favicon-generator/"><strong>Favicon generator</strong><span>Make favicon.ico and app icons from an image</span></a></li>
+    <li><a href="/tools/add-text-to-photo/"><strong>Add text to a photo</strong><span>Write on a photo with your choice of font</span></a></li>
+    <li><a href="/tools/tiff-to-jpg/"><strong>TIFF to JPG or PNG</strong><span>Convert TIFF images and individual TIFF pages in your browser</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, dropZone, loadImage, copy, h } from '../../assets/js/site.js';
+
+let img = null;
+let lastHexes = [];
+
+const toHex = (r, g, b) => '#' + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, '0')).join('');
+
+function extract() {
+  if (!img) return;
+  const k = Math.max(3, Math.min(12, parseInt($('#count').value || '6', 10)));
+  const cv = document.createElement('canvas');
+  const w = 120;
+  const hgt = Math.max(1, Math.round((img.naturalHeight / img.naturalWidth) * w));
+  cv.width = w; cv.height = hgt;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, hgt);
+  const data = ctx.getImageData(0, 0, w, hgt).data;
+
+  const buckets = new Map();
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 128) continue;
+    const qr = (data[i] >> 4) << 4;
+    const qg = (data[i + 1] >> 4) << 4;
+    const qb = (data[i + 2] >> 4) << 4;
+    const key = `${qr},${qg},${qb}`;
+    const entry = buckets.get(key) || { r: 0, g: 0, b: 0, n: 0 };
+    entry.r += data[i]; entry.g += data[i + 1]; entry.b += data[i + 2]; entry.n += 1;
+    buckets.set(key, entry);
+  }
+
+  const sorted = [...buckets.values()].sort((a, b) => b.n - a.n);
+  const picked = [];
+  for (const b of sorted) {
+    const r = b.r / b.n, g = b.g / b.n, bl = b.b / b.n;
+    const tooClose = picked.some((p) => Math.hypot(p.r - r, p.g - g, p.b - bl) < 42);
+    if (!tooClose) picked.push({ r, g, b: bl });
+    if (picked.length >= k) break;
+  }
+
+  lastHexes = picked.map((p) => toHex(p.r, p.g, p.b));
+  $('#swatches').replaceChildren(...picked.map((p, idx) => {
+    const hex = lastHexes[idx];
+    const rgb = `rgb(${Math.round(p.r)}, ${Math.round(p.g)}, ${Math.round(p.b)})`;
+    return h('button', {
+      type: 'button',
+      class: 'panel',
+      style: 'padding:0;overflow:hidden;text-align:left;cursor:pointer;margin:0',
+      onclick: (e) => copy(hex, e.currentTarget.querySelector('.sw-hex')),
+    },
+      h('div', { style: `height:72px;background:${hex}` }),
+      h('div', { style: 'padding:10px' },
+        h('div', { class: 'sw-hex', style: 'font-weight:700;font-family:var(--mono)' }, hex),
+        h('div', { class: 'muted small', style: 'font-size:.78rem' }, rgb),
+      ),
+    );
+  }));
+}
+
+$('#count').addEventListener('input', extract);
+$('#copyCss').addEventListener('click', () => {
+  const css = `:root {\n${lastHexes.map((x, i) => `  --color-${i + 1}: ${x};`).join('\n')}\n}`;
+  copy(css, $('#copyCss'));
+});
+
+dropZone($('#drop'), {
+  accept: 'image/*',
+  label: 'Choose an image',
+  onFiles: async ([file]) => {
+    img = await loadImage(file);
+    const preview = document.createElement('img');
+    preview.src = img.src;
+    preview.alt = 'Uploaded image';
+    $('#imgPreview').replaceChildren(preview);
+    $('#work').hidden = false;
+    extract();
+  },
+});
+</script>
+</body>
+</html>

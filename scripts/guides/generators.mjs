@@ -310,4 +310,9 @@ export default {
     ],
   },
   'word-cloud-generator': { how: 'create a word cloud', steps: ['Paste text into the editor.', 'Download the generated image as a PNG.'], faq: [['Is my text uploaded?', 'No. The word counts and image are created locally in your browser.']] },
+  'upi-split-bill': {
+    how: 'split a bill with a UPI QR code',
+    steps: ['Enter your UPI ID, total bill and number of people.', 'Press Generate split QR and let friends scan to pay their share.'],
+    faq: [['Does it work with GPay, PhonePe and Paytm?', 'Yes. It uses the standard upi://pay URI supported by all Indian UPI apps.']],
+  },
 };

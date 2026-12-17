@@ -173,4 +173,14 @@ export default {
       ['How many days old am I?', 'The tool shows your age in total days as well as years, months and days.'],
     ],
   },
+  'stopwatch-interval-hiit': {
+    how: 'run a HIIT interval timer',
+    steps: ['Set work seconds, rest seconds and number of rounds.', 'Press Start to run the timer with audio beep cues.'],
+    faq: [['Does it play sound between rounds?', 'Yes. Web Audio plays short cues at transitions and the final 3 seconds.']],
+  },
+  'roman-date-converter': {
+    how: 'convert a date to Roman numerals',
+    steps: ['Pick a date, separator and day/month/year order.', 'Copy the Roman numeral date.'],
+    faq: [['Which numerals are used?', 'Standard subtractive Roman numerals (I, V, X, L, C, D, M).']],
+  },
 };

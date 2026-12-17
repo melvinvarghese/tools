@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Semver range checker: test ^ and ~ version ranges, free online</title>
+<meta name="description" content="Test whether a semantic version satisfies an npm or Cargo semver range (^, ~, >=, <) locally in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/semver-range-checker/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Semver range checker: test ^ and ~ version ranges, free online">
+<meta property="og:description" content="Test whether a semantic version satisfies an npm or Cargo semver range (^, ~, &gt;=, &lt;) locally in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/semver-range-checker/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Semver range checker: test ^ and ~ version ranges, free online">
+<meta name="twitter:description" content="Test whether a semantic version satisfies an npm or Cargo semver range (^, ~, &gt;=, &lt;) locally in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/semver-range-checker/#app","name":"Semver range checker","url":"https://tools.melvinvarghese.in/tools/semver-range-checker/","description":"Test whether a semantic version satisfies an npm or Cargo semver range (^, ~, >=, \u003c) locally in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-17","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"Semver range checker","item":"https://tools.melvinvarghese.in/tools/semver-range-checker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are || OR ranges supported?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can combine ranges with || and space-separated AND bounds."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="semver-range-checker">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Semver range checker</h1>
+    <p>Check whether a version (such as 1.4.2) satisfies npm or Cargo semver ranges (^1.2.0, ~1.4.0, &gt;=1.0.0 &lt;2.0.0).</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="range">Semver range</label><input type="text" id="range" class="code" value="^1.2.0"></div>
+      <div class="field"><label for="ver">Versions to test (one per line)</label><textarea id="ver" class="code" style="min-height:130px">1.1.9&#10;1.2.0&#10;1.9.4&#10;2.0.0</textarea></div>
+    </div>
+    <div id="out" class="stack"></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to check semver version ranges</h2>
+  <ol class="steps">
+    <li>Enter a range like ^1.2.0 or ~1.4.0 and list versions to test.</li>
+    <li>See immediately which versions match.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="are-or-ranges-supported">Are || OR ranges supported?</h3>
+    <p>Yes. You can combine ranges with || and space-separated AND bounds.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/semantic-version-calculator/"><strong>Semantic Version Calculator</strong><span>Calculate the next major, minor and patch versions</span></a></li>
+    <li><a href="/tools/uuid-generator/"><strong>UUID generator</strong><span>Version 4 and 7 UUIDs, in bulk</span></a></li>
+    <li><a href="/tools/subnet-calculator/"><strong>Subnet calculator</strong><span>IPv4 network, broadcast and host range</span></a></li>
+    <li><a href="/tools/toml-to-json/"><strong>TOML to JSON converter</strong><span>Convert Cargo.toml, pyproject.toml or wrangler.toml to JSON and back</span></a></li>
+    <li><a href="/tools/html-heading-outline-checker/"><strong>HTML heading outline checker</strong><span>Inspect heading order in pasted HTML and find empty or skipped heading levels</span></a></li>
+    <li><a href="/tools/json-formatter/"><strong>JSON formatter</strong><span>Format, minify and check JSON</span></a></li>
+    <li><a href="/tools/csv-to-json/"><strong>CSV to JSON</strong><span>Convert CSV to JSON and JSON to CSV</span></a></li>
+    <li><a href="/tools/excel-to-json/"><strong>Excel to JSON</strong><span>Convert a worksheet into JSON objects or arrays</span></a></li>
+    <li><a href="/tools/yaml-to-json/"><strong>YAML to JSON</strong><span>Convert YAML to JSON and JSON to YAML</span></a></li>
+    <li><a href="/tools/xml-formatter/"><strong>XML formatter</strong><span>Format, minify and check XML</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, h } from '../../assets/js/site.js';
+
+const parseVer = (s) => {
+  const m = s.trim().replace(/^v/, '').match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+  return m ? [Number(m[1]), Number(m[2] ?? 0), Number(m[3] ?? 0)] : null;
+};
+
+const cmp = (a, b) => a[0] !== b[0] ? a[0] - b[0] : a[1] !== b[1] ? a[1] - b[1] : a[2] - b[2];
+
+function matchSimple(v, expr) {
+  if (expr === '*' || expr === 'x') return true;
+  if (expr.startsWith('^')) {
+    const base = parseVer(expr.slice(1));
+    if (!base) return false;
+    const upper = base[0] > 0 ? [base[0] + 1, 0, 0] : base[1] > 0 ? [0, base[1] + 1, 0] : [0, 0, base[2] + 1];
+    return cmp(v, base) >= 0 && cmp(v, upper) < 0;
+  }
+  if (expr.startsWith('~')) {
+    const base = parseVer(expr.slice(1));
+    if (!base) return false;
+    return cmp(v, base) >= 0 && cmp(v, [base[0], base[1] + 1, 0]) < 0;
+  }
+  const m = expr.match(/^(>=|<=|>|<|=)?\s*(.+)$/);
+  if (!m) return false;
+  const op = m[1] || '=';
+  const target = parseVer(m[2]);
+  if (!target) return false;
+  const c = cmp(v, target);
+  if (op === '>=') return c >= 0;
+  if (op === '<=') return c <= 0;
+  if (op === '>') return c > 0;
+  if (op === '<') return c < 0;
+  return c === 0;
+}
+
+function check() {
+  const orParts = $('#range').value.split('||').map((s) => s.trim()).filter(Boolean);
+  const versions = $('#ver').value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  $('#out').replaceChildren(...versions.map((raw) => {
+    const v = parseVer(raw);
+    const ok = v && orParts.some((orPart) => orPart.split(/\s+/).every((tok) => matchSimple(v, tok)));
+    return h('div', { class: `msg ${ok ? 'ok' : 'bad'}`, style: 'margin:0' }, `${raw} → ${v ? (ok ? 'Matches' : 'Does not match') : 'Invalid semver'}`);
+  }));
+}
+
+$('#range').addEventListener('input', check);
+$('#ver').addEventListener('input', check);
+check();
+</script>
+</body>
+</html>
