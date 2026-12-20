@@ -7,7 +7,7 @@
 //
 // Generated parts sit between <!-- build:name --> and <!-- /build:name --> comments.
 // Edit the sources (assets/js/tools.js, scripts/guides/), not the generated parts.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, unlinkSync } from 'node:fs';
 import { SITE } from '../assets/js/config.js';
 import { TOOLS, CATEGORIES, catById } from '../assets/js/tools.js';
 import { GUIDES, HOME, CATEGORY_PAGES } from './guides/index.mjs';
@@ -303,17 +303,35 @@ for (const rel of ['privacy/index.html', '404.html']) {
   });
 }
 
-/* ---------- sitemap.xml and llms.txt ---------- */
+/* ---------- sitemap index, child sitemaps and llms.txt ---------- */
 const pages = [
   ['', 'index.html'], ['privacy/', 'privacy/index.html'],
   ...CATEGORIES.map((c) => [`${c.path}/`, `${c.path}/index.html`]),
   ...TOOLS.map((t) => [`tools/${t.slug}/`, `tools/${t.slug}/index.html`]),
 ];
-writeFileSync(new URL('sitemap.xml', ROOT), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(([p, rel]) => `  <url><loc>${SITE.url}/${p}</loc><lastmod>${dates[rel] || TODAY}</lastmod></url>`).join('\n')}
-</urlset>
-`);
+
+// Keep each child sitemap comfortably below Google's 50,000-URL limit.
+// All child files and the index are regenerated whenever this build script runs.
+const SITEMAP_CHUNK_SIZE = 100;
+const chunks = [];
+for (let i = 0; i < pages.length; i += SITEMAP_CHUNK_SIZE) chunks.push(pages.slice(i, i + SITEMAP_CHUNK_SIZE));
+
+const sitemapNames = chunks.map((_, i) => `sitemap-${i + 1}.xml`);
+for (const name of readdirSync(new URL('../', import.meta.url))) {
+  if (/^sitemap-\d+\.xml$/.test(name) && !sitemapNames.includes(name)) unlinkSync(new URL(name, ROOT));
+}
+
+chunks.forEach((chunk, i) => {
+  const entries = chunk.map(([path, rel]) => `  <url><loc>${SITE.url}/${path}</loc><lastmod>${dates[rel] || TODAY}</lastmod></url>`).join('\n');
+  writeFileSync(new URL(sitemapNames[i], ROOT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);
+});
+
+const indexEntries = sitemapNames.map((name, i) => {
+  const chunkDates = chunks[i].map(([, rel]) => dates[rel] || TODAY).sort();
+  return `  <sitemap><loc>${SITE.url}/${name}</loc><lastmod>${chunkDates.at(-1) || TODAY}</lastmod></sitemap>`;
+}).join('\n');
+writeFileSync(new URL('sitemap.xml', ROOT), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexEntries}\n</sitemapindex>\n`);
+
 
 writeFileSync(new URL('llms.txt', ROOT), `# ${SITE.name} (${SITE.url.replace(/^https?:\/\//, '')})
 
