@@ -5,10 +5,26 @@ import { TOOLS, CATEGORIES } from '../assets/js/tools.js';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
-const sitemap = read('sitemap.xml');
-const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-const home = read('index.html');
+const sitemapIndex = read('sitemap.xml');
 const problems = [];
+const sitemapFiles = [...sitemapIndex.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+if (!sitemapIndex.includes('<sitemapindex') || !sitemapFiles.length) problems.push('sitemap.xml must be a sitemap index with child sitemap URLs');
+const urls = sitemapFiles.flatMap(sitemapUrl => {
+  const file = new URL(sitemapUrl).pathname.slice(1);
+  if (!existsSync(new URL(file, root))) {
+    problems.push('Missing child sitemap: ' + file);
+    return [];
+  }
+  const xml = read(file);
+  if (!xml.includes('<urlset')) problems.push('Child sitemap is not a URL set: ' + file);
+  const entries = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  if (entries.length > 100) problems.push('Child sitemap exceeds 100 URLs: ' + file);
+  for (const [, lastmod] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) problems.push('Invalid sitemap lastmod in ' + file + ': ' + lastmod);
+  }
+  return entries;
+});
+const home = read('index.html');
 const seen = new Map();
 const paths = ['/', '/privacy/', ...CATEGORIES.map(c => '/' + c.path + '/'), ...TOOLS.map(t => '/tools/' + t.slug + '/')];
 
@@ -53,9 +69,6 @@ for (const path of paths) {
 if (urls.length !== paths.length) problems.push('Unexpected sitemap length');
 for (const url of urls) {
   if (!url.startsWith(SITE.url + '/')) problems.push('Sitemap URL outside canonical host: ' + url);
-}
-for (const [, lastmod] of sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) problems.push('Invalid sitemap lastmod: ' + lastmod);
 }
 console.log('Checked ' + paths.length + ' pages including ' + TOOLS.length + ' tools. Found ' + problems.length + ' issues.');
 if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; }
