@@ -63,7 +63,7 @@ for (const path of paths) {
   const category = CATEGORIES.find(c => c.id === tool.cat);
   if (!read(category.path + '/index.html').includes('href="' + path + '"')) fail('missing from category');
   const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1] || '{}')['@graph'] || [];
-  if (!graph.some(x => x['@type'] === 'WebApplication' && x.url === url)) fail('missing application data');
+  if (!graph.some(x => x['@type'] === (tool.collection ? 'CollectionPage' : 'WebApplication') && x.url === url)) fail('missing page structured data');
   if (!graph.some(x => x['@type'] === 'FAQPage' && x.mainEntity.length)) fail('missing FAQ data');
 }
 if (urls.length !== paths.length) problems.push('Unexpected sitemap length');

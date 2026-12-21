@@ -1,0 +1,5 @@
+
+Emoji names and groups: https://www.unicode.org/Public/18.0.0/emoji/emoji-test.txt
+Symbol names: https://www.unicode.org/Public/18.0.0/ucd/UnicodeData.txt
+English keyword annotations: https://github.com/unicode-org/cldr/blob/main/common/annotations/en.xml
+Distributed under the Unicode License in unicode-license.txt.

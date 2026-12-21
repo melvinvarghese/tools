@@ -1,0 +1,12 @@
+
+@media print {
+  body[data-tool="expense-report-generator"] { display:block; background:white; color:black; }
+  body[data-tool="expense-report-generator"] > :not(.business-layout),
+  body[data-tool="expense-report-generator"] main > :not(#workspace),
+  body[data-tool="expense-report-generator"] #workspace > :not(#result),
+  body[data-tool="expense-report-generator"] #result > :not(#expense-print) { display:none !important; }
+  body[data-tool="expense-report-generator"] :is(main,#workspace) { display:block; max-width:none; width:auto; margin:0; padding:0; border:0; }
+  #expense-print .scroll { max-height:none; overflow:visible; }
+  #expense-print tr { break-inside:avoid; }
+  #expense-print th { position:static !important; background:white !important; color:black; }
+}

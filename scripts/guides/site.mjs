@@ -26,7 +26,7 @@ export const CATEGORY_PAGES = {
     title: 'Free education tools and printable worksheets',
     h1: 'Education tools',
     description: 'Create practice sheets, build a class timetable, print graph paper and calculate exam results. Work in your browser and save your worksheets as PDFs.',
-    intro: 'Create practice sheets, build a class timetable, print graph paper and calculate exam results. Work in your browser and save your worksheets as PDFs.',
+    intro: 'Create practice sheets, build a class timetable and calculate exam results. Browse [[printable-paper|printable paper templates]] for graph paper, storyboards, calligraphy guides and Cornell notes.',
   },
   design: {
     title: 'CSS generators and layout calculators',

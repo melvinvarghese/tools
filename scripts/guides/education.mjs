@@ -46,8 +46,9 @@ export default {
   },
   'graph-paper-generator': {
     how: "use the Graph paper generator",
-    steps: ["Set the square size in millimetres.","Print the PDF at actual size."],
-    faq: [["How can I check the scale?","Ten 5 mm squares should measure 50 mm."]],
+    steps: ["Choose a pattern and set its spacing in millimetres.","Choose a page size, orientation and margins. Use the magnified preview to check the line weight.","Download the PDF and print at Actual size, or choose PNG or SVG for digital use."],
+    sections: [{ heading: "Graph paper for different tasks", paragraphs: ["For plotting data, use a bold square grid with a major line every five squares. For a bullet journal, choose square dots. Hex and triangle patterns are useful for maps and geometric sketches.", "Find storyboards, handwriting guides and other templates in [[printable-paper]]."] }],
+    faq: [["How can I check the scale?","Ten 5 mm squares should measure 50 mm. Use the actual-size option and turn off Fit to page."],["Can I share the same layout?","Copy the settings link. It includes the pattern, paper dimensions, margins, spacing and colours."]],
   },
   'multiplication-table-generator': {
     how: "use the Multiplication table generator",

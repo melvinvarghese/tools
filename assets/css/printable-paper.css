@@ -1,0 +1,10 @@
+
+.paper-fields { border: 1px solid var(--line); padding: 12px; margin: 0; min-width: 0; }
+.paper-fields legend { font-weight: 700; padding-inline: 4px; }
+.paper-sheet { background: var(--field); padding: 12px; }
+.paper-sheet img { display: block; max-height: 620px; max-width: 100%; width: auto; margin: auto; box-shadow: 0 0 1px var(--ink); }
+.paper-detail { height: 160px; background-size: 400% auto; background-position: center; background-repeat: no-repeat; margin-top: 8px; border: 1px solid var(--line); }
+@media (min-width: 820px) {
+  #workspace.paper-workspace { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .paper-workspace #problem { grid-column: 1 / -1; }
+}

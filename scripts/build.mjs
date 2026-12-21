@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSy
 import { SITE } from '../assets/js/config.js';
 import { TOOLS, CATEGORIES, catById } from '../assets/js/tools.js';
 import { GUIDES, HOME, CATEGORY_PAGES } from './guides/index.mjs';
+import { businessGroups } from './business-sidebar.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -19,6 +20,17 @@ const bySlug = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
 const catPath = (c) => `/${c.path}/`;
 const catLabel = (c) => CATEGORY_PAGES[c.id].h1;
 const toolPath = (slug) => `/tools/${slug}/`;
+const sidebarSlugs = Object.values(businessGroups).flat();
+if (new Set(sidebarSlugs).size !== sidebarSlugs.length || sidebarSlugs.some(slug => !bySlug[slug])) {
+  throw Error('The business sidebar contains duplicate or unknown tools.');
+}
+const businessSidebar = active => `<aside class="business-sidebar" aria-label="Business tools">
+  <a class="business-sidebar-title" href="/business-tools/">All business tools</a>
+  ${Object.entries(businessGroups).map(([name, slugs], i) => `<details${slugs.includes(active) || (!active && i === 0) ? ' open' : ''}>
+    <summary>${name[0].toUpperCase() + name.slice(1)}</summary>
+    <ul>${slugs.map(slug => `<li><a href="${toolPath(slug)}"${slug === active ? ' aria-current="page"' : ''}>${esc(bySlug[slug].name)}</a></li>`).join('')}</ul>
+  </details>`).join('\n')}
+</aside>`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const LINK = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g; // [[slug]] or [[slug|link text]] in guide text
 
@@ -60,7 +72,16 @@ const footer = `<footer class="site-footer">
 </footer>`;
 
 const searchText = (t) => esc(`${t.name} ${t.desc} ${t.keywords} ${catById(t.cat).name}`.toLowerCase());
-const toolRow = (t, { search = false } = {}) => `<li${search ? ` data-search="${searchText(t)}"` : ''}><a href="${toolPath(t.slug)}"><strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a></li>`;
+const iconName = (t) => {
+  if (/(^|-)(split|trim|crop|cut)(-|$)/.test(t.slug)) return 'cut';
+  if (/(^|-)(merge|combine|join)(-|$)/.test(t.slug)) return 'merge';
+  if (/(^|-)(compress|shrink)(-|$)/.test(t.slug)) return 'compress';
+  if (t.slug.includes('calculator')) return 'calculators';
+  if (t.slug.includes('-to-') || t.slug.includes('converter')) return 'convert';
+  return t.cat;
+};
+const toolIcon = t => `<svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#${iconName(t)}"></use></svg>`;
+const toolRow = (t, { search = false } = {}) => `<li${search ? ` data-search="${searchText(t)}"` : ''}><a href="${toolPath(t.slug)}" class="tool-list-link">${toolIcon(t)}<strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a></li>`;
 
 const faqHtml = (faq) => faq.map(([q, a]) => `    <h3 id="${anchor(q)}">${esc(q)}</h3>\n    <p>${html(a)}</p>`).join('\n');
 const faqLd = (faq) => ({
@@ -172,7 +193,10 @@ for (const t of TOOLS) {
   save(rel, (date) => {
     let doc = addAnalytics(src);
     doc = put(doc, 'head', `${shareTags(info)}\n${jsonLd([
-      {
+      t.collection ? {
+        '@type': 'CollectionPage', '@id': `${info.url}#page`, name: t.name, url: info.url, description: info.description, dateModified: date, publisher: owner,
+        mainEntity: { '@type': 'ItemList', itemListElement: t.collection.map((slug, i) => ({ '@type': 'ListItem', position: i + 1, name: bySlug[slug].name, url: SITE.url + toolPath(slug) })) },
+      } : {
         '@type': 'WebApplication', '@id': `${info.url}#app`, name: t.name, url: info.url, description: info.description,
         applicationCategory: APP_CATEGORY[t.cat], operatingSystem: 'Any, in a web browser', browserRequirements: 'Requires JavaScript',
         isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, dateModified: date, publisher: owner,
@@ -209,6 +233,10 @@ ${faqHtml(g.faq)}
   </ul>
 </aside>
 ${footer}`, after(/<\/main>/));
+    if (t.cat === 'business' || sidebarSlugs.includes(t.slug)) {
+      doc = put(doc, 'business-open', `<div class="business-layout">\n${businessSidebar(t.slug)}`, before('<main class="tool">'));
+      doc = put(doc, 'business-close', '</div>', after(/<\/main>/));
+    }
     return doc;
   });
 }
@@ -244,6 +272,7 @@ ${jsonLd([
 </head>
 <body data-page="category">
 ${header({ current: c.id })}
+${c.id === 'business' ? `<div class="business-layout">\n${businessSidebar()}` : ''}
 <main class="category wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a></nav>
   <h1>${esc(p.h1)}</h1>
@@ -252,6 +281,7 @@ ${header({ current: c.id })}
     ${tools.map((t) => toolRow(t)).join('\n    ')}
   </ul>
 </main>
+${c.id === 'business' ? '</div>' : ''}
 ${footer}
 </body>
 </html>

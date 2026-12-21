@@ -236,6 +236,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Unicode escape encoder and decoder](https://tools.melvinvarghese.in/tools/unicode-escape-converter/): Convert text to Unicode escapes or decode four-digit escapes and braced code points, including emoji.
 - [Reading speed test](https://tools.melvinvarghese.in/tools/reading-speed-test/): Measure your silent reading speed in words per minute using a timed passage.
 - [Words to speech time calculator](https://tools.melvinvarghese.in/tools/words-to-speech-time/): Estimate presentation duration from speaking speed, word count and planned pauses.
+- [Emoji and symbol finder](https://tools.melvinvarghese.in/tools/emoji-symbol-finder/): Search and copy Unicode emoji, arrows, math signs, Greek letters and other symbols by name or keyword.
 
 ## Developer tools
 
@@ -542,6 +543,32 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CPM calculator](https://tools.melvinvarghese.in/tools/cpm-calculator/): Calculate cost per thousand ad impressions from spend and impressions
 - [Average order value calculator](https://tools.melvinvarghese.in/tools/average-order-value-calculator/): Calculate average order value from revenue and completed orders
 - [Printer ink cost per page calculator](https://tools.melvinvarghese.in/tools/printer-ink-cost-calculator/): Estimate ink and paper costs per printed page and for a full print job.
+- [Sales and revenue forecast calculator](https://tools.melvinvarghese.in/tools/sales-revenue-forecast/): Project monthly sales units and revenue from a starting volume, price and growth assumption.
+- [Project cost and quote calculator](https://tools.melvinvarghese.in/tools/project-cost-estimator/): Estimate project costs from labour, materials, overhead and contingency, then calculate a quote with markup.
+- [Economic order quantity calculator](https://tools.melvinvarghese.in/tools/economic-order-quantity-calculator/): Calculate EOQ from annual demand, ordering cost and annual holding cost per unit.
+- [Inventory turnover ratio calculator](https://tools.melvinvarghese.in/tools/inventory-turnover-calculator/): Calculate inventory turns and days inventory outstanding for the same accounting period.
+- [Days inventory outstanding calculator](https://tools.melvinvarghese.in/tools/days-inventory-outstanding-calculator/): Convert inventory turnover into the average days stock sits before sale.
+- [Average inventory calculator](https://tools.melvinvarghese.in/tools/average-inventory-calculator/): Calculate average inventory from the opening and closing balances for a period.
+- [Beginning inventory calculator](https://tools.melvinvarghese.in/tools/beginning-inventory-calculator/): Work back to opening inventory from ending inventory, purchases and cost of goods sold.
+- [Cost of goods sold calculator](https://tools.melvinvarghese.in/tools/cost-of-goods-sold-calculator/): Calculate COGS from opening stock, net purchases and ending inventory.
+- [Order lead time calculator](https://tools.melvinvarghese.in/tools/lead-time-calculator/): Calculate total order lead time from preparation, production, transit and receiving days.
+- [Inventory cost calculator](https://tools.melvinvarghese.in/tools/inventory-cost-calculator/): Estimate total landed inventory cost and landed cost per unit from the purchase and related charges.
+- [Finished goods inventory calculator](https://tools.melvinvarghese.in/tools/finished-goods-inventory-calculator/): Estimate closing finished goods inventory from opening finished goods, completed production and COGS.
+- [Raw materials inventory calculator](https://tools.melvinvarghese.in/tools/raw-materials-inventory-calculator/): Calculate raw materials used from opening materials, net purchases and ending materials.
+- [Work in progress inventory calculator](https://tools.melvinvarghese.in/tools/work-in-progress-calculator/): Estimate closing WIP inventory from opening WIP, production costs incurred and cost of completed production.
+- [Moving average inventory cost calculator](https://tools.melvinvarghese.in/tools/moving-average-cost-calculator/): Update inventory unit cost after a receipt by weighting old and new units by quantity.
+- [GMROI calculator](https://tools.melvinvarghese.in/tools/gmroi-calculator/): Calculate gross margin return on inventory investment for a chosen period.
+- [Weeks on hand calculator](https://tools.melvinvarghese.in/tools/weeks-on-hand-calculator/): Estimate how long current inventory will last at the average weekly sales rate.
+- [Sell-through rate calculator](https://tools.melvinvarghese.in/tools/sell-through-rate-calculator/): Measure the percentage of available units sold over the same period.
+- [Order fill rate calculator](https://tools.melvinvarghese.in/tools/fill-rate-calculator/): Calculate first-pass order fill rate from requested and fulfilled units.
+- [Inventory carrying cost calculator](https://tools.melvinvarghese.in/tools/inventory-carrying-cost-calculator/): Estimate total inventory holding costs and express them as a percentage of average stock value.
+- [Handling fee calculator](https://tools.melvinvarghese.in/tools/handling-fee-calculator/): Estimate a per-order handling fee from labour, packing materials, overhead and markup.
+- [Wholesale and retail price calculator](https://tools.melvinvarghese.in/tools/wholesale-retail-price-calculator/): Work out wholesale price, retail price and wholesale margin, or recover cost from a selling price and margin.
+- [Statutory bonus calculator India](https://tools.melvinvarghese.in/tools/statutory-bonus-calculator/): Estimate a statutory bonus from eligible wages and the wage limits confirmed for the relevant accounting year.
+- [EPS pension estimate calculator](https://tools.melvinvarghese.in/tools/eps-pension-calculator/): Estimate a basic EPS-95 monthly member pension from pensionable salary and service accepted by EPFO.
+- [NPS corpus and pension calculator](https://tools.melvinvarghese.in/tools/nps-calculator/): Project NPS savings, hypothetical annuity income and remaining corpus using your own contribution and return assumptions.
+- [Expense report generator](https://tools.melvinvarghese.in/tools/expense-report-generator/): Add itemised business expenses, subtract an advance and export a reimbursement report as PDF or CSV.
+- [Financial report templates](https://tools.melvinvarghese.in/tools/financial-report-templates/): Download editable Excel templates for a profit and loss statement, balance sheet and cash flow summary.
 
 ## Time tools
 
@@ -652,7 +679,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 ## Education tools
 
 - [Multiplication table generator](https://tools.melvinvarghese.in/tools/multiplication-table-generator/): Print times tables with answers or blank spaces for practice
-- [Graph paper generator](https://tools.melvinvarghese.in/tools/graph-paper-generator/): Create printable A4 graph paper with custom spacing and colour
+- [Graph paper generator](https://tools.melvinvarghese.in/tools/graph-paper-generator/): Create printable square, dot, triangle and hexagonal grids. Adjust paper size, spacing and colours.
 - [OMR sheet generator](https://tools.melvinvarghese.in/tools/omr-sheet-generator/): Print a practice answer sheet with 25 to 200 multiple-choice questions
 - [School timetable maker](https://tools.melvinvarghese.in/tools/school-timetable-maker/): Plan periods and breaks across the school week
 - [Marks percentage calculator](https://tools.melvinvarghese.in/tools/marks-percentage-calculator/): Calculate subject percentages and combined exam marks
@@ -676,6 +703,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Exam age eligibility calculator](https://tools.melvinvarghese.in/tools/exam-age-eligibility/): Check completed years on an exam cutoff date against inclusive age limits you enter.
 - [Truth table generator](https://tools.melvinvarghese.in/tools/truth-table-generator/): Generate and copy a Boolean truth table for up to eight variables.
 - [Factorial calculator with steps](https://tools.melvinvarghese.in/tools/factorial-calculator/): Calculate exact factorials from 0 to 2,000 and see the multiplication pattern.
+- [Printable paper](https://tools.melvinvarghese.in/tools/printable-paper/): Browse printable graph paper, notebook sheets, storyboards, calligraphy guides and Cornell notes.
+- [Storyboard paper generator](https://tools.melvinvarghese.in/tools/storyboard-paper-generator/): Design printable storyboard sheets with adjustable frame ratios, panel counts and lines for notes.
+- [Calligraphy paper generator](https://tools.melvinvarghese.in/tools/calligraphy-paper-generator/): Print calligraphy guides with adjustable nib width, x-height, slant, spacing and line colour.
+- [Cornell notes generator](https://tools.melvinvarghese.in/tools/cornell-notes-generator/): Print Cornell notes templates with a cue column, note area and summary box. Choose ruled, dotted or graph paper.
 
 ## Construction tools
 
