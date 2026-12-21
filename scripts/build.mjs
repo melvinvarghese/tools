@@ -72,14 +72,59 @@ const footer = `<footer class="site-footer">
 </footer>`;
 
 const searchText = (t) => esc(`${t.name} ${t.desc} ${t.keywords} ${catById(t.cat).name}`.toLowerCase());
-const iconName = (t) => {
-  if (/(^|-)(split|trim|crop|cut)(-|$)/.test(t.slug)) return 'cut';
-  if (/(^|-)(merge|combine|join)(-|$)/.test(t.slug)) return 'merge';
-  if (/(^|-)(compress|shrink)(-|$)/.test(t.slug)) return 'compress';
-  if (t.slug.includes('calculator')) return 'calculators';
-  if (t.slug.includes('-to-') || t.slug.includes('converter')) return 'convert';
-  return t.cat;
+const iconOverrides = {
+  'add-text-to-pdf': 'type', 'add-page-numbers': 'hash', 'pdf-to-text': 'type',
+  'jpg-to-pdf': 'image', 'pdf-to-jpg': 'image', 'excel-to-pdf': 'table',
+  'extract-images-from-pdf': 'download', 'pages-per-sheet': 'printer',
+  'add-blank-pdf-page': 'layers', 'pdf-add-blank-page': 'layers',
+  'pdf-margin-editor': 'frame', 'pdf-form-filler': 'form', 'pdf-word-counter': 'hash',
+  'pdf-header-footer': 'type', 'grayscale-pdf': 'contrast', 'scanned-pdf-to-text': 'scan',
+  'pdf-metadata': 'pen', 'pdf-table-extractor': 'table', 'pdf-attachment-extractor': 'download',
 };
+const actionIcons = [
+  ['cut', /(?:^|-)(split|trim|cut)(?:-|$)/],
+  ['merge', /(?:^|-)(merge|combine|join)(?:-|$)/],
+  ['compress', /(?:^|-)(compress|shrink)(?:-|$)/],
+  ['convert', /-to-|-converter$/],
+  ['rotate', /(?:^|-)(?:rotate|flip|mirror)(?:-|$)/],
+  ['trash', /(?:^|-)(?:delete|remove|strip|blank-page-remover)(?:-|$)/],
+  ['sort', /(?:^|-)(?:organize|reorder|interleave|sort|reverse)(?:-|$)/],
+  ['hash', /(?:^|-)(?:numbers?|numbering|bates|checksum|hash|uuid)(?:-|$)/],
+  ['stamp', /(?:^|-)(?:stamp|watermark)(?:-|$)/],
+  ['scan', /(?:^|-)(?:scanner|scan|ocr|scanned)(?:-|$)/],
+  ['compare', /(?:^|-)(?:compare|comparison|diff|reconciliation)(?:-|$)/],
+  ['pen', /(?:^|-)(?:sign|signature|edit|editor|metadata|annotator|handwriting|calligraphy)(?:-|$)/],
+  ['frame', /(?:^|-)(?:crop|resize|resize-image|border|margin|aspect|ppi|resolution|dpi)(?:-|$)/],
+  ['contrast', /(?:^|-)(?:grayscale|filters?|negative|contrast|brightness|threshold|gamma|duotone|blur|sharpen)(?:-|$)/],
+  ['lock', /(?:^|-)(?:protect|encrypt|password|security)(?:-|$)/],
+  ['unlock', /(?:^|-)(?:unlock|decrypt)(?:-|$)/],
+  ['mask', /(?:^|-)(?:redact|mask|masking|invisible)(?:-|$)/],
+  ['printer', /(?:^|-)(?:print|printable|printer|pages-per-sheet|booklet|lined-paper|graph-paper)(?:-|$)/],
+  ['download', /(?:^|-)(?:extract|extractor|download|export|attachment)(?:-|$)/],
+  ['bookmark', /(?:^|-)(?:bookmark|bookmarks|toc)(?:-|$)/],
+  ['search', /(?:^|-)(?:search|finder|lookup|inspect|inspector|viewer)(?:-|$)/],
+  ['table', /(?:^|-)(?:table|spreadsheet|excel|csv|worksheet|grid|calendar)(?:-|$)/],
+  ['layers', /(?:^|-)(?:duplicate|overlay|collage|stack|copy|film|frame-extractor)(?:-|$)/],
+  ['form', /(?:^|-)(?:form|filler|checklist|omr|invoice|quotation|report|receipt|slip|template)(?:-|$)/],
+  ['type', /(?:^|-)(?:typing|word|character|text|font|typography|slug|case)(?:-|$)/],
+  ['play', /(?:^|-)(?:presentation|player|playback|screen-recorder|video-speed)(?:-|$)/],
+  ['qr', /(?:^|-)(?:qr|barcode|sku)(?:-|$)/],
+  ['speaker', /(?:^|-)(?:audio|sound|volume|noise|speaker|speech|tone|beat|metronome)(?:-|$)/],
+  ['mic', /(?:^|-)(?:microphone|voice|record)(?:-|$)/],
+  ['chart', /(?:^|-)(?:chart|forecast|plot|graph|statistics|turnover|trend)(?:-|$)/],
+  ['ruler', /(?:^|-)(?:measure|measurement|ruler|dimension|spacing|scale)(?:-|$)/],
+  ['shuffle', /(?:^|-)(?:random|shuffle|dice|picker|coin|wheel)(?:-|$)/],
+  ['globe', /(?:^|-)(?:url|web|ip|dns|internet|network|wifi|http)(?:-|$)/],
+  ['color', /(?:^|-)(?:color|colour|gradient|palette)(?:-|$)/],
+  ['code', /(?:^|-)(?:json|xml|html|css|sql|regex|markdown|yaml|binary|hex|base64)(?:-|$)/],
+  ['money', /(?:^|-)(?:cost|price|pay|salary|tax|emi|loan|discount|profit|margin|invoice|pension|investment|revenue)(?:-|$)/],
+  ['bag', /(?:^|-)(?:inventory|stock|shipping|order|packing|package)(?:-|$)/],
+  ['star', /(?:^|-)(?:emoji|symbols?|favicon|logo)(?:-|$)/],
+  ['clock', /(?:^|-)(?:clock|timer|time|date|age|duration|countdown)(?:-|$)/],
+  ['bolt', /(?:^|-)(?:power|battery|watt|voltage|electricity|charging)(?:-|$)/],
+  ['calculators', /-calculator$/],
+];
+const iconName = ({slug, cat}) => iconOverrides[slug] ?? actionIcons.find(([, pattern]) => pattern.test(slug))?.[0] ?? cat;
 const toolIcon = t => `<svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#${iconName(t)}"></use></svg>`;
 const toolRow = (t, { search = false } = {}) => `<li${search ? ` data-search="${searchText(t)}"` : ''}><a href="${toolPath(t.slug)}" class="tool-list-link">${toolIcon(t)}<strong>${esc(t.name)}</strong><span>${esc(t.desc)}</span></a></li>`;
 
