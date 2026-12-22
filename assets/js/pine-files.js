@@ -82,7 +82,7 @@ if(tool==='file-base64-converter'){
   },true),button('Decode and download',()=>{
     validate();
     const raw=val('encoded').replace(/^data:[^,]*;base64,/i,'').replace(/\s/g,'');
-    check(raw.length<=7000000&&/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(raw),'Paste standard padded Base64 up to 7 million characters.');
+    check(raw.length<=7000000&&raw.length%4===0&&/^[A-Za-z0-9+/]*={0,2}$/.test(raw),'Paste standard padded Base64 up to 7 million characters.');
     const decoded=atob(raw);
     check(btoa(decoded)===raw,'Check the final Base64 padding bits.');
     const bytes=Uint8Array.from(decoded,c=>c.charCodeAt(0));

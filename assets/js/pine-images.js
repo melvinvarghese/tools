@@ -57,14 +57,13 @@ if(histogram||channel) controls.append(button(histogram?'Show histogram':'Extrac
   }else{
     result.append(note('Each grayscale PNG shows one channel’s intensity. Transparency is preserved.'));
     const grid=h('div',{class:'fields'});
+    const original=new Uint8ClampedArray(pixels.data);
     for(const [c,name] of ['Red','Green','Blue'].entries()){
-      for(let i=0;i<pixels.data.length;i+=4){const level=pixels.data[i+c];pixels.data.fill(level,i,i+3);}
+      for(let i=0;i<pixels.data.length;i+=4) pixels.data.fill(original[i+c],i,i+3);
       ctx.putImageData(pixels,0,0);
       const blob=await png(canvas),thumb=await imageFile(blob);
       thumb.alt=name+' channel preview';
       grid.append(h('div',{class:'stack'},h('strong',{},name),thumb,button('Save '+name+' PNG',()=>download(blob,name.toLowerCase()+'-channel.png'))));
-      ctx.drawImage(image,0,0);
-      pixels.data.set(ctx.getImageData(0,0,canvas.width,canvas.height).data);
     }
     if(selected[0]===source)result.append(grid);
   }
@@ -137,6 +136,8 @@ else {
     let total=0;
     const used=new Set(),failures=[];
     result.replaceChildren(note('Working…'));fieldset.disabled=true;
+    const otherAction=batch?actions[previewOnly?1:0]:null;
+    if(otherAction) otherAction.disabled=true;
     try{
       for(const [i,source] of (previewOnly?list.slice(0,1):list).entries()){
         try {
@@ -145,7 +146,10 @@ else {
           check(total<=160*1024*1024,'Output exceeds 160 MB. Divide the batch into smaller groups.');
           const stem=source.name.replace(/\.[^.]+$/,'').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_').slice(0,120)||'photo';
           let name=stem+'-edited.'+ext(blob.type), n=2;
-          while(used.has(name.toLowerCase()))name=stem+'-edited-'+n+++'.'+ext(blob.type);
+          while(used.has(name.toLowerCase())){
+            name=stem+'-edited-'+n+'.'+ext(blob.type);
+            n++;
+          }
           used.add(name.toLowerCase());entries.push({name,blob});
         } catch(error) {failures.push(source.name+': '+error.message);}
         result.textContent='Processed '+(i+1)+' of '+(previewOnly?1:list.length);
@@ -157,17 +161,10 @@ else {
       if(entries.length===1)result.append(button('Download image',()=>download(entries[0].blob,entries[0].name),true));
       else result.append(button('Download ZIP',()=>downloadZip(entries,'edited-images.zip'),true));
     }catch(error){result.replaceChildren();throw error;}
-    finally{fieldset.disabled=false;}
+    finally{fieldset.disabled=false;if(otherAction)otherAction.disabled=false;}
   }
   const actions=[...(batch?[button('Preview first',()=>run(true))]:[]),button(batch?'Apply to batch':'Apply effects',()=>run(false),true)];
   controls.append(bar(...actions));
-  for(const action of actions)action.addEventListener('click',()=>{
-    actions.filter(other=>other!==action).forEach(other=>{other.disabled=true;});
-    new MutationObserver((_,observer)=>{
-      if(!action.disabled){observer.disconnect();actions.forEach(x=>{x.disabled=false;});}
-    }).observe(action,{attributes:true,attributeFilter:['disabled']});
-    if(!action.disabled)actions.forEach(x=>{x.disabled=false;});
-  });
   fieldset.oninput=event=>{
     if(event.target.type!=='file'){result.replaceChildren();problem();}
   };

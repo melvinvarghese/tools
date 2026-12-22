@@ -140,6 +140,12 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Image mirror collage](https://tools.melvinvarghese.in/tools/image-mirror-collage/): Create horizontal, vertical or 4-way symmetrical photo reflections
 - [Photo storage capacity calculator](https://tools.melvinvarghese.in/tools/photo-storage-calculator/): Find how many photos fit on a memory card or phone and how much space a collection will need.
 - [Photo to coloring page and outline converter](https://tools.melvinvarghese.in/tools/photo-to-coloring-page/): Turn a photo into a printable black and white colouring page or detailed outline. Adjust edge sensitivity and save PNG or A4 PDF.
+- [Bulk image editor](https://tools.melvinvarghese.in/tools/bulk-image-editor/): Crop, rotate, flip and adjust a batch of images. Apply filters and download the edited files in a ZIP.
+- [Image effects studio](https://tools.melvinvarghese.in/tools/image-effects-studio/): Apply threshold, equalization, denoise, emboss, posterize, vignette and other photo effects in your browser.
+- [Image histogram viewer](https://tools.melvinvarghese.in/tools/image-histogram/): See red, green, blue and luminance histograms for a local image. Download counts for all 256 intensity values as CSV.
+- [Image RGB channel splitter](https://tools.melvinvarghese.in/tools/image-rgb-channels/): Separate an image into red, green and blue intensity maps and download each channel as a grayscale PNG.
+- [Image gradient generator](https://tools.melvinvarghese.in/tools/image-gradient-generator/): Create a linear or radial two-colour gradient at custom pixel dimensions and download a PNG.
+- [Random bitmap generator](https://tools.melvinvarghese.in/tools/random-bitmap-generator/): Generate pixel noise as a colour, grayscale or black and white PNG at a custom size.
 
 ## Audio, video and file tools
 
@@ -181,6 +187,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Audio file size calculator](https://tools.melvinvarghese.in/tools/audio-file-size-calculator/): Estimate MP3, AAC or uncompressed PCM audio size from recording length, bitrate or sample settings.
 - [SRT to text converter](https://tools.melvinvarghese.in/tools/srt-to-text/): Remove timestamps and cue numbers from SRT or WebVTT subtitles and download the transcript.
 - [Video frames to timecode converter](https://tools.melvinvarghese.in/tools/frames-to-timecode/): Convert frames to non-drop timecode and back at common video frame rates.
+- [File splitter and joiner](https://tools.melvinvarghese.in/tools/file-splitter-joiner/): Split any file into numbered byte chunks or join file parts in order. Download split parts together in a ZIP.
+- [Random test file generator](https://tools.melvinvarghese.in/tools/random-test-file-generator/): Download a binary test file with a precise size, filled with random bytes or zeros.
+- [File to Base64 converter](https://tools.melvinvarghese.in/tools/file-base64-converter/): Encode any local file to Base64 or decode standard Base64 back into a downloadable binary file.
 
 ## Text tools
 
@@ -237,6 +246,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Reading speed test](https://tools.melvinvarghese.in/tools/reading-speed-test/): Measure your silent reading speed in words per minute using a timed passage.
 - [Words to speech time calculator](https://tools.melvinvarghese.in/tools/words-to-speech-time/): Estimate presentation duration from speaking speed, word count and planned pauses.
 - [Emoji and symbol finder](https://tools.melvinvarghese.in/tools/emoji-symbol-finder/): Search and copy Unicode emoji, arrows, math signs, Greek letters and other symbols by name or keyword.
+- [Line filter and prefix suffix tool](https://tools.melvinvarghese.in/tools/line-filter-prefix-suffix/): Keep or remove matching text lines, then add a prefix or suffix to each remaining line.
+- [Tabs and spaces converter](https://tools.melvinvarghese.in/tools/tabs-spaces-converter/): Convert tabs to spaces or spaces to tabs using a chosen tab width. Restrict changes to indentation if needed.
 
 ## Developer tools
 
@@ -340,6 +351,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [File hex viewer and byte search](https://tools.melvinvarghese.in/tools/file-hex-viewer/): Read local files in 256-byte pages, jump to a decimal offset and search for hexadecimal bytes beside an ASCII preview.
 - [Binary to Gray code converter](https://tools.melvinvarghese.in/tools/gray-code-converter/): Convert reflected Gray code and binary in both directions, preserving leading zeros.
 - [Decimal to BCD converter](https://tools.melvinvarghese.in/tools/bcd-converter/): Convert decimal digits to 8421 binary coded decimal or decode four-bit groups.
+- [CSS inliner for email HTML](https://tools.melvinvarghese.in/tools/css-inliner/): Move CSS declarations into inline HTML styles for email templates and copy or download the result.
+- [Online syntax highlighter](https://tools.melvinvarghese.in/tools/syntax-highlighter/): Highlight source code in eight languages and export a formatted HTML snippet for sharing.
 
 ## Generators
 
@@ -383,6 +396,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Random password list generator](https://tools.melvinvarghese.in/tools/bulk-password-generator/): Generate up to 1,000 distinct random passwords locally with optional symbols and lookalike filtering. Copy or download a plain text list.
 - [Random PIN generator](https://tools.melvinvarghese.in/tools/random-pin-generator/): Generate unique numeric PINs in batches with optional leading zeros.
 - [Random time generator](https://tools.melvinvarghese.in/tools/random-time-generator/): Pick distinct clock times from a range with adjustable minute intervals, including overnight ranges.
+- [Custom dice roller](https://tools.melvinvarghese.in/tools/dice-roller/): Roll multiple dice with a custom number of sides and see every roll plus the total.
+- [Normal random number generator](https://tools.melvinvarghese.in/tools/normal-random-number-generator/): Generate Gaussian random samples from a chosen mean and standard deviation.
+- [Random string generator](https://tools.melvinvarghese.in/tools/random-string-generator/): Generate random strings with a custom alphabet, length and quantity.
 
 ## Calculators
 
@@ -475,6 +491,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Scientific notation and standard form converter](https://tools.melvinvarghese.in/tools/scientific-notation-converter/): Convert decimals to standard form and E notation or expand scientific notation into an ordinary decimal without floating point rounding.
 - [Reverse percentage calculator](https://tools.melvinvarghese.in/tools/reverse-percentage-calculator/): Recover the original amount before a percentage increase or discount.
 - [Percentage point difference calculator](https://tools.melvinvarghese.in/tools/percentage-point-calculator/): Compare two rates in percentage points and basis points and find the relative change.
+- [Number list generator](https://tools.melvinvarghese.in/tools/number-list-generator/): Generate an ascending or descending sequence with a custom start, end and step, then copy or download the list.
+- [Number list filter](https://tools.melvinvarghese.in/tools/number-list-filter/): Keep numbers in a range. Optionally restrict the output to integers, odd integers or even integers.
+- [Degrees and radians converter](https://tools.melvinvarghese.in/tools/angle-unit-converter/): Convert angles between degrees, radians and turns using one input.
+- [Inverse proportion calculator](https://tools.melvinvarghese.in/tools/inverse-proportion-calculator/): Solve an inverse rule of three by keeping the product of the two quantities constant.
 
 ## Business tools
 
@@ -675,6 +695,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Colour contrast matrix](https://tools.melvinvarghese.in/tools/color-contrast-matrix/): All-pairs WCAG AA and AAA contrast grid for your colour palette
 - [CSS easing & cubic-bezier previewer](https://tools.melvinvarghese.in/tools/css-animation-easing-preview/): Preview cubic-bezier curves in motion and copy the CSS
 - [Favicon live previewer](https://tools.melvinvarghese.in/tools/favicon-previewer/): Preview a PNG or SVG favicon in light and dark browser tabs
+- [Colour mixer and random palette generator](https://tools.melvinvarghese.in/tools/color-mixer-generator/): Blend or adjust colours and generate random hex swatches. Change brightness, saturation, hue or greyscale.
 
 ## Education tools
 

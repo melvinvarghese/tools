@@ -42,9 +42,9 @@ export function adjustPixels(image, options) {
     const i=(y*width+x)*4;
     if(!source[i+3])continue;
     const light=luminance(source[i],source[i+1],source[i+2]);
-    const hi=Math.max(source[i],source[i+1],source[i+2]),lo=Math.min(source[i],source[i+1],source[i+2]);
-    const dist=Math.min(1,Math.hypot((x+.5-width/2)/width,(y+.5-height/2)/height)*Math.SQRT2);
-    const noise=(Math.random()-.5)*255;
+    const chroma=effect==='vibrance'?(Math.max(source[i],source[i+1],source[i+2])-Math.min(source[i],source[i+1],source[i+2]))/255:0;
+    const dist=effect==='vignette'? Math.min(1,Math.hypot((x+.5-width/2)/width,(y+.5-height/2)/height)*Math.SQRT2):0;
+    const noise=effect==='noise'?(Math.random()-.5)*255:0;
     for(let c=0;c<3;c++){
       const old=source[i+c]; let value=old;
       if(effect==='threshold')value=light>=threshold?255:0;
@@ -54,7 +54,7 @@ export function adjustPixels(image, options) {
       if(effect==='vignette')value=old*(1-dist**2);
       if(effect==='noise')value=old+noise;
       if(effect==='colorize')value=light*tintChannels[c]/255;
-      if(effect==='vibrance')value=old+(old-light)*(1-(hi-lo)/255);
+      if(effect==='vibrance')value=old+(old-light)*(1-chroma);
       if(effect==='emboss')value=128+input(x+1,y+1,c)-input(x-1,y-1,c);
       if(effect==='edges')value=Math.hypot(input(x+1,y,c)-input(x-1,y,c),input(x,y+1,c)-input(x,y-1,c));
       if(effect==='sharpen')value=5*old-input(x-1,y,c)-input(x+1,y,c)-input(x,y-1,c)-input(x,y+1,c);
