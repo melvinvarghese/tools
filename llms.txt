@@ -190,6 +190,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [File splitter and joiner](https://tools.melvinvarghese.in/tools/file-splitter-joiner/): Split any file into numbered byte chunks or join file parts in order. Download split parts together in a ZIP.
 - [Random test file generator](https://tools.melvinvarghese.in/tools/random-test-file-generator/): Download a binary test file with a precise size, filled with random bytes or zeros.
 - [File to Base64 converter](https://tools.melvinvarghese.in/tools/file-base64-converter/): Encode any local file to Base64 or decode standard Base64 back into a downloadable binary file.
+- [Guitar capo and chord transposer](https://tools.melvinvarghese.in/tools/guitar-capo-transposer/): Transpose chord symbols by capo fret or semitones. Choose sharps or flats and retain slash bass notes.
 
 ## Text tools
 
@@ -495,6 +496,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Number list filter](https://tools.melvinvarghese.in/tools/number-list-filter/): Keep numbers in a range. Optionally restrict the output to integers, odd integers or even integers.
 - [Degrees and radians converter](https://tools.melvinvarghese.in/tools/angle-unit-converter/): Convert angles between degrees, radians and turns using one input.
 - [Inverse proportion calculator](https://tools.melvinvarghese.in/tools/inverse-proportion-calculator/): Solve an inverse rule of three by keeping the product of the two quantities constant.
+- [Decimal inches to tape measure fractions](https://tools.melvinvarghese.in/tools/tape-measure-fractions/): Convert inches, mm or cm to the nearest tape measure fraction and see the rounding difference.
+- [Baker’s percentage and dough hydration calculator](https://tools.melvinvarghese.in/tools/dough-hydration-calculator/): Calculate flour, water, salt and starter for a target dough weight or known flour amount.
 
 ## Business tools
 
@@ -668,6 +671,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSV to VCF contacts converter](https://tools.melvinvarghese.in/tools/csv-to-vcf/): Convert CSV contact names, phone numbers and emails to vCard 3.0.
 - [VCF to CSV contacts converter](https://tools.melvinvarghese.in/tools/vcf-to-csv/): Extract names, phone numbers and emails from UTF-8 vCards into a CSV file.
 - [JSON to Excel converter](https://tools.melvinvarghese.in/tools/json-to-excel/): Convert JSON objects to XLSX with nested fields and a spreadsheet preview.
+- [CSV column mapper](https://tools.melvinvarghese.in/tools/csv-column-mapper/): Rename, reorder or remove CSV and TSV columns. Preview the result and export a new CSV.
+- [CSV pivot and unpivot tool](https://tools.melvinvarghese.in/tools/csv-pivot-unpivot/): Group CSV rows by two fields with sum, count or average, or reshape wide tables into long rows.
+- [Bulk ISBN converter and validator](https://tools.melvinvarghese.in/tools/bulk-isbn-converter/): Check ISBN-10 and ISBN-13 check digits and convert eligible book numbers in a batch.
 
 ## Design tools
 
@@ -696,6 +702,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSS easing & cubic-bezier previewer](https://tools.melvinvarghese.in/tools/css-animation-easing-preview/): Preview cubic-bezier curves in motion and copy the CSS
 - [Favicon live previewer](https://tools.melvinvarghese.in/tools/favicon-previewer/): Preview a PNG or SVG favicon in light and dark browser tabs
 - [Colour mixer and random palette generator](https://tools.melvinvarghese.in/tools/color-mixer-generator/): Blend or adjust colours and generate random hex swatches. Change brightness, saturation, hue or greyscale.
+- [Local font preview](https://tools.melvinvarghese.in/tools/local-font-preview/): Preview local TTF, OTF, WOFF and WOFF2 fonts side by side with custom text, size and spacing.
 
 ## Education tools
 
@@ -728,6 +735,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Storyboard paper generator](https://tools.melvinvarghese.in/tools/storyboard-paper-generator/): Design printable storyboard sheets with adjustable frame ratios, panel counts and lines for notes.
 - [Calligraphy paper generator](https://tools.melvinvarghese.in/tools/calligraphy-paper-generator/): Print calligraphy guides with adjustable nib width, x-height, slant, spacing and line colour.
 - [Cornell notes generator](https://tools.melvinvarghese.in/tools/cornell-notes-generator/): Print Cornell notes templates with a cue column, note area and summary box. Choose ruled, dotted or graph paper.
+- [Printable guitar fretboards and chord boxes](https://tools.melvinvarghese.in/tools/printable-guitar-diagrams/): Create blank guitar fretboards and chord boxes with custom strings, frets and rows. Download an A4 or Letter PDF.
 
 ## Construction tools
 
