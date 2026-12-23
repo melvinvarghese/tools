@@ -534,4 +534,19 @@ export default {
     steps: ['Enter your body weight in kg and pick your fitness goal.', 'View your daily gram target and per-meal breakdown.'],
     faq: [['Is this medical advice?', 'No. It is a general fitness guideline based on standard g/kg ranges.']],
   },
+  'gold-karat-purity-calculator': {
+    how: 'calculate gold purity weight',
+    steps: ['Enter gold weight in grams and select karat (24K, 22K, 18K, 14K).', 'View pure gold grams, alloy grams and sovereign equivalents.'],
+    faq: [['What does 916 hallmark mean?', '916 means 91.6% pure gold, which is 22 Karat (22/24).']],
+  },
+  'emi-tenure-calculator': {
+    how: 'calculate loan payoff tenure from EMI',
+    steps: ['Enter loan amount, annual interest rate and affordable monthly EMI.', 'See total payoff months and total interest.'],
+    faq: [['What if my EMI is too low?', 'The EMI must exceed one month’s interest for the loan balance to decrease.']],
+  },
+  'macro-nutrient-calculator': {
+    how: 'calculate daily macro grams',
+    steps: ['Enter daily calorie target and pick a protein/carbs/fat split.', 'View exact grams per day for each macronutrient.'],
+    faq: [['How are calories converted to grams?', 'Protein and carbs use 4 kcal/g; fat uses 9 kcal/g.']],
+  },
 };

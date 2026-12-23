@@ -629,5 +629,243 @@ export default {
         "Yes. Each colour has a letter printed on its layers, and tube labels describe the colour order for screen readers."
       ]
     ]
+  },
+  "photo-signature-upload-checker": {
+    "how": "check a photo or signature for an upload form",
+    "steps": [
+      "Choose a JPEG, PNG, WebP, or GIF photo or signature.",
+      "Enter the dimensions, file format, and KB limits shown by the form. Leave unspecified limits blank.",
+      "Review the individual pass and fail results. Resize or compress the source file if needed, then check it again."
+    ],
+    "sections": [
+      {
+        "heading": "Example",
+        "paragraphs": [
+          "If the form asks for a JPEG at 200 × 230 px and 20–50 KB, enter those values. A 24 KB JPEG at 200 × 230 px passes all the entered checks.",
+          "Related tool [[exam-photo-signature-maker]]."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Can I check a file without changing it?",
+        "Yes. The tool checks the actual file format, decoded width and height, and file size. It does not resize or recompress the file."
+      ],
+      [
+        "Does passing guarantee that a specific website accepts the file?",
+        "It confirms only the format, dimensions and file size you enter. A form may also require specific photo content, background, resolution metadata or other properties."
+      ],
+      [
+        "What does KB mean here?",
+        "One KB equals 1,000 bytes. The result also displays the exact byte count."
+      ]
+    ]
+  },
+  "signature-cropper": {
+    "how": "crop a signature online",
+    "steps": [
+      "Choose a clear signature image on white paper or a transparent background.",
+      "Preview the detected ink area. Adjust the padding or set the left, top, width, and height in pixels.",
+      "Download a PNG to preserve existing transparency, or a JPEG with a white background behind transparent areas."
+    ],
+    "sections": [
+      {
+        "heading": "Example",
+        "paragraphs": [
+          "For a 500 × 200 px image whose signature occupies the centre, Auto crop finds the ink bounds. Set 12 px of padding to retain a small margin where the source image allows.",
+          "Related tool [[signature-resize-to-kb]]."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Does cropping remove the signature background?",
+        "Cropping trims the margins. It preserves the pixels within the crop. Use [[signature-background-remover]] to make a white background transparent."
+      ],
+      [
+        "How do I avoid cutting off a faint stroke?",
+        "Lower the ink threshold to include lighter marks, add padding, or edit the crop coordinates and check the preview."
+      ]
+    ]
+  },
+  "pdf-link-extractor": {
+    "how": "extract links from a PDF",
+    "steps": [
+      "Choose a PDF. Keep the selectable-text option on to find printed URLs as well as clickable hyperlinks.",
+      "Review results by page number and source type. Repeated URLs on the same page are combined.",
+      "Download the CSV or copy the unique URLs."
+    ],
+    "sections": [
+      {
+        "heading": "Example",
+        "paragraphs": [
+          "A link labelled “Read more” can appear as a clickable URL even when the address is hidden. A printed address in a selectable-text page can appear as visible text.",
+          "Related tool [[pdf-to-text]].",
+          "To disable clickable destinations, use [[remove-pdf-links]]."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Will it read URLs printed inside a scanned image?",
+        "Use OCR first if the PDF contains only images. This tool reads clickable hyperlinks and URLs in the selectable text layer."
+      ],
+      [
+        "Which links are included?",
+        "The tool lists HTTP, HTTPS, and mailto addresses. It skips internal page jumps and links that run actions or open local files."
+      ]
+    ]
+  },
+  "merge-vcf": {
+    "how": "merge VCF contact files",
+    "steps": [
+      "Choose one or more UTF-8 VCF files exported from your contacts app.",
+      "Review matches for identical cards, phone numbers, or email addresses. Uncheck individual contacts only if you want to exclude them.",
+      "Download the merged VCF and import it into your contacts app."
+    ],
+    "sections": [
+      {
+        "heading": "Example",
+        "paragraphs": [
+          "If two files contain the same email address, both cards appear for review. Keep both if they contain different information, or uncheck the older card.",
+          "Related tool [[split-vcf]]."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Will notes, addresses, or custom fields be lost?",
+        "The tool copies the original vCard records. Notes, addresses, folded lines, and embedded photos stay in retained records. Line endings are standardised to CRLF."
+      ],
+      [
+        "Does the tool delete duplicates automatically?",
+        "All contacts are kept by default. You can exclude cards individually or exclude later exact copies with one button. Matching cards are not combined field by field."
+      ]
+    ]
+  },
+  "split-vcf": {
+    "how": "split a VCF contact file",
+    "steps": [
+      "Choose a UTF-8 VCF file and enter the number of contacts per output file.",
+      "Preview how many files the split will produce. Choose one contact per file or use larger batches.",
+      "Download the output VCF, or a ZIP when the split creates multiple VCF files."
+    ],
+    "sections": [
+      {
+        "heading": "Example",
+        "paragraphs": [
+          "A VCF with 101 contacts split into batches of 50 produces three files containing 50, 50, and 1 contact.",
+          "Related tool [[merge-vcf]]."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Does splitting preserve notes and contact pictures?",
+        "Yes. Each output contains complete original vCard records in their original order, with standard CRLF line endings."
+      ],
+      [
+        "How many contacts can the tool split?",
+        "It accepts up to 10,000 contacts and 20 MiB of UTF-8 input per batch."
+      ]
+    ]
+  },
+  "pdf-poster-splitter": {
+    "how": "print a PDF poster on multiple sheets",
+    "steps": [
+      "Open a PDF and choose the source page, paper size, and orientation.",
+      "Set poster scale, printer margins, and overlap. Preview the sheet count and optional alignment marks.",
+      "Download the tiled PDF. Print at Actual Size or 100% and assemble sheets from left to right, then top to bottom."
+    ],
+    "sections": [
+      {
+        "heading": "Example",
+        "paragraphs": [
+          "To print a PDF poster on an A4 printer, choose A4, set 100% poster scale and 10 mm overlap, then print the generated sheets at Actual Size.",
+          "Related tool [[printable-poster-tiler]]."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Does the tool rasterise the entire poster?",
+        "No. It embeds the page artwork as PDF content and clips it to each sheet. Text and vector artwork stay sharp. Interactive links and forms are not carried over."
+      ],
+      [
+        "What is the difference between overlap and margin?",
+        "Overlap repeats part of the poster on neighboring sheets for alignment. Margin is the blank area around the printable artwork."
+      ],
+      [
+        "Can I tile more than one source page?",
+        "Choose one source page per export. Each tiled export is limited to 100 sheets."
+      ]
+    ]
+  },
+  "remove-pdf-links": {
+    "how": "remove clickable links from a PDF",
+    "steps": [
+      "Choose an unlocked PDF.",
+      "Select Remove clickable links. The report shows how many link annotations were removed on each page.",
+      "Download the edited PDF and open it in your reader to check the result."
+    ],
+    "sections": [
+      {
+        "heading": "Worked example",
+        "paragraphs": [
+          "If the words “Read more” link to a website, the click target is removed and the words stay on the page. A website address written out in the PDF also stays visible.",
+          "To review existing destinations first, use [[pdf-link-extractor]]."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Which links are removed?",
+        "The tool removes PDF Link annotations, including web links, email links, and links to another page. It leaves form controls, bookmarks, comments, and page content in place."
+      ],
+      [
+        "Will a printed web address still look clickable?",
+        "Some readers automatically detect printed URLs. The address stays in the document. If you need the address itself gone, use [[redact-pdf]]."
+      ],
+      [
+        "Can I remove links from a digitally signed PDF?",
+        "Editing a digitally signed PDF can invalidate its signature. Keep the original signed document."
+      ]
+    ]
+  },
+  "merge-gpx": {
+    "how": "merge GPX files online",
+    "steps": [
+      "Add at least two GPX files of the same version. Use the arrows to reorder them.",
+      "Preview the tracks, routes, waypoints, and estimated track distance for each file.",
+      "Download one GPX file. Tracks and their original segments stay separate inside it."
+    ],
+    "sections": [
+      {
+        "heading": "Worked example",
+        "paragraphs": [
+          "Combine the morning and afternoon recordings from a hike. The merged GPX keeps both tracks in the selected order. The distance total adds their segments without drawing a line across the break."
+        ]
+      },
+      {
+        "heading": "GPX files and extensions",
+        "paragraphs": [
+          "The merger retains separate tracks, routes, waypoints, and their extension elements. Check app-specific metadata in the destination app. Format reference: https://www.topografix.com/gpx/1/1/."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Can I merge GPX 1.0 and GPX 1.1 together?",
+        "The tool supports both versions. Use the same version for every input file. The merged file keeps that version."
+      ],
+      [
+        "Do timestamps and elevation survive the merge?",
+        "Yes. The original track points, route points, waypoints, and their associated data are copied. The output uses a new file header with your merged title."
+      ],
+      [
+        "Does the tool join two tracks into one continuous track?",
+        "It puts the tracks in one GPX file and keeps their segment boundaries. It does not bridge gaps or insert GPS points."
+      ]
+    ]
   }
 };

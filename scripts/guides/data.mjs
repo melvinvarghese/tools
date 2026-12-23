@@ -75,4 +75,9 @@ export default {
     steps: ["Open or paste CSV.","Pick cleanup rules and inspect the preview before saving."],
     faq: [["Does this change numbers?","Cells remain text, including any leading zeros. A spreadsheet may interpret the values when opened."]],
   },
+  'csv-to-tsv': {
+    how: 'convert CSV to TSV',
+    steps: ['Choose CSV → TSV or TSV → CSV and paste your data.', 'Copy the output or download the converted file.'],
+    faq: [['Why use TSV?', 'Tab-separated values paste cleanly into Excel and Google Sheets without splitting on commas inside quotes.']],
+  },
 };

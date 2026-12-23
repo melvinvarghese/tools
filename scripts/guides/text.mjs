@@ -422,4 +422,14 @@ export default {
     steps: ['Choose Text → Braille or Braille → Text and type your message.', 'Copy the Unicode Braille output.'],
     faq: [['Which Braille grade is used?', 'Grade-1 (uncontracted) English Braille with standard number sign prefixes.']],
   },
+  'typing-number-pad-test': {
+    how: 'practise numpad typing speed',
+    steps: ['Click the input box and type the shown number, pressing Enter or Space after each.', 'Review your KPM speed and accuracy over 60 seconds.'],
+    faq: [['Does it work on laptops without a numpad?', 'Yes, you can also use the top number row.']],
+  },
+  'markdown-preview-print': {
+    how: 'print Markdown cleanly',
+    steps: ['Write or paste Markdown in the editor.', 'Press Print / Save as PDF to print the formatted A4 sheet.'],
+    faq: [['Is the editor hidden when printing?', 'Yes. Print styles hide the editor and site chrome automatically.']],
+  },
 };

@@ -689,4 +689,19 @@ export default {
     steps: ['Choose YAML → TOML or TOML → YAML and paste your config.', 'Copy the converted config.'],
     faq: [['Does it run offline?', 'Yes, once the YAML parser module has loaded in your browser.']],
   },
+  'crontab-next-runs': {
+    how: 'find upcoming cron execution times',
+    steps: ['Enter a 5-field cron expression.', 'Review the next 10 run timestamps in your local timezone.'],
+    faq: [['Are step values like */15 supported?', 'Yes. Ranges, lists and */step syntax are supported across all 5 fields.']],
+  },
+  'regex-cheat-sheet': {
+    how: 'look up regex patterns',
+    steps: ['Filter by keyword such as email, pan or lookahead.', 'Press Copy on any pattern to paste it into your code.'],
+    faq: [['Are Indian formats included?', 'Yes, including Indian PAN card and 6-digit PIN code patterns.']],
+  },
+  'ascii-art-text-banner': {
+    how: 'generate an ASCII text banner',
+    steps: ['Type short text and pick a fill character.', 'Copy the block ASCII banner for your README or comments.'],
+    faq: [['How is the banner drawn?', 'It renders the text onto an offscreen canvas and samples pixels into ASCII characters.']],
+  },
 };

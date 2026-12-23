@@ -1,12 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tools.melvinvarghese.in/tools/cpc-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/cpm-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/average-order-value-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/percentage-fraction-converter/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/loan-amortization-schedule/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/credit-card-payoff-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/sleep-cycle-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/water-intake-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/ideal-weight-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/pregnancy-due-date-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/loan-comparison-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/loan-comparison-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/sip-goal-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/retirement-corpus-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/fuel-split-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/pace-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/protein-intake-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/protein-intake-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/gold-karat-purity-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/emi-tenure-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/macro-nutrient-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/uptime-sla-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/diff-to-patch/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/sql-to-json/</loc><lastmod>2026-12-21</lastmod></url>
@@ -20,6 +32,9 @@
   <url><loc>https://tools.melvinvarghese.in/tools/base32-encode-decode/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/text-to-hex/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/yaml-to-toml/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/crontab-next-runs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/regex-cheat-sheet/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/ascii-art-text-banner/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/download-time-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/wifi-transfer-time-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/video-file-size-calculator/</loc><lastmod>2026-12-23</lastmod></url>
@@ -32,7 +47,7 @@
   <url><loc>https://tools.melvinvarghese.in/tools/work-hours-remaining-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/days-until-retirement/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/target-cgpa-calculator/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/battery-charging-time-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/ppi-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/binary-calculator/</loc><lastmod>2026-12-22</lastmod></url>
@@ -52,8 +67,8 @@
   <url><loc>https://tools.melvinvarghese.in/tools/ieee-754-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/file-hex-viewer/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/photo-to-coloring-page/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/split-pdf-by-size/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/reverse-percentage-calculator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/split-pdf-by-size/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/reverse-percentage-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/permutation-combination-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/exam-age-eligibility/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/truth-table-generator/</loc><lastmod>2026-12-23</lastmod></url>
@@ -67,7 +82,7 @@
   <url><loc>https://tools.melvinvarghese.in/tools/random-pin-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/random-time-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/percentage-point-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/reading-speed-test/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/reading-speed-test/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/words-to-speech-time/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/birth-date-from-age/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/frames-to-timecode/</loc><lastmod>2026-12-23</lastmod></url>
@@ -85,19 +100,4 @@
   <url><loc>https://tools.melvinvarghese.in/tools/days-inventory-outstanding-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/average-inventory-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/beginning-inventory-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/cost-of-goods-sold-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/lead-time-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/inventory-cost-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/finished-goods-inventory-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/raw-materials-inventory-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/work-in-progress-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/moving-average-cost-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/gmroi-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/weeks-on-hand-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/sell-through-rate-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/fill-rate-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/inventory-carrying-cost-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/handling-fee-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/wholesale-retail-price-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/statutory-bonus-calculator/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

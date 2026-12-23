@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>Regex cheat sheet &amp; common patterns: copy regex snippets, free online</title>
+<meta name="description" content="Searchable regular expression cheat sheet with token meanings and ready-to-copy patterns for emails, URLs, Indian PAN, PIN codes and dates.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/regex-cheat-sheet/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="Regex cheat sheet &amp; common patterns: copy regex snippets, free online">
+<meta property="og:description" content="Searchable regular expression cheat sheet with token meanings and ready-to-copy patterns for emails, URLs, Indian PAN, PIN codes and dates.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/regex-cheat-sheet/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regex cheat sheet &amp; common patterns: copy regex snippets, free online">
+<meta name="twitter:description" content="Searchable regular expression cheat sheet with token meanings and ready-to-copy patterns for emails, URLs, Indian PAN, PIN codes and dates.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/regex-cheat-sheet/#app","name":"Regex cheat sheet & patterns","url":"https://tools.melvinvarghese.in/tools/regex-cheat-sheet/","description":"Searchable regular expression cheat sheet with token meanings and ready-to-copy patterns for emails, URLs, Indian PAN, PIN codes and dates.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-23","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"Regex cheat sheet & patterns","item":"https://tools.melvinvarghese.in/tools/regex-cheat-sheet/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are Indian formats included?","acceptedAnswer":{"@type":"Answer","text":"Yes, including Indian PAN card and 6-digit PIN code patterns."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="regex-cheat-sheet">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>Regex cheat sheet &amp; patterns</h1>
+    <p>Filter common regular expression tokens and ready-to-copy validation patterns locally in your browser.</p>
+  </header>
+  <div class="panel stack">
+    <div class="field"><label for="q">Filter patterns or tokens</label><input type="search" id="q" placeholder="Search email, pan, digit, lookahead..."></div>
+    <div id="list" class="stack"></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to look up regex patterns</h2>
+  <ol class="steps">
+    <li>Filter by keyword such as email, pan or lookahead.</li>
+    <li>Press Copy on any pattern to paste it into your code.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="are-indian-formats-included">Are Indian formats included?</h3>
+    <p>Yes, including Indian PAN card and 6-digit PIN code patterns.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/css-inliner/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>CSS inliner for email HTML</strong><span>Move CSS declarations into inline HTML styles for email templates and copy or download the result.</span></a></li>
+    <li><a href="/tools/excel-to-json/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>Excel to JSON</strong><span>Convert a worksheet into JSON objects or arrays</span></a></li>
+    <li><a href="/tools/regex-tester/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>Regex tester</strong><span>Try a regular expression on your text</span></a></li>
+    <li><a href="/tools/regex-match-extractor/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#download"></use></svg><strong>Regex Match Extractor</strong><span>Collect matches or captured groups from text</span></a></li>
+    <li><a href="/tools/json-field-extractor/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#download"></use></svg><strong>JSON field extractor</strong><span>Choose a nested field in an array of records and copy or download the values</span></a></li>
+    <li><a href="/tools/json-schema-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>JSON Schema generator</strong><span>Infer a JSON Schema from any sample JSON object or array</span></a></li>
+    <li><a href="/tools/json-to-zod/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>JSON to Zod</strong><span>Generate TypeScript Zod validation schemas from sample JSON</span></a></li>
+    <li><a href="/tools/docx-to-markdown/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>DOCX to Markdown converter</strong><span>Convert Word DOCX headings, lists, links and simple tables to Markdown. Copy or download the result in your browser.</span></a></li>
+    <li><a href="/tools/json-formatter/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>JSON formatter</strong><span>Format, minify and check JSON</span></a></li>
+    <li><a href="/tools/csv-to-json/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>CSV to JSON</strong><span>Convert CSV to JSON and JSON to CSV</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, copy, h } from '../../assets/js/site.js';
+
+const ITEMS = [
+  ['Email address', '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$', 'Basic email format check'],
+  ['Indian PAN card', '^[A-Z]{5}[0-9]{4}[A-Z]$', '5 letters, 4 digits, 1 letter'],
+  ['Indian PIN code', '^[1-9][0-9]{5}$', '6-digit postal code (cannot start with 0)'],
+  ['ISO Date (YYYY-MM-DD)', '^\\d{4}-\\d{2}-\\d{2}$', 'Standard 4-digit year date'],
+  ['URL (http/https)', '^https?:\\/\\/[^\\s/$.?#].[^\\s]*$', 'Matches http:// or https:// links'],
+  ['HEX colour', '^#(?:[0-9a-fA-F]{3}){1,2}$', '3-digit or 6-digit hex code'],
+  ['IPv4 address', '^(?:\\d{1,3}\\.){3}\\d{1,3}$', 'Dotted quad IPv4 format'],
+  ['Digits only', '^\\d+$', 'One or more ASCII digits 0–9'],
+  ['Word boundary', '\\bword\\b', 'Matches whole word only'],
+  ['Positive lookahead', '(?=pattern)', 'Asserts pattern follows without consuming'],
+];
+
+function render() {
+  const term = $('#q').value.trim().toLowerCase();
+  const filtered = ITEMS.filter(([name, pat, desc]) =>
+    !term || name.toLowerCase().includes(term) || pat.toLowerCase().includes(term) || desc.toLowerCase().includes(term)
+  );
+  $('#list').replaceChildren(...filtered.map(([name, pat, desc]) =>
+    h('div', { class: 'panel', style: 'margin:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap' },
+      h('div', {},
+        h('strong', {}, name),
+        h('div', { class: 'muted small' }, desc),
+        h('code', { class: 'mono' }, pat),
+      ),
+      h('button', { type: 'button', class: 'btn btn-sm', onclick: (e) => copy(pat, e.currentTarget) }, 'Copy'),
+    )
+  ));
+}
+
+$('#q').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

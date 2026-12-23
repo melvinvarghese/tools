@@ -111,4 +111,24 @@ export default {
     steps: ['Drop a PNG, SVG or ICO icon.', 'Inspect how it looks at 16×16 inside both light and dark browser tabs.'],
     faq: [['Is my icon uploaded?', 'No. It loads via a local object URL in your browser.']],
   },
+  'svg-path-visualizer': {
+    how: 'visualize an SVG path',
+    steps: ['Paste an SVG path d string and pick fill/stroke colours.', 'Inspect the bounding box and copy the fitted SVG.'],
+    faq: [['Does it compute the viewBox automatically?', 'Yes. It uses getBBox() in your browser to fit the viewBox around the path.']],
+  },
+  'css-filter-generator': {
+    how: 'generate CSS filter rules',
+    steps: ['Adjust the blur, brightness, contrast, saturate, grayscale and hue sliders.', 'Copy the generated CSS filter property.'],
+    faq: [['Can I preview on my own image?', 'Yes. Drop any image at the top to test filters on it locally.']],
+  },
+  'css-triangle-generator': {
+    how: 'create a pure CSS triangle',
+    steps: ['Pick a direction, width, height and colour.', 'Copy the generated border-based CSS.'],
+    faq: [['Does it require an SVG or image?', 'No. It uses zero-dimension CSS borders supported in all browsers.']],
+  },
+  'tailwind-color-matcher': {
+    how: 'match a HEX colour to Tailwind',
+    steps: ['Pick or paste a HEX colour.', 'Copy the closest matching Tailwind CSS colour class.'],
+    faq: [['How is closeness measured?', 'By Euclidean RGB distance against standard Tailwind palette shades.']],
+  },
 };

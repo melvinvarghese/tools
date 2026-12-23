@@ -1,0 +1,5 @@
+
+.vcf-card-fields { max-height:12rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+#workspace label.check { overflow-wrap:anywhere; }
+.poster-preview { display:block; width:auto; max-width:100%; height:auto; border:1px solid var(--line); }
+

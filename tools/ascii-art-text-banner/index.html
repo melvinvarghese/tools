@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>ASCII art text banner generator: big block text for READMEs, free online</title>
+<meta name="description" content="Convert short text into bold block ASCII art banners for READMEs, terminal scripts and code comments locally in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/ascii-art-text-banner/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="ASCII art text banner generator: big block text for READMEs, free online">
+<meta property="og:description" content="Convert short text into bold block ASCII art banners for READMEs, terminal scripts and code comments locally in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/ascii-art-text-banner/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASCII art text banner generator: big block text for READMEs, free online">
+<meta name="twitter:description" content="Convert short text into bold block ASCII art banners for READMEs, terminal scripts and code comments locally in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/ascii-art-text-banner/#app","name":"ASCII art text banner","url":"https://tools.melvinvarghese.in/tools/ascii-art-text-banner/","description":"Convert short text into bold block ASCII art banners for READMEs, terminal scripts and code comments locally in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-23","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://tools.melvinvarghese.in/developer-tools/"},{"@type":"ListItem","position":3,"name":"ASCII art text banner","item":"https://tools.melvinvarghese.in/tools/ascii-art-text-banner/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the banner drawn?","acceptedAnswer":{"@type":"Answer","text":"It renders the text onto an offscreen canvas and samples pixels into ASCII characters."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="ascii-art-text-banner">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/developer-tools/">Developer tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>ASCII art text banner</h1>
+    <p>Turn short headings into crisp block ASCII banners for README files, CLI tools and source comments.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field"><label for="txt">Banner text</label><input type="text" id="txt" maxlength="18" value="TOOLS"></div>
+      <div class="field"><label for="ch">Fill character</label><input type="text" id="ch" maxlength="1" value="#"></div>
+    </div>
+    <div class="field">
+      <div class="row"><label class="grow" for="out">ASCII banner</label><button class="btn btn-sm" id="copyBtn" type="button">Copy</button></div>
+      <textarea id="out" class="code" readonly style="min-height:190px;white-space:pre;overflow:auto"></textarea>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to generate an ASCII text banner</h2>
+  <ol class="steps">
+    <li>Type short text and pick a fill character.</li>
+    <li>Copy the block ASCII banner for your README or comments.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="how-is-the-banner-drawn">How is the banner drawn?</h3>
+    <p>It renders the text onto an offscreen canvas and samples pixels into ASCII characters.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other developer tools</h2>
+  <ul class="index">
+    <li><a href="/tools/excel-to-json/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>Excel to JSON</strong><span>Convert a worksheet into JSON objects or arrays</span></a></li>
+    <li><a href="/tools/base64/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>Base64 encode and decode</strong><span>Convert text to Base64 and back</span></a></li>
+    <li><a href="/tools/regex-tester/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>Regex tester</strong><span>Try a regular expression on your text</span></a></li>
+    <li><a href="/tools/query-string-parser/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#dev"></use></svg><strong>Query String Parser</strong><span>Decode query parameters into a table</span></a></li>
+    <li><a href="/tools/ascii-table/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#table"></use></svg><strong>ASCII Table</strong><span>Explore the 128 ASCII codes in decimal, hex and binary</span></a></li>
+    <li><a href="/tools/sql-in-clause-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>SQL IN Clause Generator</strong><span>Convert lines of values into an SQL IN list</span></a></li>
+    <li><a href="/tools/regex-match-extractor/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#download"></use></svg><strong>Regex Match Extractor</strong><span>Collect matches or captured groups from text</span></a></li>
+    <li><a href="/tools/whitespace-visualizer/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#dev"></use></svg><strong>Whitespace Visualizer</strong><span>Reveal spaces, tabs and newlines in text</span></a></li>
+    <li><a href="/tools/list-to-dropdown-options/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>List to dropdown options</strong><span>Convert a list or value-label pairs into HTML select options</span></a></li>
+    <li><a href="/tools/curl-converter/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>cURL converter</strong><span>Convert cURL commands into JavaScript Fetch, Axios or Python Requests</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, copy } from '../../assets/js/site.js';
+
+function render() {
+  const text = ($('#txt').value || 'HI').toUpperCase();
+  const ch = ($('#ch').value || '#')[0];
+  const cv = document.createElement('canvas');
+  const ctx = cv.getContext('2d');
+  ctx.font = 'bold 11px monospace';
+  const w = Math.min(160, Math.max(16, Math.ceil(ctx.measureText(text).width) + 4));
+  const h = 14;
+  cv.width = w; cv.height = h;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#000'; ctx.font = 'bold 11px monospace'; ctx.textBaseline = 'top';
+  ctx.fillText(text, 2, 1);
+  const data = ctx.getImageData(0, 0, w, h).data;
+  const lines = [];
+  for (let y = 0; y < h; y++) {
+    let row = '';
+    for (let x = 0; x < w; x++) {
+      row += data[(y * w + x) * 4] < 140 ? ch : ' ';
+    }
+    if (row.trim()) lines.push(row.replace(/\s+$/, ''));
+  }
+  $('#out').value = lines.join('\n');
+}
+
+$('#txt').addEventListener('input', render);
+$('#ch').addEventListener('input', render);
+$('#copyBtn').addEventListener('click', () => copy($('#out').value, $('#copyBtn')));
+render();
+</script>
+</body>
+</html>

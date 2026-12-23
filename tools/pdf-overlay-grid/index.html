@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>PDF coordinate grid overlay: measure X &amp; Y points on PDF, free online</title>
+<meta name="description" content="Stamp a light point-coordinate grid onto PDF pages to measure exact X and Y positions for mail-merge or form placement in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/pdf-overlay-grid/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="PDF coordinate grid overlay: measure X &amp; Y points on PDF, free online">
+<meta property="og:description" content="Stamp a light point-coordinate grid onto PDF pages to measure exact X and Y positions for mail-merge or form placement in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/pdf-overlay-grid/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF coordinate grid overlay: measure X &amp; Y points on PDF, free online">
+<meta name="twitter:description" content="Stamp a light point-coordinate grid onto PDF pages to measure exact X and Y positions for mail-merge or form placement in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/pdf-overlay-grid/#app","name":"PDF coordinate grid overlay","url":"https://tools.melvinvarghese.in/tools/pdf-overlay-grid/","description":"Stamp a light point-coordinate grid onto PDF pages to measure exact X and Y positions for mail-merge or form placement in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-23","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://tools.melvinvarghese.in/pdf-tools/"},{"@type":"ListItem","position":3,"name":"PDF coordinate grid overlay","item":"https://tools.melvinvarghese.in/tools/pdf-overlay-grid/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What units are the grid labels in?","acceptedAnswer":{"@type":"Answer","text":"PDF points (1 pt = 1/72 inch), matching standard PDF-lib coordinates."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="pdf-overlay-grid">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/pdf-tools/">PDF tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>PDF coordinate grid overlay</h1>
+    <p>Overlay a light PDF point coordinate grid onto every page so you can read exact (x, y) coordinates for mail-merge or stamping.</p>
+  </header>
+  <div id="drop"></div>
+  <div class="panel stack" id="work" hidden>
+    <p class="muted" id="info"></p>
+    <div class="row">
+      <div class="field" style="width:180px"><label for="step">Grid spacing (pt)</label><input type="number" id="step" min="20" max="200" value="50"></div>
+      <button class="btn btn-primary" id="saveBtn" type="button">Overlay grid &amp; download PDF</button>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to overlay a coordinate grid on a PDF</h2>
+  <ol class="steps">
+    <li>Drop a PDF and set grid spacing in points (default 50 pt).</li>
+    <li>Press Overlay grid &amp; download PDF to inspect exact (x, y) positions.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="what-units-are-the-grid-labels-in">What units are the grid labels in?</h3>
+    <p>PDF points (1 pt = 1/72 inch), matching standard PDF-lib coordinates.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other PDF tools</h2>
+  <ul class="index">
+    <li><a href="/tools/pdf-mail-merge/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#merge"></use></svg><strong>PDF mail merge</strong><span>Place CSV fields at chosen coordinates on a one-page PDF template and export personalized copies</span></a></li>
+    <li><a href="/tools/stamp-logo-on-pdf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#stamp"></use></svg><strong>Stamp logo on PDF</strong><span>Add a PNG or JPG logo or seal onto every page of a PDF</span></a></li>
+    <li><a href="/tools/merge-pdf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#merge"></use></svg><strong>Merge PDF</strong><span>Combine several PDFs into one</span></a></li>
+    <li><a href="/tools/split-pdf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#cut"></use></svg><strong>Split PDF</strong><span>Pull out pages, or save each page as a file</span></a></li>
+    <li><a href="/tools/rotate-pdf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#rotate"></use></svg><strong>Rotate PDF</strong><span>Turn all pages or only the ones you pick</span></a></li>
+    <li><a href="/tools/delete-pdf-pages/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#trash"></use></svg><strong>Delete PDF pages</strong><span>Remove the pages you do not need</span></a></li>
+    <li><a href="/tools/organize-pdf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#sort"></use></svg><strong>Reorder PDF pages</strong><span>Change the order of pages in a PDF</span></a></li>
+    <li><a href="/tools/add-page-numbers/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#hash"></use></svg><strong>Add page numbers</strong><span>Number the pages of a PDF</span></a></li>
+    <li><a href="/tools/watermark-pdf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#stamp"></use></svg><strong>Watermark PDF</strong><span>Stamp text like “Confidential” on every page</span></a></li>
+    <li><a href="/tools/compare-pdf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#compare"></use></svg><strong>Compare PDF files</strong><span>Highlight visual changes between two PDFs</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, dropZone, loadLib, download, baseName, busy } from '../../assets/js/site.js';
+
+let pdfBytes = null, fname = 'document';
+
+dropZone($('#drop'), {
+  accept: '.pdf,application/pdf',
+  label: 'Choose a PDF file',
+  onFiles: async ([file]) => {
+    fname = baseName(file.name);
+    pdfBytes = await file.arrayBuffer();
+    const { PDFDocument } = await loadLib('pdf-lib');
+    const doc = await PDFDocument.load(pdfBytes);
+    $('#info').textContent = `${file.name} · ${doc.getPageCount()} pages`;
+    $('#work').hidden = false;
+  },
+});
+
+$('#saveBtn').addEventListener('click', async () => {
+  if (!pdfBytes) return;
+  const btn = $('#saveBtn');
+  busy(btn, true, 'Drawing grid…');
+  try {
+    const { PDFDocument, StandardFonts, rgb } = await loadLib('pdf-lib');
+    const doc = await PDFDocument.load(pdfBytes);
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const step = Math.max(20, parseInt($('#step').value || '50', 10));
+    const lineColor = rgb(0.85, 0.25, 0.25);
+
+    for (const page of doc.getPages()) {
+      const { width, height } = page.getSize();
+      for (let x = step; x < width; x += step) {
+        page.drawLine({ start: { x, y: 0 }, end: { x, y: height }, thickness: 0.4, color: lineColor, opacity: 0.45 });
+        page.drawText(String(x), { x: x + 2, y: 6, size: 7, font, color: lineColor });
+      }
+      for (let y = step; y < height; y += step) {
+        page.drawLine({ start: { x: 0, y }, end: { x: width, y }, thickness: 0.4, color: lineColor, opacity: 0.45 });
+        page.drawText(String(y), { x: 4, y: y + 2, size: 7, font, color: lineColor });
+      }
+    }
+    download(new Blob([await doc.save()], { type: 'application/pdf' }), `${fname}-grid.pdf`);
+  } finally {
+    busy(btn, false);
+  }
+});
+</script>
+</body>
+</html>

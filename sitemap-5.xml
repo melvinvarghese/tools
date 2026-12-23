@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tools.melvinvarghese.in/tools/id-card-generator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/proforma-invoice-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/credit-note-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/packing-slip-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/break-even-calculator/</loc><lastmod>2026-12-21</lastmod></url>
@@ -73,31 +75,29 @@
   <url><loc>https://tools.melvinvarghese.in/tools/csv-cleaner/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-duplicate-remover/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-missing-values/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/csv-column-splitter/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-column-splitter/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-column-merger/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-to-sql/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-to-sql/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/excel-to-csv/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-to-excel/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/merge-csv-files/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/merge-csv-files/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-file-splitter/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/table-transposer/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-to-markdown-table/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/excel-worksheet-comparison/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csv-lookup-and-join/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/css-border-radius-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/css-text-shadow-generator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-border-radius-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-text-shadow-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/css-button-generator/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/glassmorphism-generator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/glassmorphism-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/neumorphism-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/css-pattern-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/css-clamp-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/responsive-font-size-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/golden-ratio-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/css-clip-path-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/css-flexbox-playground/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-clip-path-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/css-flexbox-playground/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/online-whiteboard/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/pie-chart-maker/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/bar-chart-maker/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/css-grid-generator/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

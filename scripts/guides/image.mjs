@@ -16,6 +16,7 @@ export default {
     faq: [["How do I remove a repeated header?","Include its height in the number of overlapping pixels to remove."]],
   },
   'printable-poster-tiler': {
+    sections: [{ heading: 'Start with a PDF poster', paragraphs: ['If your starting file is a PDF, use [[pdf-poster-splitter]] to tile the page while preserving its vector artwork.'] }],
     how: "use Printable poster tiler",
     steps: ["Set the desired print width and the overlap between adjacent sheets.","Select Run.","Print the A4 tiles at actual size and align their marked edges."],
     faq: [["How is poster height calculated?","The original proportions determine height from the selected width."]],
@@ -574,5 +575,10 @@ export default {
     how: 'create a mirror reflection of a photo',
     steps: ['Choose a photo and select Left-Right, Top-Bottom or 4-Way Mirror.', 'Press Download PNG to save the reflection.'],
     faq: [['Does it keep original resolution?', 'Yes. Each mirrored tile uses the original pixel dimensions.']],
+  },
+  'image-color-depth-reducer': {
+    how: 'posterize an image',
+    steps: ['Drop an image and drag the colour levels slider (2 to 16).', 'Press Download PNG to save the posterized result.'],
+    faq: [['Does it upload my photo?', 'No. Pixel quantization runs locally on an HTML canvas.']],
   },
 };

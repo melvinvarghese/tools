@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>CSV to TSV converter: convert CSV and tab-separated TSV, free online</title>
+<meta name="description" content="Convert comma-separated CSV to tab-separated TSV (and TSV back to CSV) for clean pasting into Excel and Google Sheets in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/csv-to-tsv/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="CSV to TSV converter: convert CSV and tab-separated TSV, free online">
+<meta property="og:description" content="Convert comma-separated CSV to tab-separated TSV (and TSV back to CSV) for clean pasting into Excel and Google Sheets in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/csv-to-tsv/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV to TSV converter: convert CSV and tab-separated TSV, free online">
+<meta name="twitter:description" content="Convert comma-separated CSV to tab-separated TSV (and TSV back to CSV) for clean pasting into Excel and Google Sheets in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/csv-to-tsv/#app","name":"CSV ↔ TSV converter","url":"https://tools.melvinvarghese.in/tools/csv-to-tsv/","description":"Convert comma-separated CSV to tab-separated TSV (and TSV back to CSV) for clean pasting into Excel and Google Sheets in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-23","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Data tools","item":"https://tools.melvinvarghese.in/data-tools/"},{"@type":"ListItem","position":3,"name":"CSV ↔ TSV converter","item":"https://tools.melvinvarghese.in/tools/csv-to-tsv/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why use TSV?","acceptedAnswer":{"@type":"Answer","text":"Tab-separated values paste cleanly into Excel and Google Sheets without splitting on commas inside quotes."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="csv-to-tsv">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/data-tools/">Data tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>CSV ↔ TSV converter</h1>
+    <p>Convert comma-separated CSV to tab-separated TSV (or back) for clean pasting into Excel or Google Sheets.</p>
+  </header>
+  <div class="panel stack">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Direction">
+        <button type="button" data-dir="c2t" aria-pressed="true">CSV → TSV</button>
+        <button type="button" data-dir="t2c" aria-pressed="false">TSV → CSV</button>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="field"><label for="in">Input</label><textarea id="in" class="code">Name,City,Role&#10;"Varghese, Melvin",Kochi,Developer&#10;Asha,Delhi,Designer</textarea></div>
+      <div class="field">
+        <div class="row"><label class="grow" for="out">Output</label><button class="btn btn-sm" id="copyBtn" type="button">Copy</button></div>
+        <textarea id="out" class="code" readonly></textarea>
+      </div>
+    </div>
+    <div class="row"><button class="btn btn-primary" id="dlBtn" type="button">Download file</button></div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to convert CSV to TSV</h2>
+  <ol class="steps">
+    <li>Choose CSV → TSV or TSV → CSV and paste your data.</li>
+    <li>Copy the output or download the converted file.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="why-use-tsv">Why use TSV?</h3>
+    <p>Tab-separated values paste cleanly into Excel and Google Sheets without splitting on commas inside quotes.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other data tools</h2>
+  <ul class="index">
+    <li><a href="/tools/excel-column-converter/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>Excel column letter to number converter</strong><span>Convert Excel column letters to numbers and back in batches from A to XFD. Copy the two columns into a spreadsheet.</span></a></li>
+    <li><a href="/tools/xml-table-converter/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>XML to CSV and Excel converter</strong><span>Convert repeated XML records into a CSV or XLSX table, or export spreadsheet rows as XML.</span></a></li>
+    <li><a href="/tools/table-transposer/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#table"></use></svg><strong>Table transposer</strong><span>Paste a spreadsheet range or CSV to swap rows and columns and copy it back</span></a></li>
+    <li><a href="/tools/csv-to-markdown-table/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>CSV to Markdown table</strong><span>Convert spreadsheet rows to a Markdown table with column alignment controls</span></a></li>
+    <li><a href="/tools/csv-to-vcf/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>CSV to VCF contacts converter</strong><span>Convert CSV contact names, phone numbers and emails to vCard 3.0.</span></a></li>
+    <li><a href="/tools/json-to-excel/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>JSON to Excel converter</strong><span>Convert JSON objects to XLSX with nested fields and a spreadsheet preview.</span></a></li>
+    <li><a href="/tools/excel-serial-date-converter/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>Excel serial number to date converter</strong><span>Convert Excel serial numbers to dates and times or turn a calendar date into a serial with the 1900 or 1904 date system.</span></a></li>
+    <li><a href="/tools/vcf-to-csv/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>VCF to CSV contacts converter</strong><span>Extract names, phone numbers and emails from UTF-8 vCards into a CSV file.</span></a></li>
+    <li><a href="/tools/csv-column-mapper/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#table"></use></svg><strong>CSV column mapper</strong><span>Rename, reorder or remove CSV and TSV columns. Preview the result and export a new CSV.</span></a></li>
+    <li><a href="/tools/bulk-isbn-converter/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#convert"></use></svg><strong>Bulk ISBN converter and validator</strong><span>Check ISBN-10 and ISBN-13 check digits and convert eligible book numbers in a batch.</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, $$, copy, download } from '../../assets/js/site.js';
+
+let dir = 'c2t';
+for (const b of $$('[data-dir]')) {
+  b.addEventListener('click', () => {
+    dir = b.dataset.dir;
+    for (const x of $$('[data-dir]')) x.setAttribute('aria-pressed', String(x === b));
+    render();
+  });
+}
+
+function parseDelim(text, delim) {
+  return text.trim().split(/\r?\n/).map((line) => {
+    const row = []; let cur = '', q = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+      else if (c === delim && !q) { row.push(cur); cur = ''; }
+      else cur += c;
+    }
+    row.push(cur);
+    return row;
+  });
+}
+
+function toDelim(rows, delim) {
+  return rows.map((r) => r.map((v) => (v.includes(delim) || v.includes('"') ? `"${v.replace(/"/g, '""')}"` : v)).join(delim)).join('\n');
+}
+
+function render() {
+  if (!$('#in').value.trim()) { $('#out').value = ''; return; }
+  const rows = parseDelim($('#in').value, dir === 'c2t' ? ',' : '\t');
+  $('#out').value = toDelim(rows, dir === 'c2t' ? '\t' : ',');
+}
+
+$('#in').addEventListener('input', render);
+$('#copyBtn').addEventListener('click', () => copy($('#out').value, $('#copyBtn')));
+$('#dlBtn').addEventListener('click', () => download(new Blob([$('#out').value], { type: 'text/plain' }), dir === 'c2t' ? 'data.tsv' : 'data.csv'));
+render();
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 
 - [Merge PDF](https://tools.melvinvarghese.in/tools/merge-pdf/): Combine several PDFs into one
 - [Split PDF](https://tools.melvinvarghese.in/tools/split-pdf/): Pull out pages, or save each page as a file
-- [Compress PDF](https://tools.melvinvarghese.in/tools/compress-pdf/): Make a scanned or image-heavy PDF smaller
+- [Compress PDF](https://tools.melvinvarghese.in/tools/compress-pdf/): Shrink scanned PDFs with quality presets or a target size in KB
 - [Rotate PDF](https://tools.melvinvarghese.in/tools/rotate-pdf/): Turn all pages or only the ones you pick
 - [Delete PDF pages](https://tools.melvinvarghese.in/tools/delete-pdf-pages/): Remove the pages you do not need
 - [Reorder PDF pages](https://tools.melvinvarghese.in/tools/organize-pdf/): Change the order of pages in a PDF
@@ -70,7 +70,11 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Split PDF every N pages](https://tools.melvinvarghese.in/tools/pdf-split-every-n-pages/): Split a PDF into equal N-page chunks and download as a ZIP
 - [Rotate odd / even PDF pages](https://tools.melvinvarghese.in/tools/pdf-rotate-odd-even/): Fix duplex scans by rotating only odd or only even PDF pages
 - [Add blank page to PDF](https://tools.melvinvarghese.in/tools/pdf-add-blank-page/): Insert blank pages at the start, end or after every PDF page
+- [PDF coordinate grid overlay](https://tools.melvinvarghese.in/tools/pdf-overlay-grid/): Stamp a point coordinate grid onto PDF pages for exact (x, y) placement
 - [Split PDF by maximum file size](https://tools.melvinvarghese.in/tools/split-pdf-by-size/): Split a PDF into smaller files under a KB or MB limit. Check each file size and download page ranges separately or together in a ZIP.
+- [PDF Link Extractor](https://tools.melvinvarghese.in/tools/pdf-link-extractor/): Extract clickable links and visible URLs from a PDF. See the page number for each result, copy unique addresses, or export the results to CSV.
+- [PDF Poster Splitter](https://tools.melvinvarghese.in/tools/pdf-poster-splitter/): Tile a large PDF page across A4, A3, or US Letter sheets. Set the scale, margins, and overlap, preview the layout, and download a multi-page PDF for printing.
+- [Remove Clickable Links from PDF](https://tools.melvinvarghese.in/tools/remove-pdf-links/): Remove clickable hyperlinks and internal page-jump annotations from a PDF. Keep visible text, page artwork, forms, and other annotations intact.
 - [Split PDF Pages in Half](https://tools.melvinvarghese.in/tools/split-pdf-spreads/): Split scanned book spreads into separate PDF pages from left to right, right to left, top to bottom or bottom to top. Keep the cover whole if needed.
 - [Flatten PDF forms](https://tools.melvinvarghese.in/tools/flatten-pdf-forms/): Flatten standard interactive PDF form fields into page content while retaining the filled appearance.
 - [Make scanned PDF searchable](https://tools.melvinvarghese.in/tools/searchable-pdf-ocr/): Run English OCR on selected scanned PDF pages and download a PDF with a selectable text layer over the page images.
@@ -142,6 +146,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Image pixel ruler](https://tools.melvinvarghese.in/tools/image-pixel-ruler/): Measure pixel distance, width, height and angle on any image
 - [Image aspect-ratio pad (no crop)](https://tools.melvinvarghese.in/tools/image-aspect-ratio-pad/): Fit photos to 1:1, 4:5, 9:16 or 16:9 with solid or blurred padding
 - [Image mirror collage](https://tools.melvinvarghese.in/tools/image-mirror-collage/): Create horizontal, vertical or 4-way symmetrical photo reflections
+- [Image posterize / color-depth reducer](https://tools.melvinvarghese.in/tools/image-color-depth-reducer/): Reduce an image to 2–16 colour levels per channel on Canvas
 - [Photo storage capacity calculator](https://tools.melvinvarghese.in/tools/photo-storage-calculator/): Find how many photos fit on a memory card or phone and how much space a collection will need.
 - [Photo to coloring page and outline converter](https://tools.melvinvarghese.in/tools/photo-to-coloring-page/): Turn a photo into a printable black and white colouring page or detailed outline. Adjust edge sensitivity and save PNG or A4 PDF.
 - [Bulk image editor](https://tools.melvinvarghese.in/tools/bulk-image-editor/): Crop, rotate, flip and adjust a batch of images. Apply filters and download the edited files in a ZIP.
@@ -152,6 +157,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Random bitmap generator](https://tools.melvinvarghese.in/tools/random-bitmap-generator/): Generate pixel noise as a colour, grayscale or black and white PNG at a custom size.
 - [WhatsApp sticker maker](https://tools.melvinvarghese.in/tools/whatsapp-sticker-maker/): Turn a photo into a 512 × 512 WebP sticker with a crop, transparent padding and optional outline.
 - [Photo background remover](https://tools.melvinvarghese.in/tools/photo-background-remover/): Remove portrait backgrounds with a browser vision model or clear an even background from a product photo. Export transparent PNG.
+- [Photo & Signature Upload Checker](https://tools.melvinvarghese.in/tools/photo-signature-upload-checker/): Check whether a photo or signature meets your form’s exact pixel dimensions, file format, and minimum or maximum KB limits in your browser.
+- [Signature Cropper](https://tools.melvinvarghese.in/tools/signature-cropper/): Crop a scanned or photographed signature. Automatically trim blank margins, adjust the crop and padding, and download a PNG or JPEG in your browser.
 - [Photo Calendar Maker](https://tools.melvinvarghese.in/tools/photo-calendar-maker/): Create a printable monthly or yearly photo calendar with custom birthdays, a Monday or Sunday week start, and a browser PDF preview.
 - [Cross-Stitch Pattern Generator](https://tools.melvinvarghese.in/tools/cross-stitch-pattern-generator/): Turn a photo into a printable cross-stitch grid with symbols, a limited colour palette and a stitch count per colour.
 - [JPEG quality inspector](https://tools.melvinvarghese.in/tools/jpeg-quality-inspector/): Read a JPEG’s quantization tables and estimate its encoder quality from the luminance table.
@@ -256,6 +263,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Character frequency counter](https://tools.melvinvarghese.in/tools/character-frequency-counter/): Count how often each character appears in text, including Unicode characters
 - [Line counter](https://tools.melvinvarghese.in/tools/line-counter/): Count total, non-empty and blank lines in pasted text
 - [Braille text translator](https://tools.melvinvarghese.in/tools/braille-translator/): Convert English text to Grade-1 Unicode Braille and back
+- [Numpad typing speed test](https://tools.melvinvarghese.in/tools/typing-number-pad-test/): 60-second numeric keypad speed and accuracy drill
+- [Markdown print preview](https://tools.melvinvarghese.in/tools/markdown-preview-print/): Render Markdown cleanly on A4 pages for printing or Save as PDF
 - [Hex dump to text converter](https://tools.melvinvarghese.in/tools/hex-dump-to-text/): Decode hexadecimal bytes, escaped hex or a pasted dump with offsets and ASCII columns into UTF-8 text.
 - [Unicode escape encoder and decoder](https://tools.melvinvarghese.in/tools/unicode-escape-converter/): Convert text to Unicode escapes or decode four-digit escapes and braced code points, including emoji.
 - [Reading speed test](https://tools.melvinvarghese.in/tools/reading-speed-test/): Measure your silent reading speed in words per minute using a timed passage.
@@ -360,6 +369,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Base32 encode & decode](https://tools.melvinvarghese.in/tools/base32-encode-decode/): Encode and decode RFC 4648 Base32 strings (used in 2FA/TOTP)
 - [Text ↔ Hex converter](https://tools.melvinvarghese.in/tools/text-to-hex/): Convert UTF-8 text to hexadecimal bytes and back
 - [YAML ↔ TOML converter](https://tools.melvinvarghese.in/tools/yaml-to-toml/): Convert YAML configuration files to TOML and back
+- [Cron next runs calculator](https://tools.melvinvarghese.in/tools/crontab-next-runs/): Show the next 10 exact execution times for any 5-field cron expression
+- [Regex cheat sheet & patterns](https://tools.melvinvarghese.in/tools/regex-cheat-sheet/): Searchable regex tokens and ready-to-copy validation patterns
+- [ASCII art text banner](https://tools.melvinvarghese.in/tools/ascii-art-text-banner/): Turn short headings into block ASCII art banners for READMEs
 - [Two’s complement calculator](https://tools.melvinvarghese.in/tools/twos-complement-calculator/): Convert signed decimal and binary numbers at 4, 8, 16, 32 or 64 bits. Compare signed and unsigned values and see negation overflow.
 - [Bitwise calculator](https://tools.melvinvarghese.in/tools/bitwise-calculator/): Compare AND, OR, XOR, NOT and logical shifts with aligned bits and decimal and hexadecimal results.
 - [Base32 encoder and decoder](https://tools.melvinvarghese.in/tools/base32-converter/): Encode UTF-8 text as padded Base32 or decode uppercase, lowercase and unpadded Base32 text in your browser.
@@ -504,6 +516,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Road trip fuel split calculator](https://tools.melvinvarghese.in/tools/fuel-split-calculator/): Split fuel and toll costs fairly per passenger
 - [Running pace & split calculator](https://tools.melvinvarghese.in/tools/pace-calculator/): Convert min/km to min/mile and project 5K to Marathon times
 - [Daily protein intake calculator](https://tools.melvinvarghese.in/tools/protein-intake-calculator/): Estimate daily protein grams from body weight and fitness goal
+- [Gold karat & purity calculator](https://tools.melvinvarghese.in/tools/gold-karat-purity-calculator/): Calculate pure 24K gold content and 22K/18K/14K equivalents
+- [EMI tenure reverse calculator](https://tools.melvinvarghese.in/tools/emi-tenure-calculator/): Find payoff months and total interest from loan amount and EMI
+- [Macro nutrient calculator](https://tools.melvinvarghese.in/tools/macro-nutrient-calculator/): Calculate daily protein, carbs and fat grams from calorie target
 - [Fuel mileage calculator](https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/): Calculate km/L, L/100 km and US or UK MPG from two odometer readings and a fuel refill.
 - [Binary calculator with steps](https://tools.melvinvarghese.in/tools/binary-calculator/): Add, subtract, multiply or divide binary integers and follow the carries, borrows, partial products or remainders.
 - [Scientific notation and standard form converter](https://tools.melvinvarghese.in/tools/scientific-notation-converter/): Convert decimals to standard form and E notation or expand scientific notation into an ordinary decimal without floating point rounding.
@@ -684,6 +699,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Excel worksheet comparison](https://tools.melvinvarghese.in/tools/excel-worksheet-comparison/): Select a key column in each workbook and export added, removed and changed rows
 - [CSV lookup and join](https://tools.melvinvarghese.in/tools/csv-lookup-and-join/): Match two CSV files by key and add selected columns to the primary table
 - [JSONL and NDJSON viewer](https://tools.melvinvarghese.in/tools/jsonl-viewer/): Validate, search and inspect one JSON value per line
+- [CSV ↔ TSV converter](https://tools.melvinvarghese.in/tools/csv-to-tsv/): Convert comma-separated CSV to tab-separated TSV and back
 - [Excel column letter to number converter](https://tools.melvinvarghese.in/tools/excel-column-converter/): Convert Excel column letters to numbers and back in batches from A to XFD. Copy the two columns into a spreadsheet.
 - [Excel serial number to date converter](https://tools.melvinvarghese.in/tools/excel-serial-date-converter/): Convert Excel serial numbers to dates and times or turn a calendar date into a serial with the 1900 or 1904 date system.
 - [CSV to VCF contacts converter](https://tools.melvinvarghese.in/tools/csv-to-vcf/): Convert CSV contact names, phone numbers and emails to vCard 3.0.
@@ -693,6 +709,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSV pivot and unpivot tool](https://tools.melvinvarghese.in/tools/csv-pivot-unpivot/): Group CSV rows by two fields with sum, count or average, or reshape wide tables into long rows.
 - [Bulk ISBN converter and validator](https://tools.melvinvarghese.in/tools/bulk-isbn-converter/): Check ISBN-10 and ISBN-13 check digits and convert eligible book numbers in a batch.
 - [Country information lookup](https://tools.melvinvarghese.in/tools/country-info-lookup/): Look up capitals, currencies, languages, ISO codes and calling codes for countries and territories.
+- [Merge VCF Files](https://tools.melvinvarghese.in/tools/merge-vcf/): Combine VCF contact files into one vCard file while keeping the original fields. Review possible duplicates by phone, email, or identical record before exporting.
+- [Split VCF File](https://tools.melvinvarghese.in/tools/split-vcf/): Split a VCF contact file into one vCard per person or groups of any size. Preserve original fields and download multiple files together as a ZIP.
+- [Merge GPX Files](https://tools.melvinvarghese.in/tools/merge-gpx/): Combine GPX files in your browser. Reorder inputs, preview track distance and point counts, and download one GPX with original tracks, routes and waypoints.
 - [Split Excel workbook](https://tools.melvinvarghese.in/tools/split-excel-workbook/): Split an XLSX workbook into one file per sheet or split one sheet into row batches with repeated headers.
 - [XML to CSV and Excel converter](https://tools.melvinvarghese.in/tools/xml-table-converter/): Convert repeated XML records into a CSV or XLSX table, or export spreadsheet rows as XML.
 
@@ -722,6 +741,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Colour contrast matrix](https://tools.melvinvarghese.in/tools/color-contrast-matrix/): All-pairs WCAG AA and AAA contrast grid for your colour palette
 - [CSS easing & cubic-bezier previewer](https://tools.melvinvarghese.in/tools/css-animation-easing-preview/): Preview cubic-bezier curves in motion and copy the CSS
 - [Favicon live previewer](https://tools.melvinvarghese.in/tools/favicon-previewer/): Preview a PNG or SVG favicon in light and dark browser tabs
+- [SVG path visualizer](https://tools.melvinvarghese.in/tools/svg-path-visualizer/): Preview SVG path d strings, inspect bounding boxes and copy fitted SVG
+- [CSS filter generator](https://tools.melvinvarghese.in/tools/css-filter-generator/): Tweak blur, contrast, saturation and hue-rotate with live preview
+- [CSS triangle generator](https://tools.melvinvarghese.in/tools/css-triangle-generator/): Generate pure CSS border triangles and arrows in any direction
+- [Tailwind colour matcher](https://tools.melvinvarghese.in/tools/tailwind-color-matcher/): Find the closest Tailwind CSS palette shade for any HEX colour
 - [Colour mixer and random palette generator](https://tools.melvinvarghese.in/tools/color-mixer-generator/): Blend or adjust colours and generate random hex swatches. Change brightness, saturation, hue or greyscale.
 - [Local font preview](https://tools.melvinvarghese.in/tools/local-font-preview/): Preview local TTF, OTF, WOFF and WOFF2 fonts side by side with custom text, size and spacing.
 - [Festival greeting card maker](https://tools.melvinvarghese.in/tools/festival-greeting-maker/): Create a personalised Diwali, Onam, Eid, Christmas or New Year greeting card and download a square PNG.

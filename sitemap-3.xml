@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tools.melvinvarghese.in/tools/malayalam-typing-test/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/malayalam-unicode-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/social-media-character-counter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/thread-splitter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/hashtag-formatter/</loc><lastmod>2026-12-22</lastmod></url>
@@ -32,7 +34,7 @@
   <url><loc>https://tools.melvinvarghese.in/tools/uuid-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/jwt-decoder/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/regex-tester/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/cron-parser/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/cron-parser/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/number-base-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/timestamp-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/meta-tag-generator/</loc><lastmod>2026-12-21</lastmod></url>
@@ -59,15 +61,15 @@
   <url><loc>https://tools.melvinvarghese.in/tools/git-command-reference/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/gitignore-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/conventional-commit-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/semantic-version-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/semantic-version-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/html-minifier/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/css-minifier/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/yaml-formatter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/unicode-character-inspector/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/ascii-table/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/ascii-table/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/sql-in-clause-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/regex-match-extractor/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/whitespace-visualizer/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/whitespace-visualizer/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/list-to-dropdown-options/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-field-extractor/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/curl-converter/</loc><lastmod>2026-12-21</lastmod></url>
@@ -98,6 +100,4 @@
   <url><loc>https://tools.melvinvarghese.in/tools/bulk-barcode-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/random-number/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/random-picker/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/signature-maker/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/color-converter/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

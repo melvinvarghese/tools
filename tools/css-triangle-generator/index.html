@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build:analytics -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNT6X7B9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /build:analytics -->
+<title>CSS triangle generator: pure CSS border arrows &amp; pointers, free online</title>
+<meta name="description" content="Generate pure CSS border triangles and tooltip arrows in any direction, size and colour locally in your browser.">
+<link rel="canonical" href="https://tools.melvinvarghese.in/tools/css-triangle-generator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<!-- build:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:title" content="CSS triangle generator: pure CSS border arrows &amp; pointers, free online">
+<meta property="og:description" content="Generate pure CSS border triangles and tooltip arrows in any direction, size and colour locally in your browser.">
+<meta property="og:url" content="https://tools.melvinvarghese.in/tools/css-triangle-generator/">
+<meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSS triangle generator: pure CSS border arrows &amp; pointers, free online">
+<meta name="twitter:description" content="Generate pure CSS border triangles and tooltip arrows in any direction, size and colour locally in your browser.">
+<meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/css-triangle-generator/#app","name":"CSS triangle generator","url":"https://tools.melvinvarghese.in/tools/css-triangle-generator/","description":"Generate pure CSS border triangles and tooltip arrows in any direction, size and colour locally in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-23","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Design tools","item":"https://tools.melvinvarghese.in/design-tools/"},{"@type":"ListItem","position":3,"name":"CSS triangle generator","item":"https://tools.melvinvarghese.in/tools/css-triangle-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it require an SVG or image?","acceptedAnswer":{"@type":"Answer","text":"No. It uses zero-dimension CSS borders supported in all browsers."}}]}]}</script>
+<!-- /build:head -->
+</head>
+<body data-tool="css-triangle-generator">
+<!-- build:header -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">tools.</a>
+    <nav class="nav" aria-label="Categories">
+      <a href="/pdf-tools/">PDF</a>
+      <a href="/image-tools/">Image</a>
+      <a href="/audio-video-tools/">Media</a>
+      <a href="/text-tools/">Text</a>
+      <a href="/developer-tools/">Developer</a>
+      <a href="/generators/">Generators</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/business-tools/">Business</a>
+      <a href="/time-tools/">Time</a>
+      <a href="/device-tools/">Devices</a>
+      <a href="/data-tools/">Data</a>
+      <a href="/design-tools/">Design</a>
+      <a href="/education-tools/">Education</a>
+      <a href="/construction-tools/">Construction</a>
+    </nav>
+    <div class="bar-end">
+      <form class="header-search" action="/" role="search"><input type="search" name="q" placeholder="Search tools" aria-label="Search tools"></form>
+      <a class="kofi" href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+<main class="tool">
+<!-- build:crumbs -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a> / <a href="/design-tools/">Design tools</a></nav>
+<!-- /build:crumbs -->
+  <header class="tool-head">
+    <h1>CSS triangle generator</h1>
+    <p>Design pure CSS border triangles for tooltips, dropdowns and badges in any direction and copy the CSS.</p>
+  </header>
+  <div class="panel stack">
+    <div class="cols">
+      <div class="field">
+        <label for="dir">Direction</label>
+        <select id="dir">
+          <option value="up">Top (Up ▲)</option>
+          <option value="right">Right (▶)</option>
+          <option value="down">Bottom (Down ▼)</option>
+          <option value="left">Left (◀)</option>
+        </select>
+      </div>
+      <div class="field"><label for="w">Width (px)</label><input type="number" id="w" min="4" max="200" value="40"></div>
+      <div class="field"><label for="h">Height (px)</label><input type="number" id="h" min="4" max="200" value="32"></div>
+      <div class="field"><label for="col">Colour</label><input type="color" id="col" value="#1b1e23"></div>
+    </div>
+    <div style="background:var(--field);border:1px solid var(--line);border-radius:8px;padding:32px;display:flex;justify-content:center;align-items:center">
+      <div id="tri"></div>
+    </div>
+    <div class="field">
+      <div class="row"><label class="grow" for="out">Generated CSS</label><button class="btn btn-sm" id="copyBtn" type="button">Copy</button></div>
+      <textarea id="out" class="code" readonly style="min-height:110px"></textarea>
+    </div>
+  </div>
+<!-- build:guide -->
+<div class="display-ad" data-placement="below-workspace">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<section class="guide">
+  <h2 id="how-to">How to create a pure CSS triangle</h2>
+  <ol class="steps">
+    <li>Pick a direction, width, height and colour.</li>
+    <li>Copy the generated border-based CSS.</li>
+  </ol>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <h3 id="does-it-require-an-svg-or-image">Does it require an SVG or image?</h3>
+    <p>No. It uses zero-dimension CSS borders supported in all browsers.</p>
+  </div>
+</section>
+<!-- /build:guide -->
+</main>
+<!-- build:after -->
+<aside class="tool-after">
+  <p class="support-line">Free, with no sign-up and no uploads. If it saved you time, <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
+  <div class="display-ad" data-placement="before-related">
+  <ins class="adsbygoogle" style="display:block"
+    data-ad-client="ca-pub-9405350258891799"
+    data-ad-slot="1423339757"
+    data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+  <h2>Other design tools</h2>
+  <ul class="index">
+    <li><a href="/tools/css-border-radius-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#frame"></use></svg><strong>CSS Border Radius Generator</strong><span>Adjust each corner of a rounded box</span></a></li>
+    <li><a href="/tools/css-flexbox-playground/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>CSS flexbox playground</strong><span>Arrange sample items with direction, wrapping, alignment and gap</span></a></li>
+    <li><a href="/tools/tailwind-color-matcher/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#color"></use></svg><strong>Tailwind colour matcher</strong><span>Find the closest Tailwind CSS palette shade for any HEX colour</span></a></li>
+    <li><a href="/tools/css-text-shadow-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#type"></use></svg><strong>CSS Text Shadow Generator</strong><span>Preview offset, blur and colour on sample text</span></a></li>
+    <li><a href="/tools/css-button-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>CSS Button Generator</strong><span>Style a button with custom colours and spacing</span></a></li>
+    <li><a href="/tools/css-pattern-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>CSS Pattern Generator</strong><span>Build repeating dots, stripes or checks in CSS</span></a></li>
+    <li><a href="/tools/css-clamp-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>CSS Clamp Generator</strong><span>Create a fluid CSS length between two viewport widths</span></a></li>
+    <li><a href="/tools/css-clip-path-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#code"></use></svg><strong>CSS clip-path generator</strong><span>Drag or type polygon points, preview the clipped shape and copy percentage-based CSS</span></a></li>
+    <li><a href="/tools/css-grid-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#table"></use></svg><strong>CSS Grid generator</strong><span>Design responsive CSS Grid layouts visually and copy the CSS</span></a></li>
+    <li><a href="/tools/sprite-sheet-maker/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#design"></use></svg><strong>CSS sprite sheet maker</strong><span>Pack PNG icons into a single sprite sheet with CSS coordinates</span></a></li>
+  </ul>
+</aside>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Everything here runs in your browser. Files and text you open are never uploaded.</p>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://ko-fi.com/melvinvarghese" target="_blank" rel="noopener">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<!-- /build:after -->
+<!-- build:footer --><!-- /build:footer -->
+<script type="module">
+import { $, copy } from '../../assets/js/site.js';
+
+function render() {
+  const d = $('#dir').value;
+  const w = Math.max(4, parseInt($('#w').value || '40', 10));
+  const h = Math.max(4, parseInt($('#h').value || '32', 10));
+  const c = $('#col').value;
+  let bw = '', bc = '';
+  if (d === 'up') { bw = `0 ${w / 2}px ${h}px ${w / 2}px`; bc = `transparent transparent ${c} transparent`; }
+  else if (d === 'down') { bw = `${h}px ${w / 2}px 0 ${w / 2}px`; bc = `${c} transparent transparent transparent`; }
+  else if (d === 'left') { bw = `${h / 2}px ${w}px ${h / 2}px 0`; bc = `transparent ${c} transparent transparent`; }
+  else { bw = `${h / 2}px 0 ${h / 2}px ${w}px`; bc = `transparent transparent transparent ${c}`; }
+
+  const tri = $('#tri');
+  tri.style.width = '0'; tri.style.height = '0'; tri.style.borderStyle = 'solid';
+  tri.style.borderWidth = bw; tri.style.borderColor = bc;
+  $('#out').value = `.triangle {\n  width: 0;\n  height: 0;\n  border-style: solid;\n  border-width: ${bw};\n  border-color: ${bc};\n}`;
+}
+
+for (const id of ['dir', 'w', 'h', 'col']) $(`#${id}`).addEventListener('input', render);
+$('#copyBtn').addEventListener('click', () => copy($('#out').value, $('#copyBtn')));
+render();
+</script>
+</body>
+</html>

@@ -236,10 +236,12 @@ export default {
     how: 'compress a PDF',
     steps: [
       'Choose the PDF.',
-      'Pick Balanced, Smallest file or Best quality.',
-      'Press Download compressed PDF.',
+      'Choose a quality preset or select Target file size and enter a maximum in KB.',
+      'If settings changed after opening the file, select Compress PDF. Check the output size before downloading.',
     ],
+    sections: [{heading: 'Example', paragraphs: ['For a 200 KB upload limit, choose Target file size, select 200 KB and compress. Download when the result says Target met and displays a size at or below 200,000 bytes.']}],
     faq: [
+      ['Can I compress a PDF to 100 KB, 200 KB, or 500 KB?', 'Yes. Set a maximum in Target file size mode. The tool measures the actual output and reports whether it met the limit. Some source files need a higher limit or fewer pages.'],
       ['How does this tool make a PDF smaller?', 'Each page is redrawn as a compressed JPEG image at a lower resolution. This shrinks scanned documents, photos and slides the most.'],
       ['Can I still select text after compressing?', 'No. Each page becomes an image, so the text can no longer be selected, copied or searched. Keep your original file if you need the text.'],
       ['Why did my PDF not get much smaller?', 'PDFs that are mostly typed text are already small, and turning their pages into images may not help. Compression works best on scans and image-heavy files. Choose Smallest file for the biggest reduction.'],
@@ -552,5 +554,10 @@ export default {
     how: 'insert blank pages into a PDF',
     steps: ['Drop a PDF and choose where to insert blank pages.', 'Press Insert & download PDF.'],
     faq: [['What size are the blank pages?', 'Each blank page matches the dimensions of the adjacent PDF page.']],
+  },
+  'pdf-overlay-grid': {
+    how: 'overlay a coordinate grid on a PDF',
+    steps: ['Drop a PDF and set grid spacing in points (default 50 pt).', 'Press Overlay grid & download PDF to inspect exact (x, y) positions.'],
+    faq: [['What units are the grid labels in?', 'PDF points (1 pt = 1/72 inch), matching standard PDF-lib coordinates.']],
   },
 };
