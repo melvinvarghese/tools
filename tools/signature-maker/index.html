@@ -11,8 +11,8 @@
   gtag('js', new Date());
 </script>
 <!-- /build:analytics -->
-<title>Signature maker: draw your signature and download a transparent PNG</title>
-<meta name="description" content="Draw your signature with a mouse, finger or stylus and save it as a transparent PNG for documents. Nothing is uploaded.">
+<title>Signature Maker | Draw or Type a Transparent PNG</title>
+<meta name="description" content="Draw a signature or type your name in script, serif or sans italic. Pick your ink colour and download a transparent PNG for documents.">
 <link rel="canonical" href="https://tools.melvinvarghese.in/tools/signature-maker/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,17 +26,17 @@
 <!-- build:head -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Free Online Tools">
-<meta property="og:title" content="Signature maker: draw your signature and download a transparent PNG">
-<meta property="og:description" content="Draw your signature with a mouse, finger or stylus and save it as a transparent PNG for documents. Nothing is uploaded.">
+<meta property="og:title" content="Signature Maker | Draw or Type a Transparent PNG">
+<meta property="og:description" content="Draw a signature or type your name in script, serif or sans italic. Pick your ink colour and download a transparent PNG for documents.">
 <meta property="og:url" content="https://tools.melvinvarghese.in/tools/signature-maker/">
 <meta property="og:image" content="https://tools.melvinvarghese.in/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Signature maker: draw your signature and download a transparent PNG">
-<meta name="twitter:description" content="Draw your signature with a mouse, finger or stylus and save it as a transparent PNG for documents. Nothing is uploaded.">
+<meta name="twitter:title" content="Signature Maker | Draw or Type a Transparent PNG">
+<meta name="twitter:description" content="Draw a signature or type your name in script, serif or sans italic. Pick your ink colour and download a transparent PNG for documents.">
 <meta name="twitter:image" content="https://tools.melvinvarghese.in/assets/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/signature-maker/#app","name":"Signature maker","url":"https://tools.melvinvarghese.in/tools/signature-maker/","description":"Draw your signature with a mouse, finger or stylus and save it as a transparent PNG for documents. Nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-21","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"Signature maker","item":"https://tools.melvinvarghese.in/tools/signature-maker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the signature have a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PNG has no background, so it sits cleanly on documents, letters and forms."}},{"@type":"Question","name":"How do I add the signature to a PDF?","acceptedAnswer":{"@type":"Answer","text":"Open Sign PDF, where you can draw your signature or add this PNG and place it on any page."}},{"@type":"Question","name":"Is my signature saved?","acceptedAnswer":{"@type":"Answer","text":"No. It stays in your browser until you leave the page and is never uploaded."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://tools.melvinvarghese.in/tools/signature-maker/#app","name":"Signature maker","url":"https://tools.melvinvarghese.in/tools/signature-maker/","description":"Draw a signature or type your name in script, serif or sans italic. Pick your ink colour and download a transparent PNG for documents.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-23","publisher":{"@type":"Person","name":"Melvin Varghese","url":"https://melvinvarghese.in"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://tools.melvinvarghese.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://tools.melvinvarghese.in/generators/"},{"@type":"ListItem","position":3,"name":"Signature maker","item":"https://tools.melvinvarghese.in/tools/signature-maker/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the signature have a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PNG has no background, so it sits cleanly on documents, letters and forms."}},{"@type":"Question","name":"How do I add the signature to a PDF?","acceptedAnswer":{"@type":"Answer","text":"Open Sign PDF, where you can draw your signature or add this PNG and place it on any page."}},{"@type":"Question","name":"Can I make a signature by typing my name?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Type signature, choose a script or italic style and download the transparent PNG."}},{"@type":"Question","name":"Is my signature saved?","acceptedAnswer":{"@type":"Answer","text":"No. It stays in your browser until you leave the page and is never uploaded."}}]}]}</script>
 <!-- /build:head -->
 </head>
 <body data-tool="signature-maker">
@@ -76,7 +76,13 @@
     <p>Sign in the box with your mouse, finger or stylus. The PNG has a transparent background, ready to place on documents.</p>
   </header>
   <div class="panel stack">
+    <div class="field"><label for="signature-mode">Input mode</label><select id="signature-mode"><option value="draw">Draw signature</option><option value="type">Type signature</option></select></div>
     <canvas id="pad" aria-label="Signature pad"></canvas>
+    <div class="cols" id="typed-controls" hidden>
+      <div class="field"><label for="typed-name">Signature text</label><input id="typed-name" type="text" maxlength="80" autocomplete="off"></div>
+      <div class="field"><label for="typed-style">Style</label><select id="typed-style"><option value="script">Script</option><option value="serif">Serif italic</option><option value="sans">Sans italic</option></select></div>
+      <canvas id="typed-preview" width="900" height="260" aria-label="Typed signature preview" style="width:100%;height:auto;grid-column:1/-1;background:var(--field)"></canvas>
+    </div>
     <div class="row">
       <div class="field"><label for="color">Ink</label><input type="color" id="color" value="#10204a"></div>
       <div class="field"><label for="size">Pen</label><select id="size"><option value="2">Fine</option><option value="3.5" selected>Medium</option><option value="6">Bold</option></select></div>
@@ -96,7 +102,7 @@
 <section class="guide">
   <h2 id="how-to">How to make a signature image</h2>
   <ol class="steps">
-    <li>Sign in the box with a mouse, finger or stylus.</li>
+    <li>Draw with a mouse, finger or stylus, or select Type signature and enter your name.</li>
     <li>Pick the ink colour and pen width. Use Undo for the last stroke.</li>
     <li>Press Download PNG.</li>
   </ol>
@@ -107,6 +113,8 @@
     <p>Yes. The PNG has no background, so it sits cleanly on documents, letters and forms.</p>
     <h3 id="how-do-i-add-the-signature-to-a-pdf">How do I add the signature to a PDF?</h3>
     <p>Open <a href="/tools/sign-pdf/">Sign PDF</a>, where you can draw your signature or add this PNG and place it on any page.</p>
+    <h3 id="can-i-make-a-signature-by-typing-my-name">Can I make a signature by typing my name?</h3>
+    <p>Yes. Select Type signature, choose a script or italic style and download the transparent PNG.</p>
     <h3 id="is-my-signature-saved">Is my signature saved?</h3>
     <p>No. It stays in your browser until you leave the page and is never uploaded.</p>
   </div>
@@ -125,15 +133,15 @@
   <h2>Other generators</h2>
   <ul class="index">
     <li><a href="/tools/signature-sheet-maker/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#pen"></use></svg><strong>Handwritten signature sheet maker</strong><span>Print ruled spaces or repeat your own signature image</span></a></li>
-    <li><a href="/tools/word-cloud-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#type"></use></svg><strong>Word cloud generator</strong><span>Create and download a word cloud from text in your browser</span></a></li>
     <li><a href="/tools/wifi-qr-print-card/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#printer"></use></svg><strong>Wi-Fi QR print card</strong><span>Make a printable guest Wi-Fi sign with a QR code</span></a></li>
-    <li><a href="/tools/barcode-scanner/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#scan"></use></svg><strong>Barcode scanner</strong><span>Read product labels with your camera or an image</span></a></li>
     <li><a href="/tools/bulk-barcode-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#qr"></use></svg><strong>Bulk barcode generator</strong><span>Print sequential or imported barcodes on sheets and rolls</span></a></li>
-    <li><a href="/tools/random-picker/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#shuffle"></use></svg><strong>Random name picker</strong><span>Pick a winner or shuffle a list of names</span></a></li>
-    <li><a href="/tools/qr-code-scanner/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#scan"></use></svg><strong>QR code scanner</strong><span>Read a QR code from an image or your camera</span></a></li>
+    <li><a href="/tools/random-picker/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#shuffle"></use></svg><strong>Random name picker</strong><span>Pick winners, spin a visual wheel, shuffle entries or make teams</span></a></li>
     <li><a href="/tools/name-tent-card-maker/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#generators"></use></svg><strong>Name tent card maker</strong><span>Turn a guest list into foldable table cards, with the far face rotated for folding</span></a></li>
     <li><a href="/tools/marriage-biodata-maker/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#generators"></use></svg><strong>Marriage biodata maker</strong><span>Prepare a one-page marriage profile with an optional portrait</span></a></li>
-    <li><a href="/tools/tournament-bracket-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#generators"></use></svg><strong>Tournament bracket generator</strong><span>Make a printable knockout draw for up to 16 teams</span></a></li>
+    <li><a href="/tools/word-cloud-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#type"></use></svg><strong>Word cloud generator</strong><span>Create and download a word cloud from text in your browser</span></a></li>
+    <li><a href="/tools/random-date-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#shuffle"></use></svg><strong>Random date generator</strong><span>Pick random dates between two inclusive dates, restrict results to weekdays or prevent repeated dates and save a TXT list.</span></a></li>
+    <li><a href="/tools/password-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#lock"></use></svg><strong>Password generator</strong><span>Strong random passwords</span></a></li>
+    <li><a href="/tools/qr-code-generator/" class="tool-list-link"><svg class="tool-list-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="/assets/tool-icons.svg#qr"></use></svg><strong>QR code generator</strong><span>QR codes for links, text, Wi-Fi and email</span></a></li>
   </ul>
 </aside>
 <footer class="site-footer">
@@ -151,6 +159,35 @@ import { $, download, canvasToBlob, toast } from '../../assets/js/site.js';
 
 const pad = $('#pad'), ctx = pad.getContext('2d');
 let strokes = [], current = null;
+const typed = () => $('#signature-mode').value === 'type';
+const typedFont = {script:'italic 82px "Segoe Script", "Apple Chancery", cursive',serif:'italic 82px Georgia, serif',sans:'italic 82px Arial, sans-serif'};
+function typeCanvas(){
+  const name=$('#typed-name').value.trim();
+  const c=document.createElement('canvas'),measure=c.getContext('2d');
+  const font=typedFont[$('#typed-style').value];
+  measure.font=font;
+  const m=measure.measureText(name);
+  const left=Math.max(0,m.actualBoundingBoxLeft),right=Math.max(m.width,m.actualBoundingBoxRight);
+  const ascent=m.actualBoundingBoxAscent||82,descent=m.actualBoundingBoxDescent||20;
+  c.width=Math.ceil(left+right+42);c.height=Math.ceil(ascent+descent+42);
+  const draw=c.getContext('2d');draw.font=font;draw.fillStyle=$('#color').value;
+  draw.fillText(name,21+left,21+ascent);
+  return c;
+}
+function previewTyped(){
+  const canvas=$('#typed-preview'),c=typeCanvas(),draw=canvas.getContext('2d');
+  const scale=Math.min((canvas.width-20)/c.width,(canvas.height-20)/c.height,1.25);
+  draw.clearRect(0,0,canvas.width,canvas.height);
+  draw.drawImage(c,(canvas.width-c.width*scale)/2,(canvas.height-c.height*scale)/2,c.width*scale,c.height*scale);
+}
+$('#signature-mode').onchange=()=>{
+  pad.hidden=typed();
+  $('#typed-controls').hidden=!typed();
+  $('#undo').disabled=typed();
+  $('#size').disabled=typed();
+  if(typed())previewTyped();else resize();
+};
+for(const id of ['typed-name','typed-style','color'])$('#'+id).addEventListener('input',()=>{if(typed())previewTyped();});
 
 function resize() {
   const r = pad.getBoundingClientRect(), dpr = devicePixelRatio || 1;
@@ -183,11 +220,19 @@ pad.addEventListener('pointermove', (e) => {
 });
 pad.addEventListener('pointerup', () => { current = null; });
 $('#undo').addEventListener('click', () => { strokes.pop(); redraw(); });
-$('#clear').addEventListener('click', () => { strokes = []; redraw(); });
+$('#clear').addEventListener('click', () => {
+  if(typed()){$('#typed-name').value='';previewTyped();}
+  else {strokes = [];redraw();}
+});
 addEventListener('resize', resize);
 resize();
 
 $('#dl').addEventListener('click', async () => {
+  if(typed()){
+    if(!$('#typed-name').value.trim())return toast('Type your signature first','error');
+    download(await canvasToBlob(typeCanvas()), 'typed-signature.png');
+    return;
+  }
   const pts = strokes.flatMap((s) => s.points);
   if (!pts.length) return toast('Sign in the box first', 'error');
   const pad2 = 12, scale = 3;

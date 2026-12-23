@@ -1,0 +1,99 @@
+
+.puzzle-game { --tile: var(--field); --accent: #087e82; }
+.puzzle-actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.puzzle-board { display:grid; width:100%; max-width:var(--board-width,410px); grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:var(--gap,3px); }
+.puzzle-cell { aspect-ratio:1; background:var(--tile); border:1px solid var(--line); border-radius:5px; color:inherit; font:inherit; font-weight:700; padding:0; min-width:0; position:relative; cursor:pointer; touch-action:manipulation; }
+.puzzle-cell:focus-visible { outline:3px solid var(--accent); z-index:1; }
+.puzzle-cell[aria-selected=true], .puzzle-cell[aria-pressed=true] { background:#c7ede8; color:#132c2b; }
+.puzzle-cell.is-found { background:#d9edc3; color:#26341b; }
+.puzzle-cell.is-error { background:#ffe3e3; color:#811b1b; }
+.puzzle-cell.is-fixed { font-weight:850; background:#e3e9ef; color:#222d3b; }
+.puzzle-cell.is-fixed[aria-selected=true] { background:#c7ede8; }
+.puzzle-cell.is-empty { background:transparent; border-style:dashed; }
+.puzzle-cell.is-block-right { border-right:3px solid #536574; }
+.puzzle-cell.is-block-bottom { border-bottom:3px solid #536574; }
+.puzzle-cell .pencil { position:absolute; inset:2px; display:grid; place-content:center; font-size:clamp(.53rem,2vw,.7rem); line-height:1; font-weight:500; }
+.puzzle-word-list { display:flex; flex-wrap:wrap; gap:.25rem .95rem; padding:0; margin:0; list-style:none; }
+.puzzle-word-list .is-found { text-decoration:line-through; }
+.puzzle-memory .puzzle-cell { font-size:clamp(1rem,5vw,2.15rem); }
+.puzzle-status { min-height:1.5em; margin:0; font-weight:650; }
+.puzzle-keypad .btn { min-width:2.2rem; padding:.4rem .62rem; }
+.puzzle-word-board { --board-width:460px; --gap:2px; }
+.puzzle-word-board .puzzle-cell { font-size:clamp(.76rem,3.4vw,1.15rem); }
+
+.puzzle-mines { --board-width:440px; --gap:2px; }
+.puzzle-mines .puzzle-cell { font-size:clamp(.73rem,3.3vw,1rem); }
+.puzzle-mines .is-revealed { background:#e7edf0; color:#243b48; border-color:#ced9de; }
+.puzzle-mines .is-flagged { background:#fbeac0; color:#724912; }
+.hangman-word { display:flex; flex-wrap:wrap; gap:.45rem .9rem; min-height:3rem; align-items:center; }
+.hangman-segment { display:flex; flex-wrap:wrap; gap:.2rem; max-width:100%; }
+.hangman-letter { min-width:1.2rem; text-align:center; font:700 clamp(1.1rem,5vw,1.9rem) ui-monospace,monospace; }
+.hangman-keys { display:grid; grid-template-columns:repeat(auto-fit,minmax(2.35rem,1fr)); gap:.3rem; max-width:460px; }
+.hangman-keys .btn { min-height:2.6rem; min-width:0; padding:.3rem; }
+.hangman-keys .correct-key { background:#d9edc3; color:#26341b; }
+.hangman-keys .wrong-key { text-decoration:line-through; }
+.puzzle-crossword { --board-width:420px; --gap:2px; }
+.crossword-square,.crossword-block { aspect-ratio:1; position:relative; min-width:0; border-radius:3px; }
+.crossword-block { background:#273944; }
+.crossword-square input { box-sizing:border-box; width:100%; height:100%; min-width:0; padding:0; text-align:center; font:700 clamp(.95rem,4vw,1.35rem) system-ui,sans-serif; border:1px solid var(--line); border-radius:3px; color:inherit; background:var(--field); }
+.crossword-square input:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+.crossword-square.is-active input { background:#c7ede8; color:#132c2b; }
+.crossword-square.is-error input { background:#ffe3e3; color:#811b1b; }
+.crossword-square span { position:absolute; top:0; left:3px; font-size:.56rem; pointer-events:none; color:inherit; }
+.crossword-clues { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; align-items:start; }
+.crossword-clues h2 { font-size:1rem; margin:0; }
+.crossword-clues .btn { text-align:left; white-space:normal; }
+.maze-grid { --board-width:420px; --gap:0px; background:#f7fcfc; border:1px solid #355667; color:#163340; }
+.maze-square { aspect-ratio:1; display:grid; place-items:center; border:1px solid transparent; font:700 clamp(.52rem,2.5vw,1rem) system-ui,sans-serif; }
+.maze-square.wall-top { border-top-color:#355667; }
+.maze-square.wall-right { border-right-color:#355667; }
+.maze-square.wall-bottom { border-bottom-color:#355667; }
+.maze-square.wall-left { border-left-color:#355667; }
+.maze-start,.maze-visited { background:#def2ee; }
+.maze-finish { background:#f8e3ac; }
+.maze-player { background:#086b72; color:#fff; }
+.maze-pad .btn { min-width:44px; min-height:44px; }
+.scramble-letters { display:flex; flex-wrap:wrap; gap:.35rem; }
+.scramble-letters span { background:var(--field); border:1px solid var(--line); border-radius:.35rem; min-width:clamp(1.5rem,5.5vw,2.35rem); min-height:2.5rem; display:grid; place-items:center; font-weight:750; }
+.hanoi-board { --board-width:525px; --gap:6px; }
+.hanoi-board .puzzle-cell { aspect-ratio:auto; min-height:170px; display:flex; flex-direction:column; justify-content:flex-end; gap:.25rem; overflow:hidden; }
+.hanoi-stack { min-height:128px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; position:relative; }
+.hanoi-stack::before { content:''; position:absolute; width:3px; background:#658292; height:100%; left:calc(50% - 1.5px); bottom:0; }
+.hanoi-disc { width:calc(26% + var(--disc) * 11%); min-height:17px; border-radius:.3rem; background:#286775; color:#fff; z-index:1; font-size:.7rem; line-height:17px; }
+.hanoi-base { border-top:2px solid #658292; font-size:.85rem; padding-bottom:.4rem; }
+.dots-grid { display:grid; width:min(100%,385px); aspect-ratio:1; grid-template-columns:repeat(var(--dots-size),24px minmax(0,1fr)) 24px; grid-template-rows:repeat(var(--dots-size),24px minmax(0,1fr)) 24px; }
+.dots-point { border-radius:50%; align-self:center; justify-self:center; width:.45rem; height:.45rem; background:currentColor; }
+.dots-edge { padding:0; border:0; background:transparent; position:relative; cursor:pointer; touch-action:manipulation; border-radius:4px; color:inherit; }
+.dots-edge:focus-visible { outline:2px solid var(--accent); }
+.dots-edge::after { content:''; position:absolute; background:#8d9da4; border-radius:8px; }
+.edge-horizontal::after { height:3px; width:100%; top:calc(50% - 1.5px); left:0; }
+.edge-vertical::after { width:3px; height:100%; left:calc(50% - 1.5px); top:0; }
+.dots-edge.edge-player-1::after { background:#097581; }
+.dots-edge.edge-player-2::after { background:#a63f12; }
+.dots-edge[aria-disabled=true] { cursor:default; }
+.dots-box { display:grid; place-items:center; font-weight:800; border-radius:4px; }
+.dots-box.box-player-1 { background:#c7ede8; color:#153738; }
+.dots-box.box-player-2 { background:#f8ddc9; color:#682709; }
+.peg-board { --board-width:385px; }
+.peg-board .puzzle-cell { border-radius:50%; background:var(--field); display:grid; place-items:center; }
+.peg-board .peg-filled::after { content:''; border-radius:50%; width:62%; height:62%; background:#087780; border:1px solid #07535e; }
+.peg-board .peg-target { outline:2px dashed #087780; outline-offset:-4px; background:#d9f1ec; }
+.peg-board .puzzle-cell[aria-pressed=true] { background:#d9f1ec; }
+.peg-board .puzzle-cell[aria-pressed=true]::after { background:#863f12; border-color:#863f12; }
+.ladder-list { display:flex; flex-wrap:wrap; gap:.5rem 1.75rem; margin:0; padding-inline-start:1.65rem; font:700 1.1rem ui-monospace,monospace; }
+.ladder-list li { padding:.25rem .45rem; background:var(--field); border-radius:.25rem; }
+.nonogram-grid { --board-width:390px; --gap:3px; }
+.nonogram-clue { display:flex; flex-wrap:wrap; gap:.23rem; align-items:center; justify-content:center; align-content:center; font-weight:700; font-size:clamp(.68rem,3vw,1rem); }
+.nonogram-column { flex-direction:column; justify-content:end; padding-bottom:.25rem; }
+.nonogram-grid .nonogram-filled { background:#17434e; border-color:#0f3039; }
+.nonogram-grid .is-error { outline:2px solid #c84d49; outline-offset:-2px; }
+.water-board { display:grid; width:min(100%,470px); grid-template-columns:repeat(auto-fit,minmax(52px,1fr)); gap:.4rem; }
+.water-board .puzzle-cell { aspect-ratio:auto; padding:.35rem .15rem; display:grid; justify-items:center; gap:.25rem; }
+.water-tube { display:flex; flex-direction:column; width:min(34px,100%); border:2px solid #607580; border-top:0; border-radius:0 0 8px 8px; overflow:hidden; }
+.water-layer { height:1.3rem; line-height:1.3rem; font-size:.7rem; font-weight:750; color:#fff; }
+.water-a { background:#087780; }
+.water-b { background:#693b99; }
+.water-c { background:#f2c34d; color:#322500; }
+.water-d { background:#245bb4; }
+.water-e { background:#ab4b31; }
+.water-number { font-size:.8rem; }

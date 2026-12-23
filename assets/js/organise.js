@@ -74,7 +74,7 @@ if(tool==='cricket-score-sheet'){
  }));
 }
 if(tool==='tournament-bracket-generator'){
- controls.append(title('Knockout tournament'),data('Teams in seed order, one per line','Falcons\nOwls\nTigers\nBears\nLions'));
+ controls.append(title('Tournament'),select('format','Tournament format',['Knockout','Round robin']),data('Teams in seed order, one per line','Falcons\nOwls\nTigers\nBears\nLions'));
  const winners=h('div',{class:'fields'});controls.append(winners);
  let selected={};
  controls.addEventListener('input',e=>{
@@ -84,6 +84,25 @@ if(tool==='tournament-bracket-generator'){
  live(()=>{
   winners.replaceChildren();
   const teams=lines(16);check(teams.length>=2&&new Set(teams).size===teams.length,'Enter 2 to 16 distinct teams.');
+  if(val('format')==='Round robin'){
+   const rotation=[...teams];if(rotation.length%2)rotation.push(null);
+   const rounds=Array.from({length:rotation.length-1},()=>{
+    const matches=rotation.slice(0,rotation.length/2).map((a,i)=>[a,rotation[rotation.length-1-i]]);
+    rotation.splice(1,0,rotation.pop());
+    return matches;
+   });
+   preview(Math.ceil(rounds.length/3),page=>{
+    const s=sheet(true);
+    s.head(val('title'),teams.length+' teams · round robin');
+    rounds.slice(page*3,page*3+3).forEach((matches,round)=>{
+     const x=12+round*91;
+     s.text('Round '+(page*3+round+1),x,36,83,5,'left',true,teal);
+     matches.forEach(([a,b],i)=>s.cell(a&&b?a+' vs '+b:(a||b)+' · Bye',x,45+i*16,83,14,false,3.8));
+    });
+    return s;
+   });
+   return;
+  }
   let seeds=[1,2];while(seeds.length<teams.length)seeds=seeds.flatMap(k=>[k,2*seeds.length+1-k]);
   let round=seeds.map(i=>teams[i-1]||null);const rounds=[round];
   while(round.length>1){

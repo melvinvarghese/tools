@@ -66,11 +66,13 @@ export default {
   'time-zone-converter': {
     how: 'convert time zones',
     steps: [
+      'Turn on Live world clocks to watch the current time in the selected cities.',
       'Set a date and time, and the place it is in.',
       'Read the same moment in every other place.',
       'Add the cities you need. Your list is remembered in this browser.',
     ],
     faq: [
+      ['Does the world clock update automatically?', 'Yes. Live mode updates the current local time and UTC offset for each selected zone once a second. Turn it off to compare a fixed date and time.'],
       ['Does it handle daylight saving time?', 'Yes. Each place uses its own daylight saving rules for the date you pick, so a meeting next month shows the right time.'],
       ['What is the time difference between India and the UK?', 'India is 5 hours 30 minutes ahead of the UK in winter and 4 hours 30 minutes ahead in British summer time.'],
       ['How do I plan a meeting across time zones?', 'Set the meeting time in your own city, then read the time for each person’s city, with its offset from UTC. Move the time until it suits everyone.'],

@@ -14,7 +14,7 @@ export default {
   },
   'tournament-bracket-generator': {
     how: "use the Tournament bracket generator",
-    steps: ["Enter team names in seed order.","Choose winners to advance them."],
+    steps: ["Enter team names and choose Knockout or Round robin.","Advance winners in a knockout bracket, or print round-robin fixtures."],
     faq: [["What if the team count is uneven?","The first seeds receive byes to fill the next power of two."]],
   },
   'tally-counter': {
@@ -89,6 +89,7 @@ export default {
     steps: [
       'Enter a sequence, paste one code per line or load a comma-separated CSV.',
       'Choose the format and label dimensions. For EAN and UPC, remove the prefix and supply the correct number of digits.',
+      'Enter your column count. The preview shows the actual label width if the labels need to narrow to fit A4.',
       'Review the grid and print a sample at 100% scale.',
     ],
     faq: [
@@ -189,19 +190,20 @@ export default {
     faq: [
       ['Is the random name picker fair?', 'Yes. Every name has the same chance, picked with your browser’s cryptographic random generator.'],
       ['How do I pick several winners?', 'Tick Remove winners from the list and press Pick a winner again. Nobody can win twice.'],
-      ['Can I spin a wheel instead?', 'Yes. Paste the same list into [[spin-wheel]] for a visual draw.'],
+      ['Can I spin a wheel instead?', 'Yes. Select Show the wheel before drawing. The wheel lands on the first draw when picking several winners.'],
     ],
   },
   'signature-maker': {
     how: 'make a signature image',
     steps: [
-      'Sign in the box with a mouse, finger or stylus.',
+      'Draw with a mouse, finger or stylus, or select Type signature and enter your name.',
       'Pick the ink colour and pen width. Use Undo for the last stroke.',
       'Press Download PNG.',
     ],
     faq: [
       ['Does the signature have a transparent background?', 'Yes. The PNG has no background, so it sits cleanly on documents, letters and forms.'],
       ['How do I add the signature to a PDF?', 'Open [[sign-pdf]], where you can draw your signature or add this PNG and place it on any page.'],
+      ['Can I make a signature by typing my name?', 'Yes. Select Type signature, choose a script or italic style and download the transparent PNG.'],
       ['Is my signature saved?', 'No. It stays in your browser until you leave the page and is never uploaded.'],
     ],
   },

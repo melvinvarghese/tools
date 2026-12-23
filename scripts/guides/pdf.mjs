@@ -99,7 +99,7 @@ export default {
   },
   'pdf-interleave': {
     how: "use the PDF interleave",
-    steps: ["Choose both files.","Reverse the second stack if the backs were scanned in reverse."],
+    steps: ["Choose both files and set any needed reversal, rotation or skipped back pages.","Preview the scan order, then download the merged PDF."],
     faq: [["What happens to unmatched pages?","Any pages left over are appended in their selected order."]],
   },
   'pdf-word-counter': {

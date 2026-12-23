@@ -11,7 +11,7 @@
   <url><loc>https://tools.melvinvarghese.in/tools/diff-to-patch/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/sql-to-json/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-flatten/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/markdown-table-generator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/markdown-table-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/semver-range-checker/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/svg-to-jsx/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/open-graph-previewer/</loc><lastmod>2026-12-21</lastmod></url>
@@ -20,18 +20,18 @@
   <url><loc>https://tools.melvinvarghese.in/tools/base32-encode-decode/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/text-to-hex/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/yaml-to-toml/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/download-time-calculator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/download-time-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/wifi-transfer-time-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/video-file-size-calculator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/video-file-size-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/audio-file-size-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/internet-data-usage-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/photo-storage-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/hours-from-now/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/time-until-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/sleep-duration-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/work-hours-remaining-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/hours-from-now/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/time-until-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/sleep-duration-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/work-hours-remaining-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/days-until-retirement/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/target-cgpa-calculator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/target-cgpa-calculator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/fuel-mileage-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/battery-charging-time-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/ppi-calculator/</loc><lastmod>2026-12-21</lastmod></url>
@@ -40,43 +40,43 @@
   <url><loc>https://tools.melvinvarghese.in/tools/unicode-escape-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/twos-complement-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/bitwise-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/base32-converter/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/excel-column-converter/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/excel-serial-date-converter/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/base32-converter/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/excel-column-converter/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/excel-serial-date-converter/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/scientific-notation-converter/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/significant-figures-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/percentage-error-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/prime-factorization/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/random-date-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/bulk-password-generator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/significant-figures-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/percentage-error-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/prime-factorization/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/random-date-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/bulk-password-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/ieee-754-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/file-hex-viewer/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/photo-to-coloring-page/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/photo-to-coloring-page/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/split-pdf-by-size/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/reverse-percentage-calculator/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/permutation-combination-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/exam-age-eligibility/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/truth-table-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/srt-to-text/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/csv-to-vcf/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/vcf-to-csv/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/json-to-excel/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/permutation-combination-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/exam-age-eligibility/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/truth-table-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/srt-to-text/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/csv-to-vcf/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/vcf-to-csv/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/json-to-excel/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/gray-code-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/bcd-converter/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/factorial-calculator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/random-pin-generator/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/random-time-generator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/factorial-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/random-pin-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/random-time-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/percentage-point-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/reading-speed-test/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/words-to-speech-time/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/words-to-speech-time/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/birth-date-from-age/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/frames-to-timecode/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/frames-to-timecode/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/printer-ink-cost-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/internet-speed-requirement-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/printable-paper/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/storyboard-paper-generator/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/calligraphy-paper-generator/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/cornell-notes-generator/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/storyboard-paper-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/calligraphy-paper-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/cornell-notes-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/emoji-symbol-finder/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/sales-revenue-forecast/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/project-cost-estimator/</loc><lastmod>2026-12-21</lastmod></url>

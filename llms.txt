@@ -45,7 +45,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [PDF header and footer](https://tools.melvinvarghese.in/tools/pdf-header-footer/): Add a running header and footer to PDF pages
 - [PDF Bates numbering](https://tools.melvinvarghese.in/tools/pdf-bates-numbering/): Stamp a numbered reference on every page
 - [PDF word counter](https://tools.melvinvarghese.in/tools/pdf-word-counter/): Count extracted words and characters by page
-- [PDF interleave](https://tools.melvinvarghese.in/tools/pdf-interleave/): Alternate front and back pages from two PDFs
+- [PDF interleave](https://tools.melvinvarghese.in/tools/pdf-interleave/): Preview and alternate front and back scans, with optional reversal and rotation
 - [PDF margin editor](https://tools.melvinvarghese.in/tools/pdf-margin-editor/): Add blank space around PDF pages in millimetres
 - [Text to PDF](https://tools.melvinvarghese.in/tools/text-to-pdf/): Turn plain text into a paginated A4 PDF
 - [PDF presentation mode](https://tools.melvinvarghese.in/tools/pdf-presentation/): Show a PDF as a full-screen slideshow
@@ -71,6 +71,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Rotate odd / even PDF pages](https://tools.melvinvarghese.in/tools/pdf-rotate-odd-even/): Fix duplex scans by rotating only odd or only even PDF pages
 - [Add blank page to PDF](https://tools.melvinvarghese.in/tools/pdf-add-blank-page/): Insert blank pages at the start, end or after every PDF page
 - [Split PDF by maximum file size](https://tools.melvinvarghese.in/tools/split-pdf-by-size/): Split a PDF into smaller files under a KB or MB limit. Check each file size and download page ranges separately or together in a ZIP.
+- [Split PDF Pages in Half](https://tools.melvinvarghese.in/tools/split-pdf-spreads/): Split scanned book spreads into separate PDF pages from left to right, right to left, top to bottom or bottom to top. Keep the cover whole if needed.
+- [Flatten PDF forms](https://tools.melvinvarghese.in/tools/flatten-pdf-forms/): Flatten standard interactive PDF form fields into page content while retaining the filled appearance.
+- [Make scanned PDF searchable](https://tools.melvinvarghese.in/tools/searchable-pdf-ocr/): Run English OCR on selected scanned PDF pages and download a PDF with a selectable text layer over the page images.
+- [DOCX to PDF converter](https://tools.melvinvarghese.in/tools/docx-to-pdf/): Preview a reflowed Word document and use the browser print dialog to save a PDF.
 
 ## Image tools
 
@@ -146,6 +150,12 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Image RGB channel splitter](https://tools.melvinvarghese.in/tools/image-rgb-channels/): Separate an image into red, green and blue intensity maps and download each channel as a grayscale PNG.
 - [Image gradient generator](https://tools.melvinvarghese.in/tools/image-gradient-generator/): Create a linear or radial two-colour gradient at custom pixel dimensions and download a PNG.
 - [Random bitmap generator](https://tools.melvinvarghese.in/tools/random-bitmap-generator/): Generate pixel noise as a colour, grayscale or black and white PNG at a custom size.
+- [WhatsApp sticker maker](https://tools.melvinvarghese.in/tools/whatsapp-sticker-maker/): Turn a photo into a 512 × 512 WebP sticker with a crop, transparent padding and optional outline.
+- [Photo background remover](https://tools.melvinvarghese.in/tools/photo-background-remover/): Remove portrait backgrounds with a browser vision model or clear an even background from a product photo. Export transparent PNG.
+- [Photo Calendar Maker](https://tools.melvinvarghese.in/tools/photo-calendar-maker/): Create a printable monthly or yearly photo calendar with custom birthdays, a Monday or Sunday week start, and a browser PDF preview.
+- [Cross-Stitch Pattern Generator](https://tools.melvinvarghese.in/tools/cross-stitch-pattern-generator/): Turn a photo into a printable cross-stitch grid with symbols, a limited colour palette and a stitch count per colour.
+- [JPEG quality inspector](https://tools.melvinvarghese.in/tools/jpeg-quality-inspector/): Read a JPEG’s quantization tables and estimate its encoder quality from the luminance table.
+- [PNG and JPG to SVG vectorizer](https://tools.melvinvarghese.in/tools/png-to-svg-vectorizer/): Trace dark or light shapes from a PNG or JPG and export an SVG path with optional white background.
 
 ## Audio, video and file tools
 
@@ -191,6 +201,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Random test file generator](https://tools.melvinvarghese.in/tools/random-test-file-generator/): Download a binary test file with a precise size, filled with random bytes or zeros.
 - [File to Base64 converter](https://tools.melvinvarghese.in/tools/file-base64-converter/): Encode any local file to Base64 or decode standard Base64 back into a downloadable binary file.
 - [Guitar capo and chord transposer](https://tools.melvinvarghese.in/tools/guitar-capo-transposer/): Transpose chord symbols by capo fret or semitones. Choose sharps or flats and retain slash bass notes.
+- [Remove audio from video](https://tools.melvinvarghese.in/tools/remove-audio-from-video/): Remove the soundtrack and download a silent MP4 or WebM using your browser’s supported codecs.
+- [Remove silence from audio](https://tools.melvinvarghese.in/tools/audio-silence-remover/): Find quiet intervals and export a WAV with those intervals removed. Control the threshold, minimum duration and padding.
+- [Video converter, resizer and compressor](https://tools.melvinvarghese.in/tools/video-converter-compressor/): Convert supported videos to MP4 or WebM, resize the output and set a target video bitrate.
+- [Zstandard file extractor](https://tools.melvinvarghese.in/tools/zstandard-extractor/): Decompress a .zst or .zstd file and download its payload. Supports files with up to 64 MiB of decompressed output.
 
 ## Text tools
 
@@ -249,6 +263,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Emoji and symbol finder](https://tools.melvinvarghese.in/tools/emoji-symbol-finder/): Search and copy Unicode emoji, arrows, math signs, Greek letters and other symbols by name or keyword.
 - [Line filter and prefix suffix tool](https://tools.melvinvarghese.in/tools/line-filter-prefix-suffix/): Keep or remove matching text lines, then add a prefix or suffix to each remaining line.
 - [Tabs and spaces converter](https://tools.melvinvarghese.in/tools/tabs-spaces-converter/): Convert tabs to spaces or spaces to tabs using a chosen tab width. Restrict changes to indentation if needed.
+- [Keyword and keyphrase extractor](https://tools.melvinvarghese.in/tools/keyword-extractor/): Find common one-, two- or three-word phrases and export frequency counts from text.
 
 ## Developer tools
 
@@ -354,6 +369,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Decimal to BCD converter](https://tools.melvinvarghese.in/tools/bcd-converter/): Convert decimal digits to 8421 binary coded decimal or decode four-bit groups.
 - [CSS inliner for email HTML](https://tools.melvinvarghese.in/tools/css-inliner/): Move CSS declarations into inline HTML styles for email templates and copy or download the result.
 - [Online syntax highlighter](https://tools.melvinvarghese.in/tools/syntax-highlighter/): Highlight source code in eight languages and export a formatted HTML snippet for sharing.
+- [DOCX to Markdown converter](https://tools.melvinvarghese.in/tools/docx-to-markdown/): Convert Word DOCX headings, lists, links and simple tables to Markdown. Copy or download the result in your browser.
+- [System design diagram builder](https://tools.melvinvarghese.in/tools/system-design-diagram/): Create a system architecture diagram with service, database and queue components, labelled arrows and PNG export.
 
 ## Generators
 
@@ -365,8 +382,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Barcode scanner](https://tools.melvinvarghese.in/tools/barcode-scanner/): Read product labels with your camera or an image
 - [Bulk barcode generator](https://tools.melvinvarghese.in/tools/bulk-barcode-generator/): Print sequential or imported barcodes on sheets and rolls
 - [Random number generator](https://tools.melvinvarghese.in/tools/random-number/): Pick random numbers in a range, or roll dice
-- [Random name picker](https://tools.melvinvarghese.in/tools/random-picker/): Pick a winner or shuffle a list of names
-- [Signature maker](https://tools.melvinvarghese.in/tools/signature-maker/): Draw your signature and save it as a PNG
+- [Random name picker](https://tools.melvinvarghese.in/tools/random-picker/): Pick winners, spin a visual wheel, shuffle entries or make teams
+- [Signature maker](https://tools.melvinvarghese.in/tools/signature-maker/): Draw or type a signature and save a transparent PNG
 - [Colour converter](https://tools.melvinvarghese.in/tools/color-converter/): HEX, RGB, HSL and CMYK, with contrast check
 - [Colour palette generator](https://tools.melvinvarghese.in/tools/color-palette/): Matching colour schemes from one colour
 - [CSS gradient generator](https://tools.melvinvarghese.in/tools/gradient-generator/): Make a gradient and copy the CSS
@@ -386,7 +403,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Marriage biodata maker](https://tools.melvinvarghese.in/tools/marriage-biodata-maker/): Prepare a one-page marriage profile with an optional portrait
 - [Couple name hashtag generator](https://tools.melvinvarghese.in/tools/couple-name-hashtag-generator/): Make wedding hashtags from two names and an optional year
 - [Tally counter](https://tools.melvinvarghese.in/tools/tally-counter/): Count items with plus, minus and undo controls
-- [Tournament bracket generator](https://tools.melvinvarghese.in/tools/tournament-bracket-generator/): Make a printable knockout draw for up to 16 teams
+- [Tournament bracket generator](https://tools.melvinvarghese.in/tools/tournament-bracket-generator/): Make printable knockout brackets or round-robin fixtures for up to 16 teams
 - [Cricket score sheet generator](https://tools.melvinvarghese.in/tools/cricket-score-sheet/): Print a blank cricket scorecard with batting and bowling tables
 - [Printable to-do list](https://tools.melvinvarghese.in/tools/printable-to-do-list/): Make a personalised checklist with space for notes
 - [Word cloud generator](https://tools.melvinvarghese.in/tools/word-cloud-generator/): Create and download a word cloud from text in your browser
@@ -592,12 +609,13 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [NPS corpus and pension calculator](https://tools.melvinvarghese.in/tools/nps-calculator/): Project NPS savings, hypothetical annuity income and remaining corpus using your own contribution and return assumptions.
 - [Expense report generator](https://tools.melvinvarghese.in/tools/expense-report-generator/): Add itemised business expenses, subtract an advance and export a reimbursement report as PDF or CSV.
 - [Financial report templates](https://tools.melvinvarghese.in/tools/financial-report-templates/): Download editable Excel templates for a profit and loss statement, balance sheet and cash flow summary.
+- [Bank statement PDF to CSV converter](https://tools.melvinvarghese.in/tools/bank-statement-to-csv/): Extract candidate transactions from text-based bank statement PDFs with supported signed-amount or debit and credit layouts.
 
 ## Time tools
 
 - [Stopwatch](https://tools.melvinvarghese.in/tools/stopwatch/): Time anything, with laps
 - [Countdown timer](https://tools.melvinvarghese.in/tools/countdown-timer/): Set a timer with an alarm
-- [Time zone converter](https://tools.melvinvarghese.in/tools/time-zone-converter/): See a time in other cities
+- [Time zone converter](https://tools.melvinvarghese.in/tools/time-zone-converter/): Convert times between cities or follow live world clocks
 - [Days between dates](https://tools.melvinvarghese.in/tools/days-between-dates/): Count calendar and business days between dates, excluding optional holidays, or add days to a date
 - [Hours calculator](https://tools.melvinvarghese.in/tools/hours-calculator/): Hours worked between two times, with breaks
 - [Hours, minutes and days converter](https://tools.melvinvarghese.in/tools/hours-minutes-days-converter/): Convert hours to minutes, hours to days or minutes to days with a time breakdown
@@ -674,6 +692,9 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [CSV column mapper](https://tools.melvinvarghese.in/tools/csv-column-mapper/): Rename, reorder or remove CSV and TSV columns. Preview the result and export a new CSV.
 - [CSV pivot and unpivot tool](https://tools.melvinvarghese.in/tools/csv-pivot-unpivot/): Group CSV rows by two fields with sum, count or average, or reshape wide tables into long rows.
 - [Bulk ISBN converter and validator](https://tools.melvinvarghese.in/tools/bulk-isbn-converter/): Check ISBN-10 and ISBN-13 check digits and convert eligible book numbers in a batch.
+- [Country information lookup](https://tools.melvinvarghese.in/tools/country-info-lookup/): Look up capitals, currencies, languages, ISO codes and calling codes for countries and territories.
+- [Split Excel workbook](https://tools.melvinvarghese.in/tools/split-excel-workbook/): Split an XLSX workbook into one file per sheet or split one sheet into row batches with repeated headers.
+- [XML to CSV and Excel converter](https://tools.melvinvarghese.in/tools/xml-table-converter/): Convert repeated XML records into a CSV or XLSX table, or export spreadsheet rows as XML.
 
 ## Design tools
 
@@ -703,6 +724,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Favicon live previewer](https://tools.melvinvarghese.in/tools/favicon-previewer/): Preview a PNG or SVG favicon in light and dark browser tabs
 - [Colour mixer and random palette generator](https://tools.melvinvarghese.in/tools/color-mixer-generator/): Blend or adjust colours and generate random hex swatches. Change brightness, saturation, hue or greyscale.
 - [Local font preview](https://tools.melvinvarghese.in/tools/local-font-preview/): Preview local TTF, OTF, WOFF and WOFF2 fonts side by side with custom text, size and spacing.
+- [Festival greeting card maker](https://tools.melvinvarghese.in/tools/festival-greeting-maker/): Create a personalised Diwali, Onam, Eid, Christmas or New Year greeting card and download a square PNG.
+- [Box Template Generator](https://tools.melvinvarghese.in/tools/box-template-generator/): Make a printable gift-box or tuck-box net to size, with cut and fold lines. Export an actual-size PDF or SVG for A4 or US Letter.
 
 ## Education tools
 
@@ -736,6 +759,27 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Calligraphy paper generator](https://tools.melvinvarghese.in/tools/calligraphy-paper-generator/): Print calligraphy guides with adjustable nib width, x-height, slant, spacing and line colour.
 - [Cornell notes generator](https://tools.melvinvarghese.in/tools/cornell-notes-generator/): Print Cornell notes templates with a cue column, note area and summary box. Choose ruled, dotted or graph paper.
 - [Printable guitar fretboards and chord boxes](https://tools.melvinvarghese.in/tools/printable-guitar-diagrams/): Create blank guitar fretboards and chord boxes with custom strings, frets and rows. Download an A4 or Letter PDF.
+- [Online Sudoku](https://tools.melvinvarghese.in/tools/online-sudoku/): Play free Sudoku online with 4×4, 6×6, and 9×9 boards, pencil marks, answer checks, and progress saved in your browser.
+- [Online Word Search](https://tools.melvinvarghese.in/tools/online-word-search/): Find hidden words in free online word search puzzles. Pick Animals, Food or Space and tap the first and last letters to select a word.
+- [Memory Match](https://tools.melvinvarghese.in/tools/memory-match/): Play a free memory matching game online. Flip cards, find every pair, and track your moves on 6-, 8-, and 12-pair boards.
+- [Sliding Number Puzzle](https://tools.melvinvarghese.in/tools/sliding-number-puzzle/): Play the classic sliding number puzzle in your browser. Choose a solvable 3×3 or 4×4 board, slide numbered tiles and track your moves.
+- [Minesweeper](https://tools.melvinvarghese.in/tools/minesweeper/): Play free Minesweeper online on 8×8 and 10×10 boards. Start with a safe first click, reveal numbered clues, and flag mines with touch or a keyboard.
+- [Hangman](https://tools.melvinvarghese.in/tools/hangman/): Play free Hangman online with Animals, Food, and Space words, or enter a secret phrase and play two-player Hangman on the same device.
+- [Mini Crossword](https://tools.melvinvarghese.in/tools/mini-crossword/): Solve free mini crosswords online. Choose from six original themed grids, switch between across and down clues, and check your answers as you go.
+- [Maze Game](https://tools.melvinvarghese.in/tools/maze-game/): Solve free online mazes in three grid sizes. Use arrow keys or touch controls to find the exit, track your moves, and generate a fresh maze anytime.
+- [Word Scramble](https://tools.melvinvarghese.in/tools/word-scramble/): Play a free word scramble game with Animals, Food, and Space puzzles. Rearrange letters, check your guess, and reveal a first-letter hint when stuck.
+- [Tower of Hanoi](https://tools.melvinvarghese.in/tools/tower-of-hanoi/): Play Tower of Hanoi online with three to six discs. Move the stack to the right tower, undo moves, and compare your total with the minimum.
+- [Dots and Boxes](https://tools.melvinvarghese.in/tools/dots-and-boxes/): Play Dots and Boxes with two players on one device. Draw edges, claim completed boxes, and keep score on 2×2, 3×3, or 4×4 boards.
+- [Peg Solitaire](https://tools.melvinvarghese.in/tools/peg-solitaire/): Play classic peg solitaire on the English 33-hole board. Jump pegs, undo moves, and aim to finish with one peg in the centre.
+- [Word Ladder](https://tools.melvinvarghese.in/tools/word-ladder/): Solve free word ladder puzzles by changing one letter per step. Try six challenges, get a hint, undo a step, and compare your result with the shortest route.
+- [Nonogram](https://tools.melvinvarghese.in/tools/nonogram/): Solve six free 5×5 nonograms with row and column clues. Fill squares, mark empty cells, and check your progress as the hidden picture appears.
+- [Water Sort Puzzle](https://tools.melvinvarghese.in/tools/water-sort-puzzle/): Play a free water sort puzzle with four solvable levels. Pour matching colours between tubes, use labelled layers, and undo moves when you get stuck.
+- [Bingo Card Generator](https://tools.melvinvarghese.in/tools/bingo-card-generator/): Make printable numbered or custom-word bingo cards in 3×3, 4×4 or 5×5 grids, with a shuffled caller sheet.
+- [Word Search Generator](https://tools.melvinvarghese.in/tools/word-search-generator/): Create a printable word search from your own words, with an adjustable grid and a separate illustrated answer key.
+- [Crossword Maker](https://tools.melvinvarghese.in/tools/crossword-maker/): Build a printable crossword from custom answers and clues. Print the numbered grid, across and down clues, and answer key.
+- [Printable Sudoku Generator](https://tools.melvinvarghese.in/tools/printable-sudoku-generator/): Generate printable 4×4, 6×6 or 9×9 Sudoku worksheets with selectable clue density and separate answer keys.
+- [Classroom Seating Chart Generator](https://tools.melvinvarghese.in/tools/classroom-seating-chart-generator/): Arrange students in rows or groups, set front-row and keep-apart rules, swap seats by menu or drag, and print the chart.
+- [Quiz Show Maker](https://tools.melvinvarghese.in/tools/quiz-show-maker/): Create a custom trivia game board with categories, point values, teams, a question timer and scores. Present the board full screen.
 
 ## Construction tools
 

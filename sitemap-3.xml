@@ -3,12 +3,12 @@
   <url><loc>https://tools.melvinvarghese.in/tools/social-media-character-counter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/thread-splitter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/hashtag-formatter/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/phone-number-extractor/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/number-extractor/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/duplicate-word-finder/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/markdown-toc-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/markdown-link-extractor/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/html-tag-remover/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/phone-number-extractor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/number-extractor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/duplicate-word-finder/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/markdown-toc-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/markdown-link-extractor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/html-tag-remover/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/smart-quotes-converter/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/fancy-text-to-plain-text/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/line-number-generator/</loc><lastmod>2026-12-22</lastmod></url>
@@ -36,13 +36,13 @@
   <url><loc>https://tools.melvinvarghese.in/tools/number-base-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/timestamp-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/meta-tag-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/utm-builder/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/utm-builder/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/html-formatter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/css-formatter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/js-formatter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/sql-formatter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-to-typescript/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/html-to-markdown/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/html-to-markdown/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/chmod-calculator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/bcrypt-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/subnet-calculator/</loc><lastmod>2026-12-21</lastmod></url>
@@ -69,7 +69,7 @@
   <url><loc>https://tools.melvinvarghese.in/tools/regex-match-extractor/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/whitespace-visualizer/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/list-to-dropdown-options/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/json-field-extractor/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/json-field-extractor/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/curl-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-schema-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-to-zod/</loc><lastmod>2026-12-21</lastmod></url>
@@ -78,26 +78,26 @@
   <url><loc>https://tools.melvinvarghese.in/tools/svg-to-data-uri/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/env-converter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-to-go-struct/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/cron-builder/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/cron-builder/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/ini-to-json/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/jwt-signer/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/redirect-rules-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/aes-text-encryptor/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/rsa-key-generator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/rsa-key-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/hmac-generator/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/xml-to-json/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/toml-to-json/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/json-path-tester/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/csp-header-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/password-generator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/password-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/qr-code-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/wifi-qr-print-card/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/upi-qr-code-generator/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/wifi-qr-print-card/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/upi-qr-code-generator/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.melvinvarghese.in/tools/barcode-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/barcode-scanner/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/bulk-barcode-generator/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/random-number/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/random-picker/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/signature-maker/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.melvinvarghese.in/tools/color-converter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/barcode-scanner/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/bulk-barcode-generator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/random-number/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/random-picker/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/signature-maker/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.melvinvarghese.in/tools/color-converter/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

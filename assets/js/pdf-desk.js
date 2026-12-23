@@ -10,7 +10,9 @@ if(plain){
     try{const f=e.target.files[0];if(f){check(f.size<500000,'Choose a text file below 500 KB.');$('#text').value=await f.text();}}catch(e){problem(e);}
   };
 }else controls.append(input('pdf',mix?'Front pages':'Choose an unlocked PDF'));
-if(mix)controls.append(input('backs','Back pages'),toggle('reverse','Reverse back pages first'));
+if(mix)controls.append(input('backs','Back pages'),toggle('reverse','Reverse back pages first'),
+  select('backRotation','Rotate back pages clockwise',['0','90','180','270']),
+  field('omit','Skip original back page numbers','',{placeholder:'Example: 2, 5'}));
 if(bates)controls.append(fields(field('prefix','Prefix','DOC-'),number('start','Start',1,0,1e10,1),number('digits','Minimum digits',6,1,16,1)));
 if(margin)controls.append(fields(...['Top','Right','Bottom','Left'].map(side=>number(side.toLowerCase(),side+' (mm)',10,0,250))),note('The PDF is rendered to images. Text and forms will no longer be interactive.'));
 if(!mix&&!plain&&!margin&&!count&&!slide){
@@ -83,14 +85,53 @@ async function make(){
     }else await savePdf(out,'margins');
     return;
   }
-  const {PDFDocument}=await loadLib('pdf-lib'),src=await PDFDocument.load(await file.arrayBuffer());
+  const {PDFDocument,degrees}=await loadLib('pdf-lib'),src=await PDFDocument.load(await file.arrayBuffer());
   if(mix){
     const back=$('#backs').files[0];check(back,'Choose the second PDF.');
-    const other=await PDFDocument.load(await back.arrayBuffer()),out=await newPdf();
-    const fronts=await out.copyPages(src,src.getPageIndices()),backs=await out.copyPages(other,other.getPageIndices());
+    const other=await PDFDocument.load(await back.arrayBuffer());
+    const skip=val('omit').trim()?val('omit').split(',').map(s=>Number(s.trim())):[];
+    check(skip.every(n=>Number.isInteger(n)&&n>=1&&n<=other.getPageCount()),'Enter valid back page numbers separated by commas.');
+    const backs=other.getPageIndices();
     if($('#reverse').checked)backs.reverse();
-    for(let i=0;i<Math.max(fronts.length,backs.length);i++)for(const p of [fronts[i],backs[i]])if(p)out.addPage(p);
-    current();await savePdf(out,'interleaved');return;
+    const rotation=Number(val('backRotation')), order=[];
+    for(let i=0;i<Math.max(src.getPageCount(),backs.length);i++){
+      if(i<src.getPageCount())order.push({side:'Front',index:i});
+      if(i<backs.length&&!skip.includes(backs[i]+1))order.push({side:'Back',index:backs[i]});
+    }
+    current();
+    const preview=block('stack');
+    const picker=select('preview-page','Preview output page',order.map(({side,index},i)=>[String(i),(i+1)+' · '+side+' '+(index+1)]));
+    let request=0;
+    async function showScan(){
+      const visiting=++request;
+      const {side,index}=order[Number(picker.querySelector('select').value)];
+      const incoming=await openPdf(side==='Front'?file:back);
+      try{
+        const page=await incoming.getPage(index+1), v=page.getViewport({scale:1});
+        const image=await renderPdfPage(page,Math.min(1,480/Math.max(v.width,v.height)));
+        const angle=side==='Back'?rotation:0;
+        const rotated=canvas(angle%180?image.height:image.width,angle%180?image.width:image.height);
+        const ctx=rotated.getContext('2d');
+        ctx.translate(rotated.width/2,rotated.height/2);ctx.rotate(angle*Math.PI/180);
+        ctx.drawImage(image,-image.width/2,-image.height/2);
+        rotated.style.cssText='max-width:100%;height:auto';
+        if(visiting===request&&token===revision)preview.replaceChildren(rotated);
+      }finally{await incoming.destroy();}
+    }
+    result.replaceChildren(note(order.length+' output pages'),picker,button('Show selected scan',showScan),preview,
+      table(['Output page','Scan','Original page','Rotation added'],order.map(({side,index},i)=>[i+1,side,index+1,(side==='Back'?rotation:0)+'°'])),
+      button('Download interleaved PDF',async()=>{
+        const output=await newPdf();
+        const fronts=await output.copyPages(src,src.getPageIndices());
+        const backCopies=await output.copyPages(other,other.getPageIndices());
+        for(const {side,index} of order){
+          const page=(side==='Front'?fronts:backCopies)[index];
+          if(side==='Back'&&rotation)page.setRotation(degrees((page.getRotation().angle+rotation)%360));
+          output.addPage(page);
+        }
+        current();await savePdf(output,'interleaved');
+      },true));
+    return;
   }
   const type=await pdfText(src),size=num('size'),pages=src.getPages();
   if(!bates)check(val('header')||val('footer'),'Enter a header or footer.');
@@ -111,4 +152,4 @@ async function make(){
   }
   current();await savePdf(src,tool);
 }
-controls.append(bar(button(count?'Count words':slide?'Open presentation':'Download PDF',make,true)));
+controls.append(bar(button(count?'Count words':slide?'Open presentation':mix?'Preview scan order':'Download PDF',make,true)));

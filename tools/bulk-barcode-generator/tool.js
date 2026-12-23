@@ -22,14 +22,19 @@ async function values() {
 
 function layout() {
   for (const el of $$('#settings input[type=number]')) {
-    if (el.closest('[hidden]') || el.validity.valid) continue;
+    if (el.disabled || el.closest('[hidden]') || el.validity.valid) continue;
     fail($('label',el.parentNode).textContent + ' — ' + el.validationMessage);
   }
-  const w = num('width'), h = num('height'), roll = val('paper') === 'roll';
-  const W = roll ? w : 210, H = roll ? h : 297, margin = roll ? 0 : num('margin'), gap = roll ? 0 : num('gap');
+  const roll = val('paper') === 'roll', h = num('height');
+  const margin = roll ? 0 : num('margin'), gap = roll ? 0 : num('gap');
+  const requestedColumns = roll ? 0 : num('columns');
+  const maxWidth = requestedColumns ? Math.floor((210 - 2*margin - (requestedColumns-1)*gap) * 10 / requestedColumns + 1e-6) / 10 : 0;
+  const w = requestedColumns ? Math.min(num('width'), maxWidth) : num('width');
+  if (requestedColumns && w < 20) fail('This column count leaves less than 20 mm per label. Reduce the columns, margins or gap.');
+  const W = roll ? w : 210, H = roll ? h : 297;
   const fit = (size,label) => Math.floor((size - 2*margin + gap + 1e-6) / (label + gap));
   const columns = roll ? 1 : num('columns') || fit(W,w), rows = roll ? 1 : num('rows') || fit(H,h);
-  if (columns < 1 || rows < 1 || columns > fit(W,w) || rows > fit(H,h)) fail('The grid does not fit on A4. Reduce the size, gap or margin, or use automatic rows and columns.');
+  if (columns < 1 || rows < 1 || rows > fit(H,h)) fail('The grid does not fit on A4. Reduce the label size, margins or gap, or use automatic rows.');
   return {w,h,W,H,margin,gap,columns,rows,perPage:columns*rows};
 }
 
@@ -114,6 +119,7 @@ const generate = debounce(async token => {
     if (token !== revision) return;
     const items = rows.flatMap((row,i) => Array(copies).fill(encode(barcode,row,i,grid)));
     batch = {...grid,items,pages:Math.ceil(items.length/grid.perPage)};
+    if (grid.w < num('width')) $('#width-help').textContent = 'Fitted label width: '+grid.w+' mm.';
     preview(0); enable(true);
   } catch (e) {
     if (token !== revision) return;
@@ -122,7 +128,9 @@ const generate = debounce(async token => {
   }
 }, 160);
 function refresh() {
-  $('#grid').hidden = val('paper') === 'roll';
+  const roll = val('paper') === 'roll';
+  $('#grid').hidden = roll;
+  $('#width-help').textContent = roll ? '' : 'Labels narrow automatically when needed to fit your column count.';
   $('#sheet').replaceChildren();
   $('#nav').hidden = $('#error').hidden = true;
   $('#page').textContent = ''; $('#summary').textContent = 'Preparing preview…';
