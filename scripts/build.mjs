@@ -7,14 +7,16 @@
 //
 // Generated parts sit between <!-- build:name --> and <!-- /build:name --> comments.
 // Edit the sources (assets/js/tools.js, scripts/guides/), not the generated parts.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
 import { SITE } from '../assets/js/config.js';
 import { TOOLS, CATEGORIES, catById } from '../assets/js/tools.js';
 import { GUIDES, HOME, CATEGORY_PAGES } from './guides/index.mjs';
 import { businessGroups } from './business-sidebar.mjs';
+import { pageHash } from './page-hash.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const TODAY = new Date().toISOString().slice(0, 10);
+const read = (rel) => readFileSync(new URL(rel, ROOT), 'utf8').replace(/\r\n/g, '\n');
 const OG_IMAGE = `${SITE.url}/assets/og.png`;
 const bySlug = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
 const catPath = (c) => `/${c.path}/`;
@@ -197,22 +199,23 @@ const pageInfo = (doc, file) => ({
   url: meta(doc, /<link rel="canonical" href="([^"]*)">/, 'canonical link', file),
 });
 
-// A page keeps its date unless what the build writes into it changes.
-const dates = {};
+// A page keeps its date until its own content changes. page-dates.json remembers both between builds.
+const DATES_FILE = 'scripts/page-dates.json';
+const lastBuild = existsSync(new URL(DATES_FILE, ROOT)) ? JSON.parse(read(DATES_FILE)) : {};
+const dates = {}, pageDates = {};
 let written = 0;
 function save(rel, render) {
-  const file = new URL(rel, ROOT);
-  const old = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  const oldDate = (old.match(/"dateModified":"(\d{4}-\d\d-\d\d)"/) || [])[1];
-  const same = render(oldDate || TODAY) === old;
-  dates[rel] = !same ? TODAY : oldDate || statSync(file).mtime.toISOString().slice(0, 10);
-  if (!same) {
-    mkdirSync(new URL('.', file), { recursive: true });
-    writeFileSync(file, render(TODAY));
-    written++;
-  }
+  const file = new URL(rel, ROOT), last = lastBuild[rel];
+  const hash = pageHash(render(TODAY));
+  const date = last?.hash === hash ? last.date : TODAY;
+  dates[rel] = date;
+  pageDates[rel] = { date, hash };
+  const doc = render(date);
+  if (existsSync(file) && read(rel) === doc) return;
+  mkdirSync(new URL('.', file), { recursive: true });
+  writeFileSync(file, doc);
+  written++;
 }
-
 /* ---------- tool pages ---------- */
 const APP_CATEGORY = { construction: 'UtilitiesApplication', education: 'EducationalApplication', design: 'UtilitiesApplication', data: 'UtilitiesApplication', devices: 'UtilitiesApplication', pdf: 'BusinessApplication', image: 'MultimediaApplication', media: 'MultimediaApplication', business: 'BusinessApplication', text: 'UtilitiesApplication', dev: 'DeveloperApplication', generators: 'UtilitiesApplication', calculators: 'UtilitiesApplication', time: 'UtilitiesApplication' };
 const problems = [];
@@ -224,7 +227,7 @@ for (const t of TOOLS) {
     const words = plain(a).split(/\s+/).length;
     if (words > 70) problems.push(`${t.slug}: answer to "${q}" is ${words} words; keep answers short so they can be quoted`);
   }
-  const src = readFileSync(new URL(rel, ROOT), 'utf8');
+  const src = read(rel);
   const info = pageInfo(src, rel);
   const stopWords = new Set(['calculator', 'generator', 'tool', 'online', 'free', 'the', 'and', 'for', 'with']);
   const terms = (value) => new Set(value.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length > 2 && !stopWords.has(word)));
@@ -335,7 +338,7 @@ ${footer}
 
 /* ---------- home ---------- */
 {
-  const rel = 'index.html', src = readFileSync(new URL(rel, ROOT), 'utf8'), info = pageInfo(src, rel);
+  const rel = 'index.html', src = read(rel), info = pageInfo(src, rel);
   save(rel, (date) => {
     let doc = addAnalytics(src);
     doc = put(doc, 'head', `${shareTags(info)}\n${jsonLd([
@@ -369,7 +372,7 @@ ${faqHtml(HOME.faq)}
 
 /* ---------- privacy and 404 ---------- */
 for (const rel of ['privacy/index.html', '404.html']) {
-  const src = readFileSync(new URL(rel, ROOT), 'utf8');
+  const src = read(rel);
   save(rel, () => {
     let doc = addAnalytics(src);
     if (rel !== '404.html') doc = put(doc, 'head', shareTags(pageInfo(src, rel)), before('</head>'));
@@ -407,6 +410,7 @@ const indexEntries = sitemapNames.map((name, i) => {
 }).join('\n');
 writeFileSync(new URL('sitemap.xml', ROOT), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexEntries}\n</sitemapindex>\n`);
 
+writeFileSync(new URL(DATES_FILE, ROOT), `{\n${Object.entries(pageDates).map(([rel, page]) => `  ${JSON.stringify(rel)}: ${JSON.stringify(page)}`).join(',\n')}\n}\n`);
 
 writeFileSync(new URL('llms.txt', ROOT), `# ${SITE.name} (${SITE.url.replace(/^https?:\/\//, '')})
 

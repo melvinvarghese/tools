@@ -9,8 +9,8 @@ export default {
   },
   'english-to-malayalam-typing': {
     how: "use the English to Malayalam typing",
-    steps: ["Type amma to see അമ്മ.","Switch languages for English words."],
-    faq: [["Is this translation?","Swanalekha converts typed sounds into Malayalam letters. Pasted text stays unchanged."]],
+    steps: ["Type the sounds in English letters. For example, njaan malayaaLi aaN gives ഞാൻ മലയാളി ആണ്.","Check the letter guide for sounds such as ള, ണ and ഏ, which need a capital letter.","Correct the result if needed, then copy it or download it as a text file."],
+    faq: [["Is this translation?","No. It converts the sounds you type into Malayalam letters, using the Swanalekha keyboard. Malayalam text you paste stays unchanged."],["Why is my word spelled wrong?","The tool follows your spelling exactly and does not guess. Capital letters matter: kerala gives കെരല, while kEraLam gives കേരളം."],["How do I keep the ് mark at the end of a word?","Type ~ after the word. For example, athin gives അതിൻ and athin~ gives അതിന്. Words ending in N keep the mark without it."]],
   },
   'teleprompter': {
     how: "use Teleprompter",

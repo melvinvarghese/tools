@@ -15,7 +15,7 @@ if(tool==='couple-name-hashtag-generator'){
 }
 if(['english-to-malayalam-typing','online-notepad'].includes(tool)){
  const ml=tool.startsWith('english'),key='tools-notepad-v1';
- controls.append(area('source',ml?'Manglish · try amma':'Notes','',ml?5:12));
+ controls.append(area('source',ml?'Manglish · try njaan malayaaLi aaN':'Notes','',ml?5:12));
  const src=$('#source'),stats=note('');
  if(ml){
   src.maxLength=10000;src.spellcheck=false;src.setAttribute('autocapitalize','off');
@@ -27,16 +27,26 @@ if(['english-to-malayalam-typing','online-notepad'].includes(tool)){
   script.onload=()=>{
    dest.readOnly=false;dest.placeholder='മലയാളം';
    const entry=new window.Swanalekha(h('textarea'),{enabled:true});
+   const endings={'ന്':'ൻ','ര്':'ർ','ല്':'ൽ','ള്':'ൾ','മ്':'ം'};
    function convert(){
-    let s='';
+    let s='',typed=false;
     entry.pattern='';entry.tabCount=1;entry.patternStart=0;
     entry.getCaretPosition=()=>[s.length,s.length];
+    const endWord=()=>{if(typed)s=s.replace(/(?<=[\u0d05-\u0d4c])[നരലളമ]്$/,end=>endings[end]);typed=false};
     for(const ch of src.value){
-     if(!/[a-zA-Z]/.test(ch)){entry.pattern='';s+=ch;continue}
-     const replacement=entry.transliterate(ch.charCodeAt(0));
+     if(!/[a-zA-Z]/.test(ch)){
+      if(ch==='~'&&typed)typed=false;
+      else{endWord();s+=ch}
+      entry.pattern='';entry.patternStart=s.length;
+      continue;
+     }
+     typed=true;
+     let replacement=entry.transliterate(ch.charCodeAt(0));
+     if(!replacement&&ch==='A'){entry.pattern='';replacement=entry.transliterate(97)}
      if(replacement)s=s.slice(0,entry.patternStart)+replacement;
      else s+=ch;
     }
+    endWord();
     dest.value=$('#english').checked?src.value:s;
    }
    controls.oninput=convert;convert();
@@ -59,6 +69,11 @@ if(['english-to-malayalam-typing','online-notepad'].includes(tool)){
  result.append(bar(button('Copy text',e=>copy(content(),e.currentTarget)),button('Download TXT',()=>download(new Blob([content()],{type:'text/plain;charset=utf-8'}),tool+'.txt'),true),button('Clear',()=>{
   if((!src.value&&!content())||confirm('Clear this text and its saved copy?')){src.value='';src.dispatchEvent(new Event('input',{bubbles:true}))}
  })));
+ if(ml)result.append(h('h2',{},'Letter guide'),note('Capital letters give different sounds, so L and l are not the same.'),table(['Type','To get','Example'],[
+  ['aa or A','ആ','naaL → നാൾ'],['ee or I','ഈ','meen → മീൻ'],['E','ഏ','kEraLam → കേരളം'],['O','ഓ','pOyi → പോയി'],
+  ['L','ള','malayaaLam → മലയാളം'],['N','ണ','aaN → ആണ്'],['zh','ഴ','mazha → മഴ'],['nj','ഞ','njaan → ഞാൻ'],['nte','ന്റെ','ente → എന്റെ'],
+  ['t','ട','kutti → കുട്ടി'],['th','ത','entha → എന്ത'],['~ after a word','്','athin~ → അതിന്']
+ ]));
 }
 if(tool==='online-whiteboard'){
  const c=h('canvas',{width:1600,height:1000,style:'display:block;width:100%;height:auto;touch-action:none;border:1px solid #aaa;cursor:crosshair'});
