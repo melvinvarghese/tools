@@ -811,6 +811,16 @@ export const TOOLS = [
   {"slug":"docx-to-pdf","cat":"pdf","name":"DOCX to PDF converter","desc":"Preview a reflowed Word document and use the browser print dialog to save a PDF.","keywords":"docx to pdf"},
   {"slug":"video-converter-compressor","cat":"media","name":"Video converter, resizer and compressor","desc":"Convert supported videos to MP4 or WebM, resize the output and set a target video bitrate.","keywords":"video converter compressor"},
   {"slug":"zstandard-extractor","cat":"media","name":"Zstandard file extractor","desc":"Decompress a .zst or .zstd file and download its payload. Supports files with up to 64 MiB of decompressed output.","keywords":"zstandard extractor"},
+  { slug: 'merge-videos', cat: 'media', name: 'Merge videos', desc: 'Join several videos into one', keywords: 'combine join video clips together mp4' },
+  { slug: 'crop-rotate-video', cat: 'media', name: 'Crop, rotate and speed up video', desc: 'Cut the frame, turn it or change its speed', keywords: 'crop video rotate flip mirror resize speed slow motion fast reels shorts 9:16' },
+  { slug: 'add-subtitles-to-video', cat: 'media', name: 'Add subtitles to video', desc: 'Put captions on the picture, typed or from an SRT file', keywords: 'burn captions hardcode subtitles srt vtt text on video' },
+  { slug: 'annotate-pdf', cat: 'pdf', name: 'Annotate PDF', desc: 'Highlight, draw, write and add notes', keywords: 'highlight pdf underline comment draw markup arrow sticky note mark up' },
+  { slug: 'pdf-form-maker', cat: 'pdf', name: 'Make a fillable PDF', desc: 'Add boxes to type in, tick or choose from', keywords: 'create fillable pdf form fields checkbox dropdown text box form creator' },
+  { slug: 'increase-image-size-kb', cat: 'image', name: 'Increase image size in KB', desc: 'Make a small photo or signature file bigger for a form', keywords: 'increase photo size kb 20kb 50kb 100kb signature exam form minimum size' },
+  { slug: 'lock-file', cat: 'media', name: 'Lock a file with a password', desc: 'Encrypt any file, and open it again here', keywords: 'encrypt decrypt file password protect aes secure' },
+  { slug: 'english-to-hindi-typing', cat: 'text', name: 'English to Hindi typing', desc: 'Type Hindi in English letters and copy it', keywords: 'hinglish to hindi transliteration devanagari keyboard' },
+  { slug: '8th-pay-commission-calculator', cat: 'calculators', name: '8th Pay Commission calculator', desc: 'Estimate new pay or pension for any fitment factor', keywords: '8th cpc salary calculator fitment factor da hra central government employee pension' },
+  { slug: 'kerala-stamp-duty-calculator', cat: 'calculators', name: 'Kerala stamp duty calculator', desc: 'Stamp duty and registration fee for land, houses and gifts', keywords: 'kerala land registration fee fair value gift deed property aadharam' },
 ];
 
 export const catById = (id) => CATEGORIES.find((c) => c.id === id);

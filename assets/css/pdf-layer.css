@@ -1,0 +1,9 @@
+#workspace .sheet { position: relative; border: 1px solid var(--line); background: #fff; touch-action: none; user-select: none; }
+#workspace .sheet > canvas { width: 100%; height: auto; }
+#workspace .sheet > canvas + canvas { position: absolute; inset: 0; height: 100%; touch-action: none; cursor: crosshair; }
+#workspace .form-field { position: absolute; border: 1.5px solid #1a56c4; background: rgba(60,130,255,.16); color: #0c2f73; font-size: .75rem; line-height: 1.2; overflow: hidden; cursor: move; touch-action: none; padding: 1px 3px; white-space: nowrap; }
+#workspace .form-field.sel { background: rgba(255,212,0,.4); border-color: #1b1e23; color: #1b1e23; }
+#workspace .form-field i { position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; background: currentColor; cursor: nwse-resize; touch-action: none; }
+#workspace .form-field.tick { overflow: visible; }
+#workspace .form-field.tick::before { content: ''; position: absolute; inset: -9px; }
+#workspace .form-field.tick i { right: -14px; bottom: -14px; }

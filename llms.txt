@@ -79,6 +79,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Flatten PDF forms](https://tools.melvinvarghese.in/tools/flatten-pdf-forms/): Flatten standard interactive PDF form fields into page content while retaining the filled appearance.
 - [Make scanned PDF searchable](https://tools.melvinvarghese.in/tools/searchable-pdf-ocr/): Run English OCR on selected scanned PDF pages and download a PDF with a selectable text layer over the page images.
 - [DOCX to PDF converter](https://tools.melvinvarghese.in/tools/docx-to-pdf/): Preview a reflowed Word document and use the browser print dialog to save a PDF.
+- [Annotate PDF](https://tools.melvinvarghese.in/tools/annotate-pdf/): Highlight, draw, write and add notes
+- [Make a fillable PDF](https://tools.melvinvarghese.in/tools/pdf-form-maker/): Add boxes to type in, tick or choose from
 
 ## Image tools
 
@@ -163,6 +165,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Cross-Stitch Pattern Generator](https://tools.melvinvarghese.in/tools/cross-stitch-pattern-generator/): Turn a photo into a printable cross-stitch grid with symbols, a limited colour palette and a stitch count per colour.
 - [JPEG quality inspector](https://tools.melvinvarghese.in/tools/jpeg-quality-inspector/): Read a JPEG’s quantization tables and estimate its encoder quality from the luminance table.
 - [PNG and JPG to SVG vectorizer](https://tools.melvinvarghese.in/tools/png-to-svg-vectorizer/): Trace dark or light shapes from a PNG or JPG and export an SVG path with optional white background.
+- [Increase image size in KB](https://tools.melvinvarghese.in/tools/increase-image-size-kb/): Make a small photo or signature file bigger for a form
 
 ## Audio, video and file tools
 
@@ -212,6 +215,10 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Remove silence from audio](https://tools.melvinvarghese.in/tools/audio-silence-remover/): Find quiet intervals and export a WAV with those intervals removed. Control the threshold, minimum duration and padding.
 - [Video converter, resizer and compressor](https://tools.melvinvarghese.in/tools/video-converter-compressor/): Convert supported videos to MP4 or WebM, resize the output and set a target video bitrate.
 - [Zstandard file extractor](https://tools.melvinvarghese.in/tools/zstandard-extractor/): Decompress a .zst or .zstd file and download its payload. Supports files with up to 64 MiB of decompressed output.
+- [Merge videos](https://tools.melvinvarghese.in/tools/merge-videos/): Join several videos into one
+- [Crop, rotate and speed up video](https://tools.melvinvarghese.in/tools/crop-rotate-video/): Cut the frame, turn it or change its speed
+- [Add subtitles to video](https://tools.melvinvarghese.in/tools/add-subtitles-to-video/): Put captions on the picture, typed or from an SRT file
+- [Lock a file with a password](https://tools.melvinvarghese.in/tools/lock-file/): Encrypt any file, and open it again here
 
 ## Text tools
 
@@ -273,6 +280,7 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Line filter and prefix suffix tool](https://tools.melvinvarghese.in/tools/line-filter-prefix-suffix/): Keep or remove matching text lines, then add a prefix or suffix to each remaining line.
 - [Tabs and spaces converter](https://tools.melvinvarghese.in/tools/tabs-spaces-converter/): Convert tabs to spaces or spaces to tabs using a chosen tab width. Restrict changes to indentation if needed.
 - [Keyword and keyphrase extractor](https://tools.melvinvarghese.in/tools/keyword-extractor/): Find common one-, two- or three-word phrases and export frequency counts from text.
+- [English to Hindi typing](https://tools.melvinvarghese.in/tools/english-to-hindi-typing/): Type Hindi in English letters and copy it
 
 ## Developer tools
 
@@ -530,6 +538,8 @@ That makes them safe for private documents such as bank statements, ID scans, co
 - [Inverse proportion calculator](https://tools.melvinvarghese.in/tools/inverse-proportion-calculator/): Solve an inverse rule of three by keeping the product of the two quantities constant.
 - [Decimal inches to tape measure fractions](https://tools.melvinvarghese.in/tools/tape-measure-fractions/): Convert inches, mm or cm to the nearest tape measure fraction and see the rounding difference.
 - [Baker’s percentage and dough hydration calculator](https://tools.melvinvarghese.in/tools/dough-hydration-calculator/): Calculate flour, water, salt and starter for a target dough weight or known flour amount.
+- [8th Pay Commission calculator](https://tools.melvinvarghese.in/tools/8th-pay-commission-calculator/): Estimate new pay or pension for any fitment factor
+- [Kerala stamp duty calculator](https://tools.melvinvarghese.in/tools/kerala-stamp-duty-calculator/): Stamp duty and registration fee for land, houses and gifts
 
 ## Business tools
 

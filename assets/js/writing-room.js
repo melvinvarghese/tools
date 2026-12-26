@@ -1,6 +1,7 @@
 import {$,h,controls,result,tool,field,fields,area,button,bar,number,select,toggle,metrics,table,note,check,problem,live,val,num,copy,download,saveImage,fullscreen,loadLib} from './kit.js';
 
 import {output} from './easy-output.js';
+import {WORDS,variants} from './malayalam-words.js';
 if(tool==='couple-name-hashtag-generator'){
  controls.append(fields(field('first','First name','Anu'),field('second','Second name','Ravi'),field('year','Year (optional)','',{maxlength:4}),field('event','Event','Wedding')));
  live(()=>{
@@ -20,7 +21,8 @@ if(['english-to-malayalam-typing','online-notepad'].includes(tool)){
  if(ml){
   src.maxLength=10000;src.spellcheck=false;src.setAttribute('autocapitalize','off');
   controls.append(toggle('english','Keep English'),note('Changing the source refreshes the result and replaces manual corrections. Powered by SMC Swanalekha.'));
-  result.append(area('translated','Malayalam · editable result','',7));
+  const others=h('div',{class:'bar'});
+  result.append(others,area('translated','Malayalam · editable result','',7));
   const dest=$('#translated');dest.readOnly=true;dest.placeholder='Loading keyboard…';
   const script=h('script',{src:'https://cdn.jsdelivr.net/npm/swanalekha@1.0.0/dist/swanalekha.js'});
   script.onerror=()=>problem('Could not load the Malayalam keyboard. Check your connection and reload.');
@@ -28,27 +30,40 @@ if(['english-to-malayalam-typing','online-notepad'].includes(tool)){
    dest.readOnly=false;dest.placeholder='മലയാളം';
    const entry=new window.Swanalekha(h('textarea'),{enabled:true});
    const endings={'ന്':'ൻ','ര്':'ർ','ല്':'ൽ','ള്':'ൾ','മ്':'ം'};
-   function convert(){
-    let s='',typed=false;
+   const word=/[a-zA-Z]+~?/g,picked=Object.create(null),known=Object.create(null);
+   // One word by the keyboard's letter rules; a ~ at the end keeps the ് mark
+   function spell(text){
+    if(known[text])return known[text];
+    let s='';
     entry.pattern='';entry.tabCount=1;entry.patternStart=0;
     entry.getCaretPosition=()=>[s.length,s.length];
-    const endWord=()=>{if(typed)s=s.replace(/(?<=[\u0d05-\u0d4c])[നരലളമ]്$/,end=>endings[end]);typed=false};
-    for(const ch of src.value){
-     if(!/[a-zA-Z]/.test(ch)){
-      if(ch==='~'&&typed)typed=false;
-      else{endWord();s+=ch}
-      entry.pattern='';entry.patternStart=s.length;
-      continue;
-     }
-     typed=true;
+    for(const ch of text){
+     if(ch==='~')return known[text]=s;
      let replacement=entry.transliterate(ch.charCodeAt(0));
      if(!replacement&&ch==='A'){entry.pattern='';replacement=entry.transliterate(97)}
      if(replacement)s=s.slice(0,entry.patternStart)+replacement;
      else s+=ch;
     }
-    endWord();
-    dest.value=$('#english').checked?src.value:s;
+    return known[text]=s.replace(/(?<=[\u0d05-\u0d4c])[നരലളമ]്$/,end=>endings[end]);
    }
+   const listed=w=>WORDS[/^[A-Z][a-z]*$/.test(w)?w.toLowerCase():w];
+   const best=w=>picked[w]?.text||listed(w)||spell(w);
+   function convert(){
+    dest.value=$('#english').checked?src.value:src.value.replace(word,best);
+    suggest();
+   }
+   // Other spellings of the word at the cursor. Picking one also changes what is offered next, so two sounds can be fixed in two clicks
+   function suggest(){
+    const at=src.selectionStart,all=$('#english').checked?[]:[...src.value.matchAll(word)].filter(m=>m.index<=at),w=all.at(-1)?.[0];
+    const list=new Map();
+    if(w){
+     list.set(best(w),picked[w]?.from||w);
+     if(listed(w)&&!list.has(listed(w)))list.set(listed(w),w);
+     for(const v of [w,...variants(picked[w]?.from||w)])if(!list.has(spell(v)))list.set(spell(v),v);
+    }
+    others.replaceChildren(...(list.size>1?[h('span',{class:'small muted'},'Spellings for “'+w+'”:'),...[...list].slice(0,10).map(([text,from],i)=>h('button',{type:'button',class:'btn btn-sm',lang:'ml','aria-pressed':String(!i),onclick:()=>{picked[w]={text,from};convert();src.focus()}},text))]:[]));
+   }
+   src.onkeyup=src.onclick=suggest;
    controls.oninput=convert;convert();
   };
   document.head.append(script);
@@ -72,7 +87,7 @@ if(['english-to-malayalam-typing','online-notepad'].includes(tool)){
  if(ml)result.append(h('h2',{},'Letter guide'),note('Capital letters give different sounds, so L and l are not the same.'),table(['Type','To get','Example'],[
   ['aa or A','ആ','naaL → നാൾ'],['ee or I','ഈ','meen → മീൻ'],['E','ഏ','kEraLam → കേരളം'],['O','ഓ','pOyi → പോയി'],
   ['L','ള','malayaaLam → മലയാളം'],['N','ണ','aaN → ആണ്'],['zh','ഴ','mazha → മഴ'],['nj','ഞ','njaan → ഞാൻ'],['nte','ന്റെ','ente → എന്റെ'],
-  ['t','ട','kutti → കുട്ടി'],['th','ത','entha → എന്ത'],['~ after a word','്','athin~ → അതിന്']
+  ['t','ട','kutti → കുട്ടി'],['th','ത','thala → തല'],['~ after a word','്','athin~ → അതിന്']
  ]));
 }
 if(tool==='online-whiteboard'){

@@ -22,10 +22,11 @@ import compared from './toolkiya-tools.mjs';
 import melonTools from './melon-tools.mjs';
 import formatTools from './format-tools.mjs';
 import practical from './practical.mjs';
+import extra from './extra-tools.mjs';
 import seoUpgrades from './seo-upgrades.mjs';
 
 export { HOME, CATEGORY_PAGES } from './site.mjs';
-const baseGuides = { ...construction, ...education, ...design, ...data, ...devices, ...pdf, ...image, ...media, ...text, ...dev, ...generators, ...calculators, ...business, ...time, ...estimates, ...utilities, ...practical };
+const baseGuides = { ...construction, ...education, ...design, ...data, ...devices, ...pdf, ...image, ...media, ...text, ...dev, ...generators, ...calculators, ...business, ...time, ...estimates, ...utilities, ...practical, ...extra };
 export const GUIDES = Object.fromEntries(Object.entries({ ...baseGuides, ...printable, ...businessSuite, ...pineTools, ...nextTools, ...compared, ...formatTools, ...melonTools }).map(([slug, guide]) => {
   const upgrade = seoUpgrades[slug];
   return [slug, upgrade ? { ...guide, sections: upgrade.sections, faq: [...guide.faq, ...upgrade.faq] } : guide];
